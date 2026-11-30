@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fé Survivor — Piloto de reanimação</title>
+<style>:root{--bg:#14101f;--fg:#f3ead2;--card:#211a33;--ac:#f2c14e;--cv:#2b2342}@media(prefers-color-scheme:light){:root{--bg:#f4efe2;--fg:#2a2238;--card:#fff;--ac:#8a5d0f;--cv:#d9d0ea}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif;padding:8px 12px 24px}
+h1{font-size:19px;margin:6px 0}h2{font-size:16px;color:var(--ac);margin:18px 0 6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.c{background:var(--card);border-radius:10px;padding:6px;text-align:center;overflow-x:auto}.c small{display:block;opacity:.75;font-size:12px}canvas{image-rendering:pixelated;background:var(--cv);border-radius:6px}
+.bar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:8px 12px;font-weight:600}
+.lab{font-size:13px;margin:4px 0 2px;font-weight:600}.note{opacity:.8;font-size:13px}</style></head><body>
+<h1>Piloto de reanimação — Davi · Diabrete · Legião</h1>
+<p class="note">Esquerda: arte atual (v0.71). Direita: arte nova (rascunho para aprovação). Davi e Diabrete aparecem na orientação base (voltados para a direita).</p>
+<div class="bar"><button id="pp">Pausar</button><label>Zoom <input id="z" type="range" min="2" max="8" value="4"></label></div><div id="root"></div>
+<script>
+const D=__DATA__,FPS=__FPS__,names={davi:'Davi',paulo:'Paulo',debora:'Débora',ester:'Ester',sansao:'Sansão',elias:'Elias',mendigo:'Mendigo',moises:'Moisés',gideao:'Gideão',pedro:'Pedro',jonathan:'Jonathan',josue:'Josué',baltasar:'Baltasar',imp:'Diabrete',legiao:'Legião'};
+function unrle(s){return s.split('/').map(r=>r.replace(/(\d*)(.)/g,(m,n,c)=>c.repeat(n?+n:1)))}
+function mk(rows,pal){const h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<w;i++){const k=r[i];if(k!=='.'&&pal[k]){x.fillStyle=pal[k];x.fillRect(i,j,1,1)}}});return c}
+const cells=[];let Z=4,paused=false;const root=document.getElementById('root');
+for(const ch of ['davi','paulo','debora','ester','sansao','elias','mendigo','moises','gideao','pedro','jonathan','josue','baltasar','imp','legiao']){const h=document.createElement('h2');h.textContent=names[ch];root.appendChild(h);
+ for(const it of D[ch].items){
+  const lab=document.createElement('div');lab.className='lab';lab.textContent=it.label+' — '+it.new.length+' quadros novos'+(it.old?' (antes: '+it.old.length+')':' (antes: não existia)');root.appendChild(lab);
+  const row=document.createElement('div');row.className='row';root.appendChild(row);
+  const key=it.label.split(' ')[0];
+  for(const [fr,pl,t] of [[it.old,D[ch].opal,'antes'],[it.new,D[ch].npal,'depois']]){
+   const d=document.createElement('div');d.className='c';
+   if(fr){const imgs=fr.map(f=>mk(unrle(f),pl));const cv=document.createElement('canvas');cv.width=imgs[0].width;cv.height=imgs[0].height;d.appendChild(cv);cells.push({cv,imgs,k:key,t:0});const sm=document.createElement('small');sm.textContent=t;d.appendChild(sm)}
+   else d.innerHTML='<small>—</small>';
+   row.appendChild(d)}}}
+function size(){cells.forEach(c=>{c.cv.style.width=c.cv.width*Z+'px'})}size();
+document.getElementById('z').oninput=e=>{Z=+e.target.value;size()};
+document.getElementById('pp').onclick=e=>{paused=!paused;e.target.textContent=paused?'Reproduzir':'Pausar'};
+let last=performance.now();function tick(n){const dt=(n-last)/1000;last=n;if(!paused)cells.forEach(c=>{c.t+=dt;const f=Math.floor(c.t*(FPS[c.k]||8))%c.imgs.length;const x=c.cv.getContext('2d');x.clearRect(0,0,c.cv.width,c.cv.height);x.drawImage(c.imgs[f],0,0)});requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></body></html>

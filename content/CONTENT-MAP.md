@@ -47,6 +47,20 @@ O motor interpreta as operações da melhoria em `statsFor()`. Não há mais fun
 - Os arrays antigos (`bosses`, `bossIds`, `bossSchedule`, `bossPatterns`, `bossTips`) são derivados do catálogo canônico para compatibilidade com sistemas existentes.
 - Um padrão novo exige implementação correspondente no sistema de IA do chefe.
 
+## Chefe final — Lúcifer (v0.71)
+
+Lúcifer **não** faz parte de `bossDefinitions`/`BOSS_T`/`BOSS_PAT`/`bossIdx`: é um encontro independente, exclusivo da Vigília Eterna, com máquina de estados própria em `G.lx` (módulo "LÚCIFER" do `game.js`).
+
+- `finalBoss`: ID, ID do ícone de Perfil (`profileId` = `luciferboss`), gatilho `trigger` (1800 s) e aviso `warn` (1785 s), sprites das duas formas (`sprites`), `hp` (barra única), `dmg`, `spd`, `sc`, divisão `split` (0,5), `forms[]` (nome, subtítulo, lista de padrões e criatura invocada de cada forma), dica e vínculo com a conquista `lucifer` e o herói `lucifer`.
+- `finalBossPatterns[id]`: `[nome, descrição]` de cada ataque (Biblioteca). Os IDs `lx_*` são implementados em `lxStart()/lxAct()`.
+- O ícone `luciferboss` entra em `PROF_BOSSES` pelo `game.js` (como o Herodes), porque não está em `bossDefinitions`; preço em `ECO.ICON_COST`.
+- Sprites: `ART_V2.boss.luciferluz` e `luciferboss` (80×72; loop 8, windup 2, attack 3, dash 2); `ART_V2.special.jesus` (figura de resgate, 4 quadros).
+- Criaturas invocadas (`demons.angel_light`, `demons.abyss_spectre`): `spawnPool: "scripted"`, `faction` (`angelic` | `infernal`), `summoned: true`. A Biblioteca usa `faction` para o rótulo (CRIATURA × DEMÔNIO). Não têm `profileOrder`, logo não geram ícone de Perfil.
+- Herói `lucifer`: em `lockedHeroIds`, sem entrada em `heroShop`/`heroShopPrices` (não é vendido). Desbloqueia por `save.unl.lucifer`, gravado em `lxFinish()`. Poder `fallen_form` (`heroPowers`) com parâmetros em `heroPowerTuning.fallen_form`; `heroArt.lucifer.alt` guarda a arte da forma Anjo Caído.
+- Arma `hellfire` (Fogo Infernal): `behavior: chain_hook` (correntes de ferro em chamas que prendem, puxam e queimam; função `nxChains`/`nxChainFx` no `game.js`), árvore `evolutionTrees.weapon.hellfire` com os caminhos `fetters`, `inferno` e `legion` (cada um com nó de maestria), Evolução Suprema `supremeEvolutions.hellfire` (dom `uncao`) e balanceamento em `weaponTuning.hellfire`. Ícone: `assets/icons/hellfire.png` (opcional; sem o arquivo, usa `ICON_DRAW.hellfire`).
+- Conquista `lucifer` (`achievements.entries`) com regra `ACH_RULES.lucifer = g.lxWin`; ID do Play Games em `android-bridge.js` (`lucifer: ""`, a preencher).
+- O `registry.js` é editado diretamente (o gerador antigo foi removido). Ao editar, preserve a formatação dos números (ex.: `1.0`).
+
 ## Evoluções, categorias e Biblioteca
 
 - `categories`: categoria dos conteúdos.

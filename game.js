@@ -225,7 +225,7 @@
      Altere APP_VER abaixo para atualizar a versão na tela inicial e nas Configurações.
      (Ponto único de verdade — não fica no HTML.) */
   const FROZEN_PX = 8; /* tamanho do pickup Gelo do Céu na tela (px) */
-  const APP_VER = "0.70"; // Evento de Natal 2026 (A Estrela de Belém). Anterior 0.69: Desempenho e estabilidade: sprites em 1 chamada, chão/sombras/chamas em cache, qualidade adaptativa, telemetria e áudio seguros (anterior: 0.68 Skins)
+  const APP_VER = "0.71"; // Lúcifer: chefe final da Vigília Eterna, herói jogável, ícone e conquista. Anterior 0.70: Evento de Natal 2026 (A Estrela de Belém). Anterior 0.69: Desempenho e estabilidade: sprites em 1 chamada, chão/sombras/chamas em cache, qualidade adaptativa, telemetria e áudio seguros (anterior: 0.68 Skins)
   /* ===== NOTÍCIAS / NOTAS DA VERSÃO =====
      Como atualizar em cada release:
        1) Suba APP_VER (ex.: '0.48').
@@ -276,6 +276,7 @@
       leviata: 1600,
       dragao: 2500,
       herodes: 1200,
+      luciferboss: 4000,
     }, // ícones de perfil: todos os demônios custam 'demon'; chefes do mais barato (Legião) ao mais caro (O Dragão)
   });
   try {
@@ -2189,6 +2190,12 @@
       m.cd /= 1 + (G.p.atkBuffBonus || 1);
       m.dmg *= G.p.atkBuffDmg || 1;
     }
+    if (G.lxh && G.lxh.f === "caido") {
+      /* Lúcifer, Queda e Redenção: forma Anjo Caído */
+      const F = FE_CONTENT.heroPowerTuning.fallen_form.fallen;
+      m.dmg *= F.dmg;
+      m.cd *= F.cdMul;
+    }
     m.block = Math.min(0.45, m.block);
     m.rng *= 1 + rangeBonus;
     m.area = Math.min(2.5, m.area);
@@ -2502,6 +2509,7 @@
       frames,
       t: 0,
       life: frames ? 0.72 : 0.4,
+      fd: frames && frames.length > 5 ? 0.6 / frames.length : 0.13,
     });
   }
   /* Game feel: congela a simulação por instantes ao derrotar elite/chefe. Só desenho continua.
@@ -2561,7 +2569,7 @@
     if (e.ab === "fuse") explode(e);
     if (e.boss) {
       burst(e.x, e.y, 40, e.col, 120);
-      bossDisintegrate(e);
+      if (!pilotBossDeath(e)) bossDisintegrate(e);
     } else if (!enemyCrumble(e)) enemyDeathFx(e);
     SFX.play("kill");
     if (e.boss) {
@@ -4201,6 +4209,7 @@
     if (
       (g.inf || g.bossIdx < BOSS_T.length) &&
       !g.boss &&
+      !lxBlockBoss(g) &&
       g.t >= bossTime(g.bossIdx)
     )
       spawnBoss(g.bossIdx);
@@ -6485,6 +6494,7 @@
     t10: (g) => (g.t || 0) >= 600,
     vig15: (g) => !!g.inf && (g.t || 0) >= 900,
     vig20: (g) => !!g.inf && (g.t || 0) >= 1200,
+    lucifer: (g) => !!g.lxWin /* vitória real contra as duas formas (G.lxWin só é marcado ao derrotar a 2ª forma) */,
     b1: (g) => (g.bossIdx || 0) >= 1,
     b2: (g) => (g.bossIdx || 0) >= 2,
     b3: (g) => (g.bossIdx || 0) >= 3,
@@ -8126,7 +8136,9 @@
         h("COMO DESBLOQUEAR") +
         '<b class="hero-gold">' +
         H.quest +
-        '</b><div class="hero-hint">Desbloqueie na Loja.</div>';
+        '</b><div class="hero-hint">' +
+        (v === "lucifer" ? "Vença o confronto final da Vigília Eterna." : "Desbloqueie na Loja.") +
+        "</div>";
     else {
       const compact = b.id === "prepH";
       if (compact) {
@@ -8688,7 +8700,8 @@
     }
     ctx.drawImage(FOGC.c, 0, 0);
     ctx.save();
-    if (xt > 0.01) {
+    const lxLite = lxEnvKey() === "L" || lxEnvKey() === "S"; /* Lúcifer: o Reino de Luz não escurece com o chefe */
+    if (xt > 0.01 && !lxLite) {
       ctx.fillStyle = "rgba(25,0,12," + xt * 0.4 * dk + ")";
       ctx.fillRect(0, 0, VW, VH);
     }
@@ -8708,7 +8721,7 @@
         v.fillStyle = gr;
         v.fillRect(0, 0, VW, VH);
       });
-    ctx.globalAlpha = Math.min(1, (0.2 + 0.6 * xt) * dk);
+    ctx.globalAlpha = Math.min(1, (0.2 + 0.6 * xt) * dk * (lxLite ? 0.2 : 1));
     ctx.drawImage(FOGC.vg, 0, 0);
     ctx.globalAlpha = 1;
     if (g.boss) {
@@ -10299,7 +10312,9 @@
         name: d[0],
         ref: d[1],
         desc: d[2],
-        tag: "Demônio",
+        tag:
+          T.faction === "angelic" ? "Criatura | Falsa luz" : T.summoned ? "Demônio | Invocado" : "Demônio",
+        lbl: T.faction === "angelic" ? "CRIATURA" : undefined,
         badge: "Vida " + T.hp,
         img: () => sprURL(S[T.spr]),
       });
@@ -10317,6 +10332,18 @@
         img: () => sprURL(S[B.spr]),
       });
     });
+    if (LX)
+      L.push({
+        g: "b",
+        id: "lucifer",
+        lx: true,
+        name: LX.name,
+        ref: LX.ref,
+        desc: LX.sub.split(" — ")[0],
+        tag: "Chefe final | " + fmt(LX.trigger),
+        badge: "Vida " + LX.hp,
+        img: () => sprURL(S[LX.sprites[1]]),
+      });
     return L;
   }
   /* Catálogo de heróis (consulta): usa HX + HEROES já existentes */
@@ -10370,7 +10397,7 @@
   }
   const libCard = (e) =>
     '<span class="lc-top"><i>' +
-    GLBL[e.g] +
+    (e.lbl || GLBL[e.g]) +
     "</i><em>" +
     e.badge +
     '</em></span><span class="lc-art"><img alt="" src="' +
@@ -10581,7 +10608,7 @@
     const tabs = [
       "Habilidades",
       "Árvores",
-      "Demônios",
+      "Inimigos",
       "Chefes",
       "Heróis",
       "Evoluções",
@@ -10732,7 +10759,11 @@
         ["Tamanho", T.r],
         [
           "Surge",
-          T.from >= 9999 ? "a cada 70 s desde 1:40" : "aos " + fmt(T.from),
+          T.summoned
+            ? "Invocado por Lúcifer"
+            : T.from >= 9999
+              ? "a cada 70 s desde 1:40"
+              : "aos " + fmt(T.from),
         ],
         ["Movimento", MV_TXT[T.mv]],
         ["Habilidade", AB_TXT[T.ab] || "—"],
@@ -10776,6 +10807,25 @@
         );
       else if (X.ch) evo.push(["Maestria", "Sem maestria (herói de desafio)"]);
       evo.push(["Como desbloquear", e.unlock]);
+    } else if (e.lx) {
+      const PN = FE_CONTENT.finalBossPatterns;
+      st.push(
+        ["Chega aos", fmt(LX.trigger) + " (Vigília Eterna)"],
+        ["Vida", LX.hp + " (+até 35% pela sua build); uma barra para as 2 formas"],
+        ["Dano", LX.dmg],
+        ["Velocidade", LX.spd],
+        ["Arena", ARENA(LX_ARENA) * 2 + " px"],
+      );
+      LX.forms.forEach((F, i) => {
+        evo.push([(i + 1) + "ª forma: " + F.name, F.sub + (i ? " (a partir de 50% da vida)" : "")]);
+        F.patterns.forEach((k) => evo.push([PN[k][0], PN[k][1]]));
+        evo.push([
+          "Criatura invocada",
+          (ET[F.summon] && DI[F.summon] ? DI[F.summon][0] + ": " + DI[F.summon][2] : F.summon),
+        ]);
+      });
+      evo.push(["Recompensa", "Desbloqueia o herói Lúcifer e a conquista A Queda do Adversário"]);
+      tip = LX.tip;
     } else {
       const B = BOSSES[e.id];
       st.push(
@@ -10872,7 +10922,17 @@
         e.unlock +
         "</b></div>" +
         "</div>"
-        : "<h4>" +
+        : (e.lx
+          ? '<div class="ld-forms">' +
+          LX.forms
+            .map(
+              (F, i) =>
+                '<figure><img alt="" src="' + sprURL(S[LX.sprites[i]]) + '"><figcaption>' + F.name + "</figcaption></figure>",
+            )
+            .join("") +
+          "</div>"
+          : "") +
+        "<h4>" +
         lab.toUpperCase() +
         "</h4><ol>" +
         D.evo
@@ -11003,6 +11063,11 @@
     if (e.g === "d") {
       const sp = ET[e.id].spr;
       return { frames: EFR[sp] || [S[sp]], fps: 8, fit: true };
+    }
+    if (e.g === "b" && e.lx) {
+      /* Lúcifer: a carta alterna as duas formas (Anjo de Luz → Anjo Caído) */
+      const fr = (sp) => (EA[sp] && EA[sp].loop) || [S[sp]];
+      return { frames: fr(LX.sprites[0]).concat(fr(LX.sprites[1])), fps: 9, fit: false };
     }
     if (e.g === "b") {
       const sp = BOSSES[e.id].spr;
@@ -12368,6 +12433,7 @@
       !ret &&
       G &&
       !G.over &&
+      !G.lxWin &&
       (state === "play" || state === "levelup")
     ) {
       startDawn();
@@ -14079,6 +14145,7 @@
     if (typeof o === "string") return o;
     if (!o) return null;
     if (o.src) return srcName(o.src);
+    if (o.t === "boss" && o.xmName) return o.xmName;
     if (o.t === "boss" && BOSSES[o.idx]) return BOSSES[o.idx].name;
     return DI[o.t] ? DI[o.t][0] : null;
   }
@@ -14171,6 +14238,7 @@
     if (
       (g.inf || bi < BOSS_T.length) &&
       !g.boss &&
+      !lxBlockBoss(g) &&
       g.t >= bossTime(bi) - 10 &&
       !g.bw[bi]
     ) {
@@ -15355,6 +15423,11 @@
   {
     const hb = FE_CONTENT.events && FE_CONTENT.events.christmas2026 && FE_CONTENT.events.christmas2026.boss;
     if (hb && !PROF_BOSSES.some((x) => x[0] === hb.id)) PROF_BOSSES.push([hb.id, hb.name]);
+  }
+  /* Lúcifer (chefe final da Vigília Eterna, também fora do cronograma) tem ícone de perfil próprio */
+  {
+    const fb = FE_CONTENT.finalBoss;
+    if (fb && !PROF_BOSSES.some((x) => x[0] === fb.profileId)) PROF_BOSSES.push([fb.profileId, fb.profileName || fb.name]);
   }
   const PROF_TITLES = [
     ["Peregrino", 0],
@@ -17990,6 +18063,53 @@
       }
       S[k] = EA[k].loop[0];
     }
+    pilotEnemies();
+  }
+  /* ===== piloto de reanimação (art_pilot.js): Davi, Diabrete, Legião ===== */
+  const AP = (typeof window !== "undefined" && window.ART_PILOT) || null;
+  function pilotHero() {
+    if (!AP) return;
+    for (const k of ["davi", "paulo", "debora", "ester", "sansao", "elias", "mendigo", "moises", "gideao", "pedro", "jonathan", "josue", "baltasar"]) {
+      if (!AP[k] || !S.hero[k] || !HFR[k] || HFR[k].pilot) continue;
+      const A = AP[k],
+        b = (l) => a2build(l, A.pal),
+        idle = b(A.idle), walk = b(A.walk), atk = b(A.attack), hurtF = b(A.hurt), dash = b(A.dash);
+      HFR[k] = {
+        idle, walk, act: atk[2], actF: [atk[2], atk[3], atk[4], atk[5]],
+        hurt: hurtF[0], hurtF, dash, ant: atk.slice(0, 2), rel: atk.slice(2),
+        relT: [0.07, 0.08, 0.1, 0.13], victory: b(A.victory), defeat: b(A.defeat),
+        base0: idle[0], v2: true, pilot: true, antW: k === "davi" ? "sling" : null,
+      };
+      S.hero[k][0] = idle[0];
+      S.hero[k][1] = walk[0];
+    }
+  }
+  function pilotEnemies() {
+    if (!AP) return;
+    if (AP.imp && EA.imp && !EA.imp.pilot) {
+      const A = AP.imp, b = (l) => a2build(l, A.pal), run = b(A.run), idle = b(A.idle), im = b(A.impact);
+      EA.imp.loop = run;
+      EA.imp.std = { idle, run, attack: [im[0], im[0], im[0], im[1], im[2], im[3]], hurt: b(A.hurt), death: b(A.death), base: run[0], arch: "ground" };
+      EA.imp.pilot = true; EFR.imp = run; S.imp = run[0];
+    }
+    if (AP.legiao && EA.legiao && !EA.legiao.pilot) {
+      const A = AP.legiao, b = (l) => a2build(l, A.pal, 1);
+      EA.legiao.loop = b(A.idle);
+      EA.legiao.windup = b(A.windup);
+      EA.legiao.pilot = {
+        ring: b(A.ring), summon: b(A.summon), hurt: b(A.hurt), death: b(A.death),
+        cw: [0.13, 0.15, 0.17, 0.17, 0.12, 0.12, 0.14],
+      };
+      EA.legiao.pilot.cw = EA.legiao.pilot.cw.map((v, _, a) => v / a.reduce((x, y) => x + y, 0));
+      S.legiao = EA.legiao.loop[0];
+    }
+  }
+  function pilotBossDeath(e) {
+    const P = EA[e.spr] && EA[e.spr].pilot;
+    if (!P || !P.death || !G || !save.set.fx) return false;
+    G.fx.push({ k: "enemyDeath", x: e.x, y: e.y, sprite: P.death[0], sc: e.sc, syy: 1, flip: e.face < 0,
+      smoke: [], frames: P.death, t: 0, life: 1.75, fd: 0.13, hold: 1.5, fade: 0.25 });
+    return true;
   }
   function a2Hero(k) {
     const A = A2.hero[k],
@@ -18039,6 +18159,24 @@
           ];
       if (a.k === "spiral") return T[Math.floor(t * 9) % T.length];
       if (a.k === "blink") return W[1];
+    }
+    if (A.pilot) {
+      const P = A.pilot;
+      if (e.castT != null && t - e.castT < 0.45) {
+        const seq = e.lastP === "summon" ? P.summon : P.ring,
+          q = (t - e.castT) / 0.45;
+        let acc = 0;
+        for (let i = 0; i < P.cw.length; i++) {
+          acc += P.cw[i];
+          if (q < acc) return seq[i];
+        }
+        return seq[seq.length - 1];
+      }
+      if (e.hurtT > 0 && (e.flT == null || t - e.flT > 0.9)) e.flT = t;
+      if (e.flT != null && t - e.flT < 0.24)
+        return P.hurt[Math.min(P.hurt.length - 1, Math.floor((t - e.flT) / 0.08))];
+      if (e.atk > 0 && e.atk < 0.45) return W[Math.floor(t * 8) & 1];
+      return A.loop[Math.floor(t * 9 + e.ph) % A.loop.length];
     }
     if (e.castT != null && t - e.castT < 0.45)
       return T[
@@ -18173,8 +18311,8 @@
     if (e.hurtT > 0)
       return Z.hurt[
         Math.min(
-          1,
-          Math.max(0, Math.floor(((TM.hurt - e.hurtT) / TM.hurt) * 2)),
+          Z.hurt.length - 1,
+          Math.max(0, Math.floor(((TM.hurt - e.hurtT) / TM.hurt) * Z.hurt.length)),
         )
       ];
     const st = a ? a.st : 0;
@@ -20045,12 +20183,12 @@
   const FXR = {};
   FXR.enemyDeath = (f, k) => {
     if (f.frames) {
-      const frame = Math.min(f.frames.length - 1, Math.floor(f.t / 0.13));
+      const frame = Math.min(f.frames.length - 1, Math.floor(f.t / (f.fd || 0.13)));
       if (f.t < 2 / 60) spr(f.frames[0], f.x, f.y, f.sc, true, f.flip, f.syy);
-      else if (f.t < 0.52)
+      else if (f.t < (f.hold || 0.52))
         spr(f.frames[frame], f.x, f.y, f.sc, false, f.flip, f.syy);
       else {
-        const alpha = clamp(1 - (f.t - 0.52) / 0.2, 0, 1);
+        const alpha = clamp(1 - (f.t - (f.hold || 0.52)) / (f.fade || 0.2), 0, 1);
         if (alpha > 0)
           spr(f.frames[frame], f.x, f.y, f.sc, false, f.flip, f.syy, alpha);
       }
@@ -21315,6 +21453,7 @@
     }
     if (A2 && A2.hero)
       for (const k in A2.hero) if (!HFR[k] && S.hero[k]) a2Hero(k);
+    pilotHero();
   }
 
   /*SKIN-ENGINE-BEGIN*/
@@ -22496,6 +22635,31 @@
       if (p.moving) return H.walk[Math.floor(p.walk * 13) % H.walk.length];
       return H.idle[Math.floor(g.t * 2.2) % H.idle.length];
     }
+    if (H.pilot) {
+      const t = g.t;
+      if (g.hHurt != null && t - g.hHurt < 0.3)
+        return H.hurtF[Math.min(H.hurtF.length - 1, Math.floor((t - g.hHurt) / 0.1))];
+      if (p.dash)
+        return H.dash[Math.min(H.dash.length - 1, Math.max(0, Math.floor(((0.16 - p.dash.t) / 0.16) * H.dash.length)))];
+      const age = t - (g.hActS == null ? -9 : g.hActS);
+      if (g.hAct != null && t - g.hAct < 0.4 && age < 0.4) {
+        let acc = 0;
+        for (let i = 0; i < H.relT.length; i++) {
+          acc += H.relT[i];
+          if (age < acc) return H.rel[i];
+        }
+        return H.rel[H.rel.length - 1];
+      }
+      /* antecipação: lê o tempo de recarga da funda (somente leitura) */
+      const w = H.antW && g.W && g.W[H.antW];
+      if (w && w.cd > 0 && w.cd < 0.2 && t - (g.hAct == null ? -9 : g.hAct) > 0.45) {
+        let tg = null;
+        try { tg = nearestList(p.x, p.y, g.mods.rng, 1); } catch (er) {}
+        if (tg && tg.length) return H.ant[w.cd > 0.1 ? 0 : 1];
+      }
+      if (p.moving) return H.walk[Math.floor(p.walk * 16) % H.walk.length];
+      return H.idle[Math.floor(t * 5) % H.idle.length];
+    }
     if (H.v2) {
       if (g.hHurt != null && g.t - g.hHurt < 0.2) return H.hurt;
       if (p.dash) return H.dash[p.dash.t > 0.08 ? 0 : 1];
@@ -22673,6 +22837,7 @@
     wall: "Largura",
     dist: "Distância",
     reach: "Alcance",
+    pull: "Puxão",
     hold: "Prisão (s)",
     dur: "Duração (s)",
     beams: "Orbes de luz",
@@ -23750,6 +23915,234 @@
       ev: nxHas(id),
     });
   }
+  /* ---------- Fogo Infernal (Lúcifer): correntes de ferro em chamas que prendem, puxam e queimam ----------
+     Cada disparo lança N correntes contra os N demônios mais próximos (não é linha, é alvo): acerta, PUXA o demônio para perto,
+     o QUEIMA e o mantém preso à corrente por ~0,9 s (dano contínuo + lentidão). Caminhos: fetters (prisão longa),
+     inferno (explosão ao soltar) e legion (a corrente salta de demônio em demônio). Balanceamento: weaponTuning.hellfire. */
+  const HT = FE_CONTENT.weaponTuning.hellfire;
+  function nxChains(w, dt, id = "hellfire") {
+    const g = G,
+      p = g.p,
+      m = g.mods,
+      s = w.s,
+      tr = nxTree(id),
+      ev = nxHas(id),
+      lg = tr.p === "legion" ? (tr.t ? 1 : 0) : -1;
+    w.cd -= dt;
+    if (w.cd > 0) return;
+    const reach =
+      (s.reach + (lg >= 0 ? HT.legion.reach[lg] : 0)) *
+      (1 + (m.rng - 90) / 320) *
+      (1 + ((m.area || 1) - 1) * HT.reachFromArea),
+      n = Math.min(HT.maxChains, s.count + (lg >= 0 ? HT.legion.chains[lg] : 0) + (ev ? HT.supremeExtra : 0)),
+      tg = nearestList(p.x, p.y, reach, n);
+    if (!tg.length) {
+      w.cd = HT.retryDelay;
+      return;
+    }
+    w.cd = s.cd * m.cd;
+    const fet = tr.p === "fetters" ? (tr.t ? 1 : 0) : -1,
+      inf = tr.p === "inferno" ? (tr.t ? 1 : 0) : -1;
+    tg.forEach((e, i) =>
+      g.fx.push({
+        wid: damageSrc || id,
+        k: "chain",
+        x: p.x,
+        y: p.y,
+        e,
+        lx: e.x,
+        ly: e.y,
+        fixed: false,
+        dmg: s.dmg * m.dmg,
+        pull: s.pull * (ev ? HT.pullSupreme : 1),
+        fet,
+        inf,
+        nova: ev,
+        jumps: (lg >= 0 ? HT.legion.jumps[lg] : 0) + (ev ? HT.supremeJumps : 0),
+        mult: 1,
+        seen: [e],
+        hit: false,
+        fin: false,
+        tk: HT.tick,
+        wait: i * HT.delay,
+        t: 0,
+        life: HT.life * (m.duration || 1) * (fet >= 0 ? 1.0 + 0.45 * (fet + 1) : 1),
+      }),
+    );
+  }
+  function nxChainFx(f, dt) {
+    const g = G,
+      e = f.e;
+    if (e && !e.dead) {
+      f.lx = e.x;
+      f.ly = e.y;
+    }
+    if (!f.hit) {
+      if (!e || e.dead) {
+        f.life = 0; /* o alvo morreu antes de a corrente chegar */
+        return;
+      }
+      if (f.t >= HT.hitTime) nxChainHit(f, e);
+    }
+    if (f.hit && !f.fin) {
+      if (e && !e.dead) {
+        f.tk -= dt;
+        if (f.tk <= 0) {
+          f.tk = HT.tick;
+          hurtBy(f.wid, e, f.dmg * HT.tickMult * (f.fet >= 0 ? HT.fetters.tickMult[f.fet] : 1), 0, 0, 0);
+        }
+      }
+      if (f.t >= f.life - 0.03 || !e || e.dead) nxChainEnd(f);
+    }
+  }
+  function nxChainHit(f, e) {
+    const g = G,
+      p = g.p;
+    f.hit = true;
+    const ox = f.fixed ? f.ox : p.x,
+      oy = f.fixed ? f.oy : p.y,
+      dx = ox - e.x,
+      dy = oy - e.y,
+      d = Math.hypot(dx, dy) || 1,
+      pull = e.boss ? 0 : f.pull * (e.elite ? HT.pullElite : 1);
+    hurtBy(f.wid, e, f.dmg * f.mult, dx / d, dy / d, Math.min(pull, Math.max(0, (d - 14) * 4.3)));
+    if (e.dead) {
+      f.fin = true;
+      f.life = Math.min(f.life, f.t + 0.15);
+      return;
+    }
+    e.burnT = Math.max(e.burnT || 0, HT.burn.dur * (g.mods.duration || 1));
+    e.burnDmg = Math.max(e.burnDmg || 0, f.dmg * HT.burn.ratio);
+    e.burnTick = Math.min(e.burnTick == null ? 0.35 : e.burnTick, 0.35);
+    const SL = e.boss ? HT.slow.boss : e.elite ? HT.slow.elite : HT.slow.base;
+    let st = SL;
+    if (f.fet >= 0) {
+      const S2 = HT.fetters.stun[f.fet];
+      st = e.boss ? HT.fetters.stunBoss : e.elite ? [S2[0] * HT.fetters.stunElite, S2[1] * HT.fetters.stunElite] : S2;
+    }
+    e.slowT = Math.max(e.slowT || 0, st[0]);
+    e.slowAmt = Math.max(e.slowAmt || 0, st[1]);
+    burst(e.x, e.y - 3, 7, "#ff8a2a", 70);
+    burst(e.x, e.y - 3, 3, "#c9c6d6", 50);
+    /* Cadeia sem Fim: a corrente salta para outro demônio próximo */
+    if (f.jumps > 0) {
+      let best = null,
+        bd = HT.legion.jumpR;
+      for (const o of g.enemies) {
+        if (o.dead || f.seen.includes(o)) continue;
+        const dd = Math.hypot(o.x - e.x, o.y - e.y);
+        if (dd < bd) {
+          bd = dd;
+          best = o;
+        }
+      }
+      if (best)
+        g.fx.push(
+          Object.assign({}, f, {
+            e: best,
+            lx: best.x,
+            ly: best.y,
+            fixed: true,
+            ox: e.x,
+            oy: e.y,
+            jumps: f.jumps - 1,
+            mult: f.mult * HT.legion.mult,
+            seen: f.seen.concat(best),
+            hit: false,
+            fin: false,
+            t: 0,
+            wait: HT.legion.delay,
+            life: HT.life * 0.8,
+            tk: HT.tick,
+          }),
+        );
+    }
+  }
+  /* ao soltar o demônio: Elos Explosivos / Prisão do Abismo detonam em área */
+  function nxChainEnd(f) {
+    if (f.fin) return;
+    f.fin = true;
+    const g = G;
+    let r = 0,
+      mu = 0;
+    if (f.inf >= 0) {
+      r = HT.inferno.r[f.inf];
+      mu = HT.inferno.mult[f.inf];
+    } else if (f.nova) {
+      r = HT.supremeBlast.r;
+      mu = HT.supremeBlast.mult;
+    }
+    if (f.inf >= 0 && f.nova) {
+      r = Math.max(r, HT.supremeBlast.r);
+      mu = Math.max(mu, HT.supremeBlast.mult);
+    }
+    if (!r) return;
+    burst(f.lx, f.ly, 14, "#ff5a1a", 110);
+    burst(f.lx, f.ly, 6, "#ffd05a", 80);
+    g.fx.push({ wid: f.wid, k: "ring", x: f.lx, y: f.ly, r: 3, maxr: r, dmg: 0, knock: 0, style: "horn", hit: new Set(), t: 0, life: 0.3 });
+    forNear(f.lx, f.ly, r, (o) => {
+      if (o.dead) return;
+      const dx = o.x - f.lx,
+        dy = o.y - f.ly,
+        d = Math.hypot(dx, dy) || 1;
+      hurtBy(f.wid, o, f.dmg * mu, dx / d, dy / d, o.boss ? 0 : HT.inferno.knock);
+      if (!o.dead) {
+        o.burnT = Math.max(o.burnT || 0, HT.burn.dur * 0.6);
+        o.burnDmg = Math.max(o.burnDmg || 0, f.dmg * HT.burn.ratio * 0.8);
+      }
+    });
+  }
+  /* desenho: elos de ferro alternados, chamas ao longo da corrente e gancho incandescente */
+  FXR.chain = (f, k, g) => {
+    const e = f.e,
+      px = f.fixed ? f.ox : g.p.x,
+      py = (f.fixed ? f.oy : g.p.y) - 3,
+      tx = e && !e.dead ? e.x : f.lx,
+      ty = (e && !e.dead ? e.y : f.ly) - 2,
+      ext = Math.min(1, f.t / HT.hitTime),
+      fade = k < 0.8 ? 1 : Math.max(0, 1 - (k - 0.8) / 0.2),
+      dx = tx - px,
+      dy = ty - py,
+      dist = Math.hypot(dx, dy),
+      n = Math.max(3, Math.floor((dist * ext) / 4.5)),
+      T = g.t;
+    ctx.save();
+    ctx.globalAlpha = fade;
+    for (let i = 0; i <= n; i++) {
+      const u = (i / n) * ext,
+        sag = Math.sin(u * Math.PI) * (ext < 1 ? 5 : 1.4 * Math.sin(T * 9 + i)),
+        x = Math.round(sx(px + dx * u)),
+        y = Math.round(sy(py + dy * u + sag));
+      ctx.fillStyle = "#2e2a3a";
+      if (i % 2) ctx.fillRect(x - 1, y - 2, 3, 4);
+      else ctx.fillRect(x - 2, y - 1, 4, 3);
+      ctx.fillStyle = i % 2 ? "#aaa8bc" : "#8a8794";
+      if (i % 2) ctx.fillRect(x, y - 1, 1, 2);
+      else ctx.fillRect(x - 1, y, 2, 1);
+      if (FXQ() && (i % 2 === 0 || PERF.lvl < 2)) {
+        const fh = 3 + Math.floor(3 * (0.5 + 0.5 * Math.sin(T * 30 + i * 1.9)));
+        ctx.fillStyle = "#c8281c";
+        ctx.fillRect(x - 2, y - 2 - fh, 3, fh);
+        ctx.fillStyle = "#ff7a22";
+        ctx.fillRect(x - 1, y - 2 - fh + 1, 2, fh - 1);
+        ctx.fillStyle = "#ffd05a";
+        ctx.fillRect(x - 1, y - 2 - Math.max(1, fh - 3), 1, Math.max(1, fh - 3));
+      }
+    }
+    if (ext >= 1) {
+      const x = Math.round(sx(tx)),
+        y = Math.round(sy(ty));
+      glow(tx, ty + 2, 12, "rgba(255,110,40,1)", 0.45);
+      ctx.fillStyle = "#2e2a3a";
+      ctx.fillRect(x - 3, y - 3, 6, 6);
+      ctx.fillStyle = "#c9c6d6";
+      ctx.fillRect(x - 2, y - 2, 4, 1);
+      ctx.fillRect(x - 2, y + 1, 4, 1);
+      ctx.fillStyle = "#ff8a2a";
+      ctx.fillRect(x - 1, y - 1, 2, 2);
+    }
+    ctx.restore();
+  };
   /* ---------- Chicote de Cordas: chibatadas em linha e Expulsão ---------- */
   const WT =
     FE_CONTENT.weaponTuning
@@ -24822,6 +25215,7 @@
       expanding_ring: nxFirewall,
       thrown_swords: nxSword,
       lash_line: nxWhip,
+      chain_hook: nxChains,
       rotating_beams: nxMenorah,
     };
     for (const [id, weaponRun] of Object.entries(W)) {
@@ -24839,6 +25233,7 @@
       else if (f.k === "net") nxNetFx(f, dt);
       else if (f.k === "fwall") nxFwallFx(f, dt);
       else if (f.k === "whip") nxWhipFx(f, dt);
+      else if (f.k === "chain") nxChainFx(f, dt);
       else if (f.k === "nxp") nxProjFx(f, dt);
     }
     /* espelhos: reage a efeitos criados pelas armas originais para aplicar a Evolução Suprema */
@@ -25327,6 +25722,11 @@
       lab = JT.label;
       val = h.tA / JT.period;
       hot = h.tA >= JT.hotAt;
+    } else if (behavior === "fallen_form") {
+      const caido = !!(g.lxh && g.lxh.f === "caido");
+      lab = caido ? "Anjo Caído" : "Anjo de Luz";
+      val = clamp(p.hp / g.mods.maxhp, 0, 1);
+      hot = caido;
     } else if (behavior === "magi_gifts") {
       h.tA += dt;
       if (h.tA >= MG.period) {
@@ -26844,7 +27244,7 @@
   const _nxDG = drawGround;
   drawGround = function () {
     nxInit();
-    const T = NXTILES[nxWi()];
+    const T = lxTilesNow() || NXTILES[nxWi()];
     S.tiles = T.tiles;
     S.tilesDay = T.tilesDay;
     _nxDG();
@@ -27109,10 +27509,13 @@
     1: "214,170,100",
     2: "120,70,170",
     3: "130,150,205",
+    L: "255,236,180",
+    F: "120,20,40",
+    S: "255,255,255",
   };
   let NXFOGWI = -1;
   function nxFogSync() {
-    const wi = nxWi();
+    const wi = lxEnvKey() || nxWi();
     if (wi === NXFOGWI) return;
     NXFOGWI = wi;
     const c = FOG.getContext("2d"),
@@ -27148,6 +27551,8 @@
     }
   }
   const nxNightCol = () => {
+    const ev = lxEnvKey();
+    if (ev) return ev === "F" ? "rgba(40,0,14," : ev === "S" ? "rgba(255,255,255," : "rgba(255,236,170,";
     const w = nxWi();
     return w === 1
       ? "rgba(96,40,10,"
@@ -27158,8 +27563,10 @@
           : "rgba(8,10,46,";
   };
   const nxNightMul = () =>
-    nxWi() === 1 ? 0.5 : nxWi() === 2 ? 0.6 : nxWi() === 3 ? 0.55 : 1;
+    lxEnvKey() ? (lxEnvKey() === "F" ? 0.55 : lxEnvKey() === "S" ? 0 : 0.18) : nxWi() === 1 ? 0.5 : nxWi() === 2 ? 0.6 : nxWi() === 3 ? 0.55 : 1;
   const nxFogBase = () => {
+    const ev = lxEnvKey();
+    if (ev) return ev === "F" ? "rgba(30,4,18," : ev === "S" ? "rgba(255,255,255," : "rgba(255,240,200,";
     const w = nxWi();
     return w === 1
       ? "rgba(60,32,8,"
@@ -27171,14 +27578,14 @@
   };
   const _nxWA = wxActive;
   wxActive = function () {
-    return _nxWA() && nxWi() === 0;
+    return _nxWA() && nxWi() === 0 && !lxEnvKey();
   }; /* chuva e trovoada: só no Vale de Elá */
 
   function nxWorldTick(dt) {
     const g = G,
       p = g.p,
       wi = nxWi();
-    if (wi === 0) return;
+    if (wi === 0 || lxEnvKey()) return;
     const st =
       g.nxw ||
       (g.nxw = {
@@ -31837,6 +32244,1171 @@
     if (e.xmBoss) return xmBossAI(e, dt, dx, dy);
     return _xmBA(e, dt, dx, dy);
   };
+
+  /* =====================================================================================================
+     LÚCIFER — chefe final EXCLUSIVO da Vigília Eterna (v0.71)
+     Encontro independente do cronograma dos 5 chefes: máquina de estados própria em G.lx
+       idle → warn (29:45) → entrance (30:00, cutscene) → p1 (Anjo de Luz) → trans (cutscene) → p2 (Anjo Caído)
+            → defeat → rescue (resgate e ascensão) → fim (endRun(true) com G.lxWin)
+     Configuração em FE_CONTENT.finalBoss (registry.js). Não usa BOSS_DEFS/BOSSES/BOSS_PAT/bossIdx.
+     ===================================================================================================== */
+  const LX = FE_CONTENT.finalBoss,
+    LX_ARENA = 3,
+    LX_CUTS = { entrance: 1, trans: 1, defeat: 1, rescue: 1 };
+  const lxOn = (g) => !!(LX && g && g.lx && g.lx.st && g.lx.st !== "idle"),
+    lxCut = (g) => !!(g && g.lx && LX_CUTS[g.lx.st]),
+    lxEnvKey = () => (LX && G && G.lx && G.lx.env && state !== "menu" ? G.lx.env : null);
+  /* nenhum chefe convencional nasce nos últimos 75 s antes dos 30:00 nem depois do início do encontro */
+  function lxBlockBoss(g) {
+    return !!(LX && g.inf && (g.t >= LX.trigger - 75 || lxOn(g)));
+  }
+  const lxEase = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)),
+    lxHash = (n) => {
+      const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
+
+  /* ---------- ambiente: terreno (tiles), decoração e atmosfera por forma ---------- */
+  const LXT = {};
+  function lxTerrain(env) {
+    if (LXT[env]) return LXT[env];
+    const SP = {
+      L /* Reino de Luz: nuvens e mármore dourado */: {
+        g1: { b: "#e6d9a8", f: ["#f3e8bd", "#d4c48c", "#fff3c8"], x1: nxRipple("#fffbe0", "#c9b774"), x3: nxPebbles("#fff6c8", "#b49c5a") },
+        g2: { b: "#dccf9a", f: ["#e8dcae", "#c7b880", "#f5ebc0"], x1: nxPebbles("#fff6c8", "#a89250"), x3: nxRipple("#f8efc8", "#bba868") },
+        dirt: { b: "#cdb468", f: ["#d9c27a", "#b89c52", "#e6d08c"], x1: nxCrack("#a68a3c", "#fff0a8") },
+      },
+      F /* Abismo: rocha queimada e rachaduras de lava */: {
+        g1: { b: "#2b1224", f: ["#341830", "#1d0b1a", "#3f1e38"], x1: nxPebbles("#4a2440", "#12060f"), x3: nxCrack("#12060f", "#ff4a1a") },
+        g2: { b: "#220e1c", f: ["#2a1226", "#150813", "#34182e"], x1: nxPebbles("#3a1c34", "#0e040b"), x3: nxCrack("#0e040b", "#ff7a1a") },
+        dirt: { b: "#4a1c1c", f: ["#5a2424", "#38100f", "#6c2a26"], x1: nxCrack("#ff5a1a", "#ffd05a") },
+      },
+      S /* Céu: nuvens (ascensão final) */: {
+        g1: { b: "#cfe6ff", f: ["#e2f0ff", "#b9d6f6", "#f3f9ff"], x1: nxRipple("#ffffff", "#a9c8ee"), x3: nxPebbles("#ffffff", "#a9c8ee") },
+        g2: { b: "#c4defa", f: ["#d8eaff", "#b0cff2", "#eaf4ff"], x1: nxRipple("#f4faff", "#9fc0e8"), x3: nxPebbles("#ffffff", "#9fc0e8") },
+        dirt: { b: "#bcd6f2", f: ["#cde2f8", "#a6c4ea", "#dcecfb"], x1: nxRipple("#ffffff", "#98b9e2") },
+      },
+    }[env];
+    return (LXT[env] = nxMakeTiles({ night: SP, day: SP }));
+  }
+  /* usado por drawGround(): troca os blocos de terreno (o cache é invalidado porque S.tiles muda de objeto) */
+  function lxTilesNow() {
+    const k = lxEnvKey();
+    return k ? lxTerrain(k) : null;
+  }
+  const LXD = { cur: null, bak: null, sets: {} };
+  function lxRecolor(im, env) {
+    const w = im.width,
+      h = im.height,
+      c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const x = c.getContext("2d");
+    if (env === "S") return c; /* céu: sem decoração */
+    x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, w, h),
+      a = d.data,
+      RP = env === "L"
+        ? [[122, 102, 52], [212, 196, 140], [243, 232, 189], [255, 248, 222]]
+        : [[30, 12, 24], [58, 22, 40], [96, 40, 44], [140, 60, 52]];
+    for (let i = 0; i < a.length; i += 4) {
+      if (a[i + 3] < 8) continue;
+      const l = (0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2]) / 255;
+      let o;
+      if (l < 0.16) o = env === "L" ? [74, 58, 26] : [14, 4, 11];
+      else {
+        o = RP[Math.min(3, Math.floor(l * 4))];
+        const px = i >> 2;
+        if (env === "F" && l > 0.8 && (px * 7 + Math.floor(px / w) * 13) % 5 === 0) o = [255, 110, 40];
+      }
+      a[i] = o[0];
+      a[i + 1] = o[1];
+      a[i + 2] = o[2];
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+  /* troca as imagens de S.decor (mesmas chaves: colisões e posições não mudam) e restaura ao sair */
+  function lxDecorSync() {
+    const want = lxEnvKey();
+    if (want === LXD.cur) return;
+    if (LXD.cur && LXD.bak) for (const k in LXD.bak) S.decor[k] = LXD.bak[k];
+    if (want) {
+      try {
+        nxInit();
+      } catch (e) { }
+      if (!LXD.cur) LXD.bak = Object.assign({}, S.decor);
+      const set = LXD.sets[want] || (LXD.sets[want] = {});
+      for (const k in LXD.bak) {
+        if (!set[k]) {
+          try {
+            set[k] = lxRecolor(LXD.bak[k], want);
+          } catch (e) {
+            set[k] = LXD.bak[k];
+          }
+        }
+        S.decor[k] = set[k];
+      }
+    } else LXD.bak = null;
+    LXD.cur = want;
+  }
+
+  /* ---------- estado ---------- */
+  function lxState(g) {
+    return g.lx || (g.lx = { st: "idle", t: 0, env: null, rings: [], tz: [], fires: [], motes: [], lastSum: -99, seed: 1 + Math.floor(rng() * 9999) });
+  }
+  function lxRing(L, x, y, col, dur, r1, w) {
+    if (L.rings.length < 8) L.rings.push({ x, y, t: 0, dur, col, r1, w: w || 2 });
+  }
+  function lxMake(g, L) {
+    let pw = 0;
+    for (const k in g.W) pw += g.W[k].lvl;
+    for (const k in g.P) pw += g.P[k];
+    const world = RUN.world,
+      worldHp = world && Number.isFinite(world.hp) ? world.hp : 1,
+      worldSpd = world && Number.isFinite(world.spd) ? world.spd : 1,
+      mhp = Math.round(LX.hp * (1 + Math.min(0.35, 0.02 * Math.max(0, pw - 3))) * worldHp);
+    const e = {
+      t: "boss", x: L.ax, y: L.ay - 2400, hp: mhp, mhp, spd: LX.spd * worldSpd, dmg: LX.dmg, r: 6 * LX.sc,
+      spr: LX.sprites[0], sc: LX.sc, mv: "chase", col: LX.col, flash: 0, kx: 0, ky: 0, slowT: 0, shCd: 0, ph: 0, face: 1,
+      elite: false, boss: true, dead: false, atk: 2.2, idx: 4, act: null, mass: 10, xmBoss: true, lxBoss: true, lxIntro: true,
+      xmName: "Lúcifer · " + LX.forms[0].name.replace("O ", ""), pi: 0, lastP: "",
+    };
+    if (S[e.spr] && S[e.spr].hd) e.sc = 1;
+    g.enemies.push(e);
+    L.boss = e;
+    return e;
+  }
+
+  /* ---------- gatilho: 29:45 sinal, 30:00 entrada ---------- */
+  function lxBegin(g, L) {
+    L.st = "entrance";
+    L.t = 0;
+    g.t = LX.trigger; /* cronômetro congela exatamente em 30:00 */
+    L.ax = g.p.x;
+    L.ay = g.p.y;
+    let n = 0;
+    for (const e of g.enemies) {
+      if (e.dead) continue;
+      if (e.boss) bossDisintegrate(e); /* eventual chefe convencional: sai de cena sem recompensa */
+      else if (n++ < 36) burst(e.x, e.y, 4, e.col || "#c04dff", 60);
+      e.dead = true; /* removidos sem kill(): sem XP, moedas ou conquistas */
+    }
+    g.enemies = g.enemies.filter((e) => !e.dead);
+    g.boss = null;
+    g.eshots.length = 0;
+    g.tel = [];
+    if (g.xIce) g.xIce.length = 0;
+    g.arena = { x: L.ax, y: L.ay, r: ARENA(LX_ARENA) };
+    lxMake(g, L);
+    g.freezeT = 0;
+    SFX.play("warn");
+  }
+  function lxFightStart(g, L) {
+    const e = L.boss;
+    e.lxIntro = false;
+    e.atk = 2.2;
+    g.boss = e;
+    g.arena = { x: L.ax, y: L.ay, r: ARENA(LX_ARENA) };
+    L.st = "p1";
+    L.t = 0;
+    g.p.inv = Math.max(g.p.inv, 1.5);
+  }
+
+  /* ---------- partículas ambientais da forma (poucas, com teto) ---------- */
+  function lxFxStep(g, L, dt) {
+    for (let i = L.rings.length - 1; i >= 0; i--) {
+      L.rings[i].t += dt;
+      if (L.rings[i].t >= L.rings[i].dur) L.rings.splice(i, 1);
+    }
+    if (!save.set.fx || !L.env || L.env === "S") {
+      L.motes.length = 0;
+      return;
+    }
+    const cap = PERF.lvl >= 2 ? 8 : PERF.lvl ? 18 : 30;
+    while (L.motes.length < cap)
+      L.motes.push({ x: rngFx() * VW, y: rngFx() * VH, v: rndFx(6, 18), ph: rngFx() * 6.28 });
+    for (const m of L.motes) {
+      m.y += (L.env === "L" ? 1 : -1) * m.v * dt;
+      m.x += Math.sin(g.t * 0.8 + m.ph) * 4 * dt;
+      if (m.y > VH + 4) m.y = -4;
+      if (m.y < -4) m.y = VH + 4;
+    }
+    L.motes.length = Math.min(L.motes.length, cap);
+  }
+
+  /* ---------- laço principal: congela a simulação nas cutscenes; no confronto roda o update normal ---------- */
+  const _lxUpd = update;
+  update = function (dt) {
+    const g = G;
+    if (!LX || !g || state !== "play" || !g.p || g.resumeT > 0) return _lxUpd(dt);
+    if (!g.inf) {
+      _lxUpd(dt);
+      lxHeroTick(g, dt);
+      return;
+    }
+    const L = lxState(g);
+    if (L.st === "idle" && g.t >= LX.warn && g.t < LX.trigger) {
+      L.st = "warn";
+      toast("O céu se cala… algo se aproxima");
+      SFX.play("warn");
+    }
+    if (L.st === "warn" && g.t >= LX.trigger) lxBegin(g, L);
+    if (L.st !== "idle" && L.st !== "warn") {
+      g.tRing = Math.max(g.tRing, g.t + 999); /* sem anéis nem elites durante o encontro */
+      g.tElite = Math.max(g.tElite, g.t + 999);
+    }
+    if (LX_CUTS[L.st]) {
+      lxCutStep(g, L, dt);
+      return;
+    }
+    _lxUpd(dt);
+    lxHeroTick(g, dt);
+    if (L.st === "p1" || L.st === "p2") lxFightPost(g, L, dt);
+    lxFxStep(g, L, dt);
+  };
+  /* sem spawn comum, anéis, elites ou chefes convencionais durante todo o encontro */
+  const _lxSR = spawnRateNow;
+  spawnRateNow = function (g) {
+    return lxOn(g) ? 0 : _lxSR(g);
+  };
+
+  function lxCutStep(g, L, dt) {
+    const p = g.p,
+      e = L.boss;
+    L.t += dt;
+    lxFxStep(g, L, dt);
+    for (const q of g.parts) {
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      q.vx *= 0.94;
+      q.vy *= 0.94;
+      q.life -= dt;
+    }
+    g.parts = g.parts.filter((q) => q.life > 0);
+    if (g.bossDust && g.bossDust.length) {
+      /* o pó da desintegração usa o relógio da partida (congelado aqui): adianta o gatilho de cada pixel */
+      for (const q of g.bossDust) if (!q.on) q.d -= dt;
+      stepBossDust(dt);
+    }
+    g.shake = Math.max(0, g.shake - dt);
+    g.flash = Math.max(0, g.flash - dt);
+    g.hurtFlash = 0;
+    p.inv = Math.max(p.inv, 2);
+    if (L.st === "entrance") {
+      const t = L.t;
+      if (t < 1.4) L.dark = lxEase(t / 1.4) * 0.5;
+      if (t > 1.6 && !L.f1) {
+        L.f1 = 1;
+        L.rift = 1;
+        SFX.play("warn");
+      }
+      if (t > 3.0 && !L.f2) {
+        L.f2 = 1;
+        g.flash = 0.9;
+        g.shake = 0.5;
+        SFX.play("boss");
+      }
+      if (t >= 3.0) {
+        const f = Math.min(1, (t - 3.0) / 0.4);
+        e.x = L.ax;
+        e.y = L.ay - 80 - 300 * (1 - f * f);
+      }
+      if (t >= 3.4 && !L.f3) {
+        L.f3 = 1;
+        e.y = L.ay - 80;
+        L.env = "L";
+        L.dark = 0;
+        g.shake = 0.9;
+        g.flash = 0.8;
+        burst(e.x, e.y, 40, "#ffe27a", 140);
+        burst(e.x, e.y, 20, "#ffffff", 100);
+        lxRing(L, e.x, e.y, "#ffe27a", 0.9, 150, 3);
+        banner("LÚCIFER", "O ANJO DE LUZ");
+      }
+      if (t >= 5.4) lxFightStart(g, L);
+    } else if (L.st === "trans") lxTransStep(g, L, dt);
+    else if (L.st === "defeat") lxDefeatStep(g, L, dt);
+    else if (L.st === "rescue") lxRescueStep(g, L, dt);
+  }
+
+  /* ---------- confronto: pós-processamento por quadro ---------- */
+  function lxFightPost(g, L, dt) {
+    const e = L.boss,
+      p = g.p;
+    g.tRing = Math.max(g.tRing, g.t + 999);
+    g.tElite = Math.max(g.tElite, g.t + 999);
+    if (!e || e.dead) return;
+    if (g.boss !== e) g.boss = e;
+    if (!g.arena) g.arena = { x: L.ax, y: L.ay, r: ARENA(LX_ARENA) };
+    /* zonas de Fogo Infernal: marca → explosão → brasas */
+    for (let i = L.tz.length - 1; i >= 0; i--) {
+      const z = L.tz[i];
+      z.t += dt;
+      if (!z.boom && z.t >= z.delay) {
+        z.boom = 1;
+        burst(z.x, z.y, 12, "#ff7a1a", 90);
+        g.shake = Math.max(g.shake, 0.18);
+        if (Math.hypot(p.x - z.x, p.y - z.y) < z.r + 4) hurtPlayer(Math.round(z.dmg * 0.9), "Fogo Infernal");
+      }
+      if (z.boom) {
+        z.tk -= dt;
+        if (z.tk <= 0) {
+          z.tk = 0.6;
+          if (Math.hypot(p.x - z.x, p.y - z.y) < z.r + 2) hurtPlayer(Math.round(z.dmg * 0.28), "Brasas infernais");
+        }
+      }
+      if (z.t >= z.delay + z.burn) L.tz.splice(i, 1);
+    }
+    /* 50% da vida: transformação (uma única vez; sem restaurar vida) */
+    if (L.st === "p1" && e.hp <= e.mhp * LX.split) lxStartTrans(g, L, e);
+  }
+
+  /* o dano que cruzaria 0 na 1ª forma vira transformação; só a 2ª forma morre de verdade */
+  const _lxK = kill;
+  kill = function (e) {
+    if (e && e.lxBoss) return lxBossDown(e);
+    if (e && e.lxSum) {
+      G.lxNoDrop = true; /* invocações não dão XP/moedas: evita exploração */
+      try {
+        return _lxK(e);
+      } finally {
+        G.lxNoDrop = false;
+      }
+    }
+    return _lxK(e);
+  };
+  const _lxDrop = drop;
+  drop = function (x, y, t) {
+    if (G && G.lxNoDrop) return;
+    return _lxDrop(x, y, t);
+  };
+  function lxBossDown(e) {
+    const g = G,
+      L = g && g.lx;
+    if (!L || e.dead || L.boss !== e) return;
+    if (L.st === "p1") {
+      e.hp = Math.max(1, e.mhp * LX.split);
+      lxStartTrans(g, L, e);
+    } else if (L.st === "p2") lxStartDefeat(g, L, e);
+    else e.hp = Math.max(e.hp, 1);
+  }
+
+  /* ---------- IA: padrões por forma (um por vez; avisos antes de qualquer dano) ---------- */
+  const _lxBA = bossAI;
+  bossAI = function (e, dt, dx, dy) {
+    if (e.lxBoss) return lxAI(e, dt, dx, dy);
+    return _lxBA(e, dt, dx, dy);
+  };
+  const lxShot = (e, a, v, red) => {
+    G.eshots.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3, dmg: e.dmg, life: 6, dead: false, src: e, red: !!red });
+  };
+  function lxFan(e, ang, n, gap, v, red) {
+    for (let i = 0; i < n; i++) lxShot(e, ang + (i - (n - 1) / 2) * gap, v, red);
+  }
+  function lxAI(e, dt, dx, dy) {
+    const g = G,
+      L = g.lx;
+    if (!L || e.lxIntro || !(L.st === "p1" || L.st === "p2")) return;
+    const ph = L.st === "p2" ? 1 : 0,
+      ang = Math.atan2(dy, dx),
+      cd = () => (ph ? 1.7 : 2.4) + rnd(0, 0.4);
+    if (e.act) lxAct(e, dt, ph, ang, cd);
+    else {
+      e.atk -= dt;
+      if (e.atk <= 0) lxStart(e, L, ph, ang);
+    }
+    if (g.arena) clampArena(e, e.r);
+  }
+  function lxAlive(type) {
+    let n = 0;
+    for (const o of G.enemies) if (!o.dead && o.lxSum && o.t === type) n++;
+    return n;
+  }
+  function lxStart(e, L, ph, ang) {
+    const g = G,
+      T = g.tel || (g.tel = []),
+      list = LX.forms[ph].patterns.filter((k) => k !== e.lastP);
+    let k = pick(list);
+    const sumK = ph ? "lx_summon2" : "lx_summon",
+      sumT = ph ? "abyss_spectre" : "angel_light";
+    /* invocação periódica (limite de vivos) e nunca em sequência */
+    if (k === sumK && (g.t - L.lastSum < (ph ? 14 : 18) || lxAlive(sumT) >= (ph ? 5 : 6))) k = list.find((q) => q !== sumK) || k;
+    else if (g.t - L.lastSum > (ph ? 22 : 26) && lxAlive(sumT) <= 1) k = sumK;
+    e.lastP = k;
+    const lock = ang;
+    switch (k) {
+      case "lx_halo":
+        e.act = { k: "lxring", fr: 1, t: 0, tel: 0.8, dur: 1.9, step: 0, gap: ang };
+        break;
+      case "lx_fan":
+      case "lx_fan2":
+        e.act = { k: "lxfan", fr: 1, t: 0, tel: 0.65, dur: k === "lx_fan2" ? 1.9 : 1.4, waves: k === "lx_fan2" ? 3 : 2, w: 0, ang: lock };
+        break;
+      case "lx_blink": {
+        const a = rng() * 6.2832,
+          o = { x: g.p.x + Math.cos(a) * 100, y: g.p.y + Math.sin(a) * 100 };
+        clampArena(o, e.r + 6);
+        e.act = { k: "blink", t: 0, tel: 0.7, x: o.x, y: o.y };
+        T.push({ k: "circ", x: o.x, y: o.y, r: 14, t: 0, delay: 0.7, life: 0.75, dmg: 0, done: true });
+        break;
+      }
+      case "lx_beam":
+      case "lx_beam2": {
+        const two = k === "lx_beam2";
+        e.act = { k: "beam", t: 0, tel: two ? 1.2 : 1.0, dur: 0.45, ang, ang2: two ? ang + 0.62 : null };
+        for (const A of two ? [ang, ang + 0.62] : [ang])
+          T.push({ k: "line", x: e.x, y: e.y, x2: e.x + Math.cos(A) * 320, y2: e.y + Math.sin(A) * 320, w: 5, t: 0, delay: e.act.tel, life: e.act.tel + 0.5, live: true });
+        break;
+      }
+      case "lx_dash":
+        e.act = { k: "dash", t: 0, tel: 0.8, dur: 0.55, ang };
+        T.push({ k: "line", x: e.x, y: e.y, x2: e.x + Math.cos(ang) * 260, y2: e.y + Math.sin(ang) * 260, w: 7, t: 0, delay: 0.8, life: 0.8 });
+        break;
+      case "lx_spiral":
+        e.act = { k: "spiral", t: 0, dur: 2.6, acc: 0 };
+        break;
+      case "lx_hellfire": {
+        e.act = { k: "lxhell", fr: 1, t: 0, tel: 0.9, dur: 1.5 };
+        const n = 7;
+        for (let i = 0; i < n; i++) {
+          const a = rng() * 6.2832,
+            r = i ? rnd(28, 95) : 0,
+            o = { x: g.p.x + Math.cos(a) * r, y: g.p.y + Math.sin(a) * r };
+          if (g.arena) clampArena(o, 12);
+          L.tz.push({ x: o.x, y: o.y, r: 24, t: 0, delay: 1.25 + i * 0.07, dmg: e.dmg, boom: 0, tk: 0, burn: 3.6 });
+        }
+        toast("Fogo Infernal! Saia das marcas");
+        break;
+      }
+      case "lx_summon":
+      case "lx_summon2":
+        e.act = { k: "lxsum", fr: 1, t: 0, tel: 0.9, dur: 1.5, ph };
+        break;
+      default:
+        e.act = null;
+        e.atk = 1;
+    }
+  }
+  function lxAct(e, dt, ph, ang, cd) {
+    const g = G,
+      a = e.act,
+      L = g.lx,
+      red = !!ph;
+    a.t += dt;
+    const end = () => {
+      e.act = null;
+      e.atk = cd();
+    };
+    switch (a.k) {
+      case "lxring": {
+        const fire = (gapA, off) => {
+          const n = 16;
+          e.castT = g.t;
+          for (let i = 0; i < n; i++) {
+            const A = off + (i / n) * 6.2832;
+            let d = Math.abs(Math.atan2(Math.sin(A - gapA), Math.cos(A - gapA)));
+            if (d < 0.36) continue; /* corredor de passagem */
+            lxShot(e, A, 56, red);
+          }
+        };
+        if (a.t >= a.tel && a.step === 0) {
+          a.step = 1;
+          fire(a.gap, a.gap);
+        }
+        if (a.t >= a.tel + 0.7 && a.step === 1) {
+          a.step = 2;
+          fire(a.gap + 1.05, a.gap + 1.05 + 0.2);
+        }
+        if (a.t >= a.dur) end();
+        break;
+      }
+      case "lxfan": {
+        if (a.t < a.tel - 0.15) a.ang = ang; /* mira trava um pouco antes do disparo */
+        const at = a.tel + a.w * 0.5;
+        if (a.w < a.waves && a.t >= at) {
+          e.castT = g.t;
+          lxFan(e, a.ang + (a.w % 2 ? 0.08 : 0), ph ? 13 : 9, ph ? 0.15 : 0.17, ph ? 100 : 92, red);
+          a.w++;
+        }
+        if (a.t >= a.dur) end();
+        break;
+      }
+      case "blink":
+        if (a.t >= a.tel) {
+          burst(e.x, e.y, 14, ph ? "#a3203c" : "#ffe27a", 90);
+          e.x = a.x;
+          e.y = a.y;
+          burst(e.x, e.y, 14, ph ? "#a3203c" : "#ffe27a", 90);
+          e.act = { k: "lxfan", fr: 1, t: 0, tel: 0.5, dur: 1.0, waves: 1, w: 0, ang: Math.atan2(g.p.y - e.y, g.p.x - e.x) };
+        }
+        break;
+      case "beam": {
+        const live = a.t >= a.tel && a.t < a.tel + a.dur,
+          hit = (A) => segD(g.p.x, g.p.y, e.x, e.y, e.x + Math.cos(A) * 320, e.y + Math.sin(A) * 320) < 8;
+        if (live && (hit(a.ang) || (a.ang2 != null && hit(a.ang2)))) hurtPlayer(e.dmg + HPS, e);
+        if (a.t >= a.tel + a.dur) end();
+        break;
+      }
+      case "dash":
+        if (a.t >= a.tel + a.dur) end();
+        break;
+      case "spiral":
+        a.acc += dt;
+        while (a.acc > 0.1) {
+          a.acc -= 0.1;
+          for (let i = 0; i < 3; i++) lxShot(e, a.t * 4.2 + (i * 6.2832) / 3, 70, true);
+        }
+        if (a.t >= a.dur) end();
+        break;
+      case "lxhell":
+        if (a.t >= a.tel && !a.f) {
+          a.f = 1;
+          e.castT = g.t;
+        }
+        if (a.t >= a.dur) end();
+        break;
+      case "lxsum":
+        if (a.t >= a.tel && !a.f) {
+          a.f = 1;
+          e.castT = g.t;
+          L.lastSum = g.t;
+          const type = a.ph ? "abyss_spectre" : "angel_light",
+            room = (a.ph ? 5 : 6) - lxAlive(type),
+            n = Math.max(0, Math.min(room, scaledEventCount(a.ph ? 3 : 4)));
+          for (let i = 0; i < n; i++) {
+            const o = spawnEnemy(type, rng() * 6.2832, 100);
+            if (o) o.lxSum = true;
+          }
+          toast(a.ph ? "Espectros Demoníacos são invocados!" : "Anjos de Luz são invocados!");
+        }
+        if (a.t >= a.dur) end();
+        break;
+      default:
+        end();
+    }
+  }
+
+  /* ---------- transformação (50% da vida): Anjo de Luz → Anjo Caído ---------- */
+  function lxStartTrans(g, L, e) {
+    if (L.st !== "p1") return;
+    L.st = "trans";
+    L.t = 0;
+    L.f2 = 0;
+    e.hp = Math.max(1, e.mhp * LX.split); /* sem restaurar vida; dano excedente descartado */
+    e.act = null;
+    g.eshots.length = 0;
+    g.tel = [];
+    L.tz.length = 0;
+    for (const o of g.enemies)
+      if (o.lxSum && !o.dead) {
+        burst(o.x, o.y, 5, o.col, 60);
+        o.dead = true;
+      }
+    g.enemies = g.enemies.filter((o) => !o.dead);
+    L.bx = e.x;
+    L.by = e.y;
+    g.shake = 0.4;
+    SFX.play("warn");
+    toast("A luz se corrompe…");
+  }
+  function lxTransStep(g, L, dt) {
+    const e = L.boss,
+      t = L.t;
+    if (t < 2.6) {
+      e.x = L.bx + (save.set.fx ? Math.round(rndFx(-1, 1) * Math.min(1, t)) : 0);
+      e.y = L.by;
+      e.flash = Math.sin(t * 24) > 0 ? 0.06 : 0;
+      L.dark = lxEase(t / 2.6) * 0.45;
+      if (save.set.fx && rngFx() < 0.5) burst(e.x + rndFx(-22, 22), e.y + rndFx(-22, 22), 1, t > 1.3 ? "#7a1230" : "#ffe27a", 50);
+      g.shake = Math.max(g.shake, t > 1.3 ? 0.18 : 0.08);
+    }
+    if (t >= 2.6 && !L.f2) {
+      L.f2 = 1;
+      e.x = L.bx;
+      e.spr = LX.sprites[1];
+      e.xmName = "Lúcifer · " + LX.forms[1].name.replace("O ", "");
+      L.env = "F";
+      L.dark = 0.4;
+      g.flash = 1;
+      g.shake = 0.9;
+      burst(e.x, e.y, 36, "#a3203c", 140);
+      burst(e.x, e.y, 22, "#7a4fc0", 110);
+      lxRing(L, e.x, e.y, "#ff3a2a", 1.0, 170, 3);
+      lxRing(L, e.x, e.y, "#a04dff", 1.3, 120, 2);
+      banner("LÚCIFER", "O ANJO CAÍDO");
+      SFX.play("boss");
+    }
+    if (t >= 2.6) L.dark = Math.max(0, (L.dark || 0) - dt * 0.2);
+    if (t >= 5.0) {
+      L.st = "p2";
+      L.t = 0;
+      L.dark = 0;
+      e.atk = 1.4;
+      e.spd *= 1.25;
+      g.p.inv = Math.max(g.p.inv, 1.5);
+    }
+  }
+
+  /* ---------- derrota da 2ª forma → resgate ---------- */
+  function lxStartDefeat(g, L, e) {
+    if (L.st === "defeat" || L.st === "rescue" || L.st === "victory") return;
+    L.st = "defeat";
+    L.t = 0;
+    L.f1 = L.f2 = 0;
+    e.hp = 0;
+    e.act = null;
+    g.eshots.length = 0;
+    g.tel = [];
+    L.tz.length = 0;
+    for (const o of g.enemies)
+      if (o !== e && !o.dead) {
+        burst(o.x, o.y, 3, o.col || "#c04dff", 50);
+        o.dead = true;
+      }
+    g.enemies = g.enemies.filter((o) => !o.dead || o === e);
+    L.bx = e.x;
+    L.by = e.y;
+    g.flash = 0.6;
+    g.shake = 0.8;
+    SFX.play("kill");
+  }
+  function lxDefeatStep(g, L, dt) {
+    const e = L.boss,
+      t = L.t;
+    if (t < 2.4) {
+      e.x = L.bx + (save.set.fx ? Math.round(rndFx(-1, 1) * 2) : 0);
+      e.flash = Math.sin(t * 20) > 0 ? 0.06 : 0;
+      g.shake = Math.max(g.shake, 0.2);
+      if (save.set.fx && rngFx() < 0.7) burst(e.x + rndFx(-26, 26), e.y + rndFx(-26, 26), 1, rngFx() < 0.5 ? "#a04dff" : "#ff3a2a", 60);
+    }
+    if (t >= 2.4 && !L.f1) {
+      L.f1 = 1;
+      bossDisintegrate(e);
+      e.dead = true;
+      g.enemies = g.enemies.filter((o) => !o.dead);
+      g.boss = null;
+      g.arena = null;
+      g.flash = 0.8;
+      g.shake = 0.7;
+      lxRing(L, e.x, e.y, "#ffffff", 1.0, 200, 3);
+    }
+    if (t >= 2.4) L.wh = t < 4.4 ? lxEase((t - 2.4) / 2) : Math.max(0.18, 1 - 0.82 * lxEase((t - 4.4) / 1.2));
+    if (t >= 4.2 && !L.f2) {
+      L.f2 = 1;
+      L.env = "L"; /* a atmosfera infernal se desfaz sob a luz */
+    }
+    if (t >= 5.6) {
+      L.st = "rescue";
+      L.t = 0;
+      L.jx0 = g.p.x + 70;
+      L.jy0 = g.p.y - 150;
+      L.vy = 0;
+      L.col = 0;
+    }
+  }
+  /* Jesus (figura luminosa) vem até o herói; o herói é envolvido pela luz e ascende; a câmera segue para o alto */
+  function lxRescueStep(g, L, dt) {
+    const p = g.p,
+      t = L.t;
+    p.moving = false;
+    p.face = 1;
+    if (t < 3.2) {
+      const f = lxEase(t / 3.2);
+      L.jx = L.jx0 + (p.x + 24 - L.jx0) * f;
+      L.jy = L.jy0 + (p.y - 4 - L.jy0) * f;
+    } else if (t < 4.6) {
+      L.jx = p.x + 24;
+      L.jy = p.y - 4;
+      L.col = lxEase((t - 3.2) / 1.4);
+    } else {
+      L.vy = Math.min(95, L.vy + 38 * dt);
+      p.y -= L.vy * dt;
+      L.jx = p.x + 24;
+      L.jy = p.y - 4;
+      L.col = 1;
+      if (t >= 5.0 && L.env !== "S") L.env = "S";
+      if (save.set.fx && rngFx() < 0.6) G.parts.push({ x: p.x + rndFx(-14, 14), y: p.y + rndFx(0, 14), vx: rndFx(-4, 4), vy: rndFx(8, 30), life: 0.7, max: 0.7, col: "rgba(255,240,180,.9)", sz: 1 });
+    }
+    if (t >= 7.5) L.wh = lxEase((t - 7.5) / 2.2);
+    if (t >= 9.9) lxFinish(g, L);
+  }
+  /* toque para acelerar o final do resgate (a cena é longa para quem já a viu) */
+  addEventListener(
+    "pointerdown",
+    () => {
+      const L = G && G.lx;
+      if (L && L.st === "rescue" && L.t > 2 && L.t < 7.5) L.t = 7.5;
+    },
+    { passive: true },
+  );
+
+  /* ---------- vitória: desbloqueio persistente + tela final própria ---------- */
+  function lxFinish(g, L) {
+    if (L.done) return;
+    L.done = true;
+    L.st = "victory";
+    g.lxWin = true;
+    L.first = !save.unl.lucifer;
+    save.unl.lucifer = 1; /* mecanismo existente de desbloqueio; salvo ANTES da recompensa */
+    persist();
+    endRun(true, false);
+  }
+  const _lxER = endRun;
+  endRun = function (won, ret, quiet) {
+    const g = G,
+      r = _lxER.apply(this, arguments);
+    if (g && g.lxWin && won && !ret) {
+      try {
+        lxEndFx(g);
+      } catch (e) {
+        console.warn("[lúcifer]", e);
+      }
+    }
+    return r;
+  };
+  function lxEndFx(g) {
+    $("#endT").textContent = "LÚCIFER DERROTADO!";
+    $("#endV").innerHTML =
+      "A Vigília Eterna chegou ao fim.<br>“Eu vi Satanás cair do céu como um relâmpago.” <b>Lucas 10:18</b>";
+    $("#end").classList.add("end-lucifer");
+    if (g.lx && g.lx.first) setTimeout(lxUnlockModal, 650);
+  }
+  let LXU = null;
+  function lxUnlockModal() {
+    if (LXU) LXU.remove();
+    const d = document.createElement("div");
+    d.id = "lxUnlock";
+    d.className = "lxu";
+    d.innerHTML =
+      '<div class="lxu-box"><div class="lxu-t">LÚCIFER DERROTADO!</div><canvas id="lxuC" width="64" height="64"></canvas>' +
+      '<div class="lxu-n">Lúcifer</div><p>Você venceu o confronto final da Vigília Eterna. Lúcifer agora está disponível como herói jogável!</p>' +
+      '<small>Escolha-o na seleção de heróis.</small><button id="lxuOk" class="btn">Continuar</button></div>';
+    document.body.appendChild(d);
+    LXU = d;
+    lxHeroArt();
+    const cv = d.querySelector("#lxuC"),
+      x = cv.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    let i = 0;
+    const iv = setInterval(() => {
+      if (!d.isConnected) return clearInterval(iv);
+      const H = i % 24 < 12 ? LXH.main || HFR.lucifer : LXH.alt || HFR.lucifer,
+        fr = H && H.idle[Math.floor(i / 2) % H.idle.length];
+      x.clearRect(0, 0, 64, 64);
+      if (fr) {
+        const k = Math.min(60 / fr.w, 60 / fr.h);
+        x.drawImage(fr.c, (64 - fr.w * k) / 2, (64 - fr.h * k) / 2, fr.w * k, fr.h * k);
+      }
+      i++;
+    }, 130);
+    const close = () => {
+      clearInterval(iv);
+      d.remove();
+      LXU = null;
+    };
+    d.querySelector("#lxuOk").onclick = close;
+    d.addEventListener("pointerdown", (ev) => {
+      if (ev.target === d) close();
+    });
+  }
+
+  /* ---------- herói Lúcifer: Queda e Redenção (troca de forma pela Salvação) ---------- */
+  const LXH = { main: null, alt: null };
+  if (HX.lucifer)
+    Object.defineProperty(HX.lucifer, "quest", {
+      get: () => "Derrote Lúcifer na Vigília Eterna (30:00)",
+      configurable: true,
+      enumerable: true,
+    });
+  /* ícone do Fogo Infernal: chama vinho com miolo dourado sobre um crescente violeta do abismo */
+  ICON_DRAW.hellfire = (g) => {
+    /* correntes de ferro em diagonal, envoltas em chamas, com gancho incandescente */
+    const link = (x, y, v) => {
+      nxRect(g, "#2e2a3a", v ? x : x - 1, v ? y - 1 : y, v ? 3 : 4, v ? 4 : 3);
+      nxRect(g, v ? "#aaa8bc" : "#8a8794", v ? x + 1 : x, v ? y : y + 1, v ? 1 : 2, v ? 2 : 1);
+    };
+    for (let i = 0; i < 6; i++) {
+      const x = 4 + i * 3,
+        y = 19 - i * 3;
+      link(x, y, i % 2);
+      if (i % 2 === 0) {
+        nxRect(g, "#ff3a2a", x, y - 4, 2, 4);
+        nxRect(g, "#ff8a2a", x, y - 3, 2, 3);
+        nxRect(g, "#ffd05a", x, y - 2, 1, 2);
+      } else nxRect(g, "#ff8a2a", x + 1, y - 3, 1, 3);
+    }
+    nxRect(g, "#2e2a3a", 17, 2, 6, 6);
+    nxRect(g, "#c9c6d6", 18, 3, 4, 1);
+    nxRect(g, "#c9c6d6", 18, 6, 4, 1);
+    nxRect(g, "#ff8a2a", 19, 4, 2, 2);
+    nxRect(g, "#ffd05a", 19, 4, 1, 1);
+    nxRect(g, "#a3203c", 2, 20, 4, 3);
+    nxRect(g, "#ff3a2a", 3, 19, 2, 2);
+    nxRect(g, "#ffe27a", 21, 11, 1, 1);
+    nxRect(g, "#ff8a2a", 12, 22, 1, 1);
+  };
+  function lxHeroArt() {
+    if (LXH.alt || !HFR.lucifer) return;
+    const A = FE_CONTENT.heroArt.lucifer,
+      B = A && A.alt;
+    if (!B) return;
+    LXH.main = HFR.lucifer;
+    LXH.mainS = [S.hero.lucifer[0], S.hero.lucifer[1]];
+    const b = (r) => buildSprite(r, B.pal),
+      L = (l) => l.map(b),
+      idle = B.idle.map(b),
+      act = L(B.act);
+    LXH.alt = { idle, walk: L(B.walk), act: act[1], actF: act, hurt: b(B.hurt), dash: L(B.dash), base0: idle[0], v2: true };
+  }
+  /* troca a tabela de quadros E os sprites-base (heroSpr() só usa HFR quando S.hero[id][0] === HFR.base0) */
+  function lxHeroApply(f) {
+    lxHeroArt();
+    if (!LXH.alt || !LXH.mainS) return;
+    const A = f === "caido" ? LXH.alt : LXH.main;
+    HFR.lucifer = A;
+    S.hero.lucifer[0] = f === "caido" ? LXH.alt.idle[0] : LXH.mainS[0];
+    S.hero.lucifer[1] = f === "caido" ? LXH.alt.idle[1] || LXH.alt.idle[0] : LXH.mainS[1];
+  }
+  function lxForm(g, f) {
+    const H = g.lxh || (g.lxh = { f: "luz" }),
+      T = FE_CONTENT.heroPowerTuning.fallen_form;
+    if (H.f === f) return;
+    H.f = f;
+    lxHeroArt();
+    lxHeroApply(f);
+    recalc();
+    const p = g.p;
+    burst(p.x, p.y, 16, f === "caido" ? "#a3203c" : "#ffe27a", 90);
+    lxRing(lxState(g), p.x, p.y, f === "caido" ? "#ff3a2a" : "#ffe27a", T.ringLife, 40, 2);
+    g.flash = Math.max(g.flash, T.flash);
+    g.shake = Math.max(g.shake, T.shake);
+    toast(f === "caido" ? T.fallToast : T.riseToast);
+  }
+  function lxHeroTick(g, dt) {
+    if (g.hk !== "lucifer" || !FE_CONTENT.heroPowerTuning.fallen_form) return;
+    const T = FE_CONTENT.heroPowerTuning.fallen_form,
+      H = g.lxh || (g.lxh = { f: "luz" }),
+      p = g.p,
+      m = g.mods,
+      r = p.hp / m.maxhp;
+    if (H.f === "luz" && r < T.fallBelow) lxForm(g, "caido");
+    else if (H.f === "caido" && r > T.riseAbove) lxForm(g, "luz");
+    else if (H.f === "luz" && T.light.regen && p.hp < m.maxhp) p.hp = Math.min(m.maxhp, p.hp + T.light.regen * dt);
+  }
+  const _lxSt = startRun;
+  startRun = function () {
+    _lxSt();
+    lxHeroApply("luz");
+    LXD.cur && lxDecorSync();
+  };
+
+  /* ---------- desenho: avisos de ataque, atmosfera da forma e cenas (por cima do mundo, sob o HUD) ---------- */
+  let LXJ = null,
+    LXV = {};
+  const lxJesus = () => {
+    if (!LXJ) {
+      const A = window.ART_V2 && window.ART_V2.special && window.ART_V2.special.jesus;
+      LXJ = A ? A.loop.map((f) => buildSprite(a2rows(f), A.pal, "#140b22")) : [];
+    }
+    return LXJ;
+  };
+  function lxLine(x0, y0, x1, y1, col, w) {
+    ctx.fillStyle = col;
+    const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
+    for (let i = 0; i <= n; i++) ctx.fillRect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), w, w);
+  }
+  function lxBolt(x, yTop, yBot, seed, col, w) {
+    let px = x,
+      py = yTop;
+    const n = Math.max(2, Math.round((yBot - yTop) / 14));
+    for (let i = 1; i <= n; i++) {
+      const nx = i === n ? x : x + (lxHash(seed + i * 3.1) - 0.5) * 26,
+        ny = yTop + ((yBot - yTop) * i) / n;
+      lxLine(px, py, nx, ny, col, w);
+      px = nx;
+      py = ny;
+    }
+  }
+  function lxVignette(env) {
+    const k = env + VW + "x" + VH;
+    if (LXV[k]) return LXV[k];
+    const c = document.createElement("canvas");
+    c.width = VW;
+    c.height = VH;
+    const x = c.getContext("2d"),
+      gr = x.createRadialGradient(VW / 2, VH / 2, VH * 0.25, VW / 2, VH / 2, Math.hypot(VW, VH) * 0.6);
+    gr.addColorStop(0, "rgba(0,0,0,0)");
+    gr.addColorStop(1, env === "F" ? "rgba(120,10,24,.8)" : "rgba(255,226,140,.55)");
+    x.fillStyle = gr;
+    x.fillRect(0, 0, VW, VH);
+    return (LXV[k] = c);
+  }
+  const draw0 = draw;
+  draw = function () {
+    lxDecorSync();
+    if (state === "menu" && LXH.alt && HFR.lucifer === LXH.alt) lxHeroApply("luz"); /* menus sempre mostram a forma de Luz */
+    draw0();
+    const g = G;
+    if (LX && g && g.lx && g.lx.st !== "idle" && state !== "menu") {
+      try {
+        lxDraw(g, g.lx);
+      } catch (e) {
+        if (!g.lx.err) {
+          g.lx.err = 1;
+          console.warn("[lúcifer] desenho", e);
+        }
+      }
+    }
+  };
+  function lxDraw(g, L) {
+    const fx = !!save.set.fx,
+      e = L.boss,
+      p = g.p,
+      T = g.t;
+    /* escurecimento (aviso 29:45, entrada e transformação) */
+    let dark = L.dark || 0;
+    if (L.st === "warn") dark = 0.28 * clamp((g.t - LX.warn) / 15, 0, 1);
+    if (dark > 0.01) {
+      ctx.fillStyle = "rgba(8,4,26," + dark.toFixed(3) + ")";
+      ctx.fillRect(0, 0, VW, VH);
+    }
+    /* atmosfera da forma atual */
+    if (L.env && L.env !== "S" && fx) {
+      ctx.save();
+      ctx.globalAlpha = (L.env === "F" ? 0.35 + 0.15 * Math.sin(T * 2.2) : 0.5) * (PERF.lvl >= 2 ? 0.6 : 1);
+      ctx.drawImage(lxVignette(L.env), 0, 0);
+      ctx.restore();
+      if (L.env === "L" && PERF.lvl < 2) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "rgba(255,226,140,0.055)";
+        for (let i = 0; i < 5; i++) {
+          const x0 = ((i * 113 + T * 9) % (VW + 160)) - 80;
+          ctx.beginPath();
+          ctx.moveTo(x0, 0);
+          ctx.lineTo(x0 + 34, 0);
+          ctx.lineTo(x0 - 36, VH);
+          ctx.lineTo(x0 - 70, VH);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      for (const m of L.motes) {
+        const tw = 0.5 + 0.5 * Math.sin(T * 3 + m.ph);
+        ctx.fillStyle = L.env === "L" ? "rgba(255,240,170," + (0.35 + 0.5 * tw) + ")" : tw > 0.5 ? "#ff6a2a" : "#ffb040";
+        ctx.fillRect(Math.round(m.x), Math.round(m.y), tw > 0.8 ? 2 : 1, tw > 0.8 ? 2 : 1);
+      }
+    }
+    /* aura do chefe */
+    if (e && !e.dead && !e.lxIntro && e.y > L.ay - 400) glow(e.x, e.y, 54 + 4 * Math.sin(T * 4), L.env === "F" ? "rgba(255,50,40,1)" : "rgba(255,226,140,1)", L.env === "F" ? 0.28 : 0.35);
+    /* avisos dos ataques (sempre visíveis, mesmo sem "efeitos visuais") */
+    if (e && e.act && (L.st === "p1" || L.st === "p2")) {
+      const a = e.act,
+        x = sx(e.x),
+        y = sy(e.y),
+        q = a.tel ? clamp(a.t / a.tel, 0, 1) : 1,
+        col = L.st === "p2" ? "255,70,50" : "255,226,120";
+      if (a.t < (a.tel || 0)) {
+        if (a.k === "lxring") {
+          ctx.strokeStyle = "rgba(" + col + "," + (0.35 + 0.5 * q) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(x, y, 64 - 38 * q, 0, TAU);
+          ctx.stroke();
+          const A0 = a.gap; /* corredor seguro marcado */
+          lxLine(x + Math.cos(A0) * 24, y + Math.sin(A0) * 24, x + Math.cos(A0) * 70, y + Math.sin(A0) * 70, "rgba(160,255,190," + (0.4 + 0.4 * q) + ")", 1);
+        } else if (a.k === "lxfan") {
+          ctx.strokeStyle = "rgba(" + col + "," + (0.25 + 0.5 * q) + ")";
+          ctx.lineWidth = 1;
+          for (const s of [-1, 1]) lxLine(x, y, x + Math.cos(a.ang + s * 0.75) * 120, y + Math.sin(a.ang + s * 0.75) * 120, "rgba(" + col + "," + (0.2 + 0.4 * q) + ")", 1);
+        } else if (a.k === "lxsum" || a.k === "lxhell") {
+          ctx.strokeStyle = "rgba(" + col + "," + (0.3 + 0.5 * q) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(x, y, 50 - 26 * q, 0, TAU);
+          ctx.stroke();
+        }
+      }
+    }
+    /* zonas de Fogo Infernal: marca → explosão → brasas */
+    for (const z of L.tz) {
+      const x = sx(z.x),
+        y = sy(z.y);
+      if (!z.boom) {
+        const q = clamp(z.t / z.delay, 0, 1),
+          pu = 0.5 + 0.5 * Math.sin(T * 14);
+        ctx.fillStyle = "rgba(255,50,20," + (0.14 + 0.14 * q * pu) + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, z.r, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,90,40," + (0.5 + 0.4 * q) + ")";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, z.r, 0, TAU);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, z.r * (1 - q), 0, TAU);
+        ctx.stroke();
+      } else {
+        const rem = z.delay + z.burn - z.t,
+          al = clamp(rem / 0.8, 0, 1);
+        ctx.fillStyle = "rgba(90,12,8," + 0.5 * al + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, z.r, 0, TAU);
+        ctx.fill();
+        const n = PERF.lvl >= 1 ? 6 : 11;
+        for (let i = 0; i < n; i++) {
+          const fx0 = x + (lxHash(i * 9.7 + z.x) - 0.5) * z.r * 1.6,
+            fy0 = y + (lxHash(i * 4.3 + z.y) - 0.5) * z.r * 1.4,
+            fl = 3 + Math.floor(3 * (0.5 + 0.5 * Math.sin(T * 12 + i * 2)));
+          ctx.globalAlpha = al;
+          ctx.fillStyle = "#ff5a1a";
+          ctx.fillRect(Math.round(fx0), Math.round(fy0 - fl), 2, fl);
+          ctx.fillStyle = "#ffd05a";
+          ctx.fillRect(Math.round(fx0), Math.round(fy0 - fl + 1), 1, Math.max(1, fl - 2));
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    /* entrada: fenda no céu e raio */
+    if (L.st === "entrance") {
+      const t = L.t,
+        cx = sx(L.ax);
+      if (t > 1.6) {
+        const k = lxEase((t - 1.6) / 1.3),
+          yb = sy(L.ay) - 60;
+        const seed = L.seed + Math.floor(t * 20);
+        lxBolt(cx, 0, 6 + 60 * k, seed, "rgba(255,244,190,.9)", 2 + Math.round(3 * k));
+        ctx.fillStyle = "rgba(255,255,255," + (0.5 * k) + ")";
+        ctx.fillRect(cx - 1, 0, 2, Math.round(8 + 70 * k));
+        glow(L.ax, sy(0) + camy + 10, 30 + 40 * k, "rgba(255,230,150,1)", 0.6 * k);
+        void yb;
+      }
+      if (t >= 3.0 && t < 3.55) {
+        const b = sy(L.ay - 80);
+        lxBolt(cx, 0, b + 4, L.seed + Math.floor(t * 40), "#ffffff", 4);
+        lxBolt(cx, 0, b + 4, L.seed + 7 + Math.floor(t * 40), "rgba(255,226,120,.8)", 2);
+      }
+    }
+    /* anéis de choque */
+    for (const r of L.rings) {
+      const k = r.t / r.dur;
+      ctx.strokeStyle = r.col;
+      ctx.globalAlpha = 1 - k;
+      ctx.lineWidth = r.w;
+      ctx.beginPath();
+      ctx.arc(sx(r.x), sy(r.y), 6 + r.r1 * lxEase(k), 0, TAU);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    /* resgate: coluna de luz, figura luminosa e brilho */
+    if (L.st === "rescue" || L.st === "victory") {
+      const px = sx(p.x),
+        k = L.col || 0;
+      if (k > 0) {
+        const gr = ctx.createLinearGradient(px, 0, px, VH);
+        gr.addColorStop(0, "rgba(255,248,210,0)");
+        gr.addColorStop(0.5, "rgba(255,248,210," + 0.55 * k + ")");
+        gr.addColorStop(1, "rgba(255,248,210,0)");
+        ctx.fillStyle = gr;
+        const hw = Math.round(10 + 14 * k);
+        ctx.fillRect(px - hw, 0, hw * 2, VH);
+        glow(p.x, p.y, 46 * k + 10, "rgba(255,240,180,1)", 0.8 * k);
+      }
+      const J = lxJesus(),
+        fr = J.length ? J[Math.floor(T * 3) % J.length] : null;
+      if (fr && L.jx != null) {
+        glow(L.jx, L.jy - 4, 44, "rgba(255,244,200,1)", 0.55);
+        spr(fr, L.jx, L.jy - 6 + Math.sin(L.t * 2) * 1.5, 1, false, true, 1, 1);
+      }
+    }
+    if (L.wh > 0.005) {
+      ctx.fillStyle = "rgba(255,248,225," + clamp(L.wh, 0, 1).toFixed(3) + ")";
+      ctx.fillRect(0, 0, VW, VH);
+    }
+  }
+
+  /* ---------- depuração (somente com ?debug no navegador; nunca no app nativo) ---------- */
+  if (window.__dbg && window.__dbg.eco) {
+    const D = window.__dbg;
+    D.lx = {
+      get L() {
+        return G && G.lx;
+      },
+      /* leva a partida de Vigília para 29:59 */
+      to2959: () => {
+        G.t = LX.trigger - 1;
+        return "29:59";
+      },
+      warn: () => {
+        G.t = LX.warn + 0.1;
+        return "29:45";
+      },
+      trigger: () => {
+        G.t = LX.trigger + 0.01;
+        return "30:00";
+      },
+      /* define a vida do chefe em % da barra total */
+      hp: (pct) => {
+        const e = G.lx && G.lx.boss;
+        if (!e) return "sem chefe";
+        e.hp = e.mhp * pct;
+        return Math.round(e.hp);
+      },
+      hit: (n) => {
+        const e = G.lx && G.lx.boss;
+        if (!e) return "sem chefe";
+        e.hp -= n;
+        if (e.hp <= 0) kill(e);
+        return Math.round(e.hp);
+      },
+      phase2: () => {
+        const e = G.lx && G.lx.boss;
+        if (!e) return "sem chefe";
+        e.hp = e.mhp * LX.split - 1;
+        return "forçando transformação";
+      },
+      win: () => {
+        const e = G.lx && G.lx.boss;
+        if (!e) return "sem chefe";
+        if (G.lx.st === "p1") {
+          e.hp = e.mhp * LX.split - 1;
+          return "primeiro a transformação (lx.win() de novo na 2ª forma)";
+        }
+        e.hp = 0;
+        kill(e);
+        return "derrota";
+      },
+      unlock: () => {
+        save.unl.lucifer = 1;
+        persist();
+        return "Lúcifer desbloqueado";
+      },
+      relock: () => {
+        delete save.unl.lucifer;
+        persist();
+        return "Lúcifer bloqueado";
+      },
+      modal: () => lxUnlockModal(),
+      skipRescue: () => {
+        if (G.lx && G.lx.st === "rescue") G.lx.t = 7.5;
+      },
+      form: (f) => lxForm(G, f),
+      /* avança o motor n passos de dt segundos (simulação acelerada para balanceamento/testes) */
+      step: (dt, n) => {
+        for (let i = 0; i < n && state === "play"; i++) update(dt);
+        return state;
+      },
+      /* inicia uma partida: start("davi","inf") */
+      start: (hk, mode) => {
+        selHero = hk || selHero;
+        RUN.mode = mode || "inf";
+        startRun();
+        return "iniciada: " + selHero + "/" + RUN.mode;
+      },
+    };
+  }
 
   /* --- Baltasar: Presentes do Oriente (Ouro → Incenso → Mirra, a cada 12 s) --- */
   function xmGift(g) {

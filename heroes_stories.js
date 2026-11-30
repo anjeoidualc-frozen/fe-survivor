@@ -72,5 +72,10 @@
       text: "Magos vindos do Oriente viram uma estrela no céu e atravessaram o deserto para adorar o rei que acabara de nascer. Perguntaram por ele em Jerusalém, e o rei Herodes, perturbado, tentou usá-los para encontrar o menino. Guiados pela estrela até Belém, os sábios se prostraram diante de Jesus e lhe ofereceram ouro, incenso e mirra. Avisados em sonho, voltaram para casa por outro caminho, sem revelar a Herodes onde o menino estava.",
       ref: "Mateus 2:1-12",
     },
+    lucifer: {
+      title: "A estrela da manhã que caiu",
+      text: "Segundo as Escrituras, Lúcifer, a estrela da manhã, foi criado por Deus belo, sábio e poderoso, mas o orgulho tomou o seu coração: ele quis subir acima das estrelas de Deus e ser semelhante ao Altíssimo. Foi lançado do céu, e Jesus disse que o viu cair como um relâmpago. Desde então ele se disfarça de anjo de luz, engana, acusa os santos e tenta os homens, mas o seu fim já foi decretado. No Fé Survivor, vencido na Vigília Eterna, ele luta como sinal de que as trevas não têm a última palavra: quem se exalta cai, e a vitória pertence ao Cordeiro.",
+      ref: "Isaías 14:12-15; Ezequiel 28:12-17; Lucas 10:18; 2 Coríntios 11:14; Apocalipse 12:7-9; 20:10",
+    },
   };
 })(typeof window !== "undefined" ? window : globalThis);

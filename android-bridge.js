@@ -76,6 +76,8 @@
         vig20: "CgkI9saj0aEbEAIQNQ" /* Vigia Incansável */,
         tree: "CgkI9saj0aEbEAIQNg" /* Caminho Estreito */,
         evo1: "CgkI9saj0aEbEAIQNw" /* Transfigurado */,
+        /* v0.71 — A Queda do Adversário: crie a conquista no Play Console e cole o ID (CgkI...) aqui. Vazio = não envia. */
+        lucifer: "" /* A Queda do Adversário */,
       },
     },
   };
