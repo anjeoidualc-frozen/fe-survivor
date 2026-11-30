@@ -18086,11 +18086,14 @@
   }
   function pilotEnemies() {
     if (!AP) return;
-    if (AP.imp && EA.imp && !EA.imp.pilot) {
-      const A = AP.imp, b = (l) => a2build(l, A.pal), run = b(A.run), idle = b(A.idle), im = b(A.impact);
-      EA.imp.loop = run;
-      EA.imp.std = { idle, run, attack: [im[0], im[0], im[0], im[1], im[2], im[3]], hurt: b(A.hurt), death: b(A.death), base: run[0], arch: "ground" };
-      EA.imp.pilot = true; EFR.imp = run; S.imp = run[0];
+    for (const k of ["imp", "bat", "fangbat", "shade", "wraith", "umbra"]) {
+      if (!AP[k] || !EA[k] || EA[k].pilot) continue;
+      const A = AP[k], b = (l) => a2build(l, A.pal), run = b(A.run), idle = b(A.idle), im = b(A.impact);
+      EA[k].loop = run;
+      EA[k].std = { idle, run, attack: [im[0], im[0], im[1], im[2], im[3]], hurt: b(A.hurt), death: b(A.death), base: run[0], arch: EA_CFG.archetypes[k] || (ET[k] && ET[k].fly ? "fly" : ET[k] && ET[k].mv === "wave" ? "spirit" : "ground") };
+      EA[k].pilot = true;
+      if (typeof EFR !== "undefined" && EFR) EFR[k] = run;
+      S[k] = run[0];
     }
     if (AP.legiao && EA.legiao && !EA.legiao.pilot) {
       const A = AP.legiao, b = (l) => a2build(l, A.pal, 1);

@@ -18,6 +18,11 @@ js0='/* Fé Survivor — arte do piloto de reanimação (Davi, Diabrete, Legião
 
 import paulo_frames as PF
 for _h in ('paulo','debora','ester','sansao','elias','mendigo','moises','gideao','pedro','jonathan','josue','baltasar'): out[_h]=PF.build(_h)
+import bat as BAT
+out['bat']=BAT.build(1.0,26,18,O['imp']['pal'] if False else json.load(open('../origall.json'))['enemy']['bat']['pal'])
+out['fangbat']=BAT.build(1.3,32,22,json.load(open('../origall.json'))['enemy']['fangbat']['pal'])
+import spirits as SP
+for _n in ('shade','wraith','umbra'): out[_n]=SP.build(_n,json.load(open('../origall.json'))['enemy'][_n]['pal'])
 # folhas de comparação
 def sh(k,lst,s,cols,name):
     from common import sheet

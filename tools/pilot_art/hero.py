@@ -17,7 +17,7 @@ HD=[".hhJhh.",
     "...SSSS."]
 HDW=8
 TORSO=["..UUtttT",".UtttttT",".UtttttT",".UtttttT",".BbbgbbB",".UtttppT",".UtttpqT","UTtTtTTT"]
-CFG={'HD':HD,'TORSO':TORSO,'robe':False,'hdx':4,'hdy':2,'tx':4,'ty':11,'sleeve':('T','U'),'legc':('s','S'),'prop':dict(body='W',tip='j',guard='g',below=0,scale=1.0)}
+CFG={'HD':HD,'TORSO':TORSO,'robe':False,'hdx':4,'hdy':2,'tx':4,'ty':11,'sleeve':('T','U'),'legc':('s','S'),'ps':None,'over':set(),'prop':dict(body='W',tip='j',guard='g',below=0,scale=1.0)}
 def put_rows(c,rows,x,y,skip=' '):
     for j,r in enumerate(rows):
         for i,ch in enumerate(r):
@@ -63,7 +63,27 @@ def draw(p):
         thick(c,sxp,sy,e[0],e[1],CFG['sleeve'][0],CFG['sleeve'][1],horiz=abs(e[0]-sxp)>abs(e[1]-sy)); 
         c.line(e[0],e[1],h[0],h[1],'s'); c.put(h[0],h[1],'s'); c.put(h[0]+(1 if side=='R' else 0),h[1]+(0),'S')
         p['_hand'+side]=h
-    sw=p.get('sword')
+    # ---- sobreposição (cabelo/acessórios que ficam por cima dos braços) ----
+    if CFG.get('over'):
+        TR_=CFG['TORSO']
+        for j,r in enumerate(TR_):
+            sh=int(round(lean*(len(TR_)-1-j)/(len(TR_)-1)))
+            for i,ch in enumerate(r):
+                if ch in CFG['over']: c.put(OX+CFG['tx']+bx+sh+i,OY+CFG['ty']+by+j,ch)
+    PS=CFG.get('ps'); sw=p.get('sword')
+    if PS and sw:
+        dx,dy=sw; hand=p['_handR']
+        def pts(src,anc): return [(x-anc[0],y-anc[1],ch) for (x,y),ch in src.items()]
+        if abs(dx)<=abs(dy)/2:
+            P=pts(PS['up'],PS['aup'])
+            if dy>0: P=[(x,-y,ch) for x,y,ch in P]
+        else:
+            if PS['act']: P=pts(PS['act'],PS['aact'])
+            else: P=[(-y,x,ch) for x,y,ch in pts(PS['up'],PS['aup'])]
+            if dy>abs(dx)/2: P=[(x,-y,ch) for x,y,ch in P]
+            if dx<0: P=[(-x,y,ch) for x,y,ch in P]
+        for x,y,ch in P: c.put(hand[0]+x,hand[1]+y,ch)
+        sw=None
     if sw:
         PR=CFG['prop']; k=PR['scale']
         dx,dy=int(round(sw[0]*k)),int(round(sw[1]*k))

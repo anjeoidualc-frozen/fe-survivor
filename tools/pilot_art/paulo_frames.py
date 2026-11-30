@@ -16,12 +16,14 @@ HEROES['pedro']=dict(h=(1,10,3,11),t=(10,18,3,13),pos=(4,1,3,11),robe=False,prop
 HEROES['jonathan']=dict(h=(2,11,7,17),t=(11,18,6,18),pos=(3,2,2,12),robe=False,prop=dict(body='w',tip='j',guard='W',below=0,scale=1.0,bow=True),sleeve=('T','U'),legc=('p','q'))
 HEROES['josue']=dict(h=(2,12,8,18),t=(12,19,7,19),pos=(3,2,2,12),robe=False,prop=dict(body='O',tip='o',guard=None,below=0,scale=0.8),sleeve=('t','T'),legc=('l','L'))
 HEROES['baltasar']=dict(h=(2,11,4,12),t=(11,23,2,13),pos=(4,1,2,10),robe=True,prop=dict(body='h',tip='y',guard=None,below=5,scale=1.8,top='g'),sleeve=('R','q'))
+OVER={'sansao':{'H','J','h'},'debora':{'H','J'},'moises':{'H','J','h'},'elias':{'H','h'},'mendigo':{'Q','q'}}
+import props as PRP
 def setup(name):
     d=A['hero'][name]; g=unrle(d['idle'][0]); C=HEROES[name]
     r0,r1,c0,c1=C['h']; Hh.CFG['HD']=[r[c0:c1] for r in g[r0:r1]]
     r0,r1,c0,c1=C['t']; Hh.CFG['TORSO']=[r[c0:c1] for r in g[r0:r1]]
     Hh.CFG['hdx'],Hh.CFG['hdy'],Hh.CFG['tx'],Hh.CFG['ty']=C['pos']
-    Hh.CFG['robe']=C['robe']; Hh.CFG['prop']=C['prop']; Hh.CFG['sleeve']=C['sleeve']; Hh.CFG['legc']=C.get('legc',('s','S')); Hh.CFG['footdy']=0
+    Hh.CFG['ps']=PRP.get(name); Hh.CFG['over']=OVER.get(name,set()); Hh.CFG['robe']=C['robe']; Hh.CFG['prop']=C['prop']; Hh.CFG['sleeve']=C['sleeve']; Hh.CFG['legc']=C.get('legc',('s','S')); Hh.CFG['footdy']=0
     return d['pal']
 def P(**k): return k
 def wk(lf,rf,by,al,ar,lean=0,sw=(0,-8)): return P(by=by,legL=lf,legR=rf,armL=al,armR=ar,lean=lean,sword=sw)

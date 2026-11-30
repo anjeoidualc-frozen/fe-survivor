@@ -10,11 +10,11 @@ h1{font-size:19px;margin:6px 0}h2{font-size:16px;color:var(--ac);margin:18px 0 6
 <p class="note">Esquerda: arte atual (v0.71). Direita: arte nova (rascunho para aprovação). Davi e Diabrete aparecem na orientação base (voltados para a direita).</p>
 <div class="bar"><button id="pp">Pausar</button><label>Zoom <input id="z" type="range" min="2" max="8" value="4"></label></div><div id="root"></div>
 <script>
-const D=__DATA__,FPS=__FPS__,names={davi:'Davi',paulo:'Paulo',debora:'Débora',ester:'Ester',sansao:'Sansão',elias:'Elias',mendigo:'Mendigo',moises:'Moisés',gideao:'Gideão',pedro:'Pedro',jonathan:'Jonathan',josue:'Josué',baltasar:'Baltasar',imp:'Diabrete',legiao:'Legião'};
+const D=__DATA__,FPS=__FPS__,names={davi:'Davi',paulo:'Paulo',debora:'Débora',ester:'Ester',sansao:'Sansão',elias:'Elias',mendigo:'Mendigo',moises:'Moisés',gideao:'Gideão',pedro:'Pedro',jonathan:'Jonathan',josue:'Josué',baltasar:'Baltasar',imp:'Diabrete',bat:'Morcego',fangbat:'Morcego-presa',shade:'Sombra',wraith:'Espectro',umbra:'Umbra',legiao:'Legião'};
 function unrle(s){return s.split('/').map(r=>r.replace(/(\d*)(.)/g,(m,n,c)=>c.repeat(n?+n:1)))}
 function mk(rows,pal){const h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<w;i++){const k=r[i];if(k!=='.'&&pal[k]){x.fillStyle=pal[k];x.fillRect(i,j,1,1)}}});return c}
 const cells=[];let Z=4,paused=false;const root=document.getElementById('root');
-for(const ch of ['davi','paulo','debora','ester','sansao','elias','mendigo','moises','gideao','pedro','jonathan','josue','baltasar','imp','legiao']){const h=document.createElement('h2');h.textContent=names[ch];root.appendChild(h);
+for(const ch of ['davi','paulo','debora','ester','sansao','elias','mendigo','moises','gideao','pedro','jonathan','josue','baltasar','imp','bat','fangbat','shade','wraith','umbra','legiao']){const h=document.createElement('h2');h.textContent=names[ch];root.appendChild(h);
  for(const it of D[ch].items){
   const lab=document.createElement('div');lab.className='lab';lab.textContent=it.label+' — '+it.new.length+' quadros novos'+(it.old?' (antes: '+it.old.length+')':' (antes: não existia)');root.appendChild(lab);
   const row=document.createElement('div');row.className='row';root.appendChild(row);

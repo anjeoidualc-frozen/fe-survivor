@@ -37,7 +37,10 @@ def draw(p):
         shx=(OX+12+bx+int(round(lean))-1) if sr=='R' else (OX+3+bx+int(round(lean)))
         hxs=shx+a[2]; hys=OY+12+by+a[3]
         tilt=p.get('staffTilt',0)
-        c.line(hxs+tilt,hys-14,hxs,hys+5,'w'); c.line(hxs+1+tilt,hys-14,hxs+1,hys+5,'W')
+        import props as _PR
+        _P=_PR.get('davi'); _ax,_ay=_P['aup']
+        for (_x,_y),_ch in _P['up'].items():
+            _dy=_y-_ay; c.put(hxs+(_x-_ax)+int(round(tilt*(-_dy)/14)) ,hys+_dy,_ch)
     # ---- pernas ----
     for side,(fx,lift) in (('L',p.get('legL',(0,0))),('R',p.get('legR',(0,0)))):
         hipx=(OX+5 if side=='L' else OX+10)+bx; hipy=OY+19+by

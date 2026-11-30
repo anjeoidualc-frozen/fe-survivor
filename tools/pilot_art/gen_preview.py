@@ -8,12 +8,16 @@ SPEC={'davi':[('Parado','idle','idle'),('Andar','walk','walk'),('Ação · funda
 SPEC['paulo']=[('Parado','idle','idle'),('Andar','walk','walk'),('Ação · espada (golpe)','attack','act'),('Dano','hurt','hurt'),('Investida','dash','dash'),('Vitória (arte nova)','victory',None),('Derrota (arte nova)','defeat',None)]
 for _h,_w in (('debora','cajado'),('ester','cetro'),('sansao','clava'),('elias','tocha'),('mendigo','cajado'),('moises','cajado'),('gideao','tocha'),('pedro','cajado'),('jonathan','arco'),('josue','trombeta'),('baltasar','cajado')):
     SPEC[_h]=[('Parado','idle','idle'),('Andar','walk','walk'),('Ação · '+_w,'attack','act'),('Dano','hurt','hurt'),('Investida','dash','dash'),('Vitória (arte nova)','victory',None),('Derrota (arte nova)','defeat',None)]
+for _e,_ok in (('bat','windup'),('fangbat','attack')):
+    SPEC[_e]=[('Voo parado','idle','loop'),('Voo','run','loop'),('Impacto no contato','impact',_ok),('Dano','hurt',None),('Morte','death',None)]
+for _e in ('shade','wraith','umbra'):
+    SPEC[_e]=[('Flutuar parado','idle','loop'),('Deslocamento','run','loop'),('Impacto no contato','impact','windup'),('Dano','hurt',None),('Morte','death',None)]
 OA=json.load(open('../origall.json'))
 OLDKEY={'davi':'davi','imp':'imp','legiao':'legiao'}
 data={}
 for ch,spec in SPEC.items():
     if ch=='paulo': pass
-    o=O[ch] if ch in O else OA['hero'][ch]; n=N[ch]
+    o=O[ch] if ch in O else (OA['hero'].get(ch) or OA['enemy'][ch]); n=N[ch]
     data[ch]=dict(npal=n['pal'],opal=o['pal'],items=[dict(label=l,new=n[nk],old=(o[ok] if ok else None)) for l,nk,ok in spec])
 fps={'Parado':6,'Andar':12,'Correr':12,'Ação':8,'Investida':10,'Dano':8,'Morte':8,'Preparo':6,'Impacto':8,'Ring':8,'Summon':8,'Vitória':8,'Derrota':6}
 T=open('preview_tpl.html',encoding='utf8').read()
