@@ -1,0 +1,82 @@
+{
+ "pt-BR": {
+  "actives": {
+   "invincible": "{name}: {seconds} s invencível",
+   "slotToast": "{name} | {control} {n}",
+   "stasis": "O tempo está parado: você não pode se mover nem usar habilidades.",
+   "tip": "{name} | Nv {level} | ativa, {control} {n}",
+   "shepherdHeal": "Cura {pct}% da Salvação.",
+   "refuge": "Invencível por {seconds} s.",
+   "sunstop": "Invulnerável e imóvel por {seconds} s. Suas armas continuam atirando."
+  },
+  "ads": {
+   "loading": "Carregando anúncio…",
+   "unavailableRetry": "Anúncio indisponível agora. Tente de novo em instantes.",
+   "rewardChoiceTools": "Anúncio recompensado: +1 uso de Banir e +1 uso de Pular nesta partida.",
+   "dailyLimit": "Limite diário",
+   "coinAds": "anúncios de moedas",
+   "plusCoins": "+{amount} moedas",
+   "adLeft": "anúncio · restam {left} hoje",
+   "bonus": "BÔNUS DO ANÚNCIO"
+  },
+  "billing": {
+   "appOnly": "As compras só funcionam no aplicativo instalado.",
+   "notCompleted": "Compra não concluída [{error}]",
+   "cancelled": "Compra cancelada.",
+   "failed": "Não foi possível concluir a compra. Tente de novo.",
+   "busy": "Aguarde a operação anterior terminar.",
+   "restored": "Compras restauradas!",
+   "queryFail": "Não foi possível consultar a Google Play agora. Verifique a conexão e tente de novo.",
+   "alreadyActive": "Suas compras já estão ativas neste aparelho.",
+   "none": "Nenhuma compra encontrada nesta conta.",
+   "verifyFail": "Não foi possível verificar suas compras agora."
+  },
+  "settings": {
+   "account": {
+    "data": {
+     "deleteFail": "Não foi possível apagar o progresso agora. Tente de novo."
+    }
+   }
+  }
+ },
+ "en-US": {
+  "actives": {
+   "invincible": "{name}: {seconds} s invincible",
+   "slotToast": "{name} | {control} {n}",
+   "stasis": "Time is frozen: you cannot move or use abilities.",
+   "tip": "{name} | Lv {level} | active, {control} {n}",
+   "shepherdHeal": "Heals {pct}% of Salvation.",
+   "refuge": "Invincible for {seconds} s.",
+   "sunstop": "Invulnerable and immobile for {seconds} s. Your weapons keep firing."
+  },
+  "ads": {
+   "loading": "Loading ad…",
+   "unavailableRetry": "Ad unavailable right now. Try again in a moment.",
+   "rewardChoiceTools": "Rewarded ad: +1 use of Banish and +1 use of Skip this run.",
+   "dailyLimit": "Daily limit",
+   "coinAds": "coin ads",
+   "plusCoins": "+{amount} coins",
+   "adLeft": "ad · {left} left today",
+   "bonus": "AD BONUS"
+  },
+  "billing": {
+   "appOnly": "Purchases only work in the installed app.",
+   "notCompleted": "Purchase not completed [{error}]",
+   "cancelled": "Purchase cancelled.",
+   "failed": "Could not complete the purchase. Try again.",
+   "busy": "Wait for the previous operation to finish.",
+   "restored": "Purchases restored!",
+   "queryFail": "Could not reach Google Play right now. Check your connection and try again.",
+   "alreadyActive": "Your purchases are already active on this device.",
+   "none": "No purchases found on this account.",
+   "verifyFail": "Could not verify your purchases right now."
+  },
+  "settings": {
+   "account": {
+    "data": {
+     "deleteFail": "Could not delete your progress right now. Try again."
+    }
+   }
+  }
+ }
+}

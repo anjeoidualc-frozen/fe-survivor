@@ -1,0 +1,46 @@
+{
+ "pt-BR": {
+  "screen": {
+   "shop": "Tesouros do Reino",
+   "achievements": "Testemunhos",
+   "ranking": "Ranking",
+   "settings": "Configurações",
+   "hero": "Escolha seu herói",
+   "evolutions": "Evoluções de Armas",
+   "worlds": "Selecione o Mundo",
+   "daily": "Desafio do Dia",
+   "library": "Biblioteca",
+   "store": "Loja",
+   "modes": "Escolha o modo",
+   "prep": "Preparar a jornada",
+   "rate": "Avaliar jogo",
+   "profile": "Perfil",
+   "xmas": "Evento de Natal"
+  },
+  "common": {
+   "back": "Voltar"
+  }
+ },
+ "en-US": {
+  "screen": {
+   "shop": "Treasures of the Kingdom",
+   "achievements": "Testimonies",
+   "ranking": "Leaderboard",
+   "settings": "Settings",
+   "hero": "Choose your hero",
+   "evolutions": "Weapon Evolutions",
+   "worlds": "Select the World",
+   "daily": "Daily Challenge",
+   "library": "Library",
+   "store": "Store",
+   "modes": "Choose the mode",
+   "prep": "Prepare for the journey",
+   "rate": "Rate the game",
+   "profile": "Profile",
+   "xmas": "Christmas Event"
+  },
+  "common": {
+   "back": "Back"
+  }
+ }
+}

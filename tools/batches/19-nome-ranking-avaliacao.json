@@ -1,0 +1,126 @@
+{
+ "pt-BR": {
+  "profile": {
+   "err": {
+    "max": "Use no máximo {max} caracteres.",
+    "chars": "Use só letras, números e espaços.",
+    "minLetters": "Inclua pelo menos 2 letras.",
+    "repeat": "Evite repetir o mesmo caractere mais de 3 vezes.",
+    "reserved": "Este nome é reservado.",
+    "notAllowed": "Este nome não é permitido. Escolha outro."
+   },
+   "pick": {
+    "title": "Escolha seu ícone",
+    "sub": "Heróis, demônios e chefes",
+    "buyInStore": "Comprar na Loja",
+    "heroHint": "Os ícones dos heróis saem com o herói; o ícone de cada skin sai ao comprar a skin na Loja.",
+    "lockedHint": "Ícones bloqueados podem ser comprados na Loja.",
+    "needSkin": "Compre a skin {name} na Loja ({cost} moedas) para usar este ícone.",
+    "needHero": "Libere o herói {name} para usar este ícone.",
+    "needIcon": "Compre este ícone na Loja por {cost} moedas."
+   },
+   "nameField": "Nome do personagem",
+   "nameHint": "{min} a {max} caracteres. Só letras, números e espaços.",
+   "welcome": {
+    "title": "Bem-vindo, peregrino!",
+    "sub": "Como devemos te chamar na jornada?",
+    "note": "Você pode mudar o nome e o ícone quando quiser, no Perfil.",
+    "placeholder": "Seu nome",
+    "start": "Começar"
+   }
+  },
+  "endScreen": {
+   "revive": "Reviver",
+   "watchAd": "assistir anúncio"
+  },
+  "common": {
+   "linkError": "Não foi possível abrir o link."
+  },
+  "rank": {
+   "yourBestTime": "Seu melhor tempo",
+   "runsPlayed": "Partidas jogadas: {count}",
+   "vigilBest": "Vigília Eterna | melhor tempo",
+   "yourBestRuns": "SUAS MELHORES PARTIDAS",
+   "victory": "(vitória)",
+   "runLine": "{kills} abates | nível {level}",
+   "playToRecord": "Jogue uma partida para registrar seus recordes.",
+   "androidOnly": "O ranking mundial e as conquistas do Google Play Games ficam disponíveis no aplicativo Android.",
+   "signInFail": "Não foi possível entrar agora. Tente de novo mais tarde.",
+   "openFail": "Não foi possível abrir o Google Play Games.",
+   "gp": {
+    "vigilTime": "Ranking: Vigília Eterna - melhor tempo",
+    "kills": "Ranking: Amanhecer - mais abates",
+    "level": "Ranking: Amanhecer - maior nível",
+    "connected": "Google Play Games conectado",
+    "unavailable": "Google Play Games indisponível. Você pode entrar depois, em Ranking."
+   }
+  },
+  "rate": {
+   "title": "Está gostando do jogo?",
+   "sub": "Avalie o Fé Survivor na Play Store",
+   "yes": "Avaliar"
+  }
+ },
+ "en-US": {
+  "profile": {
+   "err": {
+    "max": "Use at most {max} characters.",
+    "chars": "Use only letters, numbers and spaces.",
+    "minLetters": "Include at least 2 letters.",
+    "repeat": "Avoid repeating the same character more than 3 times.",
+    "reserved": "This name is reserved.",
+    "notAllowed": "This name is not allowed. Choose another."
+   },
+   "pick": {
+    "title": "Choose your icon",
+    "sub": "Heroes, demons and bosses",
+    "buyInStore": "Buy in the Store",
+    "heroHint": "Hero icons come with the hero; each skin's icon comes with the skin from the Store.",
+    "lockedHint": "Locked icons can be bought in the Store.",
+    "needSkin": "Buy the {name} skin in the Store ({cost} coins) to use this icon.",
+    "needHero": "Unlock the hero {name} to use this icon.",
+    "needIcon": "Buy this icon in the Store for {cost} coins."
+   },
+   "nameField": "Character name",
+   "nameHint": "{min} to {max} characters. Letters, numbers and spaces only.",
+   "welcome": {
+    "title": "Welcome, pilgrim!",
+    "sub": "What should we call you on the journey?",
+    "note": "You can change your name and icon any time in your Profile.",
+    "placeholder": "Your name",
+    "start": "Start"
+   }
+  },
+  "endScreen": {
+   "revive": "Revive",
+   "watchAd": "watch ad"
+  },
+  "common": {
+   "linkError": "Could not open the link."
+  },
+  "rank": {
+   "yourBestTime": "Your best time",
+   "runsPlayed": "Runs played: {count}",
+   "vigilBest": "Eternal Vigil | best time",
+   "yourBestRuns": "YOUR BEST RUNS",
+   "victory": "(victory)",
+   "runLine": "{kills} kills | level {level}",
+   "playToRecord": "Play a run to record your bests.",
+   "androidOnly": "The world leaderboard and Google Play Games achievements are available in the Android app.",
+   "signInFail": "Could not sign in right now. Try again later.",
+   "openFail": "Could not open Google Play Games.",
+   "gp": {
+    "vigilTime": "Leaderboard: Eternal Vigil - best time",
+    "kills": "Leaderboard: Dawn - most kills",
+    "level": "Leaderboard: Dawn - highest level",
+    "connected": "Google Play Games connected",
+    "unavailable": "Google Play Games unavailable. You can sign in later, under Leaderboard."
+   }
+  },
+  "rate": {
+   "title": "Enjoying the game?",
+   "sub": "Rate Fé Survivor on the Play Store",
+   "yes": "Rate"
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "pt-BR": {
+  "ui": {
+   "news": {
+    "empty": "Nenhuma nota nesta versão."
+   }
+  },
+  "daily": {
+   "bonusLine": "Bônus | sequência {streak}"
+  },
+  "store": {
+   "skinUnlocked": {
+    "title": "Skin desbloqueada",
+    "sub": "{skin} já está equipada em {hero}. O ícone de perfil da skin também foi liberado."
+   }
+  },
+  "skins": {
+   "storyOf": "HISTÓRIA DE {name}",
+   "storySoon": "A história deste herói chega em breve.",
+   "reference": "Referência",
+   "titleLib": "Aparências de {name}",
+   "title": "Aparência de {name}"
+  },
+  "lib": {
+   "stat": {
+    "wall": "Largura",
+    "distance": "Distância",
+    "reach": "Alcance",
+    "pull": "Puxão",
+    "hold": "Prisão (s)",
+    "durationSec": "Duração (s)",
+    "lightOrbs": "Orbes de luz",
+    "rings": "Anéis",
+    "breadSalvation": "Pão (Salvação)"
+   }
+  },
+  "levelUp": {
+   "stamp": {
+    "supreme": "✦ EVOLUÇÃO SUPREMA ✦"
+   }
+  },
+  "choiceTools": {
+   "freeRerolls": "Novas Bênçãos ({n} grátis)"
+  },
+  "gameplay": {
+   "toast": {
+    "supremeReady": "Evolução Suprema pronta: {name}! Ela aparece na próxima Arca"
+   }
+  },
+  "hud": {
+   "supremeTag": "✦ Evolução Suprema",
+   "faithMult": "Fé ×{n}"
+  },
+  "hero": {
+   "hud": {
+    "zeal": "Zelo ×{n}",
+    "furyActive": "FÚRIA!",
+    "fury": "Fúria",
+    "fireFromHeaven": "Fogo do Céu",
+    "waters": "Águas",
+    "freeSwaps": "Trocas grátis {n}",
+    "fallenAngel": "Anjo Caído",
+    "angelOfLight": "Anjo de Luz"
+   }
+  }
+ },
+ "en-US": {
+  "ui": {
+   "news": {
+    "empty": "No notes for this version."
+   }
+  },
+  "daily": {
+   "bonusLine": "Bonus | streak {streak}"
+  },
+  "store": {
+   "skinUnlocked": {
+    "title": "Skin unlocked",
+    "sub": "{skin} is now equipped on {hero}. The skin's profile icon was also unlocked."
+   }
+  },
+  "skins": {
+   "storyOf": "{name}'S STORY",
+   "storySoon": "This hero's story is coming soon.",
+   "reference": "Reference",
+   "titleLib": "{name}'s Appearances",
+   "title": "{name}'s Appearance"
+  },
+  "lib": {
+   "stat": {
+    "wall": "Width",
+    "distance": "Distance",
+    "reach": "Reach",
+    "pull": "Pull",
+    "hold": "Hold (s)",
+    "durationSec": "Duration (s)",
+    "lightOrbs": "Light orbs",
+    "rings": "Rings",
+    "breadSalvation": "Bread (Salvation)"
+   }
+  },
+  "levelUp": {
+   "stamp": {
+    "supreme": "✦ SUPREME EVOLUTION ✦"
+   }
+  },
+  "choiceTools": {
+   "freeRerolls": "New Blessings ({n} free)"
+  },
+  "gameplay": {
+   "toast": {
+    "supremeReady": "Supreme Evolution ready: {name}! It appears at the next Ark"
+   }
+  },
+  "hud": {
+   "supremeTag": "✦ Supreme Evolution",
+   "faithMult": "Faith ×{n}"
+  },
+  "hero": {
+   "hud": {
+    "zeal": "Zeal ×{n}",
+    "furyActive": "FURY!",
+    "fury": "Fury",
+    "fireFromHeaven": "Fire from Heaven",
+    "waters": "Waters",
+    "freeSwaps": "Free swaps {n}",
+    "fallenAngel": "Fallen Angel",
+    "angelOfLight": "Angel of Light"
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "pt-BR": {
+  "levelUp": {
+   "title": {
+    "slingEvolved": "A Funda de Davi evoluiu!",
+    "evolved": "{name} evoluiu!",
+    "awakened": "{name} despertou!",
+    "ark": "Bênção da Arca",
+    "start": "Bênção inicial",
+    "reborn": "Renascido! Nível {level}",
+    "levelUp": "Fé aumentou! Nível {level}"
+   },
+   "sub": {
+    "sling": "Escolha um caminho para a sua Funda. Você só poderá seguir um nesta partida.",
+    "route": "Escolha uma rota. A maestria do caminho aparecerá em uma próxima escolha.",
+    "slots": "Armas {weapons}/{weaponSlots} | Dons {gifts}/{giftSlots} | {actives} — as cartas que você ignorar demoram a voltar"
+   },
+   "tag": {
+    "level": "Nível {from} → {to}",
+    "newWeapon": "Nova arma | {n}/{max}",
+    "levelOfMax": "Nível {from} → {to}/{max}",
+    "newGift": "Novo dom | {n}/{max}",
+    "activeLevel": "Ativa | Nível {from} → {to}",
+    "newActive": "Habilidade ativa | {control} {n}",
+    "evoPath": "Evolução | Caminho",
+    "mastery": "✦ Maestria Lendária ✦",
+    "evolution": "Evolução | {name}",
+    "blessing": "Bênção"
+   },
+   "control": {
+    "button": "botão",
+    "key": "tecla"
+   },
+   "desc": {
+    "cooldown": "Recarga de {seconds} s.",
+    "cooldownCut": "Recarga −{pct}%."
+   },
+   "heal": {
+    "name": "Bênção do Pão",
+    "desc": "Recupera {amount} de Salvação.",
+    "ref": "João 6:35"
+   },
+   "offer": {
+    "name": "Oferta",
+    "desc": "+{amount} moedas.",
+    "ref": "Lucas 21:1"
+   }
+  }
+ },
+ "en-US": {
+  "levelUp": {
+   "title": {
+    "slingEvolved": "David's Sling has evolved!",
+    "evolved": "{name} has evolved!",
+    "awakened": "{name} has awakened!",
+    "ark": "Blessing of the Ark",
+    "start": "Starting Blessing",
+    "reborn": "Reborn! Level {level}",
+    "levelUp": "Faith increased! Level {level}"
+   },
+   "sub": {
+    "sling": "Choose a path for your Sling. You can only follow one this run.",
+    "route": "Choose a route. The path's mastery will appear in a later choice.",
+    "slots": "Weapons {weapons}/{weaponSlots} | Gifts {gifts}/{giftSlots} | {actives} — cards you skip take longer to come back"
+   },
+   "tag": {
+    "level": "Level {from} → {to}",
+    "newWeapon": "New weapon | {n}/{max}",
+    "levelOfMax": "Level {from} → {to}/{max}",
+    "newGift": "New gift | {n}/{max}",
+    "activeLevel": "Active | Level {from} → {to}",
+    "newActive": "Active ability | {control} {n}",
+    "evoPath": "Evolution | Path",
+    "mastery": "✦ Legendary Mastery ✦",
+    "evolution": "Evolution | {name}",
+    "blessing": "Blessing"
+   },
+   "control": {
+    "button": "button",
+    "key": "key"
+   },
+   "desc": {
+    "cooldown": "Cooldown: {seconds} s.",
+    "cooldownCut": "Cooldown −{pct}%."
+   },
+   "heal": {
+    "name": "Blessing of Bread",
+    "desc": "Restores {amount} Salvation.",
+    "ref": "John 6:35"
+   },
+   "offer": {
+    "name": "Offering",
+    "desc": "+{amount} coins.",
+    "ref": "Luke 21:1"
+   }
+  }
+ }
+}

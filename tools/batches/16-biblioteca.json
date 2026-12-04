@@ -1,0 +1,202 @@
+{
+ "pt-BR": {
+  "lib": {
+   "intro": {
+    "trees": {
+     "title": "Planeje sua build antes da partida.",
+     "body": "Cada árvore oferece três caminhos exclusivos. Depois de escolher um caminho, a Maestria correspondente pode aparecer nas escolhas seguintes. Esta tela é apenas uma prévia: não altera sua partida."
+    },
+    "evolutions": {
+     "title": "Glossário de Evoluções de Armas.",
+     "body": "Cada arma no nível 6 se une a um dom no nível 3 e revela sua Evolução Suprema na próxima Arca. Planeje sua build com antecedência. Esta tela é apenas consulta."
+    },
+    "heroes": {
+     "title": "Conheça os heróis da fé.",
+     "body": "Atributos, arma inicial, graça pessoal e maestrias. Esta tela é apenas consulta e não altera sua partida."
+    },
+    "build": {
+     "title": "Monte sua build.",
+     "live": "Veja o que falta para cada Evolução Suprema da sua partida: ✓ marca o requisito cumprido.",
+     "idle": "Dom no nível 3 + arma no nível 6 = Evolução Suprema, revelada na próxima Arca."
+    }
+   },
+   "tab": {
+    "abilities": "Habilidades",
+    "trees": "Árvores",
+    "enemies": "Inimigos",
+    "bosses": "Chefes",
+    "heroes": "Heróis",
+    "evolutions": "Evoluções"
+   },
+   "chip": {
+    "all": "Todas",
+    "w": "Armas",
+    "p": "Dons",
+    "a": "Ativas"
+   },
+   "hint": {
+    "trees": "Toque em uma árvore para comparar os caminhos e as maestrias.",
+    "evolutions": "Dom Nv 3 + arma Nv 6 = Evolução Suprema.",
+    "heroes": "Toque em um herói para ver atributos, graça e maestrias.",
+    "cards": "Toque em uma carta para ver os detalhes"
+   },
+   "viewTree": "Ver árvore de {name}",
+   "viewHero": "Ver herói {name}",
+   "recommended": "Recomendado: completa a Evolução Suprema de {name}",
+   "tag": {
+    "evolved": "EVOLUÍDA",
+    "ready": "PRONTA | próxima Arca"
+   },
+   "stat": {
+    "maxLevel": "Nível máximo",
+    "giftSlots": "Espaços de dom",
+    "category": "Categoria",
+    "eachLevel": "Cada nível",
+    "cooldown": "Recarga",
+    "health": "Vida",
+    "damage": "Dano",
+    "speed": "Velocidade",
+    "size": "Tamanho",
+    "appears": "Surge",
+    "movement": "Movimento",
+    "ability": "Habilidade",
+    "flaskRange": "Alcance do frasco",
+    "impactDamage": "Dano de impacto",
+    "flaskInterval": "Intervalo do frasco",
+    "poison": "Veneno",
+    "faithGained": "Fé ganha",
+    "pickup": "Coleta",
+    "startWeapon": "Arma inicial",
+    "bonus": "Bônus",
+    "grace": "Graça",
+    "masteryN": "Maestria M{n}",
+    "mastery": "Maestria",
+    "howToUnlock": "Como desbloquear",
+    "arrivesAt": "Chega aos",
+    "arena": "Arena",
+    "summonedCreature": "Criatura invocada",
+    "reward": "Recompensa"
+   },
+   "perRun": "{count} por partida",
+   "stacks": "Acumula: {desc}",
+   "summonedByLucifer": "Invocado por Lúcifer",
+   "every70": "a cada 70 s desde 1:40",
+   "atTime": "aos {time}",
+   "poisonDesc": "5 de dano a cada 0,9 s por 3 s",
+   "lifeGrowth": "Cresce com o tempo de partida (×(1 + tempo/200)).",
+   "alreadyAtLevel": "já no nível {level}",
+   "noMasteryChallenge": "Sem maestria (herói de desafio)",
+   "arrivesVigil": "{time} (Vigília Eterna)",
+   "lucifer": {
+    "health": "{hp} (+até 35% pela sua build); uma barra para as 2 formas",
+    "reward": "Desbloqueia o herói Lúcifer e a conquista A Queda do Adversário"
+   },
+   "formN": "{n}ª forma: {name}",
+   "fromHalfLife": "(a partir de 50% da vida)",
+   "boss": {
+    "health": "{hp} (+até 35% pela sua build)",
+    "reward": "Arca da Aliança (cartas mais raras)"
+   }
+  }
+ },
+ "en-US": {
+  "lib": {
+   "intro": {
+    "trees": {
+     "title": "Plan your build before the run.",
+     "body": "Each tree offers three exclusive paths. Once you choose a path, the matching Mastery may appear in later choices. This screen is only a preview: it does not change your run."
+    },
+    "evolutions": {
+     "title": "Weapon Evolutions Glossary.",
+     "body": "Each weapon at level 6 combines with a gift at level 3 and reveals its Supreme Evolution at the next Ark. Plan your build ahead. This screen is for reference only."
+    },
+    "heroes": {
+     "title": "Meet the heroes of faith.",
+     "body": "Attributes, starting weapon, personal grace and masteries. This screen is for reference only and does not change your run."
+    },
+    "build": {
+     "title": "Build your loadout.",
+     "live": "See what is missing for each Supreme Evolution in your run: ✓ marks a requirement you have met.",
+     "idle": "Gift at level 3 + weapon at level 6 = Supreme Evolution, revealed at the next Ark."
+    }
+   },
+   "tab": {
+    "abilities": "Abilities",
+    "trees": "Trees",
+    "enemies": "Enemies",
+    "bosses": "Bosses",
+    "heroes": "Heroes",
+    "evolutions": "Evolutions"
+   },
+   "chip": {
+    "all": "All",
+    "w": "Weapons",
+    "p": "Gifts",
+    "a": "Actives"
+   },
+   "hint": {
+    "trees": "Tap a tree to compare its paths and masteries.",
+    "evolutions": "Gift Lv 3 + weapon Lv 6 = Supreme Evolution.",
+    "heroes": "Tap a hero to see attributes, grace and masteries.",
+    "cards": "Tap a card to see the details"
+   },
+   "viewTree": "View {name} tree",
+   "viewHero": "View hero {name}",
+   "recommended": "Recommended: completes the Supreme Evolution of {name}",
+   "tag": {
+    "evolved": "EVOLVED",
+    "ready": "READY | next Ark"
+   },
+   "stat": {
+    "maxLevel": "Max level",
+    "giftSlots": "Gift slots",
+    "category": "Category",
+    "eachLevel": "Each level",
+    "cooldown": "Cooldown",
+    "health": "Health",
+    "damage": "Damage",
+    "speed": "Speed",
+    "size": "Size",
+    "appears": "Appears",
+    "movement": "Movement",
+    "ability": "Ability",
+    "flaskRange": "Flask range",
+    "impactDamage": "Impact damage",
+    "flaskInterval": "Flask interval",
+    "poison": "Poison",
+    "faithGained": "Faith gained",
+    "pickup": "Pickup",
+    "startWeapon": "Starting weapon",
+    "bonus": "Bonus",
+    "grace": "Grace",
+    "masteryN": "Mastery M{n}",
+    "mastery": "Mastery",
+    "howToUnlock": "How to unlock",
+    "arrivesAt": "Arrives at",
+    "arena": "Arena",
+    "summonedCreature": "Summoned creature",
+    "reward": "Reward"
+   },
+   "perRun": "{count} per run",
+   "stacks": "Stacks: {desc}",
+   "summonedByLucifer": "Summoned by Lucifer",
+   "every70": "every 70 s from 1:40",
+   "atTime": "at {time}",
+   "poisonDesc": "5 damage every 0.9 s for 3 s",
+   "lifeGrowth": "Grows with run time (×(1 + time/200)).",
+   "alreadyAtLevel": "already at level {level}",
+   "noMasteryChallenge": "No mastery (challenge hero)",
+   "arrivesVigil": "{time} (Eternal Vigil)",
+   "lucifer": {
+    "health": "{hp} (+up to 35% from your build); one bar for both forms",
+    "reward": "Unlocks the hero Lucifer and the achievement The Adversary's Fall"
+   },
+   "formN": "Form {n}: {name}",
+   "fromHalfLife": "(from 50% health)",
+   "boss": {
+    "health": "{hp} (+up to 35% from your build)",
+    "reward": "Ark of the Covenant (rarer cards)"
+   }
+  }
+ }
+}

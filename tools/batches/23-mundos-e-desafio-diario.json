@@ -1,0 +1,60 @@
+{
+ "pt-BR": {
+  "quit": {
+   "title": "Sair da partida?",
+   "body": "Você guarda as {coins} moedas ganhas, mas perde o progresso desta partida.",
+   "yes": "Sim, sair",
+   "no": "Continuar jogando"
+  },
+  "worlds": {
+   "freeUnlock": "DESBLOQUEIO GRATUITO: Conquiste \"{achievement}\" derrotando {boss}.",
+   "orBuy": "Ou compre por {price}."
+  },
+  "menu": {
+   "world": "Mundo: {name}",
+   "daily": "Desafio do Dia",
+   "dailyDone": "Desafio do Dia (feito)"
+  },
+  "daily": {
+   "today": "Hoje | {date}",
+   "hero": "Herói: {name}",
+   "world": "Mundo: {name}",
+   "bestToday": "Melhor pontuação de hoje",
+   "streakLine": "Sequência: {streak} dia(s) | Bônus: {bonus}",
+   "claimed": "já recebido hoje",
+   "bonusRule": "{base} moedas (+{win} na vitória) + {step} por dia de sequência",
+   "nextIn": "Próximo desafio em",
+   "playAgain": "Jogar de novo",
+   "start": "Começar desafio"
+  }
+ },
+ "en-US": {
+  "quit": {
+   "title": "Quit the run?",
+   "body": "You keep the {coins} coins earned, but you lose this run's progress.",
+   "yes": "Yes, quit",
+   "no": "Keep playing"
+  },
+  "worlds": {
+   "freeUnlock": "FREE UNLOCK: Earn \"{achievement}\" by defeating {boss}.",
+   "orBuy": "Or buy it for {price}."
+  },
+  "menu": {
+   "world": "World: {name}",
+   "daily": "Daily Challenge",
+   "dailyDone": "Daily Challenge (done)"
+  },
+  "daily": {
+   "today": "Today | {date}",
+   "hero": "Hero: {name}",
+   "world": "World: {name}",
+   "bestToday": "Today's best score",
+   "streakLine": "Streak: {streak} day(s) | Bonus: {bonus}",
+   "claimed": "already claimed today",
+   "bonusRule": "{base} coins (+{win} on a win) + {step} per streak day",
+   "nextIn": "Next challenge in",
+   "playAgain": "Play again",
+   "start": "Start challenge"
+  }
+ }
+}

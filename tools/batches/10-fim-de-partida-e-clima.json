@@ -1,0 +1,48 @@
+{
+ "pt-BR": {
+  "endScreen": {
+   "note": {
+    "won": "Você resistiu à noite inteira e derrotou {kills} demônios. Amanheceu!",
+    "interrupted": "Suas moedas foram guardadas. Você chegou a {time}.",
+    "fellTo": "Você caiu para {enemy} aos {time}.",
+    "vigilEnded": "Sua vigília chegou ao fim.",
+    "shortOfDawn": "Faltaram {time} para o amanhecer."
+   },
+   "tipPrefix": "Dica:"
+  },
+  "gameplay": {
+   "timeMsg": {
+    "stillStanding": "Você ainda está de pé. Continue!",
+    "demonsStronger": "Os demônios estão ficando mais fortes…",
+    "halfNight": "Metade da noite! Resista!",
+    "darkness": "A escuridão se aprofunda…",
+    "oneMinute": "Falta 1 minuto para o amanhecer!",
+    "dawnComing": "O amanhecer está chegando!",
+    "littleMore": "Só mais um pouco…"
+   }
+  }
+ },
+ "en-US": {
+  "endScreen": {
+   "note": {
+    "won": "You survived the whole night and defeated {kills} demons. Dawn has come!",
+    "interrupted": "Your coins were saved. You reached {time}.",
+    "fellTo": "You fell to {enemy} at {time}.",
+    "vigilEnded": "Your vigil has come to an end.",
+    "shortOfDawn": "You were {time} short of dawn."
+   },
+   "tipPrefix": "Tip:"
+  },
+  "gameplay": {
+   "timeMsg": {
+    "stillStanding": "You are still standing. Keep going!",
+    "demonsStronger": "The demons are growing stronger…",
+    "halfNight": "Half the night is gone! Hold on!",
+    "darkness": "The darkness deepens…",
+    "oneMinute": "1 minute until dawn!",
+    "dawnComing": "Dawn is coming!",
+    "littleMore": "Just a little longer…"
+   }
+  }
+ }
+}

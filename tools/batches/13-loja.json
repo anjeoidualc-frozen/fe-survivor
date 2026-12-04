@@ -1,0 +1,192 @@
+{
+ "pt-BR": {
+  "store": {
+   "product": {
+    "starter": "Pacote inicial",
+    "noads": "Remover anúncios",
+    "coins1": "Bolsa de Moedas",
+    "coins2": "Cofre de Moedas",
+    "coins3": "Tesouro Real"
+   },
+   "tag": {
+    "mostPopular": "Mais popular",
+    "bestValue": "Melhor valor"
+   },
+   "section": {
+    "coins": "Moedas",
+    "heroes": "Heróis",
+    "skins": "Skins",
+    "icons": "Ícones",
+    "extras": "Anúncios e compras"
+   },
+   "badge": {
+    "oneTime": "Oferta única"
+   },
+   "deny": {
+    "hero": "Faltam {missing} moedas para desbloquear {name}.",
+    "icon": "Faltam {missing} moedas para desbloquear o ícone {name}."
+   },
+   "confirmPurchase": "Confirmar compra? ({cost})",
+   "heroUnlocked": {
+    "title": "Herói desbloqueado",
+    "sub": "{name} já está disponível na tela de Herói."
+   },
+   "iconUnlocked": {
+    "title": "Ícone desbloqueado",
+    "sub": "{name} já está disponível no seu Perfil."
+   },
+   "offers": {
+    "title": "Ofertas",
+    "hint": "Arraste para o lado para ver mais."
+   },
+   "starter": {
+    "subShort": "{coins} moedas | {hero} | {world}",
+    "unlocked": "Pacote inicial liberado!",
+    "hint": "Oferta única para começar a jornada.",
+    "subLong": "{coins} moedas | herói {hero} | {world} | sem anúncios intersticiais"
+   },
+   "coinsCount": "{count} moedas",
+   "coinsAdded": "+{amount} moedas adicionadas à sua carteira.",
+   "coinPacks": "Pacotes de moedas",
+   "bonus": "+{pct}% bônus",
+   "owned": "Adquirido",
+   "heroes": {
+    "hint": "Desbloqueie com moedas. Depois, escolha o herói na tela de preparação.",
+    "earnInGame": "Conquiste em jogo"
+   },
+   "unlocked": "Desbloqueado",
+   "unlockCost": "Desbloquear | {cost} moedas",
+   "skins": {
+    "title": "Skins de heróis",
+    "hint": "Cada skin custa {price} moedas e traz um ícone de perfil exclusivo. Equipe aqui ou na tela de herói."
+   },
+   "requires": "Requer {name}",
+   "inUse": "Em uso",
+   "equip": "Equipar",
+   "skinEquipped": "Skin equipada: {name}",
+   "buyCost": "Comprar | {cost} moedas",
+   "free": "Grátis",
+   "rarity": {
+    "rare": "Rara",
+    "epic": "Épica",
+    "legendary": "Lendária"
+   },
+   "useOnProfile": "Usar no perfil",
+   "iconUpdated": "Ícone atualizado!",
+   "demonIconDefault": "Ícone de demônio para seu perfil.",
+   "icons": {
+    "title": "Ícones de perfil",
+    "hint": "Compre ícones de demônios e chefes para usar no seu Perfil. Os ícones dos heróis são liberados com cada herói e o ícone de cada skin vem junto com a skin (aba Skins).",
+    "demons": "Demônios",
+    "demonsHint": "Todos custam {cost} moedas.",
+    "bosses": "Chefes",
+    "bossesHint": "Quanto mais forte o chefe, mais caro o ícone."
+   },
+   "noads": {
+    "sub": "Sem interrupções. Anúncios opcionais com recompensa continuam.",
+    "removed": "Anúncios removidos",
+    "thanks": "Obrigado por apoiar o jogo!"
+   },
+   "purchased": "Comprado",
+   "buy": "Comprar"
+  },
+  "common": {
+   "comingSoon": "Em breve"
+  }
+ },
+ "en-US": {
+  "store": {
+   "product": {
+    "starter": "Starter Pack",
+    "noads": "Remove Ads",
+    "coins1": "Coin Pouch",
+    "coins2": "Coin Chest",
+    "coins3": "Royal Treasure"
+   },
+   "tag": {
+    "mostPopular": "Most popular",
+    "bestValue": "Best value"
+   },
+   "section": {
+    "coins": "Coins",
+    "heroes": "Heroes",
+    "skins": "Skins",
+    "icons": "Icons",
+    "extras": "Ads & purchases"
+   },
+   "badge": {
+    "oneTime": "One-time offer"
+   },
+   "deny": {
+    "hero": "You need {missing} more coins to unlock {name}.",
+    "icon": "You need {missing} more coins to unlock the {name} icon."
+   },
+   "confirmPurchase": "Confirm purchase? ({cost})",
+   "heroUnlocked": {
+    "title": "Hero unlocked",
+    "sub": "{name} is now available on the Hero screen."
+   },
+   "iconUnlocked": {
+    "title": "Icon unlocked",
+    "sub": "{name} is now available on your Profile."
+   },
+   "offers": {
+    "title": "Offers",
+    "hint": "Swipe sideways to see more."
+   },
+   "starter": {
+    "subShort": "{coins} coins | {hero} | {world}",
+    "unlocked": "Starter Pack unlocked!",
+    "hint": "A one-time offer to start the journey.",
+    "subLong": "{coins} coins | hero {hero} | {world} | no interstitial ads"
+   },
+   "coinsCount": "{count} coins",
+   "coinsAdded": "+{amount} coins added to your wallet.",
+   "coinPacks": "Coin packs",
+   "bonus": "+{pct}% bonus",
+   "owned": "Owned",
+   "heroes": {
+    "hint": "Unlock them with coins. Then pick your hero on the preparation screen.",
+    "earnInGame": "Earn it in game"
+   },
+   "unlocked": "Unlocked",
+   "unlockCost": "Unlock | {cost} coins",
+   "skins": {
+    "title": "Hero skins",
+    "hint": "Each skin costs {price} coins and comes with an exclusive profile icon. Equip it here or on the Hero screen."
+   },
+   "requires": "Requires {name}",
+   "inUse": "In use",
+   "equip": "Equip",
+   "skinEquipped": "Skin equipped: {name}",
+   "buyCost": "Buy | {cost} coins",
+   "free": "Free",
+   "rarity": {
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+   },
+   "useOnProfile": "Use on profile",
+   "iconUpdated": "Icon updated!",
+   "demonIconDefault": "A demon icon for your profile.",
+   "icons": {
+    "title": "Profile icons",
+    "hint": "Buy demon and boss icons to use on your Profile. Hero icons are unlocked with each hero, and each skin's icon comes with the skin (Skins tab).",
+    "demons": "Demons",
+    "demonsHint": "All of them cost {cost} coins.",
+    "bosses": "Bosses",
+    "bossesHint": "The stronger the boss, the pricier the icon."
+   },
+   "noads": {
+    "sub": "No interruptions. Optional rewarded ads still work.",
+    "removed": "Ads removed",
+    "thanks": "Thank you for supporting the game!"
+   },
+   "purchased": "Purchased",
+   "buy": "Buy"
+  },
+  "common": {
+   "comingSoon": "Coming soon"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "pt-BR": {
+  "xmas": {
+   "ended": "Encerrado",
+   "endsInHours": "Termina em {hours} h",
+   "endsIn": {
+    "one": "Termina em {days} dia e {hours} h",
+    "other": "Termina em {days} dias e {hours} h"
+   },
+   "dateRange": "{start} a {end}",
+   "play": "Jogar em Belém",
+   "questClaimed": "Concluída{br}+{reward} ouro resgatado",
+   "questProgress": "{p}/{goal}{br}+{reward} ouro",
+   "note": "Total das missões: {total} moedas de ouro. As skins natalinas (200 ouro cada) ficam na aba Aparência de cada herói e são suas para sempre."
+  }
+ },
+ "en-US": {
+  "xmas": {
+   "ended": "Ended",
+   "endsInHours": "Ends in {hours} h",
+   "endsIn": {
+    "one": "Ends in {days} day and {hours} h",
+    "other": "Ends in {days} days and {hours} h"
+   },
+   "dateRange": "{start} to {end}",
+   "play": "Play in Bethlehem",
+   "questClaimed": "Completed{br}+{reward} gold claimed",
+   "questProgress": "{p}/{goal}{br}+{reward} gold",
+   "note": "Total quest rewards: {total} gold coins. The Christmas skins (200 gold each) are in each hero's Appearances tab and are yours forever."
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "pt-BR": {
+  "profile": {
+   "title": {
+    "0": "Peregrino",
+    "1": "Discípulo",
+    "2": "Servo Fiel",
+    "3": "Vigia",
+    "4": "Guerreiro da Fé",
+    "5": "Intercessor",
+    "6": "Campeão da Fé",
+    "7": "Guardião do Reino",
+    "8": "Herdeiro da Glória",
+    "9": "Lenda do Reino"
+   },
+   "frame": {
+    "0": "Oliveira",
+    "1": "Bronze",
+    "2": "Prata",
+    "3": "Aço da Vigília",
+    "4": "Ouro Santo",
+    "5": "Esmeralda",
+    "6": "Safira",
+    "7": "Ametista",
+    "8": "Rubi da Glória",
+    "9": "Luz Eterna"
+   },
+   "changeIcon": "Trocar ícone",
+   "change": "TROCAR",
+   "editName": "Editar nome",
+   "nameUpdated": "Nome atualizado!",
+   "playerId": "ID do jogador",
+   "playingSince": "Jogando desde",
+   "titleOf": "Título {tier} de {total} | Moldura {frame}",
+   "achProgress": "Conquistas {n}/{total}",
+   "achNext": "faltam {missing} para {next}",
+   "achMax": "título máximo",
+   "mostPlayed": "HERÓI MAIS JOGADO",
+   "stat": {
+    "runs": "partidas",
+    "wins": "vitórias",
+    "mastery": "maestria"
+   },
+   "playToRegister": "Jogue para registrar seu herói favorito",
+   "titlesFrames": "TÍTULOS E MOLDURAS",
+   "framesHint": "Toque numa moldura liberada para usá-la no seu ícone.",
+   "needAch": "{count} conquistas",
+   "start": "Início",
+   "frameTitle": "{title} | moldura {frame}",
+   "unlockFrame": "Desbloqueie esta moldura com {count} conquistas.",
+   "tile": {
+    "journey": "JORNADA",
+    "runs": "Partidas",
+    "abandoned": "{count} abandonadas",
+    "wins": "Vitórias",
+    "losses": "Derrotas",
+    "winRate": "Taxa de vitória",
+    "longestTime": "Maior tempo sobrevivido",
+    "dawnMode": "Modo Amanhecer",
+    "bestTime": "Melhor tempo",
+    "combat": "COMBATE",
+    "demonsDefeated": "Demônios derrotados",
+    "sinceVersion": "Desde esta versão",
+    "killRecord": "Recorde de abates",
+    "inOneRun": "Em uma partida",
+    "bossesDefeated": "Chefes derrotados",
+    "highestLevel": "Maior nível de fé",
+    "timePlayed": "Tempo jogado",
+    "coinsEarned": "Moedas ganhas",
+    "inRuns": "Em partidas",
+    "streakSection": "CONSTÂNCIA E COLEÇÃO",
+    "streakDays": "Dias em sequência",
+    "playingDaily": "jogando todo dia",
+    "playToStart": "Jogue hoje para começar",
+    "bestStreak": "Melhor sequência",
+    "daysShort": "{count} d",
+    "daysPlayed": "Dias jogados",
+    "inTotal": "No total",
+    "currentStreak": "Sequência atual",
+    "achievements": "Conquistas",
+    "heroesUnlocked": "Heróis liberados"
+   }
+  },
+  "common": {
+   "save": "Salvar",
+   "cancel": "Cancelar"
+  },
+  "hero": {
+   "levelShort": "Nv {level}"
+  }
+ },
+ "en-US": {
+  "profile": {
+   "title": {
+    "0": "Pilgrim",
+    "1": "Disciple",
+    "2": "Faithful Servant",
+    "3": "Watchman",
+    "4": "Warrior of Faith",
+    "5": "Intercessor",
+    "6": "Champion of Faith",
+    "7": "Guardian of the Kingdom",
+    "8": "Heir of Glory",
+    "9": "Legend of the Kingdom"
+   },
+   "frame": {
+    "0": "Olive",
+    "1": "Bronze",
+    "2": "Silver",
+    "3": "Vigil Steel",
+    "4": "Holy Gold",
+    "5": "Emerald",
+    "6": "Sapphire",
+    "7": "Amethyst",
+    "8": "Ruby of Glory",
+    "9": "Eternal Light"
+   },
+   "changeIcon": "Change icon",
+   "change": "CHANGE",
+   "editName": "Edit name",
+   "nameUpdated": "Name updated!",
+   "playerId": "Player ID",
+   "playingSince": "Playing since",
+   "titleOf": "Title {tier} of {total} | Frame {frame}",
+   "achProgress": "Achievements {n}/{total}",
+   "achNext": "{missing} more for {next}",
+   "achMax": "max title",
+   "mostPlayed": "MOST PLAYED HERO",
+   "stat": {
+    "runs": "runs",
+    "wins": "wins",
+    "mastery": "mastery"
+   },
+   "playToRegister": "Play to register your favorite hero",
+   "titlesFrames": "TITLES AND FRAMES",
+   "framesHint": "Tap an unlocked frame to use it on your icon.",
+   "needAch": "{count} achievements",
+   "start": "Start",
+   "frameTitle": "{title} | {frame} frame",
+   "unlockFrame": "Unlock this frame with {count} achievements.",
+   "tile": {
+    "journey": "JOURNEY",
+    "runs": "Runs",
+    "abandoned": "{count} abandoned",
+    "wins": "Wins",
+    "losses": "Losses",
+    "winRate": "Win rate",
+    "longestTime": "Longest time survived",
+    "dawnMode": "Dawn mode",
+    "bestTime": "Best time",
+    "combat": "COMBAT",
+    "demonsDefeated": "Demons defeated",
+    "sinceVersion": "Since this version",
+    "killRecord": "Kill record",
+    "inOneRun": "In a single run",
+    "bossesDefeated": "Bosses defeated",
+    "highestLevel": "Highest faith level",
+    "timePlayed": "Time played",
+    "coinsEarned": "Coins earned",
+    "inRuns": "In runs",
+    "streakSection": "CONSISTENCY AND COLLECTION",
+    "streakDays": "Day streak",
+    "playingDaily": "playing every day",
+    "playToStart": "Play today to start",
+    "bestStreak": "Best streak",
+    "daysShort": "{count} d",
+    "daysPlayed": "Days played",
+    "inTotal": "In total",
+    "currentStreak": "Current streak",
+    "achievements": "Achievements",
+    "heroesUnlocked": "Heroes unlocked"
+   }
+  },
+  "common": {
+   "save": "Save",
+   "cancel": "Cancel"
+  },
+  "hero": {
+   "levelShort": "Lv {level}"
+  }
+ }
+}

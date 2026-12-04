@@ -1,0 +1,104 @@
+{
+ "pt-BR": {
+  "tutorial": {
+   "step": "Dica {step}/{total}",
+   "skip": "Pular tutorial",
+   "gotIt": "Entendi",
+   "welcome": {
+    "title": "Bem-vindo, {name}!",
+    "text": "Você é um herói da fé e acabou de chegar ao campo de batalha. Sua arma ataca sozinha o demônio mais próximo: você só precisa se mover e sobreviver."
+   },
+   "moveTouch": "Arraste o dedo pela tela para andar",
+   "moveKeys": "Use W A S D ou as setas para andar",
+   "salvation": {
+    "title": "Salvação (sua vida)",
+    "text": "Esta é a sua barra de Salvação. Cada golpe de um demônio a reduz. Se ela chegar a zero, a fé fraqueja e a partida termina."
+   },
+   "demons": {
+    "title": "Demônios!",
+    "text": "Eles vão perseguir você sem parar. Continue se movendo para não ser cercado: sua arma já atira neles automaticamente."
+   },
+   "crystal": {
+    "title": "Cristal de Fé",
+    "text": "Todo demônio derrotado deixa um cristal de Fé. Chegue perto para coletar: ele enche a sua barra de Fé."
+   },
+   "levelUp": {
+    "title": "Você subiu de nível!",
+    "text": "A cada nível você escolhe 1 entre 3 bênçãos: armas, dons ou habilidades. Cartas mais raras são mais fortes. Escolha uma para continuar."
+   },
+   "boss": {
+    "title": "Um chefe apareceu!",
+    "text": "Chefes são demônios gigantes, muito mais fortes que os comuns. A vida dele aparece na barra lá em cima. Enquanto ele estiver vivo, você fica preso na arena: desvie dos ataques e continue atirando."
+   },
+   "dawn": {
+    "title": "O amanhecer",
+    "button": "Ver o amanhecer",
+    "text": "Este é o relógio da noite. Se você resistir até 10:00, o sol nasce, a luz destrói todos os demônios e você vence a partida. Vamos ver como é!"
+   },
+   "hint": {
+    "faithBar": "A barra de FÉ enche! Colete mais cristais para subir de nível.",
+    "rack": "Suas armas e dons ficam guardados aqui."
+   },
+   "done": {
+    "title": "Tutorial concluído!",
+    "button": "Ir para o menu",
+    "text": "Agora você conhece o básico: sobreviva, colete Fé, escolha bênçãos, derrote os chefes e resista até o amanhecer. Nada desta partida foi salvo. Boa jornada!"
+   },
+   "paused": {
+    "title": "Tutorial pausado",
+    "text": "Respire fundo. Quando estiver pronto, continue de onde parou."
+   }
+  }
+ },
+ "en-US": {
+  "tutorial": {
+   "step": "Tip {step}/{total}",
+   "skip": "Skip tutorial",
+   "gotIt": "Got it",
+   "welcome": {
+    "title": "Welcome, {name}!",
+    "text": "You are a hero of faith and have just arrived on the battlefield. Your weapon attacks the nearest demon on its own: all you need to do is move and survive."
+   },
+   "moveTouch": "Drag your finger across the screen to move",
+   "moveKeys": "Use W A S D or the arrow keys to move",
+   "salvation": {
+    "title": "Salvation (your health)",
+    "text": "This is your Salvation bar. Every hit from a demon lowers it. If it reaches zero, your faith falters and the run ends."
+   },
+   "demons": {
+    "title": "Demons!",
+    "text": "They will chase you relentlessly. Keep moving so you don't get surrounded: your weapon already fires at them automatically."
+   },
+   "crystal": {
+    "title": "Faith Crystal",
+    "text": "Every defeated demon leaves a Faith crystal. Get close to collect it: it fills your Faith bar."
+   },
+   "levelUp": {
+    "title": "You leveled up!",
+    "text": "At each level you choose 1 of 3 blessings: weapons, gifts or abilities. Rarer cards are stronger. Pick one to continue."
+   },
+   "boss": {
+    "title": "A boss has appeared!",
+    "text": "Bosses are giant demons, much stronger than the regular ones. Its health shows on the bar up top. While it is alive, you are trapped in the arena: dodge the attacks and keep firing."
+   },
+   "dawn": {
+    "title": "The dawn",
+    "button": "See the dawn",
+    "text": "This is the night clock. If you hold out until 10:00, the sun rises, the light destroys all the demons and you win the run. Let's see how it looks!"
+   },
+   "hint": {
+    "faithBar": "The FAITH bar is filling up! Collect more crystals to level up.",
+    "rack": "Your weapons and gifts are kept here."
+   },
+   "done": {
+    "title": "Tutorial complete!",
+    "button": "Go to the menu",
+    "text": "Now you know the basics: survive, collect Faith, pick blessings, defeat the bosses and hold out until dawn. Nothing from this run was saved. Good journey!"
+   },
+   "paused": {
+    "title": "Tutorial paused",
+    "text": "Take a deep breath. When you are ready, pick up where you left off."
+   }
+  }
+ }
+}

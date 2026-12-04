@@ -1,0 +1,52 @@
+{
+ "pt-BR": {
+  "hero": {
+   "questAds": "Assistir {total} anúncios ({n}/{total})",
+   "goToStore": "Ir à Loja"
+  },
+  "rarity": {
+   "common": "Comum",
+   "uncommon": "Incomum",
+   "rare": "Rara",
+   "legendary": "Lendária"
+  },
+  "prep": {
+   "world": "Mundo",
+   "buyWorld": "Comprar {name} | {price}",
+   "startsWith": "Inicia com:"
+  },
+  "ads": {
+   "interstitialIncoming": "Um breve anúncio está vindo…",
+   "inSeconds": "em {n} s"
+  },
+  "rate": {
+   "hint": "Toque em uma estrela para avaliar na Play Store",
+   "ariaGroup": "Avaliação"
+  }
+ },
+ "en-US": {
+  "hero": {
+   "questAds": "Watch {total} ads ({n}/{total})",
+   "goToStore": "Go to the Store"
+  },
+  "rarity": {
+   "common": "Common",
+   "uncommon": "Uncommon",
+   "rare": "Rare",
+   "legendary": "Legendary"
+  },
+  "prep": {
+   "world": "World",
+   "buyWorld": "Buy {name} | {price}",
+   "startsWith": "Starts with:"
+  },
+  "ads": {
+   "interstitialIncoming": "A short ad is coming…",
+   "inSeconds": "in {n} s"
+  },
+  "rate": {
+   "hint": "Tap a star to rate on the Play Store",
+   "ariaGroup": "Rating"
+  }
+ }
+}

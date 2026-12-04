@@ -1,0 +1,40 @@
+{
+ "pt-BR": {
+  "levelUp": {
+   "desc": {
+    "power": "Potência ×{value}"
+   },
+   "actives": {
+    "unlimited": "Ativas {count} (sem limite)",
+    "limited": "Ativas {count}/{max}"
+   }
+  },
+  "settings": {
+   "controls": {
+    "attack": {
+     "manual": "Ataque: Manual",
+     "auto": "Ataque: Automático"
+    }
+   }
+  }
+ },
+ "en-US": {
+  "levelUp": {
+   "desc": {
+    "power": "Power ×{value}"
+   },
+   "actives": {
+    "unlimited": "Actives {count} (no limit)",
+    "limited": "Actives {count}/{max}"
+   }
+  },
+  "settings": {
+   "controls": {
+    "attack": {
+     "manual": "Attack: Manual",
+     "auto": "Attack: Automatic"
+    }
+   }
+  }
+ }
+}

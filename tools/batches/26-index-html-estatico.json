@@ -1,0 +1,62 @@
+{
+ "pt-BR": {
+  "hud": {
+   "faith": "FÉ",
+   "objective": {
+    "survive": "Sobreviva"
+   },
+   "pause": "Pausar",
+   "coinsLabel": "Moedas"
+  },
+  "dawn": {
+   "title": "AMANHECEU",
+   "line1": "O choro pode durar uma noite,",
+   "line2": "mas a alegria vem pela manhã. Salmos 30:5"
+  },
+  "menu": {
+   "news": "Notícias",
+   "chooseHero": "Escolha seu herói da fé"
+  },
+  "pause": {
+   "title": "Em oração",
+   "sub": "Jogo pausado",
+   "menu": "Menu",
+   "soundOn": "Som: ligado",
+   "soundOff": "Som: desligado"
+  },
+  "endScreen": {
+   "tryAgain": "Tentar de novo",
+   "menu": "Menu"
+  }
+ },
+ "en-US": {
+  "hud": {
+   "faith": "FAITH",
+   "objective": {
+    "survive": "Survive"
+   },
+   "pause": "Pause",
+   "coinsLabel": "Coins"
+  },
+  "dawn": {
+   "title": "DAWN HAS COME",
+   "line1": "Weeping may endure for a night,",
+   "line2": "but joy cometh in the morning. Psalm 30:5"
+  },
+  "menu": {
+   "news": "News",
+   "chooseHero": "Choose your hero of faith"
+  },
+  "pause": {
+   "title": "In prayer",
+   "sub": "Game paused",
+   "menu": "Menu",
+   "soundOn": "Sound: on",
+   "soundOff": "Sound: off"
+  },
+  "endScreen": {
+   "tryAgain": "Try again",
+   "menu": "Menu"
+  }
+ }
+}

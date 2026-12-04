@@ -1,0 +1,1528 @@
+0001	Tal Ela
+0002	Das Feld, auf dem alles beginnt.
+0003	Wüste Schur
+0004	Gegner sind 12 % schneller und erscheinen 10 % häufiger. +25 % Münzen.
+0005	Tal des Todesschattens
+0006	Gegner haben 30 % mehr Lebenspunkte und erscheinen 20 % häufiger. +75 % Münzen.
+0007	Bethlehem unter dem Stern
+0008	Eine kalte Nacht weist den Weg nach Bethlehem. Folge dem Stern, überquere die schneebedeckten Hügel und widerstehe den Mächten der Finsternis.
+0009	Kleiner Dämon
+0010	Dämonische Fledermaus
+0011	Schattenwesen
+0012	Schläger
+0013	Explosionsdämon
+0014	Dämonischer Schemen
+0015	Schattenpirscher
+0016	Blutdürstige Fledermaus
+0017	Dunkler Hexer
+0018	Mächtiger Dämon
+0019	Skorpion von Schur
+0020	Kriechender Schatten
+0021	Pest-Ratte
+0022	Frostgeist
+0023	Legion
+0024	Beelzebub
+0025	Abaddon
+0026	Leviathan
+0027	Der Drache
+0028	Weiche den orangefarbenen Kreisen am Boden aus: Kurz darauf explodieren sie.
+0029	Übersprungene Karten erscheinen erst später wieder. Wähle mit Blick auf deinen Build.
+0030	Das Brot des Lebens heilt, Feuer vom Himmel räumt den Bildschirm frei und der Göttliche Schild schützt dich 6 s lang.
+0031	Setze deine aktive Fähigkeit ein, bevor du eingekreist bist – nicht erst danach.
+0032	Besiegte Bosse hinterlassen die Bundeslade, die seltenere Karten bietet.
+0033	Wenn du stehen bleibst, können dich die Dämonen einkreisen. Bleib ständig in Bewegung.
+0034	Bei wenigen Lebenspunkten sind defensive Gaben (Helm, Brustpanzer) besonders wertvoll.
+0035	Gib Münzen für die Schätze des Königreichs aus: Jede Verbesserung gilt für alle Durchläufe.
+0036	Rote Linien am Boden kündigen Boss-Strahlen an. Geh aus der Linie!
+0037	Die Schuhe des Friedens helfen dir, den Bossen zu entkommen.
+0038	Der Stern von Bethlehem
+0039	Eine Reise der Hoffnung
+0040	Auf dem Weg nach Bethlehem
+0041	Schließe einen Durchlauf in der Welt „Bethlehem unter dem Stern“ ab.
+0042	Die Nachtwache der Hirten
+0043	Besiege in mehreren Durchläufen insgesamt 3 Bosse in der Welt Bethlehem.
+0044	Der Stern weist uns den Weg
+0045	Gewinne einen Morgengrauen-Durchlauf in der Welt Bethlehem.
+0046	Herodes
+0047	Der Usurpator-König — Matthäus 2,16
+0048	Matthäus 2,3
+0049	Göttliches Gericht
+0050	Psalm 96,13
+0051	Eine heilige Welle, die die Dämonen trifft und zurückdrängt.
+0052	Schaden +35 %, Reichweite +15 und Abklingzeit −3 s
+0053	Zuflucht des Höchsten
+0054	Psalm 91,1
+0055	5 s lang unverwundbar.
+0056	+1 s Dauer und Abklingzeit −4 s
+0057	Segen des Hirten
+0058	Psalm 23,1
+0059	Stellt 25 % deiner Lebenspunkte wieder her.
+0060	Heilung +5 % und Abklingzeit −3 s
+0061	Elias' Lauf
+0062	1. Könige 18,46
+0063	Stürmt schnell in Bewegungsrichtung und wird kurzzeitig unverwundbar.
+0064	Distanz +20, Unverwundbarkeit +0,1 s und Abklingzeit −1 s
+0065	Die Sonne stand still
+0066	Josua 10,13
+0067	Die Zeit steht still: Du bist 3 s lang unverwundbar und bewegungsunfähig, aber deine Waffen feuern weiter.
+0068	+0,25 s Dauer und Abklingzeit −2 s
+0069	Geübte Hände
+0070	Psalm 144,1
+0071	+100 % Angriffsgeschwindigkeit für 5 s.
+0072	+0,5 s Dauer und Abklingzeit −2 s
+0073	Helm des Heils
+0074	Epheser 6,17
+0075	+20 maximale Lebenspunkte und stellt 20 Lebenspunkte wieder her.
+0076	Gürtel der Wahrheit
+0077	Epheser 6,14
+0078	+12 % Schaden.
+0079	Brustpanzer der Gerechtigkeit
+0080	+12 % Chance, einen Treffer zu blocken (max. 45 %).
+0081	Schuhe des Friedens
+0082	Epheser 6,15
+0083	+10 % Tempo.
+0084	Gnade
+0085	Epheser 2,8
+0086	+30 % Aufsammelreichweite für Glauben.
+0087	Hoffnung
+0088	Römer 15,13
+0089	Stellt nach und nach Lebenspunkte wieder her.
+0090	Weisheit
+0091	Jakobus 1,5
+0092	+12 % erhaltener Glaube.
+0093	Fasten
+0094	Matthäus 6,17
+0095	Die Waffen-Abklingzeit ist um 8 % kürzer.
+0096	Wachturm
+0097	Hesekiel 33,7
+0098	+20 % Angriffsreichweite.
+0099	Flügel des Adlers
+0100	Jesaja 40,31
+0101	+15 % Angriffsreichweite und +5 % Tempo.
+0102	Eifer
+0103	Römer 12,11
+0104	+10 % Angriffsgeschwindigkeit und schnellere Projektile.
+0105	Rüstung des Hauptmanns
+0106	Epheser 6,13
+0107	Verringert den erlittenen Schaden pro Stufe um 0,75 (max. 3,75). Der endgültige Schaden fällt nie unter 40 % des Treffers.
+0108	Herz der Verheißung
+0109	Psalm 73,26
+0110	Erhöht die maximalen Lebenspunkte pro Stufe um 10 % (max. 50 %). Stellt beim Erhalt keine aktuellen Lebenspunkte wieder her.
+0111	Weihrauch des Heiligtums
+0112	2. Mose 30,7–8
+0113	Erhöht den Angriffsbereich pro Stufe um 7 % (max. 35 %).
+0114	Beständige Salbung
+0115	1. Samuel 16,13
+0116	Verlängert die Dauer von Zonen, Fallen und zeitlich begrenzten Waffeneffekten pro Stufe um 8 % (max. 40 %).
+0117	Vermehrte Brote
+0118	Markus 6,41–44
+0119	Kompatible Waffen erhalten pro Stufe +1 Projektil, Strahl, Flamme oder Beschwörung. Max. +2 Einheiten; Nahkampftreffer werden nicht vervielfacht.
+0120	Öl der Freude
+0121	Psalm 45,7
+0122	Erhöht das Glück pro Stufe um 5 % und verbessert dadurch leicht die Kartenrarität sowie die Chance auf besondere Gegenstände und Kristalle (max. 25 %).
+0123	Beutel der Versorgung
+0124	Sprüche 3,9–10
+0125	Erhöht die am Ende eines Durchlaufs erhaltenen Münzen pro Stufe um 8 % (max. 40 %).
+0126	Siegel der Prüfung
+0127	Jakobus 1,2–4
+0128	Erhöht die Lebenspunkte und die Erscheinungsrate der Dämonen pro Stufe um 3 % sowie ihr Tempo um 1,5 %. Max. +15 % Lebenspunkte und Erscheinungsrate, +7,5 % Tempo.
+0129	Mantel der Auferstehung
+0130	Johannes 11,25
+0131	Einmal pro Durchlauf kehrst du nach einem tödlichen Treffer mit 35 % deiner maximalen Lebenspunkte und 2,4 s Unverwundbarkeit zurück.
+0132	Krone des Priestertums
+0133	2. Mose 29,6
+0134	Erhöht Schaden, Projektilgeschwindigkeit, Bereich und Dauer pro Stufe um 3 %. Auf Stufe 5 erhalten Dämonen +12 % Lebenspunkte und erscheinen 12 % schneller.
+0135	Mein Name ist Legion; denn wir sind viele. — Markus 5,9
+0136	Bewege dich in Kreisen und weiche den Linien aus. Beschworene Dämonen verschwinden nach einem einzigen Treffer.
+0137	Der Herr der Fliegen und Fürst der Dämonen
+0138	Den Fächern weichst du leicht seitlich aus. Achte auf den Sturmangriff: Er wird vorher angekündigt.
+0139	Der Engel des Abgrunds — Offenbarung 9,11
+0140	Achte auf die Teleportation: Er erscheint wieder in deiner Nähe. Halte dich von den Arenarändern fern.
+0141	Das Ungeheuer aus der Tiefe — Hiob 41
+0142	Der Strahl wird durch eine rote Linie angekündigt. Tritt aus der Linie und greife weiter an.
+0143	Die alte Schlange — Offenbarung 12
+0144	Der längste Kampf. Setze alle aktiven Fähigkeiten ein und bewahre die Zuflucht für den Strahl auf.
+0145	Kugelring
+0146	Ein Ring aus Kugeln, der sich in alle Richtungen ausbreitet.
+0147	Fächer
+0148	Ein Fächer aus Kugeln, der auf dich gerichtet ist.
+0149	Sturmangriff
+0150	Zuerst warnt eine Linie, dann stürmt er mit hoher Geschwindigkeit los.
+0151	Teleportation
+0152	Verschwindet, taucht schießend in deiner Nähe wieder auf.
+0153	Flammen
+0154	Feuerkreise markieren den Boden und explodieren kurz darauf.
+0155	Strahl
+0156	Eine rote Warnlinie, dann ein anhaltender Strahl.
+0157	Spirale
+0158	Eine Spirale aus Kugeln, die sich einige Sekunden lang dreht.
+0159	Beschwörung
+0160	Ruft Dämonen zu Hilfe.
+0161	Luzifer
+0162	Der gefallene Lichtengel — Lukas 10,18
+0163	Jesaja 14,12–15 · Offenbarung 12,7–9
+0164	Der Lichtengel
+0165	Falsche Vollkommenheit
+0166	Der gefallene Engel
+0167	Wahres Wesen
+0168	Zwei Gestalten, eine Lebensleiste. Weiche in der ersten Form den Lichtringen und Lichtfächern aus und besiege die falschen Seraphim. Bei 50 % fällt er: Fliehe aus den Bereichen, die vom Höllenfeuer markiert werden.
+0169	Krone des Lichts
+0170	Ein Ring goldener Kugeln breitet sich aus und lässt Lücken zum Durchschlüpfen.
+0171	Strahlender Fächer
+0172	Ein kegelförmiger Ausbruch aus Lichtkugeln, der auf dich zielt.
+0173	Himmlischer Schritt
+0174	Verschwindet nach einer Warnung, taucht wieder auf und feuert einen Fächer ab.
+0175	Strahl des falschen Lichts
+0176	Zielt mit einer Linie auf den Boden und lässt nach der Warnung einen goldenen Strahl darüber hinwegfegen.
+0177	Engel des Lichts beschwören
+0178	Ruft falsche Seraphim herbei, die goldene Kugeln abschießen.
+0179	Höllenfeuer
+0180	Markiert Bereiche am Boden; sie explodieren und glimmen danach einige Sekunden als Glut weiter.
+0181	Spirale der Finsternis
+0182	Eine Spirale dunkler Kugeln, die sich um ihn dreht.
+0183	Sturz des Gefallenen
+0184	Ein geradliniger Sturmangriff nach einer roten Warnung.
+0185	Dunkler Fächer
+0186	Ein breiter, dichter Kegel aus dunklen Kugeln.
+0187	Höllischer Strahl
+0188	Zwei gekreuzte Strahlen fegen nach der Warnung durch die Arena.
+0189	Dämonische Schemen beschwören
+0190	Ruft schnelle, ätherische Schemen aus dem Abgrund herbei.
+0191	Matthäus 8,31
+0192	Ein schwächerer Geist, der in einem Bogen um dich kreist, um dich einzukreisen.
+0193	Sie kommen in Schwärmen. Lass dich nicht einkreisen.
+0194	Epheser 6,12
+0195	Eine dunkle Macht, die sich wellenförmig bewegt und schwebt.
+0196	Sie schwanken beim Vorrücken und erschweren dir dadurch das Zielen. Flächenwaffen helfen.
+0197	Offenbarung 18,2
+0198	Fliegt in Schwärmen im Zickzack.
+0199	Schnell und zerbrechlich. Sie kommen in Schwärmen: Der Schild des Glaubens ist besonders wirksam gegen sie.
+0200	Ein körperloser Geist, der nach einer Warnung verschwindet und in deiner Nähe wieder auftaucht.
+0201	Er durchdringt dich, ohne dich zurückzustoßen. Wenn er sich teleportiert, geh aus dem blauen Kreis, bevor er wieder erscheint.
+0202	1. Petrus 5,8
+0203	Ein Wesen der Finsternis, das sich duckt, zielt und mit hoher Geschwindigkeit angreift. Direkt danach ist es verwundbar.
+0204	Wenn es sich duckt und eine rote Linie erscheint, weiche seitlich aus. Nach dem Sturmangriff bleibt es stehen – deine Chance anzugreifen.
+0205	Markus 5,3–4
+0206	Langsam und zäh; niemand konnte ihn bändigen. Wirft aus der Ferne rote Kugeln.
+0207	Wirft rote Kugeln aus der Ferne. Weiche seitlich aus, blocke mit dem Schild des Glaubens oder nähere dich und erledige ihn.
+0208	Schwebt und stürzt sich in gerader Linie auf dich.
+0209	Die rote Linie zeigt den Sturzflug an. Geh aus der Linie und greife an, wenn die Fledermaus zurückzieht.
+0210	Lukas 8,33
+0211	Explodiert beim Tod oder bei Berührung: Verursacht bei Gegnern und Spielern im Umkreis von 46 Schaden.
+0212	Besiege ihn aus der Ferne: Die Explosion verletzt dich und die anderen Dämonen.
+0213	5. Mose 18,10
+0214	Hält Abstand und schleudert einen Fächer dunkler Kugeln.
+0215	Er bleibt auf Abstand und schießt einen Fächer ab. Nähere dich schnell oder nutze Fernkampfwaffen.
+0216	Daniel 10,13
+0217	Groß; widersteht Rückstoß (÷2,5). Lässt große Mengen Glauben und Münzen fallen.
+0218	Sie widerstehen Rückstoß und lassen große Mengen Glauben und Münzen fallen. Das Risiko lohnt sich.
+0219	5. Mose 8,15
+0220	Läuft durch die Dünen und stürmt beim Zielen mit hoher Geschwindigkeit los. Erscheint während Sandstürmen in Gruppen.
+0221	Psalm 23,4
+0222	Versteckt sich in der Dunkelheit und erleidet fern vom Licht kaum Schaden. Bleib in der Nähe deiner Lichtquelle oder lichtspendender Waffen, um ihm wirklich zu schaden.
+0223	Die Plagen Ägyptens
+0224	Ein flinkes Nagetier, das direkte Konfrontationen meidet und Giftfläschchen wirft. Halte dich von den grünen Pfützen fern, um anhaltenden Schaden zu vermeiden.
+0225	Es weicht zurück, wenn du dich näherst. Weiche dem Fläschchen aus und verlasse die Giftpfütze schnell.
+0226	Hiob 38,29
+0227	Gleitet dahin und hinterlässt eine Eisbahn, die dich verlangsamt. Wird es besiegt, zerbricht es in eine gefrorene Pfütze. Erscheint in den kalten Nächten von Bethlehem. Bleib nicht auf dem Eis stehen.
+0228	Falscher Seraph
+0229	2. Korinther 11,14
+0230	Ein Wesen aus falschem Licht, das von Luzifer beschworen wird. Hält Abstand und feuert Fächer aus goldenen Kugeln ab. Es sieht aus wie ein treuer Engel, dient aber dem Betrüger: Nicht alles, was glänzt, kommt von Gott.
+0231	Sie halten Abstand und schießen Fächer aus goldenen Kugeln. Besiege sie mit Fernkampfwaffen oder stürme auf sie zu; sie erscheinen nur in Luzifers erster Gestalt.
+0232	Schemen des Abgrunds
+0233	Ein hungriger Schatten, der vom gefallenen Luzifer beschworen wird. Wird beim Näherkommen kurzzeitig ätherisch und sehr schnell. Besiege sie, bevor sie dich einkreisen.
+0234	Sie sind schnell und werden beim Näherkommen ätherisch. Lass sie nicht zu viele werden: Nutze Flächenangriffe und weiche dabei den Markierungen des Höllenfeuers aus.
+0235	Verfolgt dich in gerader Linie
+0236	Rückt in Wellen vor
+0237	Fliegt im Zickzack
+0238	Hält Abstand
+0239	Kreist in einem Bogen um dich, um dich einzukreisen
+0240	Wird schneller, wenn es sich nähert
+0241	Wird kurzzeitig ätherisch und schneller
+0242	Verschwindet und taucht in deiner Nähe wieder auf (warnt vorher)
+0243	Duckt sich, zielt und stürmt mit hoher Geschwindigkeit los; danach ist es verwundbar
+0244	Schwebt und stürzt sich in gerader Linie auf dich
+0245	Hält Abstand und schießt einen Fächer aus Kugeln ab
+0246	Hält Abstand und wirft ein Fläschchen, das eine Giftpfütze hinterlässt
+0247	Stampft auf einen am Boden markierten Bereich
+0248	Setzt einen Kugelring in alle Richtungen frei
+0249	Gleitet dahin und hinterlässt eine Eisbahn, die dich verlangsamt; beim Tod bleibt eine gefrorene Pfütze zurück
+0250	Schwert des Wortes
+0251	Hebräer 4,12
+0252	Schleudert Lichtschwerter in gerader Linie auf den nächsten Gegner.
+0253	+4 Schaden
+0254	+40 Reichweite
+0255	Abklingzeit um 20 % kürzer
+0256	+6 Schaden
+0257	Das Schwert durchdringt 1 Gegner.
+0258	Aura des Gebets
+0259	1. Thessalonicher 5,17
+0260	Ein heiliger Kreis, der Gegnern in der Nähe Schaden zufügt und sie verlangsamt.
+0261	+10 Radius
+0262	+2 Schaden
+0263	+12 Radius
+0264	+3 Schaden und stärkere Verlangsamung
+0265	Schnellere Impulse und +12 Radius
+0266	Eselskinnbacke
+0267	Richter 15,15
+0268	Ein schwerer Schwung in einem Bogen, der Gegner zurückstößt.
+0269	+5 Schaden
+0270	+8 Reichweite
+0271	+7 Schaden
+0272	Trifft auch nach hinten.
+0273	Zepter des Mutes
+0274	Esther 5,2
+0275	Blitze des Mutes fallen vom Himmel auf die Gegner.
+0276	+1 Blitz
+0277	+3 Schaden
+0278	+1 Blitz und +4 Schaden
+0279	Krüge Gideons
+0280	Richter 7,20
+0281	Die Krüge zerspringen und hinterlassen Licht am Boden, das Dämonen schädigt und behindert.
+0282	+1 Krug
+0283	+1 Schaden
+0284	+8 Radius
+0285	+1,5 s Dauer und +1 Schaden
+0286	Peters Netz
+0287	Johannes 21,6
+0288	Wirft ein Netz über die größte Dämonengruppe, hält sie fest und macht sie verwundbar.
+0289	+0,5 s Fangdauer
+0290	+10 Radius und +0,5 s Fangdauer
+0291	Moses' Stab
+0292	2. Mose 14,21
+0293	Öffnet eine Wasserwand, die vorrückt, Dämonen zur Seite drängt und gegnerische Projektile auslöscht.
+0294	+14 Breite
+0295	Eine zweite Wasserwand folgt der ersten.
+0296	+6 Schaden und +18 Breite
+0297	Bundesbogen
+0298	1. Samuel 20,20
+0299	Schießt einen schnellen, durchdringenden Pfeil auf den nächsten Dämon. Jeder fünfte Pfeil ist ein Signalpfeil, der alle Gegner durchdringt.
+0300	Pfeile durchdringen +1 Gegner
+0301	Abklingzeit um 12 % kürzer
+0302	Pfeile sind 20 % schneller
+0303	+3 Schaden und Abklingzeit um 10 % kürzer
+0304	Posaune von Jericho
+0305	Josua 6
+0306	Eine Schallwelle, die alles um dich herum zurückstößt und verletzt.
+0307	+25 Reichweite
+0308	+10 Schaden und stärkerer Rückstoß
+0309	Menora
+0310	2. Mose 25,31
+0311	Lichtkugeln wie die Flammen des Leuchters kreisen um dich und verbrennen alles, was sie berühren.
+0312	+1 Lichtkugel
+0313	+20 Reichweite
+0314	+1 Lichtkugel und +2 Schaden
+0315	Judas 1,6
+0316	Flammende Eisenketten schnellen von dir hervor, fesseln die nächsten Dämonen, ziehen sie heran und lassen sie brennen.
+0317	+1 Kette
+0318	Abklingzeit um 15 % kürzer
+0319	+1 Kette und stärkerer Sog
+0320	Davids Schleuder
+0321	1. Samuel 17
+0322	Schleudert Steine auf den nächsten Gegner.
+0323	+1 Stein
+0324	Steine durchdringen +1 Gegner
+0325	+1 Stein und Abklingzeit um 20 % kürzer
+0326	Schild des Glaubens
+0327	Epheser 6,16
+0328	Schilde kreisen um dich und blockieren gegnerische Geschosse.
+0329	+1 Schild
+0330	Kreist schneller
+0331	+1 Schild und +4 Reichweite
+0332	Taube des Geistes
+0333	Matthäus 3,16
+0334	Tauben verfolgen Gegner und greifen sie an.
+0335	+1 Taube
+0336	+1 Taube und +4 Schaden
+0337	Pfingstfeuer
+0338	Apostelgeschichte 2,3
+0339	Feuerzungen fallen auf die Gegner herab.
+0340	+1 Flamme
+0341	Schutzengel
+0342	Psalm 91,11
+0343	Engel umkreisen dich und verletzen Dämonen, die sich nähern.
+0344	+1 Engel
+0345	Kreist 25 % schneller
+0346	+1 Engel und größerer Umlauf ( +8 )
+0347	Elisas Axt
+0348	2. Könige 6,6
+0349	Eine Axt, die wie ein Bumerang hinaus- und zurückfliegt und unterwegs alle Gegner verletzt.
+0350	+1 Axt
+0351	+30 Reichweite
+0352	+1 Axt und +4 Schaden
+0353	Feuerwand
+0354	Sacharja 2,5
+0355	Ein Ring aus heiligem Feuer breitet sich um dich aus und kehrt dann zurück. Er verletzt und verlangsamt Dämonen. Je weiter vom Zentrum entfernt, desto größer der Schaden.
+0356	+16 maximale Reichweite
+0357	+16 maximale Reichweite und stärkere Verlangsamung
+0358	+1 Feuerring und +4 Schaden
+0359	Schwarzer Rabe
+0360	1. Könige 17,6
+0361	Ein Rabe jagt den stärksten Dämon in Reichweite, durchdringt Gegner und kehrt zu dir zurück, wobei er auf dem Rückweg erneut Schaden verursacht. Bringt er Beute zurück, bringt er auch Brot, das Lebenspunkte wiederherstellt.
+0362	+1 Rabe
+0363	+1 Rabe, +3 Schaden und durchdringt +1 Gegner
+0364	Geißel aus Stricken
+0365	Johannes 2,15
+0366	Schlägt in einer langen Linie nach dem nächsten Dämon und unmittelbar danach zur gegenüberliegenden Seite. Jeder, der dreimal getroffen wird, wird vertrieben: zurückgeschleudert, betäubt und erleidet doppelten Schaden.
+0367	+18 Reichweite
+0368	+1 Peitschenhieb (Seitenschlag)
+0369	+3 Schaden und +18 Reichweite
+0370	Erste Schritte
+0371	Besiege 25 Dämonen in einem einzigen Durchlauf.
+0372	Hauptmann
+0373	Besiege 100 Dämonen in einem einzigen Durchlauf.
+0374	Gideon
+0375	Besiege 300 Dämonen in einem einzigen Durchlauf.
+0376	Josua
+0377	Besiege 500 Dämonen in einem einzigen Durchlauf.
+0378	Heer des Herrn
+0379	Besiege 1.000 Dämonen in einem einzigen Durchlauf.
+0380	Legion der Engel
+0381	Besiege 2.000 Dämonen in einem einzigen Durchlauf.
+0382	Beharrlich
+0383	Überlebe bis 1:00.
+0384	Standhaft
+0385	Überlebe bis 3:00.
+0386	Widerstandsfähig
+0387	Überlebe bis 5:00.
+0388	Letzte Stunde
+0389	Erreiche die Letzte Stunde (8:00).
+0390	Der Morgen ist gekommen!
+0391	Halte bis zum Morgengrauen durch (10:00).
+0392	Wächter der Nacht
+0393	Überlebe 15:00 in der Ewigen Wacht.
+0394	Unermüdlicher Wächter
+0395	Überlebe 20:00 in der Ewigen Wacht.
+0396	Der Fall des Widersachers
+0397	Besiege Luzifer in beiden Gestalten in der Ewigen Wacht.
+0398	Goliath ist gefallen!
+0399	Besiege den ersten Boss, Legion.
+0400	Die Fliegen zerstreut
+0401	Besiege Beelzebub.
+0402	Engel des Abgrunds
+0403	Besiege Abaddon.
+0404	Leviathan bezwungen
+0405	Besiege Leviathan.
+0406	Der Drache bezwungen
+0407	Besiege den Drachen.
+0408	Wachsender Glaube
+0409	Erreiche Stufe 10 in einem Durchlauf.
+0410	Unerschütterlicher Glaube
+0411	Erreiche Stufe 20 in einem Durchlauf.
+0412	Glaube, der Berge versetzt
+0413	Erreiche Stufe 30 in einem Durchlauf.
+0414	Arsenal des Glaubens
+0415	Habe gleichzeitig 4 Waffen ausgerüstet.
+0416	Rüstung Gottes
+0417	Habe gleichzeitig 4 Gaben ausgerüstet.
+0418	Meister der Fähigkeiten
+0419	Fülle alle Plätze für aktive Fähigkeiten (2 im Morgengrauen, 3 in der Ewigen Wacht).
+0420	Waffenmeister
+0421	Bringe eine Waffe auf ihre Höchststufe.
+0422	Bundeslade
+0423	Öffne deine erste Bundeslade.
+0424	Der schmale Weg
+0425	Schließe die Meisterschaft eines Evolutionspfads ab.
+0426	Verwandelt
+0427	Erwecke eine ultimative Evolution.
+0428	Neuer Gefährte
+0429	Schalte einen Helden frei.
+0430	Gemeinschaft des Glaubens
+0431	Schalte 3 Helden frei.
+0432	Alle Helden
+0433	Schalte alle {n} zusätzlichen Helden frei.
+0434	Sieg der Vielen
+0435	Gewinne mit 3 verschiedenen Helden.
+0436	Vollkommene Meisterschaft
+0437	Überlebe 10:00 mit 6 verschiedenen Helden.
+0438	Pilger der Wildnis
+0439	Erreiche 3:00 in der Wüste Schur.
+0440	Licht im Tal
+0441	Gewinne im Tal des Todesschattens.
+0442	Herausforderung angenommen
+0443	Schließe eine Tagesherausforderung ab.
+0444	Beständigkeit
+0445	Schließe die Tagesherausforderung an 3 aufeinanderfolgenden Tagen ab.
+0446	Woche des Glaubens
+0447	Schließe die Tagesherausforderung an 7 aufeinanderfolgenden Tagen ab.
+0448	Erstes Opfer
+0449	Wähle deine erste Königsrune.
+0450	Das Gelübde erfüllen
+0451	Vervollständige einen Zweig der Runen des Königreichs.
+0452	Treuer Zehntgeber
+0453	Sammle auf deiner Reise insgesamt 10.000 Münzen.
+0454	Schatz im Himmel
+0455	Spare 1.000 Münzen an.
+0456	Vollständige Opfergaben
+0457	Vervollständige alle 3 Zweige der Runen des Königreichs.
+0458	Zweite Chance
+0459	Belebe dich in einem Durchlauf einmal wieder.
+0460	Erprobt
+0461	Erreiche 5:00 mit dem Siegel der Prüfung auf Höchststufe.
+0462	Fasten und Gebet
+0463	Erreiche 5:00 nur mit der Startwaffe.
+0464	Unberührbar
+0465	Erreiche 2:00, ohne Schaden zu erleiden.
+0466	Demut
+0467	Erreiche 3:00 mit dem Bettler von Bethesda.
+0468	Hingabe
+0469	Spiele 25 Durchläufe.
+0470	Glaubensveteran
+0471	Spiele 100 Durchläufe.
+0472	KAMPF
+0473	ZEIT
+0474	EWIGE WACHT
+0475	BOSSE
+0476	GLAUBENSSTUFE
+0477	BUILD
+0478	HELDEN
+0479	WELTEN
+0480	TAGESHERAUSFORDERUNG
+0481	SCHÄTZE
+0482	HERAUSFORDERUNGEN
+0483	REISE
+0484	David
+0485	Hirte
+0486	+10 % Schaden · +30 % Aufsammelreichweite
+0487	Aufmerksamer Hirte
+0488	Stellt alle 25 s 10 Lebenspunkte wieder her.
+0489	Gestählt
+0490	+10 maximale Lebenspunkte
+0491	Ruhige Hand
+0492	+8 % Schaden
+0493	König von Israel
+0494	+10 % erhaltener Glaube
+0495	Glatter Stein
+0496	Jeder fünfte Stein der Schleuder verursacht dreifachen Schaden und durchdringt mehr Gegner.
+0497	Paulus
+0498	Apostel
+0499	+15 % Schaden
+0500	Standhafte Rüstung
+0501	+8 % Chance, Treffer zu blocken.
+0502	Geschärftes Wort
+0503	Den Lauf vollendet
+0504	+5 % Tempo
+0505	Gesprengte Ketten
+0506	Wenn du getroffen hast oder einen Treffer blockst, löst du eine Erschütterung aus, die Dämonen zurückstößt und Eifer aufbaut: +6 % Schaden pro Stapel (bis zu 5 Stapel, 6 s lang).
+0507	Debora
+0508	Richterin und Prophetin
+0509	+10 % erhaltener Glaube · −5 % Schaden
+0510	Licht der Prophetin
+0511	+15 % Waffenbereich.
+0512	Unterscheidungsvermögen
+0513	+8 % erhaltener Glaube
+0514	Mutter in Israel
+0515	+10 % Aufsammelreichweite
+0516	Urteil unter der Palme
+0517	Dämonen, die 1,2 s in deiner Nähe bleiben, werden gerichtet und erleiden aus allen Quellen +30 % Schaden. Alle 40 s zieht Deboras Lied den gesamten Glauben auf der Karte zu dir.
+0518	Simson
+0519	Richter
+0520	Treffer stoßen 60 % weiter zurück · −5 % Schaden
+0521	Simsons Stärke
+0522	Treffer stoßen 60 % weiter zurück.
+0523	Nasiräer
+0524	Schwere Kinnlade
+0525	Erschütterte Säulen
+0526	Besiege 500 Gegner in einem einzigen Durchlauf.
+0527	Zorn des Nasiräers
+0528	Erlittener Schaden und besiegte Dämonen füllen deinen Zorn. Ist er voll, bebt der Boden um dich herum und du verursachst 8 s lang +40 % Schaden.
+0529	Esther
+0530	Königin
+0531	Göttlicher Schild alle 60 s
+0532	Mut der Königin
+0533	Alle 60 s 6 s lang Göttlicher Schild.
+0534	Gunst des Königs
+0535	Dreitägiges Fasten
+0536	Gerade für diese Zeit
+0537	Königlicher Erlass
+0538	Wenn sich der Göttliche Schild aktiviert (alle 60 s), lähmt ein Erlass Gegner in deiner Nähe 2 s lang und zieht Münzen an.
+0539	Elia
+0540	Prophet
+0541	Pfingstfeuer bereits auf Stufe 2 · +10 % Schaden
+0542	Brennender Eifer
+0543	Die leise, sanfte Stimme
+0544	Feuriger Wagen
+0545	Pfingstfeuer (St. 2)
+0546	Besiege 3 Bosse.
+0547	Feuer vom Himmel
+0548	Alle 18 s fällt Feuer vom Himmel auf die stärksten Gegner in der Nähe und lässt sie brennen.
+0549	Bettler von Bethesda
+0550	Herausforderungsheld
+0551	Keine (−25 % Schaden, −25 % Glaube, −20 % Tempo)
+0552	Ein zusätzlicher Waffenplatz (insgesamt 5)
+0553	Wenige, aber stark
+0554	Ein zusätzlicher Waffenplatz (insgesamt 5), aber du beginnst mit weniger Lebenspunkten.
+0555	Auserwählt
+0556	Schwert des Herrn
+0557	Dreihundert Männer
+0558	Ein zusätzlicher Waffenplatz, aber du beginnst mit weniger Lebenspunkten.
+0559	Licht der Dreihundert
+0560	Das Licht der Krüge hält 25 % länger an und hat einen um 10 % größeren Bereich.
+0561	Petrus
+0562	3 kostenlose Segenswechsel pro Durchlauf
+0563	Mut des Fischers
+0564	+10 % Aufsammelreichweite.
+0565	Fels
+0566	Netze auf der rechten Seite
+0567	Menschenfischer
+0568	Schlüssel des Königreichs
+0569	Drei kostenlose Segenswechsel pro Durchlauf, ohne Werbung ansehen zu müssen.
+0570	Mose
+0571	Prophet und Befreier
+0572	Alle 40 s teilen sich die Wasser · −5 % Schaden
+0573	Weisheit der Jahre
+0574	Befreier
+0575	Ausgestreckte Hand
+0576	Gelobtes Land
+0577	Geteilte Wasser
+0578	Alle 40 s teilen sich die Wasser um dich herum: Sie stoßen Dämonen zurück, verlangsamen sie und schützen dich 1 s lang.
+0579	Jonathan
+0580	Der Bundesbogenschütze
+0581	115 % Angriffsgeschwindigkeit · 12 % kritische Trefferchance · 8 % Glück
+0582	Blick des Bogenschützen
+0583	+15 % Projektilgeschwindigkeit.
+0584	Standhafter Bund
+0585	Präzises Zielen
+0586	Unzerbrechliches Band
+0587	Signalpfeil
+0588	Jeder fünfte Pfeil ist ein Signalpfeil, der alle Gegner durchdringt. Trifft er einen Boss oder erreicht er seine maximale Reichweite, erschafft er 3 s lang eine heilige Zone. Darin gelten: +15 % kritische Trefferchance und +20 % Angriffsreichweite. Die ultimative Evolution verstärkt den Signalpfeil.
+0589	Hauptmann des Heeres des Herrn
+0590	Posaune von Jericho zu Beginn · +10 % Waffenbereich
+0591	Sei stark und mutig
+0592	+10 % Waffenbereich.
+0593	Standhafter Hauptmann
+0594	Mächtiger Knall
+0595	Sieben Umrundungen
+0596	Marsch von Jericho
+0597	Während du dich bewegst, schreitet der Marsch voran. Nach jeweils 7 s Marschieren ruft das Volk, und die Mauer stürzt ein: Eine heilige Welle verletzt, stößt zurück und betäubt die Dämonen um dich herum und löscht gegnerische Projektile aus. Wenn du stehen bleibst, geht der Marsch nicht weiter. Hast du die Posaune von Jericho, feuert sie gleichzeitig.
+0598	Balthasar
+0599	Weiser aus dem Morgenland
+0600	Menora zu Beginn · +20 % Aufsammelreichweite · +10 % erhaltener Glaube
+0601	Vom Stern geführt
+0602	+15 % Aufsammelreichweite.
+0603	Geschenk aus Gold
+0604	Geschenk aus Weihrauch
+0605	Geschenk aus Myrrhe
+0606	+12 maximale Lebenspunkte
+0607	Gaben des Morgenlands
+0608	Alle 12 s bringt der Stern abwechselnd ein Geschenk. Gold: Zieht den gesamten Glauben und alle Münzen auf der Karte an und lässt Münzen regnen. Weihrauch: Heilt 10 % deiner Lebenspunkte und reinigt Dämonen in der Nähe. Myrrhe: Schützt dich 2,5 s lang.
+0609	Höllenfeuer zu Beginn · Gestaltwechsel abhängig von den Lebenspunkten
+0610	Trügerischer Glanz
+0611	Blendendes Licht
+0612	Schlangenzunge
+0613	Brennender Aufstand
+0614	Besiege Luzifer in der Ewigen Wacht (30:00).
+0615	Fall und Erlösung
+0616	Unter 50 % deiner Lebenspunkte stürzt du: Du wirst zum gefallenen Engel, erhältst +30 % Schaden und eine um 15 % kürzere Abklingzeit, regenerierst dich aber nicht. Steigen deine Lebenspunkte wieder über 70 %, kehrst du als Lichtengel zurück und regenerierst nach und nach Lebenspunkte.
+0617	Angriff
+0618	Steuerung
+0619	Verteidigung
+0620	Fläche
+0621	Beweglichkeit
+0622	Aufsammeln
+0623	Fortschritt
+0624	Reichweite
+0625	Notfall
+0626	Heilung
+0627	Wirtschaft
+0628	Herausforderung
+0629	Ausgewogenheit
+0630	Gut gegen kleine Gruppen auf Distanz. Wähle auf Stufe 6 einen Entwicklungszweig: Flächentreffer, Durchschlag oder Zielverfolgung; schalte danach eine Meisterschaft frei.
+0631	Zielt selbstständig auf den nächsten Gegner und fliegt in gerader Linie. Mit Durchschlag durchdringt es mehrere Gegner in einer Reihe.
+0632	Verursacht konstant Schaden in deiner Umgebung und verlangsamt Dämonen. Passt gut zu den Schuhen des Friedens.
+0633	Blockiert Projektile und verletzt alles, was es berührt. Wirksam gegen Fledermäuse und Bosse, die Kugeln abschießen.
+0634	Engel umkreisen dich und verletzen alles, was sich nähert. Auf Höchststufe kannst du zwischen Engelsgeschwader, Feuerschwertern und schützendem Flügel wählen.
+0635	Verfolgt das Ziel selbstständig. Nützlich, wenn du fliehst und trotzdem Schaden verursachen willst.
+0636	Fliegt hinaus und zurück und verursacht bei beiden Durchgängen Schaden. Bevorzugt den stärksten Dämon in der Nähe und ist ideal gegen Elitegegner und Bosse. Bei jeder Rückkehr mit Beute bringt es Brot, das dich heilt.
+0637	Stößt die Gegnergruppe zurück und verletzt alles um dich herum. Ein Lebensretter, wenn du eingekreist bist.
+0638	Nach einer Warnung fallen Flammen auf einen Bereich herab. Hervorragend gegen Schläger und langsame Gegner.
+0639	Ein schwerer Schlag, der zurückstößt. Ideal für Simson, um Dämonen auf Abstand zu halten.
+0640	Schlägt zufällige Gegner auf dem Bildschirm. Sehr wirksam gegen verstreute Horden.
+0641	Mehr maximale Lebenspunkte und eine sofortige Heilung. Eine gute Wahl bei niedrigem Lebenspunktestand.
+0642	Erhöht den Schaden aller Waffen. Je mehr Waffen du hast, desto mehr lohnt es sich.
+0643	Eine Chance, einen vollständigen Treffer zu blocken. Bis zu 45 % stapelbar.
+0644	Mehr Tempo zum Ausweichen. Unverzichtbar gegen Bosse.
+0645	Sammelt Glauben aus größerer Entfernung ein und beschleunigt deinen Stufenaufstieg.
+0646	Stellt nach und nach Lebenspunkte wieder her; verbessert sich mit jeder Stufe.
+0647	Mehr Glaube pro Kristall. Beschleunigt alle deine Evolutionen.
+0648	Alle Waffen laden schneller wieder auf.
+0649	Erhöht die Angriffsreichweite. Zielwaffen treffen Gegner aus größerer Entfernung.
+0650	Angriffsreichweite und Tempo in einem.
+0651	Dein Notausgang: Stößt alles um dich herum zurück und verursacht Schaden.
+0652	Kurze Unverwundbarkeit. Setze sie ein, wenn ein Boss einen Angriff vorbereitet.
+0653	Stellt einen Teil deiner Lebenspunkte wieder her. Hebe sie dir für den Notfall auf.
+0654	Nutze sie, um die Horde zu durchqueren oder einem Sturmangriff des Bosses zu entkommen. Während des Sprints bist du unverwundbar.
+0655	Beschleunigt alle Waffen und Projektile. Stapelbar mit Fasten, bis zu einer Grenze von 60 % kürzerer Abklingzeit.
+0656	Ziele auf Gruppen: Die Wasserwand drängt Dämonen zur Seite und löscht die Projektile aus, die sie durchquert. Ideal gegen Fledermäuse und schießende Bosse.
+0657	Trifft zweimal: beim Hin- und Rückflug. Passt gut zu Waffen, die Dämonen festhalten oder in den Flugweg der Axt stoßen.
+0658	Das Licht am Boden verletzt alles, was sich darin befindet, fortlaufend. Besonders wirksam gegen langsame oder festgehaltene Dämonen, etwa durch Peters Netz.
+0659	Hält die größte Gruppe an Ort und Stelle fest. Bosse und Elitegegner widerstehen: Sie werden nur verlangsamt.
+0660	Ein Feuerring fliegt um dich herum nach außen und wieder zurück. Er trifft auf dem Hin- und Rückweg, wobei der Rand mehr Schaden verursacht als die Mitte. Außerdem zerstört er gegnerische Projektile.
+0661	Schützt ständig deine Umgebung. Je mehr Kugeln kreisen, desto schwieriger wird es für Dämonen, sich dir zu nähern.
+0662	Verringert einen Teil des Schadens durch starke Treffer. Da der Mindestschaden 1 beträgt, ist es besonders nützlich gegen Bosse und Gegner, die 2 oder mehr Schaden verursachen.
+0663	Erhöht die maximalen Lebenspunkte prozentual; stellt beim Aufheben keine aktuellen Lebenspunkte wieder her.
+0664	Vergrößert den Wirkungsbereich von Waffen und Effekten, die eine Bereichsvergrößerung zulassen.
+0665	Verlängert Schadenszonen, Netze und andere zeitlich begrenzte Waffeneffekte.
+0666	Fügt kompatiblen Waffen Projektile, Strahlen, Flammen oder Beschwörungen hinzu. Nahkampftreffer werden nicht vervielfacht.
+0667	Verbessert leicht die Kartenrarität und die Chance, besondere Gegenstände und Kristalle zu finden.
+0668	Erhöht die Münzmenge, die am Ende eines Durchlaufs ausgezahlt wird. Wirkt zusätzlich zu Runen- und Weltboni.
+0669	Mehr Dämonen mit mehr Lebenspunkten und etwas höherem Tempo. Der Druck steigt, aber es gibt auch mehr Glauben einzusammeln.
+0670	Rettet dich nur einmal vor einem tödlichen Treffer. Du kehrst mit 35 % deiner maximalen Lebenspunkte und kurzzeitiger Unverwundbarkeit zurück.
+0671	Vereint vier offensive Boni. Auf Höchststufe wird die Prüfung härter: Dämonen erhalten mehr Lebenspunkte und erscheinen schneller.
+0672	Du bleibst während der Dauer stehen und leuchtest golden, aber deine Waffen feuern weiter. Setze es ein, wenn ein Boss einen starken Schlag vorbereitet; mitten in der Horde ist es riskant, denn nach der Rückkehr der Zeit wartet sie auf dich.
+0673	Verdoppelt für einige Sekunden die Feuerrate aller Waffen. Setze es zu Beginn eines Bosskampfs oder ein, wenn der Bildschirm voller Gegner ist.
+0674	Schlägt in einer langen Linie und danach zur gegenüberliegenden Seite: Positioniere dich so, dass die Linie die Horde durchquert. Drei Hiebe gegen denselben Dämon vertreiben ihn: Er wird zurückgeschleudert, betäubt und erleidet doppelten Schaden.
+0675	Luzifers Startwaffe. Die Ketten suchen die nächsten Dämonen, ziehen sie heran und setzen sie in Brand. Wähle zwischen längerem Fesseln, einer Explosion der Gefesselten oder dem Überspringen von Dämon zu Dämon.
+0676	Versionshinweise
+0677	Entdecke die Neuigkeiten, Verbesserungen und Fehlerbehebungen dieses Fé-Survivor-Updates.
+0678	Neuigkeiten · v0.71 · Luzifer und die Ewige Wacht
+0679	Neuer Endboss der Ewigen Wacht: Luzifer. Erreichst du 30:00 Überlebenszeit, beginnt der Showdown mit einer Eingangsszene. Der Durchlauf endet nur dann mit einem Sieg, wenn du beide Gestalten besiegst.
+0680	Erste Gestalt, Lichtengel: Lichtangriffe mit Warnung vor dem Schaden und die Fähigkeit „Engel des Lichts beschwören“ (falscher Seraph). Die gesamte Umgebung verwandelt sich in ein himmlisches Reich.
+0681	Zweite Gestalt, gefallener Engel: Bei 50 % Lebenspunkten verwandelt er sich. Er setzt Höllenfeuer (markierte Bereiche am Boden) und „Dämonische Schemen beschwören“ (Schemen des Abgrunds) ein; die Umgebung wird dunkel und von Glut erfüllt.
+0682	Nach deinem Sieg kommt eine leuchtende Gestalt auf dich zu und der Held steigt in den Himmel auf. Tippe auf den Bildschirm, um die Szene zu beschleunigen.
+0683	Neuer freischaltbarer Held: Luzifer (besiege ihn in der Ewigen Wacht). Heldenkraft „Fall und Erlösung“: Unter 50 % Lebenspunkten wird er zum gefallenen Engel (+30 % Schaden, 15 % kürzere Abklingzeit, keine Regeneration); sein Sprite wechselt sofort. Über 70 % kehrt er als Lichtengel zurück, der Lebenspunkte regeneriert.
+0684	Neue Startwaffe für Luzifer: Höllenfeuer – flammende Eisenketten, die Dämonen fesseln, heranziehen und verbrennen. Drei Evolutionspfade (Brennende Fesseln, Explosive Ketten und Endlose Kette) sowie die ultimative Evolution „Gefängnis des Abgrunds“, die Beständige Salbung voraussetzt.
+0685	Neue Errungenschaft: „Der Fall des Widersachers“ (150 Münzen) und ein neues Profilbild des Bosses Luzifer im Shop.
+0686	Bibliothek: Boss-Steckbrief von Luzifer mit beiden Gestalten und allen Angriffen, Heldengeschichte und den neuen Kreaturen (der Tab „Dämonen“ heißt jetzt „Gegner“).
+0687	Anpassungen der Ewigen Wacht: In den letzten 75 s vor dem finalen Showdown erscheinen keine regulären Bosse mehr. Während des Kampfes erscheinen keine normalen Gegner, Ringe oder Elitegegner. Wenn du stirbst oder aufgibst, wird nichts freigeschaltet.
+0688	Fehlerbehebung: Beim Gestaltwechsel des Helden Luzifer ändert sich nun während des Durchlaufs auch sein Sprite; außerdem zählt das Profil jetzt 51 Errungenschaften.
+0689	Neuigkeiten · v0.70 · Weihnachtsevent
+0690	Event „Der Stern von Bethlehem“ – Eine Reise der Hoffnung, vom 10. Dezember 2026 bis zum 7. Januar 2027.
+0691	Neue zeitlich begrenzte Welt: Bethlehem unter dem Stern, mit verschneiten Hügeln, einem Steindorf und der Krippenszene.
+0692	3 Event-Aufgaben mit insgesamt 500 Goldmünzen.
+0693	12 Weihnachtsskins, einer für jeden Helden (je 200 Münzen). Gekaufte Skins gehören dir für immer.
+0694	Menüs mit Hintergründen, Schnee und Weihnachtsmusik während des Events. Während eines Durchlaufs ist davon nichts zu sehen.
+0695	Neuigkeiten · v0.69
+0696	12 neue Skins hinzugefügt: Jetzt hat jeder der 12 Helden ein alternatives Erscheinungsbild.
+0697	12 neue Symbole passend zu den neuen Skins hinzugefügt.
+0698	Neuer sammelbarer Spezialgegenstand: Eis vom Himmel (Gefroren).
+0699	Dynamische Hintergründe für die Spielbildschirme hinzugefügt, die die Atmosphäre jedes Menüs bereichern.
+0700	Helden und Anpassung
+0701	Die HUD der Heldenauswahl und die Darstellung während der Durchläufe wurden vollständig überarbeitet.
+0702	Symbole zu den Attributen auf dem Bildschirm zur Heldenauswahl hinzugefügt.
+0703	Symbole zu den Attributen im Statusfenster der Helden während eines Durchlaufs hinzugefügt.
+0704	Eine neue Lebensleiste unter den Füßen der Helden erleichtert es, die Lebenspunkte im Kampf im Blick zu behalten.
+0705	In Bibliothek > Helden gibt es zwei neue Schaltflächen: „Geschichte“, um mehr über die Figuren zu erfahren, und „Erscheinungsbilder“, um ihre Skins anzusehen.
+0706	Waffen und Fähigkeiten
+0707	Elisas Axt: Die Waffe wurde vollständig überarbeitet, ihre Funktionsweise verbessert und ein neues Kartensymbol hinzugefügt.
+0708	Schutzengel: Das visuelle Design der Engel, die den Charakter umkreisen, wurde verbessert.
+0709	Davids Heilfähigkeit: Heilanimation und visuelle Effekte hinzugefügt, damit ihre Aktivierung deutlicher zu erkennen ist.
+0710	Gameplay und Kampf
+0711	Pfeilindikatoren für die Spezialgegenstände auf der Karte hinzugefügt, darunter Bundeslade, Brot, Feuer, Manna, Eis vom Himmel und Schild. So lassen sich diese Gegenstände leichter finden, auch wenn sich der Spieler entfernt und sie aus dem Kamerabild verschwinden.
+0712	Die Darstellung der Arenagrenzen während Bosskämpfen wurde verbessert.
+0713	Numerische Lebenspunktanzeige zu den Lebensleisten der Bosse hinzugefügt.
+0714	Partikeleffekte beim Tod der Boss-Sprites hinzugefügt, damit ihre Niederlage eindrucksvoller wirkt.
+0715	Schläger: Visuelle Effekte und Animationen seiner Fähigkeiten verbessert.
+0716	Anpassungen und Balance
+0717	Münzen: Das Verhalten der von Gegnern hinterlassenen Münzen wurde verbessert. Sie bleiben jetzt nur begrenzte Zeit auf der Karte und verschwinden, wenn sie nicht rechtzeitig eingesammelt werden.
+0718	Mächtiger Dämon: Sein Verhalten beim Tod wurde angepasst. Er lässt keine Spezialgegenstände mehr als Belohnung fallen.
+0719	Audio
+0720	2 neue Musikstücke für die Menüs hinzugefügt.
+0721	2 neue Musikstücke für Durchläufe hinzugefügt.
+0722	3 neue Musikstücke für Bosskämpfe hinzugefügt, die für mehr Klangvielfalt während der Showdowns sorgen.
+0723	Fehlerbehebungen
+0724	Bestenlisten: Ein Fehler wurde behoben, durch den Google Play Games über den Bestenlistenbildschirm nicht korrekt geöffnet werden konnte.
+0725	Leistung und Optimierung
+0726	Die Spielleistung und die allgemeine Qualität wurden umfassend verbessert und für ein flüssigeres Spielerlebnis optimiert.
+0727	Das interne Protokoll der Durchlaufdaten wurde vollständig entfernt. Das reduziert den Speicherverbrauch und verbessert die Leistung.
+0728	Der Hirte, der König wurde
+0729	David war der jüngste Sohn Isais und hütete in Bethlehem die Schafe der Familie, als der Prophet Samuel ihn zum zukünftigen König Israels salbte. Mit einer Schleuder und fünf glatten Steinen trat er im Vertrauen auf den Namen des Herrn dem Riesen Goliath entgegen und siegte. Jahrelang von Saul verfolgt, wurde er schließlich König, verfasste viele Psalmen und suchte selbst nach schweren Sünden Gottes Vergebung.
+0730	1. Samuel 16–17; 2. Samuel 5,1–5
+0731	Vom Verfolger zum Apostel
+0732	Saulus aus Tarsus verfolgte die Gemeinde mit großem Eifer, bis er dem auferstandenen Jesus auf dem Weg nach Damaskus begegnete. Er erblindete für einige Tage und wurde verwandelt. Als Paulus reiste er durch Städte und über Meere, verkündete das Evangelium, gründete Gemeinden und schrieb Briefe, die einen großen Teil des Neuen Testaments ausmachen. Er wurde inhaftiert, ausgepeitscht und erlitt Schiffbruch, blieb aber bis zum Ende standhaft.
+0733	Apostelgeschichte 9,1–19; 2. Korinther 11,23–28; 2. Timotheus 4,7
+0734	Die Richterin unter der Palme
+0735	Debora war Prophetin und richtete Israel unter einer Palme, wo das Volk zu ihr kam, um Recht zu suchen. Als die Kanaaniter Israel mit ihren eisernen Streitwagen unterdrückten, rief sie Barak und kündigte an, dass der Herr den Feldherrn Sisera in seine Hand geben würde. Sie zog mit dem Heer in den Kampf, Israel siegte, und sie feierte den Sieg in einem Lied. Danach hatte das Land vierzig Jahre Ruhe.
+0736	Richter 4–5
+0737	Der Nasiräer von außergewöhnlicher Stärke
+0738	Noch vor seiner Geburt Gott geweiht, erhielt Simson vom Herrn außergewöhnliche Kraft, um Israel von den Philistern zu befreien. Er tötete einen Löwen und besiegte tausend Männer mit dem Kinnbacken eines Esels. Von Delila verraten, verlor er sein Haar, wurde gefangen genommen und geblendet. Am Ende rief er zum Herrn und brachte die Säulen des Tempels Dagons zum Einsturz. So tötete er bei seinem Tod mehr Feinde als während seines ganzen Lebens.
+0739	Richter 13–16
+0740	Königin für eine solche Zeit
+0741	Esther, eine Jüdin, die von ihrem Cousin Mordechai aufgezogen wurde, wurde Königin von Persien. Als der Minister Haman die Vernichtung ihres ganzen Volkes plante, bat sie die Juden, für sie zu fasten, und trat unter Lebensgefahr unangekündigt vor König Ahasveros. Sie gab ihre Herkunft zu erkennen und setzte sich für ihr Volk ein, das daraufhin gerettet wurde.
+0742	Esther 4,14–5,2; 7,3–6
+0743	Der Prophet des Feuers
+0744	Elia war zur Zeit König Ahabs ein Prophet in Israel, als das Volk sich vor Baal niederwarf. Auf dem Berg Karmel forderte er die Propheten Baals heraus, und der Herr antwortete mit Feuer vom Himmel. Später, entmutigt und auf der Flucht vor Isebel, begegnete er Gott in einem stillen, sanften Säuseln. Am Ende seines Wirkens wurde er in einem Wirbelsturm mit feurigen Wagen und Pferden in den Himmel aufgenommen.
+0745	1. Könige 18,20–39; 19,11–13; 2. Könige 2,11
+0746	Achtunddreißig Jahre des Wartens
+0747	Am Teich Bethesda in Jerusalem lag ein gelähmter Mann, der seit achtunddreißig Jahren dort war und hoffte, als Erster ins Wasser zu gelangen, wenn es sich bewegte. Jesus sah ihn, fragte ihn, ob er gesund werden wolle, und befahl ihm aufzustehen, sein Bett zu nehmen und zu gehen. Im selben Augenblick wurde der Mann gesund und ging fort – die Matte tragend, die ihn zuvor getragen hatte.
+0748	Johannes 5,1–9
+0749	Der Geringste im schwächsten Haus
+0750	Gideon drosch aus Angst vor den Midianitern Weizen in einer Kelter, als der Engel des Herrn ihn einen streitbaren Helden nannte. Obwohl er sich selbst für den Geringsten im Haus seines Vaters hielt, gehorchte er. Der Herr verringerte das Heer von zweiunddreißigtausend auf dreihundert Mann, die nur mit Posaunen, Krügen und Fackeln bewaffnet waren. Als sie nachts die Krüge zerbrachen, flohen die Midianiter in Panik.
+0751	Richter 6–7
+0752	Der Fischer, der zum Felsen wurde
+0753	Simon war Fischer in Galiläa, als Jesus ihn zum Menschenfischer berief und ihm den Namen Petrus gab. Er bekannte Jesus als den Christus und verleugnete ihn doch in der Nacht seiner Verhaftung dreimal. Nach der Auferstehung richtete Jesus ihn am See wieder auf und vertraute ihm seine Schafe an. An Pfingsten predigte Petrus mutig, und etwa dreitausend Menschen kamen zum Glauben.
+0754	Matthäus 16,13–19; Johannes 21,15–17; Apostelgeschichte 2,14–41
+0755	Der Befreier und Gesetzgeber
+0756	Als Baby aus dem Nil gerettet und im Palast des Pharaos aufgezogen, floh Mose nach Midian. Dort berief Gott ihn aus einem brennenden Dornbusch, um das hebräische Volk aus Ägypten zu befreien. Er führte Israel durch das geteilte Meer und empfing auf dem Berg Sinai das Gesetz. Vierzig Jahre lang führte er das Volk durch die Wüste und sah vom Berg Nebo aus das Gelobte Land, ohne es zu betreten.
+0757	2. Mose 3; 14; 20; 5. Mose 34,1–4
+0758	Davids treuer Freund
+0759	Jonathan, der Sohn König Sauls und Thronfolger, war ein mutiger Krieger. Gemeinsam mit seinem Waffenträger griff er im Vertrauen auf den Herrn einen Außenposten der Philister an. Er schloss einen Bund mit David und schenkte ihm sein Gewand, seine Waffen und seinen Bogen, obwohl er wusste, dass David der nächste König sein würde. Er verteidigte seinen Freund vor Saul und half ihm zu entkommen. Er starb an der Seite seines Vaters in der Schlacht, und David trauerte um ihn.
+0760	1. Samuel 14,1–14; 18,1–4; 20; 2. Samuel 1,26
+0761	Moses' Nachfolger
+0762	Josua diente Mose seit seiner Jugend und wurde dazu bestimmt, Israel in das Gelobte Land zu führen. Der Herr gebot ihm, stark und mutig zu sein. Vor Jericho marschierte das Volk sieben Tage lang um die Stadt, während die Priester die Posaunen bliesen, und die Mauern stürzten ein. Josua führte die Eroberung Kanaans an und forderte Israel am Ende seines Lebens auf, zu wählen, wem es dienen wolle: Er und sein Haus würden dem Herrn dienen.
+0763	Josua 1,6–9; 6; 24,15
+0764	Der Weise, der dem Stern folgte
+0765	Weise aus dem Morgenland sahen einen Stern am Himmel und durchquerten die Wüste, um den neugeborenen König anzubeten. In Jerusalem fragten sie nach ihm, und König Herodes war beunruhigt und versuchte, sie zu benutzen, um das Kind zu finden. Vom Stern nach Bethlehem geführt, fielen die Weisen vor Jesus nieder und brachten ihm Gold, Weihrauch und Myrrhe dar. In einem Traum gewarnt, kehrten sie auf einem anderen Weg heim, ohne Herodes zu verraten, wo das Kind war.
+0766	Matthäus 2,1–12
+0767	Der gefallene Morgenstern
+0768	Den Schriften zufolge wurde Luzifer, der Morgenstern, von Gott schön, weise und mächtig erschaffen. Doch Hochmut ergriff sein Herz: Er wollte sich über die Sterne Gottes erheben und dem Allerhöchsten gleich sein. Er wurde aus dem Himmel verstoßen, und Jesus sagte, er habe ihn wie einen Blitz fallen sehen. Seitdem gibt er sich als Engel des Lichts aus, verführt, verklagt die Heiligen und versucht die Menschheit; doch sein Ende ist bereits beschlossen. In Fé Survivor kämpft er nach seiner Niederlage in der Ewigen Wacht als Zeichen dafür, dass die Finsternis nicht das letzte Wort hat: Wer sich selbst erhöht, wird fallen, und der Sieg gehört dem Lamm.
+0769	Jesaja 14,12–15; Hesekiel 28,12–17; Lukas 10,18; 2. Korinther 11,14; Offenbarung 12,7–9; 20,10
+0770	Klassisch
+0771	Ursprüngliches Erscheinungsbild
+0772	Der Held in seinem ursprünglichen Design zu Beginn der Reise.
+0773	König David
+0774	Der Gesalbte Israels
+0775	Der Hirte, der König wurde: purpurroter Mantel, Hermelinkragen und die Krone Judas.
+0776	2. Samuel 5,3
+0777	Hirte von Bethlehem
+0778	Die Stadt Davids
+0779	Wollmütze mit Schnee, nachtblauer Umhang und Sternbrosche: der Hirte, der in einer kalten Nacht nach Bethlehem zurückkehrte.
+0780	Lukas 2,11
+0781	Soldat Christi
+0782	Die Waffenrüstung Gottes
+0783	Helm des Heils, Brustpanzer der Gerechtigkeit und Gürtel der Wahrheit – wie im Brief an die Epheser beschrieben.
+0784	Epheser 6,11
+0785	Bote der frohen Botschaft
+0786	Fürchte dich nicht
+0787	Eisblauer Umhang und Kapuze mit Schnee: der Bote, der die Nachricht großer Freude über die Hügel trägt.
+0788	Lukas 2,10
+0789	Prophetin unter der Palme
+0790	Richterin unter der Palme
+0791	Indigofarbener Mantel und eine Krone aus Palmblättern, wie die Frau, die Israel im Schatten des Baumes richtete.
+0792	Richter 4,5
+0793	Prophetin des Sterns
+0794	Sie richtete unter der verschneiten Palme.
+0795	Eine Krone aus Palmenblättern mit Schnee und einem goldenen Stern auf der Stirn, zu einem winterlichen indigofarbenen Gewand.
+0796	Jesaja 60,1
+0797	Säulenbrecher
+0798	Der Nasiräer von Gaza
+0799	Stirnband und eiserne Riemen: der Richter, der die Säulen des Tempels zum Einsturz brachte.
+0800	Richter 16,30
+0801	Nasiräer des Winters
+0802	Stärke, die der Kälte trotzt
+0803	Weißes Fellstirnband, Eisschulterpanzer und eisenblaues Gewand: die Kraft des Nasiräers in einer verschneiten Nacht.
+0804	Richter 13,5
+0805	Königin von Persien
+0806	Gerade für eine solche Zeit
+0807	Königsblau und Silber, mit dem Schleier, den die Königin trug, als sie den Saal König Ahasveros' betrat.
+0808	Esther 4,14
+0809	Königin der Weisen
+0810	Silberlicht über dem Schnee
+0811	Ein Diadem aus Eiskristallen und ein silberner Schleier: die Königin, gekleidet zum Empfang der Weisen aus dem Morgenland.
+0812	Matthäus 2,2
+0813	Im Wirbelsturm entrückt
+0814	Der leuchtende Mantel des Propheten, der auf einem feurigen Wagen in den Himmel auffuhr.
+0815	2. Könige 2,11
+0816	Prophet am Herdfeuer
+0817	Glut in der Nacht
+0818	Aschefarbener Mantel mit verschneiter Kapuze und Sternschmuck: Wärme in der kältesten Nacht Judäas.
+0819	1. Könige 19,12
+0820	In Bethesda geheilt
+0821	Steh auf, nimm dein Bett und geh!
+0822	Eine saubere Leinentunika und eine Aura der Gnade: der Mann, der seine Matte zurückließ und wieder gehen konnte.
+0823	Johannes 5,8
+0824	Pilger von Bethlehem
+0825	Auf der Suche nach einer Herberge
+0826	Geflickte Mütze mit Schnee und eine Lichtbrosche am Umhang: der Pilger, der den Stall fand.
+0827	Lukas 2,7
+0828	Held der Dreihundert
+0829	Das Schwert des Herrn und Gideons
+0830	Nachthafter Umhang und Bronzehelm für die Nachtwache, in der die Krüge zerbrochen wurden.
+0831	Wächter der kalten Nacht
+0832	Dreihundert unter den Sternen
+0833	Mitternachtsblauer Umhang und verschneiter Bronzehelm: der Wächter, der das Hirtenfeld behütet.
+0834	Lukas 2,8
+0835	Hüter der Schlüssel
+0836	Der Fels, auf den die Gemeinde gebaut wurde
+0837	Elfenbeinfarbene Leinenrobe und die Schlüssel des Himmelreichs gut sichtbar.
+0838	Matthäus 16,19
+0839	Winterfischer
+0840	Netz und Wolle gegen die Kälte
+0841	Seegrüne Wollmütze mit Schnee und elfenbeinfarbene Tunika: der Fischer, der auch die Botschaft des Sterns vernahm.
+0842	Matthäus 4,19
+0843	Strahlendes Angesicht
+0844	Vom Berg Sinai
+0845	Nachdem Mose mit Gott gesprochen hatte, leuchtete sein Angesicht: Lichtstrahlen und ein tiefblauer Umhang.
+0846	2. Mose 34,29
+0847	Hirte vom Sinai
+0848	Das Licht, das die Herde führt
+0849	Wollkapuze und goldene Strahlen hinter dem Kopf: der Hirte von Midian, geführt von einem Stern in der kalten Wüste.
+0850	2. Mose 3,1
+0851	Fürst des Bundes
+0852	Der Königssohn, Davids Freund
+0853	Purpurfarbene Tunika und goldenes Diadem: der Erbe, der David sein Gewand schenkte.
+0854	1. Samuel 18,4
+0855	Fürst des Sterns
+0856	Bund unter dem Winterhimmel
+0857	Ein goldenes Diadem mit Eiskristall und eine königsblaue Tunika: der Erbe, der dem Licht des Bundes folgte.
+0858	4. Mose 24,17
+0859	Befehlshaber des Herrn
+0860	Hauptmann des Heeres des Herrn
+0861	Himmelblau und Lichtflügel: die Erscheinung, die Josua vor Jericho begegnete.
+0862	Josua 5,14
+0863	Hauptmann des Sterns
+0864	Der in Licht gekleidete Befehlshaber
+0865	Himmelblauer Umhang, Eishelm und goldener Stern auf der Brust: der Hauptmann, der das Heer zum Licht führt.
+0866	Josua 1,9
+0867	Weiser aus Saba
+0868	Königliche Geschenke
+0869	Elfenbeinfarbener Turban, purpurroter Mantel und smaragdgrüner Umhang: der Weise aus dem Süden, der Gold und Gewürze bringt.
+0870	1. Könige 10,1–2
+0871	Sterndeuter von Bethlehem
+0872	Wir haben seinen Stern gesehen
+0873	Weiße Winterrobe mit nachtblauen Verzierungen, verschneiter Turban und goldener Stern auf der Brust: der Weise, der dem Licht nach Bethlehem folgte.
+0874	Seid stark in dem HERRN und in der Macht seiner Stärke.
+0875	Epheser 6,10
+0876	Ziehet an den Harnisch Gottes, daß ihr bestehen könnet gegen die listigen Anläufe des Teufels.
+0877	Denn wir haben nicht mit Fleisch und Blut zu kämpfen, sondern mit Fürsten und Gewaltigen, nämlich mit den Herren der Welt, die in der Finsternis dieser Welt herrschen, mit den bösen Geistern unter dem Himmel.
+0878	Um deswillen ergreifet den Harnisch Gottes, auf daß ihr an dem bösen Tage Widerstand tun und alles wohl ausrichten und das Feld behalten möget.
+0879	So stehet nun, um eure Lenden gegürtet mit Wahrheit und angezogen mit dem Panzer der Gerechtigkeit.
+0880	Vor allen Dingen aber ergreifet den Schild des Glaubens, mit welchem ihr auslöschen könnet alle feurigen Pfeile des Bösewichtes.
+0881	Und nehmet den Helm des Heils und das Schwert des Geistes, welches ist das Wort Gottes.
+0882	Denn die Waffen unserer Ritterschaft sind nicht fleischlich, sondern mächtig vor Gott, zu zerstören Befestigungen.
+0883	2. Korinther 10,4
+0884	Der in euch ist, ist größer denn der in der Welt ist.
+0885	1. Johannes 4,4
+0886	Widerstehet dem Teufel, so flieht er von euch.
+0887	Jakobus 4,7
+0888	Aber in dem allem überwinden wir weit um deswillen, der uns geliebt hat.
+0889	Römer 8,37
+0890	Ich vermag alles durch den, der mich mächtig macht, Christus.
+0891	Philipper 4,13
+0892	Habe ich dir nicht geboten, daß du getrost und freudig seist? Laß dir nicht grauen und entsetze dich nicht; denn der HERR, dein Gott, ist mit dir in allem, das du tun wirst.
+0893	Der HERR ist mein Licht und mein Heil; vor wem sollte ich mich fürchten! Der HERR ist meines Lebens Kraft; vor wem sollte mir grauen!
+0894	Psalm 27,1
+0895	Der HERR ist mein Fels, meine Burg, mein Erretter; mein Gott, mein Hort, auf den ich traue, mein Schild und Horn meines Heils und mein Schutz.
+0896	Psalm 18,2
+0897	Wer unter dem Schirm des Höchsten sitzt und unter dem Schatten des Allmächtigen bleibt,
+0898	der spricht zu dem HERRN: Meine Zuversicht und meine Burg, mein Gott, auf den ich hoffe.
+0899	Psalm 91,2
+0900	Und ob ich schon wanderte im finstern Tal, fürchte ich kein Unglück; denn du bist bei mir, dein Stecken und Stab trösten mich.
+0901	Jesaja 41,10
+0902	Aber die auf den HERRN harren, kriegen neue Kraft, daß sie auffahren mit Flügeln wie Adler, daß sie laufen und nicht matt werden, daß sie wandeln und nicht müde werden.
+0903	Denn Gott hat uns nicht gegeben den Geist der Furcht, sondern der Kraft und der Liebe und der Zucht.
+0904	2. Timotheus 1,7
+0905	Wachet, stehet im Glauben, seid männlich und seid stark!
+0906	1. Korinther 16,13
+0907	Seid nüchtern und wachet; denn euer Widersacher, der Teufel, geht umher wie ein brüllender Löwe. Dem widerstehet, fest im Glauben.
+0908	1. Petrus 5,8–9
+0909	Laß dich nicht das Böse überwinden, sondern überwinde das Böse mit Gutem.
+0910	Römer 12,21
+0911	Aber der Gott des Friedens zertrete den Satan unter eure Füße in kurzem.
+0912	Römer 16,20
+0913	Sehet, ich habe euch Macht gegeben, zu treten auf Schlangen und Skorpione, und über alle Gewalt des Feindes.
+0914	Lukas 10,19
+0915	In meinem Namen werden sie Teufel austreiben.
+0916	Markus 16,17
+0917	Alle Dinge sind möglich dem, der da glaubt.
+0918	Markus 9,23
+0919	So ihr Glauben habt wie ein Senfkorn.
+0920	Matthäus 17,20
+0921	Es ist aber der Glaube eine gewisse Zuversicht des, das man hofft, und ein Nichtzweifeln an dem, das man nicht sieht.
+0922	Hebräer 11,1
+0923	Aber ohne Glauben ist's unmöglich, Gott zu gefallen.
+0924	Hebräer 11,6
+0925	Nun aber bleibt Glaube, Hoffnung, Liebe, diese drei; aber die Liebe ist die größte unter ihnen.
+0926	1. Korinther 13,13
+0927	Gelobt sei der HERR, mein Hort, der meine Hände lehrt streiten und meine Fäuste den Krieg.
+0928	Der Sieg aber kommt vom HERRN.
+0929	Sprüche 21,31
+0930	Denn der HERR, euer Gott, geht mit euch, daß er für euch streite mit euren Feinden, euch zu helfen.
+0931	5. Mose 20,4
+0932	Ihr sollt euch nicht fürchten noch zagen vor diesem großen Haufen; denn ihr streitet nicht, sondern Gott.
+0933	2. Chronik 20,15
+0934	Der HERR wird für euch streiten, und ihr werdet still sein.
+0935	2. Mose 14,14
+0936	Gott ist unsere Zuversicht und Stärke, eine Hilfe in den großen Nöten, die uns getroffen haben.
+0937	Psalm 46,1
+0938	Der Engel des HERRN lagert sich um die her, so ihn fürchten, und hilft ihnen aus.
+0939	Psalm 34,7
+0940	Der HERR behüte dich vor allem Übel, er behüte deine Seele.
+0941	Psalm 121,7
+0942	Kein Werkzeug, das wider dich bereitet wird, soll etwas taugen; und alle Zungen, die sich gegen dich setzen zum Gericht, sollst du verdammen.
+0943	Jesaja 54,17
+0944	Der HERR ist gütig und eine Feste zur Zeit der Not und kennt die, so auf ihn trauen.
+0945	Nahum 1,7
+0946	Gott ist mein Hort, auf den ich traue, mein Schild und Horn meines Heils, mein Schutz und meine Zuflucht.
+0947	2. Samuel 22,3
+0948	Der HERR ist meine Stärke und mein Schild; auf ihn hofft mein Herz und mir ist geholfen.
+0949	Psalm 28,7
+0950	Der HERR ist mit mir, darum fürchte ich mich nicht; was können mir Menschen tun?
+0951	Psalm 118,6
+0952	Nicht allein aber das, sondern wir rühmen uns auch der Trübsale, dieweil wir wissen, daß Trübsal Geduld bringet; Geduld aber bringet Erfahrung.
+0953	Römer 5,3–4
+0954	Selig ist der Mann, der die Anfechtung erduldet; denn nachdem er bewährt ist, wird er die Krone des Lebens empfangen.
+0955	Jakobus 1,12
+0956	Betet ohne Unterlaß.
+0957	Wachet und betet, daß ihr nicht in Anfechtung fallet.
+0958	Matthäus 26,41
+0959	Ich habe einen guten Kampf gekämpft, ich habe den Lauf vollendet, ich habe Glauben gehalten.
+0960	2. Timotheus 4,7
+0961	Und sie haben ihn überwunden durch des Lammes Blut und durch das Wort ihres Zeugnisses.
+0962	Offenbarung 12,11
+0963	Seid stille und erkennet, daß ich Gott bin.
+0964	Psalm 46,10
+0965	Der HERR ist mein Licht und mein Heil; vor wem sollte ich mich fürchten!
+0966	Sei stark und mutig.
+0967	Ist Gott für uns, wer mag wider uns sein?
+0968	Römer 8,31
+0969	Den Abend lang währet das Weinen, aber des Morgens ist Freude.
+0970	Psalm 30,6
+0971	Tal-Einschlag
+0972	1. Samuel 17,49
+0973	Der Stein setzt beim Aufprall eine Schockwelle frei, die Gegner in der Nähe verletzt.
+0974	Riss im Fels
+0975	Die Schockwelle wird größer und stärker.
+0976	Durchschlagender Stein
+0977	Steine durchdringen auf derselben Flugbahn zwei zusätzliche Gegner.
+0978	Goliaths Schwung
+0979	Erhöht den Durchschlag und verursacht bei jedem Gegner, den der Stein durchdringt, zunehmend mehr Schaden.
+0980	Auge des Hirten
+0981	1. Samuel 17,40
+0982	Steine korrigieren leicht ihre Flugbahn, um Gegner in der Nähe zu verfolgen.
+0983	Geweihte Zielgenauigkeit
+0984	Die Verfolgung wird präziser und Projektile werden schneller.
+0985	Überlebe 3:00.
+0986	Überlebe 6:00.
+0987	Überlebe 10:00.
+0988	Fünf glatte Steine
+0989	Mehr Steine pro Schuss, die mehr Gegner durchdringen. Alle 5 s fliegt eine Krone aus 12 Steinen in alle Richtungen.
+0990	Schwert des Geistes
+0991	Schleudert gleichzeitig 3 Schwerter auf unterschiedliche Ziele, mit mehr Schaden und Reichweite.
+0992	Heiligtum der Hoffnung
+0993	Eine größere und stärkere Aura. Heilt alle 5 s 10 Lebenspunkte, wenn Dämonen darin stehen, und sendet heilige Wellen aus.
+0994	Festung des Glaubens
+0995	Ein zusätzlicher Schild und mehr Schaden. Gegnerische Projektile, die sie berühren, werden mit Wucht zurückgeschleudert.
+0996	Taube des Bundes
+0997	1. Mose 8,11
+0998	Zwei zusätzliche Tauben pro Schuss, die Dämonen durchdringen. Alle 6 s heilt eine Friedenstaube 10 Lebenspunkte und stößt Gegner zurück.
+0999	Sieben Umrundungen Jerichos
+1000	Josua 6,15
+1001	Jeder Knall wiederholt sich in sieben anwachsenden Wellen. Die Abklingzeit ist etwas länger.
+1002	Feuer vom Karmel
+1003	1. Könige 18,38
+1004	Mehr Flammen, größer und länger brennend; sie hinterlassen Glut auf dem Boden.
+1005	Himmlisches Heer
+1006	2. Könige 6,17
+1007	Zwei zusätzliche, stärkere Engel. Alle 4,5 s feuern die Engel heilige Blitze auf die Dämonen.
+1008	Tausend Philister
+1009	Ein stärkerer Schlag in beide Richtungen, begleitet von einer Erschütterung, die alle Gegner in der Nähe zurückstößt.
+1010	Goldenes Zepter
+1011	Zwei zusätzliche Blitze. Die Blitze springen über und lähmen die getroffenen Dämonen.
+1012	Geteiltes Meer
+1013	Wasserwände, die vor- und zurückströmen, breiter sind und von einer zweiten zurückkehrenden Welle begleitet werden.
+1014	Schwebende Axt
+1015	Wirft drei Äxte in einem Fächer, die schweben, bevor sie zurückkehren.
+1016	Die Dreihundert
+1017	Richter 7,16
+1018	Ein zusätzlicher Krug, größere und länger leuchtende Lichter. Alle Dämonen im Licht erleiden mehr Schaden.
+1019	Das Netz zieht Dämonen zur Mitte, hält sie länger fest und verursacht mehr Schaden. Festgehaltene Dämonen lassen zusätzlichen Glauben fallen.
+1020	Sieben Lampen
+1021	Offenbarung 1,12
+1022	Sieben Lichtkugeln mit größerer Reichweite und höherer Stärke.
+1023	Feuersäule
+1024	2. Mose 13,21
+1025	Die Wand wächst, erhält einen zusätzlichen Ring und verbrennt die Dämonen, die sie durchquert – mit mehr Schaden und stärkerer Verlangsamung.
+1026	Raben am Bach Krit
+1027	Zwei zusätzliche, stärkere Raben, die einen weiteren Gegner durchdringen. Jedes Brot heilt 3 Lebenspunkte und wird häufiger gebracht; alle 7 s jagt ein Riesenrabe die stärkste Beute.
+1028	Bogen des ewigen Bundes
+1029	1. Samuel 20,16–17
+1030	Der Bundesbogen verursacht mehr Schaden und durchdringt mehr Gegner. Der Signalpfeil wird stärker und erschafft 5 s lang eine größere heilige Zone, die +25 % kritische Trefferchance und +30 % Reichweite gewährt.
+1031	Haus des Gebets
+1032	Matthäus 21,13
+1033	Die Geißel erhält einen zusätzlichen Hieb, mehr Schaden und mehr Reichweite. Die Vertreibung erfolgt bereits beim zweiten Hieb und löst eine heilige Schockwelle um den Dämon aus.
+1034	Gefängnis des Abgrunds
+1035	Offenbarung 20,1–3
+1036	Eine zusätzliche Kette sowie mehr Schaden und Reichweite. Die Ketten ziehen stärker, springen einmal öfter über und explodieren, wenn sie den Dämon loslassen.
+1037	Durchdringendes Wort
+1038	Die Schwerter durchdringen in gerader Linie 2 weitere Gegner.
+1039	Unerschütterliche Schneide
+1040	Die Schwerter durchdringen 4 weitere Gegner, bevor sie vergehen.
+1041	Echo des Wortes
+1042	Bei einem Treffer wird ein Echoschwert auf einen anderen Gegner in der Nähe geschleudert, das 52 % des Schadens verursacht.
+1043	Lebendiges Wort
+1044	Das Echoschwert verursacht 82 % des Schadens.
+1045	Jesaja 55,11
+1046	Gerechtes Urteil
+1047	Die Schwerter verursachen mehr Schaden.
+1048	Vollkommenes Urteil
+1049	Erhöht den Schaden der Schwerter erneut.
+1050	Psalm 9,8
+1051	Psalm 149,6
+1052	Lebendiges Heiligtum
+1053	Die Aura des Gebets erreicht einen viel größeren Bereich um den Helden.
+1054	Allerheiligstes
+1055	Der Wirkungsbereich der Aura wächst noch weiter.
+1056	Pulsschlag des Gebets
+1057	Die Aura sendet regelmäßig eine heilige Welle aus, die Gegner in der Nähe verletzt.
+1058	Unablässiger Ruf
+1059	Die Wellen erscheinen häufiger und verursachen mehr Schaden.
+1060	Frieden, der Fesseln löst
+1061	Gegner innerhalb der Aura werden verlangsamt und erleiden zusätzlichen Schaden.
+1062	Überlegener Frieden
+1063	Die Verlangsamung und der zusätzliche Schaden werden verstärkt.
+1064	Johannes 14,27
+1065	Bollwerk des Glaubens
+1066	Ein zusätzlicher Schild beginnt, den Helden zu umkreisen.
+1067	Mauer des Glaubens
+1068	Zwei zusätzliche Schilde schützen den Helden.
+1069	Himmlische Umlaufbahn
+1070	Die Schilde kreisen schneller und decken einen größeren Kreis ab.
+1071	Schutzfirmament
+1072	Die Umlaufbahn wird noch schneller und weiter.
+1073	Psalm 91,4
+1074	Rückkehr des Schildes
+1075	Die Schilde verursachen beim Treffer mehr Schaden.
+1076	Siegreiche Verteidigung
+1077	Die Schilde verursachen noch mehr Schaden.
+1078	Sprüche 20,22
+1079	Himmlisches Geschwader
+1080	Ein zusätzlicher Engel schließt sich dem Umlauf an.
+1081	Heerscharen des Himmels
+1082	Ein weiterer Engel verstärkt die Wache.
+1083	Lukas 2,13
+1084	Feuerschwerter
+1085	Die Engel kreisen schneller und verursachen mehr Schaden.
+1086	Bewaffnete Cherubim
+1087	Schaden und Umlaufgeschwindigkeit steigen weiter.
+1088	1. Mose 3,24
+1089	Schützender Flügelschlag
+1090	Die Engel fangen zusätzlich gegnerische Projektile ab.
+1091	Schutz des Höchsten
+1092	Das Abfangen von Projektilen wird noch wirksamer.
+1093	Schar des Geistes
+1094	Mit jedem Schuss wird eine zusätzliche Taube ausgesandt.
+1095	Offener Himmel
+1096	Zwei weitere Tauben begleiten jeden Schuss.
+1097	Durchdringende Flügel
+1098	Die Tauben durchdringen Gegner und verursachen etwas mehr Schaden.
+1099	Majestätischer Flug
+1100	Die Tauben durchdringen mehr Gegner und verursachen mehr Schaden.
+1101	Taube der Barmherzigkeit
+1102	Treffer der Tauben können 10 Lebenspunkte wiederherstellen; zwischen den Heilungen gilt eine Abklingzeit.
+1103	Trost des Geistes
+1104	Die Heilung kann häufiger ausgelöst werden.
+1105	2. Korinther 1,3–4
+1106	Lukas 3,22
+1107	Mauern von Jericho
+1108	Die Welle der Posaune reicht weiter und stößt Gegner stärker zurück.
+1109	Einsturz der Mauern
+1110	Die Welle wird breiter und der Rückstoß noch stärker.
+1111	Josua 6,20
+1112	Zweiter Knall
+1113	Eine zweite Schallwelle folgt der ersten und verursacht weniger Schaden.
+1114	Siebte Posaune
+1115	Die zweite Welle wird stärker.
+1116	Offenbarung 11,15
+1117	Josua 6,16
+1118	Großer Jubelruf
+1119	Die Welle verursacht bei Bossen zusätzlichen Schaden.
+1120	Stimme, die erschüttert
+1121	Der Schaden gegen Bosse steigt noch weiter.
+1122	Psalm 29,4
+1123	Psalm 47,5
+1124	Lebendige Glut
+1125	Die Flammen setzen Gegner in Brand und verursachen fortlaufenden Schaden.
+1126	Ewige Flamme
+1127	Das Feuer hält länger an und verursacht mehr Schaden.
+1128	3. Mose 6,13
+1129	Heilige Feuersbrunst
+1130	Brennende Gegner explodieren beim Besiegen in einem kleinen Bereich.
+1131	Sich ausbreitendes Feuer
+1132	Die Explosionen werden größer und stärker.
+1133	Flammen von Pfingsten
+1134	Pro Angriff fallen mehr Flammen herab, und jede Flamme deckt einen größeren Bereich ab.
+1135	Feuerzungen
+1136	Erhöht erneut Anzahl und Wirkungsbereich der Flammen.
+1137	Apostelgeschichte 2,1–4
+1138	Simsons Stärke
+1139	Die Schläge mit der Kinnlade stoßen Gegner viel weiter zurück.
+1140	Erneuerte Stärke
+1141	Der Rückstoß der Schläge wird noch stärker.
+1142	Richter 16,28
+1143	Erschütterung des Richters
+1144	Jeder Schlag erzeugt eine kleine Schockwelle um den Helden.
+1145	Erdbeben Simsons
+1146	Die Welle wird größer und verursacht mehr Schaden.
+1147	Unerschütterlicher Mut
+1148	Der Held erhält eine kleine zusätzliche Chance, Treffer zu blocken.
+1149	Löwe Judas
+1150	Die zusätzliche Blockchance steigt.
+1151	Richter 14,6
+1152	Lichtkette
+1153	Jeder Blitz kann auf Gegner in der Nähe des getroffenen Ziels überspringen.
+1154	Kette des Mutes
+1155	Der Blitz erreicht mehr Gegner und verursacht bei den Sprüngen mehr Schaden.
+1156	Sturm des Mutes
+1157	Das Zepter feuert mehr Blitze ab und greift häufiger an.
+1158	Stürmischer Himmel
+1159	Der Sturm wird mit mehr Blitzen und kürzerer Abklingzeit noch heftiger.
+1160	Blitz des Gerichts
+1161	Die Blitze treffen einen größeren Bereich und fügen Bossen mehr Schaden zu.
+1162	Mächtiger Blitz
+1163	Bereich und Boss-Schaden steigen erneut.
+1164	Psalm 97,4
+1165	Steigende Flut
+1166	Die Wasserwand wird breiter und rückt schneller vor.
+1167	Wasserwand
+1168	Die Wasserwand wächst weiter und die Abklingzeit sinkt.
+1169	2. Mose 15,8
+1170	Rückkehr der Wasser
+1171	Am Ende ihres Weges kehrt die Wand zurück und verletzt die Dämonen erneut.
+1172	Das verschlingende Meer
+1173	Die zurückkehrende Welle wird deutlich stärker.
+1174	2. Mose 14,28
+1175	2. Mose 14,27
+1176	Trockener Pfad
+1177	Getroffene Dämonen werden einige Sekunden lang verlangsamt.
+1178	Trockenes Land
+1179	Die Verlangsamung hält länger an und ist stärker.
+1180	2. Mose 14,29
+1181	2. Mose 14,22
+1182	Doppelaxt
+1183	Bei jedem Angriff wird eine zusätzliche Axt geworfen.
+1184	Doppeltes Eisen
+1185	Zwei zusätzliche Äxte begleiten den Wurf.
+1186	2. Könige 6,5
+1187	Schweres Eisen
+1188	Die Axt verursacht mehr Schaden und stößt Gegner stärker zurück.
+1189	Eiserner Kopf
+1190	Schaden und Rückstoß werden noch weiter erhöht.
+1191	Schwebendes Eisen
+1192	Am Ende ihrer Reichweite schwebt die Axt und verletzt jeden, der vorbeikommt, bevor sie zurückkehrt.
+1193	Schwebendes Eisen
+1194	Die Axt schwebt länger.
+1195	2. Könige 6,7
+1196	Brennende Fackel
+1197	Das Licht der Krüge verbrennt die Dämonen in seinem Bereich.
+1198	Feuer Gideons
+1199	Das Feuer hält länger an und verursacht mehr Schaden.
+1200	Zerbrochene Krüge
+1201	Beim Aufprall zerbricht jeder Krug und hinterlässt kleine Lichtquellen in der Umgebung.
+1202	Lichtscherben
+1203	Es erscheinen mehr und größere Lichter.
+1204	Richter 7,19
+1205	Kriegsschrei
+1206	Dämonen im Licht erleiden aus allen Quellen mehr Schaden.
+1207	Der erlittene Zusatzschaden wird weiter erhöht.
+1208	Verzehrendes Feuer
+1209	Dämonen, die von der Wand getroffen werden, brennen noch einige Sekunden weiter.
+1210	Verschlingende Flamme
+1211	Hebräer 12,29
+1212	5. Mose 4,24
+1213	Feuerräder
+1214	Direkt nach dem ersten breitet sich ein zusätzlicher Feuerring aus.
+1215	Rad mitten im Rad
+1216	Ein weiterer Feuerring kommt hinzu.
+1217	Hesekiel 1,16
+1218	Starke Stadt
+1219	Die Wand erreicht einen größeren Bereich und stößt Dämonen zurück.
+1220	Äußere Mauer
+1221	Die Reichweite wächst weiter und der Rückstoß wird stärker.
+1222	Jesaja 26,1
+1223	Volles Netz
+1224	Besiegte Dämonen, die im Netz festgehalten wurden, lassen zusätzlichen Glauben fallen.
+1225	Reicher Fang
+1226	Mehr zusätzlicher Glaube und eine höhere Münzchance.
+1227	Lukas 5,6
+1228	Johannes 21,11
+1229	Engmaschiges Netz
+1230	Das Netz verletzt alles, was darin gefangen ist, fortlaufend.
+1231	Unzerreißbare Maschen
+1232	Der fortlaufende Schaden steigt und die Fangdauer verlängert sich.
+1233	Rechts ausgeworfen
+1234	Wirft ein zweites Netz über eine weitere Dämonengruppe.
+1235	Zwei Boote
+1236	Ein drittes Netz und ein größerer Radius.
+1237	Lukas 5,7
+1238	Strahlenglanz
+1239	Die Kugeln reichen weiter und werden größer.
+1240	Offenbarte Herrlichkeit
+1241	Noch mehr Reichweite und Größe.
+1242	Jesaja 60,2
+1243	Immerwährende Flamme
+1244	Die Kugeln setzen die Dämonen in Brand.
+1245	Reines Öl
+1246	2. Mose 27,20
+1247	Gegenläufiges Licht
+1248	Die Hälfte der Kugeln kreist in die entgegengesetzte Richtung und bildet ein Netz aus Licht.
+1249	Eine Leuchte meinem Fuß
+1250	Die Drehung wird schneller.
+1251	Psalm 119,105
+1252	Schar am Bach Krit
+1253	Mit jedem Schwarm wird ein zusätzlicher Rabe ausgesandt.
+1254	Schwarze Wolke
+1255	Zwei zusätzliche Raben und mehr Schaden durch den Schwarm.
+1256	1. Könige 17,4
+1257	Brot des Raben
+1258	Das von den Raben gebrachte Brot stellt mehr Lebenspunkte wieder her und wird häufiger gebracht.
+1259	Tisch in der Wüste
+1260	Das Brot heilt noch mehr, und jede Lieferung gewährt zusätzlich Glaube.
+1261	Gezeichnete Beute
+1262	Der erste vom Raben verletzte Dämon wird markiert und erleidet einige Sekunden lang aus allen Quellen mehr Schaden.
+1263	Urteil des Raben
+1264	Die Markierung hält länger an und erhöht den erlittenen Schaden deutlich.
+1265	Hiob 38,41
+1266	Jonathans Zielgenauigkeit
+1267	Erhöht Tempo und Schaden der Pfeile des Bundesbogens.
+1268	Augen des Bogenschützen
+1269	Noch schnellere und mächtigere Pfeile.
+1270	Spitze des Bundes
+1271	Die Pfeile durchdringen mehr Dämonen, ohne ihre Flugbahn zu verlieren.
+1272	Unaufhaltsamer Pfeil
+1273	Erhöht die Zahl der Gegner, die durchdrungen werden, noch weiter.
+1274	1. Samuel 20,36
+1275	Erneuerter Köcher
+1276	Feuert bei jeder Salve einen zusätzlichen Pfeil ab, mit einem kleinen Abklingzeit-Nachteil.
+1277	Köcher der Verheißung
+1278	Feuert zwei zusätzliche Pfeile ab und verringert die Abklingzeit der Salve.
+1279	1. Samuel 20,40
+1280	Eifer um dein Haus
+1281	Die Vertreibung erfolgt bereits beim zweiten statt beim dritten Hieb.
+1282	Verzehrender Eifer
+1283	Die Vertreibung verursacht deutlich mehr Schaden.
+1284	Psalm 69,9
+1285	Johannes 2,17
+1286	Umgestürzte Tische
+1287	Die Vertreibung löst eine Schockwelle um den Dämon aus und kann Münzen verstreuen.
+1288	Verstreute Münzen
+1289	Die Schockwelle wird größer und Münzen erscheinen häufiger.
+1290	Geflochtene Stricke
+1291	Ein zusätzlicher Hieb und größere Reichweite.
+1292	Verstärkte Stricke
+1293	Ein weiterer Hieb und noch mehr Reichweite.
+1294	Brennende Fesseln
+1295	Die Ketten fesseln wirklich: Der Dämon bleibt länger bewegungsunfähig.
+1296	Ewige Ketten
+1297	Die Gefangenschaft dauert noch länger, und die Ketten brennen beim Fesseln stärker.
+1298	2. Petrus 2,4
+1299	Explosive Kettenglieder
+1300	Wenn die Kette loslässt, geht der Dämon in Flammen auf und verletzt Gegner in seiner Nähe.
+1301	Kette aus Glut
+1302	Die Explosion wird größer und deutlich stärker.
+1303	Offenbarung 19,20
+1304	Offenbarung 20,10
+1305	Endlose Kette
+1306	Die Kette springt auf einen weiteren Dämon in der Nähe über, mit +1 Kette und größerer Reichweite.
+1307	Gefesselte Legion
+1308	Springt ein weiteres Mal über, mit einer zusätzlichen Kette und noch größerer Reichweite.
+1309	Markus 5,9
+1310	Krone des Heils
+1311	Erhöht die maximalen Lebenspunkte noch weiter.
+1312	Unvergängliche Krone
+1313	Gewährt noch mehr maximale Lebenspunkte.
+1314	1. Korinther 9,25
+1315	Tägliche Barmherzigkeit
+1316	Gewährt eine langsame Regeneration der Lebenspunkte, auch ohne Hoffnung.
+1317	Erneuerung am Morgen
+1318	Die Lebenspunkte regenerieren schneller.
+1319	Klagelieder 3,22–23
+1320	Standhafter Helm
+1321	Erhöht leicht die Chance, einen Treffer zu blocken.
+1322	Helm des Sieges
+1323	Die Blockchance steigt erneut.
+1324	Gürtel der Gerechtigkeit
+1325	Erhöht den Schaden aller Waffen.
+1326	Überreiche Gerechtigkeit
+1327	Erhöht den Schaden aller Waffen erneut.
+1328	Wahrheit, die frei macht
+1329	Erhöht den Glauben, den du durch das Besiegen von Gegnern erhältst.
+1330	Volle Wahrheit
+1331	Der erhaltene Glaube wird erneut erhöht.
+1332	Johannes 8,32
+1333	Kampfbereitschaft
+1334	Verursacht zusätzlichen Schaden, während sich der Held bewegt.
+1335	Standhaft im Kampf
+1336	Der Schadensbonus während der Bewegung wird erhöht.
+1337	Unerschütterlicher Brustpanzer
+1338	Erhöht die Chance, eingehende Treffer zu blocken.
+1339	Rüstung der Gerechtigkeit
+1340	Brustpanzer der Dornen
+1341	Wenn der Held Schaden erleidet, fügt er Gegnern in der Nähe Schaden zurück.
+1342	Heilige Vergeltung
+1343	Die Vergeltung trifft mehr Gegner und verursacht mehr Schaden.
+1344	Römer 12,19
+1345	Zuflucht der Gerechtigkeit
+1346	Verringert den erlittenen Schaden leicht, ohne dass ein Treffer auf null Schaden sinken kann.
+1347	Festung der Gerechtigkeit
+1348	Die Schadensverringerung wird erhöht.
+1349	Flinke Füße
+1350	Erhöht das Bewegungstempo weiter.
+1351	Wie der Hirsch
+1352	Das Bewegungstempo wird erneut erhöht.
+1353	Psalm 18,33
+1354	Schritte des Pilgers
+1355	Erhöht die Aufsammelreichweite für Glauben und Münzen.
+1356	Erleuchteter Pfad
+1357	Die Aufsammelreichweite wird noch größer.
+1358	Schwung des Friedens
+1359	Schritte des Sieges
+1360	Magnet der Gnade
+1361	Erhöht die Reichweite zum Einsammeln von Glauben und Münzen deutlich.
+1362	Ernte aus der Ferne
+1363	Die Aufsammelreichweite steigt erneut.
+1364	Ernte des Glaubens
+1365	Kristalle gewähren mehr Glaubenserfahrung.
+1366	Überreiche Ernte
+1367	Die erhaltene Erfahrung steigt erneut.
+1368	Galater 6,9
+1369	Überreiche Gnade
+1370	Verbessert Aufsammelreichweite und Glaubensgewinn zugleich in mittlerem Maß.
+1371	Gnade über Gnade
+1372	Aufsammelreichweite und Glaubensgewinn steigen erneut.
+1373	Johannes 1,16
+1374	2. Korinther 9,8
+1375	Quelle der Hoffnung
+1376	Lebenspunkte regenerieren sich häufiger.
+1377	Ströme des Lebens
+1378	Die Regeneration erfolgt noch häufiger.
+1379	Johannes 7,38
+1380	Ausdauer
+1381	Erhöht die maximalen Lebenspunkte.
+1382	Ausdauernder Läufer
+1383	Erhöht die maximalen Lebenspunkte erneut.
+1384	Hebräer 12,1
+1385	Römer 5,3–4
+1386	Behütete Hoffnung
+1387	Jeder Regenerationsimpuls gewährt zusätzlich einen kurzen Schutzmoment.
+1388	Anker der Seele
+1389	Der Schutz hält etwas länger an.
+1390	Hebräer 6,19
+1391	Psalm 33,20
+1392	Augen der Weisheit
+1393	Erhöht die gewonnene Glaubenserfahrung.
+1394	Weisheit von oben
+1395	Die Glaubenserfahrung steigt erneut.
+1396	Jakobus 3,17
+1397	Erhöht den Schaden aller Waffen leicht.
+1398	Vollständige Erkenntnis
+1399	Der Schadensbonus steigt.
+1400	Philipper 1,9–10
+1401	Licht der Erkenntnis
+1402	Stellt nach jeder abgeschlossenen Stufenwahl 10 Lebenspunkte wieder her.
+1403	Die Heilung beim Stufenaufstieg steigt auf 2 Punkte.
+1404	Psalm 119,130
+1405	Geweihtes Fasten
+1406	Verringert die Abklingzeit aller Waffen.
+1407	Geistliche Disziplin
+1408	Die Abklingzeit sinkt noch weiter.
+1409	1. Korinther 9,27
+1410	Matthäus 6,17–18
+1411	Selbstbeherrschung
+1412	Erhöht die Geschwindigkeit der Projektile und der Waffen, die sie abfeuern.
+1413	Vollkommene Ausdauer
+1414	Projektile werden noch schneller.
+1415	Galater 5,22–23
+1416	Stille und Gebet
+1417	Erhöht die Chance auf kritische Treffer leicht.
+1418	Tiefe Wacht
+1419	Die kritische Trefferchance steigt erneut.
+1420	Markus 1,35
+1421	Wachsamer Wachturm
+1422	Erhöht die Angriffsreichweite der Waffen.
+1423	Wächter der Morgenröte
+1424	Die Angriffsreichweite steigt erneut.
+1425	Präziser Blick
+1426	Erhöht den von Waffen verursachten Schaden.
+1427	Ruhige Augen
+1428	Der Waffenschaden steigt erneut.
+1429	Sprüche 4,25
+1430	Aufmerksame Wacht
+1431	Verringert die Abklingzeit der Waffen in mittlerem Maß.
+1432	Ununterbrochene Wacht
+1433	Die Abklingzeit sinkt erneut.
+1434	Erneuerte Flügel
+1435	Erhöht das Tempo des Helden.
+1436	Aufstieg in die Höhe
+1437	Das Tempo steigt erneut.
+1438	Flug des Wächters
+1439	Projektile und Angriffe werden schneller.
+1440	Über die Wolken hinaus
+1441	Die Angriffsgeschwindigkeit steigt erneut.
+1442	Sturzflug des Adlers
+1443	Verursacht zusätzlichen Schaden, während sich der Held bewegt.
+1444	Mächtige Flügel
+1445	5. Mose 32,11
+1446	Verringert die Abklingzeit der Waffen.
+1447	Niemals ohne Eifer
+1448	Innere Flamme
+1449	Fache die Gabe an
+1450	Der Schaden wird erneut erhöht.
+1451	2. Timotheus 1,6
+1452	Eifriger Vorstoß
+1453	Erhöht die Geschwindigkeit der Projektile.
+1454	Preis der Berufung
+1455	Philipper 3,14
+1456	Echo des Gerichts
+1457	Das Göttliche Gericht setzt eine zweite heilige Welle mit verringertem Schaden frei.
+1458	Drei Posaunen
+1459	Die zweite Welle wird deutlich stärker.
+1460	Offenbarung 8,6
+1461	Urteil über die Riesen
+1462	Das Göttliche Gericht verursacht Bossen deutlich mehr Schaden.
+1463	Gerechter Richter
+1464	Der Schadensbonus gegen Bosse wird erhöht.
+1465	Reinigung
+1466	Wenn das Göttliche Gericht aktiviert wird, werden alle fliegenden gegnerischen Projektile aufgelöst.
+1467	Licht, das die Finsternis vertreibt
+1468	Die Reinigung setzt zusätzlich eine kleine Welle frei.
+1469	Johannes 1,5
+1470	Psalm 51,10
+1471	Festung des Höchsten
+1472	Die Zuflucht des Höchsten hält die Unverwundbarkeit länger aufrecht.
+1473	Starker Turm
+1474	Die Schutzdauer wird erneut verlängert.
+1475	Sprüche 18,10
+1476	Psalm 91,1–2
+1477	Reinigender Schild
+1478	Beim Aktivieren der Zuflucht werden gegnerische Projektile entfernt und Dämonen in der Nähe zurückgestoßen.
+1479	Sicherer Schutzraum
+1480	Der Rückstoß wirkt in einem größeren Bereich.
+1481	Schritte des Höchsten
+1482	Beim Aktivieren der Zuflucht erhält der Held vorübergehend mehr Tempo.
+1483	Freier Weg
+1484	Der Temposchub hält länger an.
+1485	Überfließender Kelch
+1486	Der Segen des Hirten stellt mehr Lebenspunkte wieder her.
+1487	Güte und Barmherzigkeit
+1488	Die Heilung wird erneut erhöht.
+1489	Psalm 23,6
+1490	Psalm 23,5
+1491	Erneuerung des Hirten
+1492	Nach einer Heilung regeneriert der Held einige Sekunden lang Lebenspunkte.
+1493	Grüne Auen
+1494	Die Regeneration hält länger an.
+1495	Psalm 23,2–3
+1496	Psalm 23,3
+1497	Schützender Stab
+1498	Der Segen des Hirten gewährt zusätzlich einen kurzzeitigen Schutzschild.
+1499	Trost im Tal
+1500	Der Schutzschild hält länger an.
+1501	Verlängerter Tag
+1502	Die Sonne eilte nicht unterzugehen: Die Unverwundbarkeit hält länger an.
+1503	Fast ein ganzer Tag
+1504	Die Dauer wird erneut verlängert.
+1505	Steine vom Himmel
+1506	Bei der Aktivierung fallen Steine vom Himmel und verletzen Dämonen in der Nähe.
+1507	Regen von Beth-Horon
+1508	Schaden und Reichweite steigen.
+1509	Josua 10,11
+1510	Der Herr kämpfte
+1511	Am Ende des Effekts stellt der Held Lebenspunkte wieder her.
+1512	Kein Tag wie dieser
+1513	Die Heilung wird erhöht.
+1514	Josua 10,14
+1515	Hände zum Kampf
+1516	Der Segen hält länger an.
+1517	Unermüdliche Hände
+1518	2. Mose 17,12
+1519	Arme aus Bronze
+1520	Während des Effekts verursacht der Held zusätzlich mehr Schaden.
+1521	Mit Kraft gegürtet
+1522	Psalm 18,39
+1523	Psalm 18,34
+1524	Erhobene Hände
+1525	Die Angriffsgeschwindigkeit steigt noch weiter.
+1526	Aaron und Hur
+1527	Der Temposchub wird erneut erhöht.
+1528	2. Mose 17,11

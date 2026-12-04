@@ -1,0 +1,110 @@
+{
+ "pt-BR": {
+  "ui": {
+   "news": {
+    "title": "Notas da Versão"
+   }
+  },
+  "gameplay": {
+   "toast": {
+    "killMilestone": "{count} demônios derrotados!",
+    "bossDefeatedVigil": "Chefe derrotado! A vigília continua.",
+    "dragonFell": "O Dragão caiu! Resista até o amanhecer",
+    "bossDefeatedArk": "Chefe derrotado! A Arca da Aliança apareceu",
+    "activeSlotsFull": "Você já possui 2 habilidades ativas neste modo.",
+    "masteryReached": "Maestria alcançada: {name}",
+    "breadOfLife": "Pão da Vida +{amount} Salvação",
+    "manna": "Maná do céu! Toda a fé vem até você",
+    "divineShield": "Escudo Divino: {seconds}s invencível",
+    "ark": "Arca da Aliança!",
+    "fireFromHeaven": "Fogo do Céu!",
+    "iceFromHeaven": "Gelo do Céu! Inimigos congelados por {seconds}s",
+    "resurrectionMantle": "Manto da Ressurreição! Você foi restaurado.",
+    "batSwarm": "Uma revoada de morcegos demoníacos!",
+    "demonsSurround": "Os demônios cercam você!",
+    "eliteApproaches": "Um demônio poderoso se aproxima",
+    "vigilStart": "Vigília Eterna: não há amanhecer. Sobreviva o quanto puder!",
+    "nightStart": "Resista às trevas! Sua fé é sua força",
+    "resistDarkness": "Resista às trevas!",
+    "keepOneBlessing": "Mantenha ao menos uma bênção disponível para esta escolha.",
+    "blessingBanished": "Bênção banida desta partida.",
+    "demonsRetreat": "Os demônios recuam!",
+    "demonsCalled": "Os demônios são chamados!",
+    "lowSalvation": "Salvação baixa! Procure o Pão da Vida",
+    "somethingTerrible": "Algo terrível se aproxima…",
+    "bossWeakening": "O chefe está enfraquecendo!",
+    "reborn": "Você renasceu! Escolha uma bênção",
+    "supremeEvolution": "Evolução Suprema: {name}!",
+    "deborahSong": "Canto de Débora: a Fé vem até você",
+    "nazireeFury": "Fúria Nazireia!",
+    "watersParted": "As águas se abrem!",
+    "questComplete": "Missão cumprida: {name} (+{reward} ouro)",
+    "winterSpirits": "Os espíritos do inverno são chamados!",
+    "skyFallsSilent": "O céu se cala… algo se aproxima",
+    "summonWraiths": "Espectros Demoníacos são invocados!",
+    "summonAngels": "Anjos de Luz são invocados!"
+   },
+   "banner": {
+    "finalHour": {
+     "title": "HORA FINAL",
+     "sub": "Os demônios se enfurecem"
+    },
+    "supremeEvolution": "Evolução Suprema"
+   }
+  }
+ },
+ "en-US": {
+  "ui": {
+   "news": {
+    "title": "Patch Notes"
+   }
+  },
+  "gameplay": {
+   "toast": {
+    "killMilestone": "{count} demons defeated!",
+    "bossDefeatedVigil": "Boss defeated! The vigil goes on.",
+    "dragonFell": "The Dragon has fallen! Hold on until dawn",
+    "bossDefeatedArk": "Boss defeated! The Ark of the Covenant appeared",
+    "activeSlotsFull": "You already have 2 active abilities in this mode.",
+    "masteryReached": "Mastery reached: {name}",
+    "breadOfLife": "Bread of Life +{amount} Salvation",
+    "manna": "Manna from heaven! All Faith comes to you",
+    "divineShield": "Divine Shield: {seconds}s invincible",
+    "ark": "Ark of the Covenant!",
+    "fireFromHeaven": "Fire from Heaven!",
+    "iceFromHeaven": "Ice from Heaven! Enemies frozen for {seconds}s",
+    "resurrectionMantle": "Mantle of Resurrection! You have been restored.",
+    "batSwarm": "A swarm of demonic bats!",
+    "demonsSurround": "Demons are closing in on you!",
+    "eliteApproaches": "A mighty demon approaches",
+    "vigilStart": "Eternal Vigil: there is no dawn. Survive as long as you can!",
+    "nightStart": "Resist the darkness! Your faith is your strength",
+    "resistDarkness": "Resist the darkness!",
+    "keepOneBlessing": "Keep at least one blessing available for this choice.",
+    "blessingBanished": "Blessing banished for this run.",
+    "demonsRetreat": "The demons fall back!",
+    "demonsCalled": "The demons are summoned!",
+    "lowSalvation": "Salvation is low! Find the Bread of Life",
+    "somethingTerrible": "Something terrible is coming…",
+    "bossWeakening": "The boss is weakening!",
+    "reborn": "You are reborn! Choose a blessing",
+    "supremeEvolution": "Supreme Evolution: {name}!",
+    "deborahSong": "Song of Deborah: Faith comes to you",
+    "nazireeFury": "Nazirite Fury!",
+    "watersParted": "The waters part!",
+    "questComplete": "Quest complete: {name} (+{reward} gold)",
+    "winterSpirits": "The winter spirits are summoned!",
+    "skyFallsSilent": "The sky falls silent… something draws near",
+    "summonWraiths": "Demonic Wraiths are summoned!",
+    "summonAngels": "Angels of Light are summoned!"
+   },
+   "banner": {
+    "finalHour": {
+     "title": "FINAL HOUR",
+     "sub": "The demons are enraged"
+    },
+    "supremeEvolution": "Supreme Evolution"
+   }
+  }
+ }
+}

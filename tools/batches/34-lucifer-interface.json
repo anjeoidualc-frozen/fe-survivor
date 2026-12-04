@@ -1,0 +1,44 @@
+{
+ "pt-BR": {
+  "lucifer": {
+   "bossName": "Lúcifer · {form}",
+   "banner": {
+    "name": "LÚCIFER",
+    "light": "O ANJO DE LUZ",
+    "fallen": "O ANJO CAÍDO"
+   },
+   "end": {
+    "title": "LÚCIFER DERROTADO!",
+    "body": "A Vigília Eterna chegou ao fim.{br}“Eu vi Satanás cair do céu como um relâmpago.” {ref}",
+    "ref": "Lucas 10:18"
+   },
+   "unlock": {
+    "name": "Lúcifer",
+    "body": "Você venceu o confronto final da Vigília Eterna. Lúcifer agora está disponível como herói jogável!",
+    "hint": "Escolha-o na seleção de heróis."
+   },
+   "quest": "Derrote Lúcifer na Vigília Eterna (30:00)"
+  }
+ },
+ "en-US": {
+  "lucifer": {
+   "bossName": "Lucifer · {form}",
+   "banner": {
+    "name": "LUCIFER",
+    "light": "THE ANGEL OF LIGHT",
+    "fallen": "THE FALLEN ANGEL"
+   },
+   "end": {
+    "title": "LUCIFER DEFEATED!",
+    "body": "The Eternal Vigil has come to an end.{br}“I beheld Satan as lightning fall from heaven.” {ref}",
+    "ref": "Luke 10:18"
+   },
+   "unlock": {
+    "name": "Lucifer",
+    "body": "You won the final showdown of the Eternal Vigil. Lucifer is now available as a playable hero!",
+    "hint": "Pick him on the hero selection screen."
+   },
+   "quest": "Defeat Lucifer in the Eternal Vigil (30:00)"
+  }
+ }
+}

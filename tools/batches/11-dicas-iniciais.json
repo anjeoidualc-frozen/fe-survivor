@@ -1,0 +1,28 @@
+{
+ "pt-BR": {
+  "gameplay": {
+   "hint": {
+    "moveTouch": "Arraste no lado esquerdo para se mover",
+    "moveKeys": "Mova-se com WASD ou as setas",
+    "aimTouch": "Arraste no lado direito para mirar e atirar",
+    "aimMouse": "Mire com o mouse e clique para atirar",
+    "autoFire": "Suas armas atiram sozinhas",
+    "crystals": "Colete os cristais azuis: eles dão Fé",
+    "levelUp": "Ao subir de nível, escolha com cuidado!"
+   }
+  }
+ },
+ "en-US": {
+  "gameplay": {
+   "hint": {
+    "moveTouch": "Drag on the left side to move",
+    "moveKeys": "Move with WASD or the arrow keys",
+    "aimTouch": "Drag on the right side to aim and fire",
+    "aimMouse": "Aim with the mouse and click to fire",
+    "autoFire": "Your weapons fire on their own",
+    "crystals": "Collect the blue crystals: they give Faith",
+    "levelUp": "Choose carefully when you level up!"
+   }
+  }
+ }
+}

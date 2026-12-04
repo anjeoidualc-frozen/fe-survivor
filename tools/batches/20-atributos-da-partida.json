@@ -1,0 +1,66 @@
+{
+ "pt-BR": {
+  "stats": {
+   "damage": "Dano",
+   "attackSpeed": "Vel. de ataque",
+   "moveSpeed": "Vel. de movimento",
+   "attackRange": "Alcance de ataque",
+   "pickupRange": "Alcance de coleta",
+   "maxSalvation": "Salvação máx.",
+   "block": "Bloqueio",
+   "crit": "Crítico",
+   "faithGained": "Fé ganha",
+   "damageReduction": "Redução de dano",
+   "attackArea": "Área dos ataques",
+   "effectDuration": "Duração dos efeitos",
+   "extraUnits": "Unidades extras",
+   "luck": "Sorte",
+   "coinsAtEnd": "Moedas ao fim",
+   "demonHealth": "Vida/aparição demoníaca",
+   "demonSpeed": "Velocidade demoníaca",
+   "resurrection": "Ressurreição",
+   "short": {
+    "damage": "Dano",
+    "attackSpeed": "Vel. ataque",
+    "moveSpeed": "Vel. movimento",
+    "attackRange": "Alcance de ataque"
+   },
+   "reviveUsed": "Usada",
+   "reviveAvailable": "Disponível",
+   "characterStatus": "Status do personagem",
+   "heading": "STATUS"
+  }
+ },
+ "en-US": {
+  "stats": {
+   "damage": "Damage",
+   "attackSpeed": "Attack speed",
+   "moveSpeed": "Move speed",
+   "attackRange": "Attack range",
+   "pickupRange": "Pickup range",
+   "maxSalvation": "Max Salvation",
+   "block": "Block",
+   "crit": "Critical",
+   "faithGained": "Faith gained",
+   "damageReduction": "Damage reduction",
+   "attackArea": "Attack area",
+   "effectDuration": "Effect duration",
+   "extraUnits": "Extra units",
+   "luck": "Luck",
+   "coinsAtEnd": "Coins at end",
+   "demonHealth": "Demon health/spawns",
+   "demonSpeed": "Demon speed",
+   "resurrection": "Resurrection",
+   "short": {
+    "damage": "Damage",
+    "attackSpeed": "Atk speed",
+    "moveSpeed": "Move speed",
+    "attackRange": "Attack range"
+   },
+   "reviveUsed": "Used",
+   "reviveAvailable": "Available",
+   "characterStatus": "Character status",
+   "heading": "STATUS"
+  }
+ }
+}

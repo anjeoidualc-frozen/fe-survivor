@@ -1,0 +1,384 @@
+{
+ "pt-BR": {
+  "settings": {
+   "tabs": {
+    "audio": "Áudio",
+    "video": "Vídeo",
+    "controls": "Controles",
+    "access": "Acessibilidade",
+    "about": "Sobre",
+    "account": "Conta"
+   },
+   "audio": {
+    "music": "Música"
+   },
+   "video": {
+    "quality": {
+     "high": {
+      "name": "ALTA",
+      "desc": "Visual completo. Reduz sozinha se o aparelho engasgar."
+     },
+     "medium": {
+      "name": "MÉDIA",
+      "desc": "Menos partículas, sombras suaves e névoa mais leve."
+     },
+     "saver": {
+      "name": "ECONOMIA",
+      "desc": "Mais desempenho e bateria: sem brilhos aditivos e com contornos simples."
+     },
+     "title": "Qualidade gráfica"
+    },
+    "readability": {
+     "standard": {
+      "name": "PADRÃO",
+      "desc": "Efeitos das suas armas com opacidade normal."
+     },
+     "enhanced": {
+      "name": "REFORÇADA",
+      "desc": "Com muitos inimigos, seus efeitos de área ficam mais transparentes e o contorno dos inimigos aparece por cima deles."
+     },
+     "title": "Legibilidade do combate"
+    },
+    "hitbox": {
+     "label": "Mostrar hitboxes",
+     "desc": "Círculos de colisão: inimigos (branco), tiros inimigos (laranja) e herói (verde)"
+    },
+    "fx": {
+     "label": "Efeitos visuais",
+     "desc": "Tremor, neblina, flashes e partículas"
+    },
+    "fog": {
+     "label": "Neblina",
+     "descOn": "Mínimo 30% (chefe e Hora Final)",
+     "descOff": "Ative Efeitos visuais para ajustar"
+    },
+    "fps": {
+     "title": "Limite de FPS",
+     "desc": "Ajuda em celulares e PCs fracos",
+     "noLimit": "SEM LIMITE"
+    },
+    "showFps": {
+     "label": "Mostrar FPS",
+     "desc": "Contador de quadros por segundo na tela de jogo"
+    }
+   },
+   "controls": {
+    "touchOnly": " (vale para telas de toque)",
+    "attack": {
+     "title": "Ataque",
+     "descTouch": "Manual: um lado move, o outro mira e atira",
+     "descMouse": "Manual: mire com o mouse e clique (segure para repetir)"
+    },
+    "joystick": {
+     "title": "Joystick",
+     "desc": "Flutuante aparece onde você toca. Fixo fica sempre no mesmo lugar.",
+     "fixed": "FIXO",
+     "floating": "FLUTUANTE"
+    },
+    "joystickSide": {
+     "title": "Lado do joystick",
+     "desc": "Esquerda: move na esquerda, mira na direita. Direita inverte os lados (e os botões de habilidade).",
+     "right": "DIREITA",
+     "left": "ESQUERDA"
+    },
+    "vibration": {
+     "label": "Vibração",
+     "desc": "Dano, habilidades e avisos no celular"
+    },
+    "vibrationLevel": {
+     "low": "FRACA",
+     "normal": "NORMAL",
+     "strong": "FORTE"
+    },
+    "vibrationStrength": {
+     "title": "Intensidade da vibração",
+     "desc": "Duração dos toques de vibração."
+    }
+   },
+   "access": {
+    "autoPause": {
+     "label": "Pausa automática",
+     "desc": "Pausa a partida ao sair do jogo ou trocar de app"
+    },
+    "tutorial": {
+     "title": "Tutorial",
+     "desc": "Reveja a partida de introdução. Nada é salvo."
+    },
+    "howToPlay": {
+     "title": "Como jogar",
+     "desc": "Controles e objetivo"
+    },
+    "sansFont": {
+     "label": "Fonte sem serifa",
+     "desc": "Troca a fonte do jogo pela Inter, sans-serif mais legível em textos pequenos"
+    }
+   },
+   "common": {
+    "play": "JOGAR",
+    "open": "ABRIR",
+    "appOnly": "Disponível apenas no aplicativo instalado.",
+    "restore": "RESTAURAR"
+   },
+   "about": {
+    "documents": "Documentos",
+    "terms": {
+     "title": "Termos de Serviço",
+     "soon": "Termos de Serviço em breve."
+    },
+    "privacy": "Política de privacidade",
+    "helpHeading": "Ajuda e avaliação",
+    "rate": {
+     "title": "Avaliar o jogo",
+     "desc": "Sua avaliação na Play Store ajuda muito",
+     "button": "AVALIAR"
+    },
+    "support": {
+     "title": "Suporte ou feedback",
+     "desc": "Fale com a gente por e-mail",
+     "button": "ENVIAR"
+    },
+    "social": "Redes sociais",
+    "socialSoon": "{name}: link em breve."
+   },
+   "account": {
+    "appVersion": "Versão do app",
+    "playerId": {
+     "title": "ID do jogador",
+     "desc": "Informe este ID ao falar com o suporte. Toque para copiar.",
+     "copied": "ID copiado!"
+    },
+    "cloud": {
+     "heading": "Backup na nuvem",
+     "status": "Google Play Games: {state}. {backup}",
+     "connected": "conectado",
+     "disconnected": "não conectado",
+     "lastBackup": "Último backup: {date}.",
+     "noBackup": "Nenhum backup feito neste aparelho.",
+     "save": {
+      "title": "Salvar na nuvem",
+      "button": "SALVAR",
+      "busy": "SALVANDO…"
+     },
+     "restore": {
+      "title": "Restaurar da nuvem",
+      "desc": "Substitui o progresso deste aparelho pelo backup. As compras são mantidas.",
+      "busy": "BUSCANDO…"
+     },
+     "auto": {
+      "label": "Backup automático",
+      "desc": "Salva sozinho ao fim de cada partida"
+     }
+    },
+    "purchases": {
+     "heading": "Compras",
+     "restoreTitle": "Restaurar compras",
+     "restoreDesc": "Recupere \"Remover anúncios\" e pacotes comprados nesta conta Google.",
+     "restoreBusy": "VERIFICANDO…"
+    },
+    "data": {
+     "heading": "Dados",
+     "delete": "APAGAR",
+     "confirm": "TOQUE DE NOVO",
+     "deleteTitle": "Apagar progresso",
+     "deleteDesc": "Remove o progresso deste aparelho. As compras são mantidas."
+    }
+   }
+  },
+  "menu": {
+   "shop": "Tesouros do Reino",
+   "achievements": "Testemunhos",
+   "ranking": "Ranking"
+  }
+ },
+ "en-US": {
+  "settings": {
+   "tabs": {
+    "audio": "Audio",
+    "video": "Video",
+    "controls": "Controls",
+    "access": "Accessibility",
+    "about": "About",
+    "account": "Account"
+   },
+   "audio": {
+    "music": "Music"
+   },
+   "video": {
+    "quality": {
+     "high": {
+      "name": "HIGH",
+      "desc": "Full visuals. Lowers itself if the device struggles."
+     },
+     "medium": {
+      "name": "MEDIUM",
+      "desc": "Fewer particles, softer shadows and lighter fog."
+     },
+     "saver": {
+      "name": "SAVER",
+      "desc": "Better performance and battery life: no additive glow and simple outlines."
+     },
+     "title": "Graphics quality"
+    },
+    "readability": {
+     "standard": {
+      "name": "STANDARD",
+      "desc": "Your weapon effects at normal opacity."
+     },
+     "enhanced": {
+      "name": "ENHANCED",
+      "desc": "With many enemies, your area effects turn more transparent and enemy outlines are drawn on top of them."
+     },
+     "title": "Combat readability"
+    },
+    "hitbox": {
+     "label": "Show hitboxes",
+     "desc": "Collision circles: enemies (white), enemy shots (orange) and hero (green)"
+    },
+    "fx": {
+     "label": "Visual effects",
+     "desc": "Screen shake, fog, flashes and particles"
+    },
+    "fog": {
+     "label": "Fog",
+     "descOn": "Minimum 30% (boss and Final Hour)",
+     "descOff": "Turn on Visual effects to adjust"
+    },
+    "fps": {
+     "title": "FPS limit",
+     "desc": "Helps on weaker phones and PCs",
+     "noLimit": "NO LIMIT"
+    },
+    "showFps": {
+     "label": "Show FPS",
+     "desc": "Frames-per-second counter on the game screen"
+    }
+   },
+   "controls": {
+    "touchOnly": " (applies to touchscreens)",
+    "attack": {
+     "title": "Attack",
+     "descTouch": "Manual: one side moves, the other aims and fires",
+     "descMouse": "Manual: aim with the mouse and click (hold to repeat)"
+    },
+    "joystick": {
+     "title": "Joystick",
+     "desc": "Floating appears where you touch. Fixed always stays in the same place.",
+     "fixed": "FIXED",
+     "floating": "FLOATING"
+    },
+    "joystickSide": {
+     "title": "Joystick side",
+     "desc": "Left: moves on the left, aims on the right. Right swaps the sides (and the ability buttons).",
+     "right": "RIGHT",
+     "left": "LEFT"
+    },
+    "vibration": {
+     "label": "Vibration",
+     "desc": "Damage, abilities and alerts on your phone"
+    },
+    "vibrationLevel": {
+     "low": "LIGHT",
+     "normal": "NORMAL",
+     "strong": "STRONG"
+    },
+    "vibrationStrength": {
+     "title": "Vibration strength",
+     "desc": "Length of the vibration pulses."
+    }
+   },
+   "access": {
+    "autoPause": {
+     "label": "Auto-pause",
+     "desc": "Pauses the run when you leave the game or switch apps"
+    },
+    "tutorial": {
+     "title": "Tutorial",
+     "desc": "Replay the intro run. Nothing is saved."
+    },
+    "howToPlay": {
+     "title": "How to play",
+     "desc": "Controls and objective"
+    },
+    "sansFont": {
+     "label": "Sans-serif font",
+     "desc": "Switches the game font to Inter, a sans-serif that is easier to read at small sizes"
+    }
+   },
+   "common": {
+    "play": "PLAY",
+    "open": "OPEN",
+    "appOnly": "Available only in the installed app.",
+    "restore": "RESTORE"
+   },
+   "about": {
+    "documents": "Documents",
+    "terms": {
+     "title": "Terms of Service",
+     "soon": "Terms of Service coming soon."
+    },
+    "privacy": "Privacy Policy",
+    "helpHeading": "Help and rating",
+    "rate": {
+     "title": "Rate the game",
+     "desc": "Your Play Store rating helps a lot",
+     "button": "RATE"
+    },
+    "support": {
+     "title": "Support or feedback",
+     "desc": "Contact us by email",
+     "button": "SEND"
+    },
+    "social": "Social media",
+    "socialSoon": "{name}: link coming soon."
+   },
+   "account": {
+    "appVersion": "App version",
+    "playerId": {
+     "title": "Player ID",
+     "desc": "Give this ID when contacting support. Tap to copy.",
+     "copied": "ID copied!"
+    },
+    "cloud": {
+     "heading": "Cloud backup",
+     "status": "Google Play Games: {state}. {backup}",
+     "connected": "connected",
+     "disconnected": "not connected",
+     "lastBackup": "Last backup: {date}.",
+     "noBackup": "No backup made on this device.",
+     "save": {
+      "title": "Save to cloud",
+      "button": "SAVE",
+      "busy": "SAVING…"
+     },
+     "restore": {
+      "title": "Restore from cloud",
+      "desc": "Replaces this device's progress with the backup. Purchases are kept.",
+      "busy": "SEARCHING…"
+     },
+     "auto": {
+      "label": "Auto backup",
+      "desc": "Saves on its own at the end of each run"
+     }
+    },
+    "purchases": {
+     "heading": "Purchases",
+     "restoreTitle": "Restore purchases",
+     "restoreDesc": "Recover \"Remove ads\" and coin packs bought with this Google account.",
+     "restoreBusy": "CHECKING…"
+    },
+    "data": {
+     "heading": "Data",
+     "delete": "DELETE",
+     "confirm": "TAP AGAIN",
+     "deleteTitle": "Delete progress",
+     "deleteDesc": "Removes this device's progress. Purchases are kept."
+    }
+   }
+  },
+  "menu": {
+   "shop": "Treasures of the Kingdom",
+   "achievements": "Testimonies",
+   "ranking": "Leaderboard"
+  }
+ }
+}

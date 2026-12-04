@@ -1,0 +1,38 @@
+{
+ "pt-BR": {
+  "cloud": {
+   "signIn": "Entre no Google Play Games e tente de novo.",
+   "checkConnection": "Verifique a conexão e tente de novo.",
+   "accessFail": "Não foi possível acessar o backup. {reason}",
+   "moreProgress": "Há um backup na nuvem com mais progresso. Veja em Configurações > Conta.",
+   "label": "Fé Survivor | {runs} partidas",
+   "saved": "Backup salvo na nuvem!",
+   "saveFail": "Não foi possível salvar o backup. {reason}",
+   "none": "Nenhum backup encontrado nesta conta do Google Play Games.",
+   "unreadable": "O backup da nuvem está ilegível. Salve um novo backup.",
+   "restoreTitle": "Restaurar o backup?",
+   "restoreBody": "Backup de {date}: {runs} partidas, melhor tempo {best}, {coins} moedas.{br}Este aparelho: {localRuns} partidas, melhor tempo {localBest}.{br}O progresso deste aparelho será substituído.",
+   "restoreBtn": "Restaurar",
+   "restoreFail": "Não foi possível restaurar o backup agora. Tente de novo.",
+   "found": "Backup na nuvem encontrado! Restaure em Configurações > Conta."
+  }
+ },
+ "en-US": {
+  "cloud": {
+   "signIn": "Sign in to Google Play Games and try again.",
+   "checkConnection": "Check your connection and try again.",
+   "accessFail": "Could not access the backup. {reason}",
+   "moreProgress": "A cloud backup has more progress. See Settings > Account.",
+   "label": "Fé Survivor | {runs} runs",
+   "saved": "Backup saved to the cloud!",
+   "saveFail": "Could not save the backup. {reason}",
+   "none": "No backup found on this Google Play Games account.",
+   "unreadable": "The cloud backup is unreadable. Save a new backup.",
+   "restoreTitle": "Restore the backup?",
+   "restoreBody": "Backup from {date}: {runs} runs, best time {best}, {coins} coins.{br}This device: {localRuns} runs, best time {localBest}.{br}This device's progress will be replaced.",
+   "restoreBtn": "Restore",
+   "restoreFail": "Could not restore the backup right now. Try again.",
+   "found": "Cloud backup found! Restore it in Settings > Account."
+  }
+ }
+}

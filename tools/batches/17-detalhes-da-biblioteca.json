@@ -1,0 +1,102 @@
+{
+ "pt-BR": {
+  "lib": {
+   "stat": {
+    "count": "Qtde",
+    "range": "Alcance",
+    "radius": "Raio",
+    "pierce": "Perfura",
+    "speedShort": "Veloc.",
+    "maxRange": "Alcance máx.",
+    "knockback": "Empurrão",
+    "pulse": "Pulso (s)",
+    "slow": "Lentidão"
+   },
+   "group": {
+    "w": "ARMA",
+    "p": "DOM",
+    "a": "ATIVA",
+    "d": "DEMÔNIO",
+    "b": "CHEFE",
+    "h": "HERÓI",
+    "creature": "CRIATURA"
+   },
+   "tag": {
+    "weapon": "Arma | {category}",
+    "gift": "Dom | {category}",
+    "active": "Ativa | {category}",
+    "creatureFalseLight": "Criatura | Falsa luz",
+    "demonSummoned": "Demônio | Invocado",
+    "demon": "Demônio",
+    "boss": "Chefe | {time}",
+    "finalBoss": "Chefe final | {time}",
+    "hero": "Herói | {role}"
+   },
+   "badge": {
+    "health": "Vida {hp}",
+    "locked": "BLOQ"
+   },
+   "unlock": {
+    "fromStart": "Disponível desde o início",
+    "ads": "{count} anúncios",
+    "or": " | ou "
+   }
+  },
+  "gameplay": {
+   "hitBy": {
+    "explosiveDemon": "Demônio Explosivo",
+    "bossFlames": "Chamas do chefe"
+   }
+  }
+ },
+ "en-US": {
+  "lib": {
+   "stat": {
+    "count": "Qty",
+    "range": "Range",
+    "radius": "Radius",
+    "pierce": "Pierce",
+    "speedShort": "Spd.",
+    "maxRange": "Max range",
+    "knockback": "Knockback",
+    "pulse": "Pulse (s)",
+    "slow": "Slow"
+   },
+   "group": {
+    "w": "WEAPON",
+    "p": "GIFT",
+    "a": "ACTIVE",
+    "d": "DEMON",
+    "b": "BOSS",
+    "h": "HERO",
+    "creature": "CREATURE"
+   },
+   "tag": {
+    "weapon": "Weapon | {category}",
+    "gift": "Gift | {category}",
+    "active": "Active | {category}",
+    "creatureFalseLight": "Creature | False light",
+    "demonSummoned": "Demon | Summoned",
+    "demon": "Demon",
+    "boss": "Boss | {time}",
+    "finalBoss": "Final boss | {time}",
+    "hero": "Hero | {role}"
+   },
+   "badge": {
+    "health": "HP {hp}",
+    "locked": "LOCK"
+   },
+   "unlock": {
+    "fromStart": "Available from the start",
+    "ads": "{count} ads",
+    "or": " | or "
+   }
+  },
+  "gameplay": {
+   "hitBy": {
+    "explosiveDemon": "Explosive Demon",
+    "bossFlames": "Boss flames"
+   }
+  }
+ }
+}

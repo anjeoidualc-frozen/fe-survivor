@@ -1,0 +1,64 @@
+{
+ "pt-BR": {
+  "worlds": {
+   "long": {
+    "0": "O campo de batalha onde tudo começa. Chuva, trovoadas e as ruínas de um acampamento.",
+    "1": "Sol baixo, sombras longas e tempestades de areia que empurram tudo. Escorpiões de Sur atacam em investidas. Inimigos 12% mais rápidos e 10% mais frequentes. +25% de moedas.",
+    "2": "Escuridão: você só enxerga perto da sua luz, e as Sombras Rastejantes só sofrem dano pleno quando iluminadas. Menorá, Jarros e Fogo iluminam mais. Inimigos com 30% mais vida e 20% mais frequentes. +60% de moedas."
+   }
+  },
+  "lib": {
+   "supreme": {
+    "label": "Evolução Suprema",
+    "body": "{name} — {desc} Requer: {gift} Nv {giftLv}+ | {weapon} Nv {weaponLv}. A Arca revela a evolução."
+   }
+  },
+  "hero": {
+   "section": {
+    "heroicPower": "PODER HEROICO"
+   }
+  },
+  "skins": {
+   "appearanceLabel": "APARÊNCIA"
+  },
+  "levelUp": {
+   "sub": {
+    "choose": "Escolha uma habilidade"
+   }
+  },
+  "quit": {
+   "loseCoins": "Perder as moedas?"
+  }
+ },
+ "en-US": {
+  "worlds": {
+   "long": {
+    "0": "The battlefield where it all begins. Rain, thunderstorms and the ruins of a camp.",
+    "1": "Low sun, long shadows and sandstorms that push everything around. Scorpions of Shur attack in charges. Enemies 12% faster and 10% more frequent. +25% coins.",
+    "2": "Darkness: you only see near your light, and Creeping Shades only take full damage when lit. Menorah, Jars and Fire light up more. Enemies with 30% more health and 20% more frequent. +60% coins."
+   }
+  },
+  "lib": {
+   "supreme": {
+    "label": "Supreme Evolution",
+    "body": "{name} — {desc} Requires: {gift} Lv {giftLv}+ | {weapon} Lv {weaponLv}. The Ark reveals the evolution."
+   }
+  },
+  "hero": {
+   "section": {
+    "heroicPower": "HEROIC POWER"
+   }
+  },
+  "skins": {
+   "appearanceLabel": "APPEARANCE"
+  },
+  "levelUp": {
+   "sub": {
+    "choose": "Choose an ability"
+   }
+  },
+  "quit": {
+   "loseCoins": "Lose your coins?"
+  }
+ }
+}

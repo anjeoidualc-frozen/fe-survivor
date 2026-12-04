@@ -1,5 +1,8 @@
 (() => {
   "use strict";
+  /* i18n: atalhos para o núcleo (i18n/i18n.js). Textos vêm dos arquivos em i18n/locales/. */
+  const i18t = (k, p) => window.FEI18N.t(k, p);
+  const i18tp = (k, n, p) => window.FEI18N.tPlural(k, n, p);
   /* Escala da Salvação: 1 ponto antigo de vida = 10 pontos (herói de 10 → 100). */
   const HPS = 10;
   /* Limites de empilhamento: aplicados por último em recalc(), depois de runas, dons, árvores e herói.
@@ -47,10 +50,21 @@
         next = (homeVerseIndex + 1) % HOME_VERSES.length;
     } else next = 0;
     homeVerseIndex = next;
-    textNode.textContent = HOME_VERSES[next].text;
-    refNode.textContent = HOME_VERSES[next].ref;
+    homeVerseIndex = next;
+    paintHomeVerse();
     homeVerseLastChange = Date.now();
   }
+  /* escreve o versículo atual no idioma ativo (i18n/content-l10n.js); também usado na troca de idioma */
+  function paintHomeVerse() {
+    const textNode = document.getElementById("homeVerseText");
+    const refNode = document.getElementById("homeVerseRef");
+    if (!textNode || !refNode || homeVerseIndex < 0 || !HOME_VERSES[homeVerseIndex]) return;
+    const L = window.FEContentL10n;
+    const v = L ? L.homeVerse(homeVerseIndex) : HOME_VERSES[homeVerseIndex];
+    textNode.textContent = v.text;
+    refNode.textContent = v.ref;
+  }
+  if (window.FEI18N) window.FEI18N.onChange(paintHomeVerse);
   function refreshHomeVerseOnReturn() {
     if (Date.now() - homeVerseLastChange < 1400) return;
     showRandomHomeVerse();
@@ -103,7 +117,7 @@
     const body = document.getElementById("newsBody");
     const title = document.getElementById("newsT");
     if (title)
-      title.textContent = (NEWS.title || "Notas da Versão") + " " + APP_VER;
+      title.textContent = (NEWS.title || i18t("ui.news.title")) + " " + APP_VER;
     if (!body) return;
     let html = "";
     if (NEWS.lead) html += '<p class="news-lead">' + NEWS.lead + "</p>";
@@ -119,7 +133,7 @@
       html += "</div>";
     });
     body.innerHTML =
-      html || '<p class="news-lead">Nenhuma nota nesta versão.</p>';
+      html || '<p class="news-lead">' + i18t("ui.news.empty") + "</p>";
   }
   function openNewsModal() {
     if (!newsModal) return;
@@ -2509,7 +2523,6 @@
       frames,
       t: 0,
       life: frames ? 0.72 : 0.4,
-      fd: frames && frames.length > 5 ? 0.6 / frames.length : 0.13,
     });
   }
   /* Game feel: congela a simulação por instantes ao derrotar elite/chefe. Só desenho continua.
@@ -2565,11 +2578,11 @@
           hurtBy("kill_blast", near, blast, dx / d, dy / d, 18);
       }
     }
-    if (KILL_MS.indexOf(G.kills) >= 0) toast(G.kills + " demônios derrotados!");
+    if (KILL_MS.indexOf(G.kills) >= 0) toast(i18t("gameplay.toast.killMilestone", { count: G.kills }));
     if (e.ab === "fuse") explode(e);
     if (e.boss) {
       burst(e.x, e.y, 40, e.col, 120);
-      if (!pilotBossDeath(e)) bossDisintegrate(e);
+      bossDisintegrate(e);
     } else if (!enemyCrumble(e)) enemyDeathFx(e);
     SFX.play("kill");
     if (e.boss) {
@@ -2584,10 +2597,10 @@
       drop(e.x, e.y, "ark");
       toast(
         G.inf
-          ? "Chefe derrotado! A vigília continua."
+          ? i18t("gameplay.toast.bossDefeatedVigil")
           : e.idx === 4
-            ? "O Dragão caiu! Resista até o amanhecer"
-            : "Chefe derrotado! A Arca da Aliança apareceu",
+            ? i18t("gameplay.toast.dragonFell")
+            : i18t("gameplay.toast.bossDefeatedArk"),
       );
     } else if (e.elite) {
       drop(e.x, e.y, "f3");
@@ -2811,35 +2824,30 @@
     save.seen = save.seen || {};
     $("#lvTitle").textContent =
       pd.kind === "slingTree"
-        ? "A Funda de Davi evoluiu!"
+        ? i18t("levelUp.title.slingEvolved")
         : pd.kind === "weaponTree"
-          ? WEAPONS[pd.id].name + " evoluiu!"
+          ? i18t("levelUp.title.evolved", { name: WEAPONS[pd.id].name })
           : pd.kind === "passiveTree"
-            ? PASSIVES[pd.id].name + " despertou!"
+            ? i18t("levelUp.title.awakened", { name: PASSIVES[pd.id].name })
             : pd.kind === "activeTree"
-              ? ACT[pd.id].n + " evoluiu!"
+              ? i18t("levelUp.title.evolved", { name: ACT[pd.id].n })
               : pd.kind === "ark"
-                ? "Bênção da Arca"
+                ? i18t("levelUp.title.ark")
                 : pd.kind === "start"
-                  ? "Bênção inicial"
-                  : (pd.rev ? "Renascido! Nível " : "Fé aumentou! Nível ") +
-                  pd.n;
+                  ? i18t("levelUp.title.start")
+                  : i18t(pd.rev ? "levelUp.title.reborn" : "levelUp.title.levelUp", { level: pd.n });
     $("#lvSub").textContent =
       pd.kind === "slingTree"
-        ? "Escolha um caminho para a sua Funda. Você só poderá seguir um nesta partida."
+        ? i18t("levelUp.sub.sling")
         : ["weaponTree", "passiveTree", "activeTree"].includes(pd.kind)
-          ? "Escolha uma rota. A maestria do caminho aparecerá em uma próxima escolha."
-          : "Armas " +
-          wcN +
-          "/" +
-          SLOT_W +
-          " | Dons " +
-          pcN +
-          "/" +
-          SLOT_P +
-          " | " +
-          activeSkillCountLabel(G) +
-          " — as cartas que você ignorar demoram a voltar";
+          ? i18t("levelUp.sub.route")
+          : i18t("levelUp.sub.slots", {
+            weapons: wcN,
+            weaponSlots: SLOT_W,
+            gifts: pcN,
+            giftSlots: SLOT_P,
+            actives: activeSkillCountLabel(G),
+          });
     curChoices = rollChoices();
     LV_LOCK = performance.now() + 450;
     const box = $("#cards");
@@ -2862,10 +2870,10 @@
         icon = c.id;
         ref = W.ref;
         if (cur) {
-          tag = "Nível " + cur.lvl + " → " + (cur.lvl + 1);
+          tag = i18t("levelUp.tag.level", { from: cur.lvl, to: cur.lvl + 1 });
           desc = W.up[cur.lvl - 1].d + ".";
         } else {
-          tag = "Nova arma | " + (wcN + 1) + "/" + SLOT_W;
+          tag = i18t("levelUp.tag.newWeapon", { n: wcN + 1, max: SLOT_W });
           desc = W.desc;
         }
       } else if (c.kind === "p") {
@@ -2876,8 +2884,8 @@
         icon = c.id;
         ref = P.ref;
         tag = cur
-          ? "Nível " + cur + " → " + (cur + 1) + "/" + max
-          : "Novo dom | " + (pcN + 1) + "/" + SLOT_P;
+          ? i18t("levelUp.tag.levelOfMax", { from: cur, to: cur + 1, max: max })
+          : i18t("levelUp.tag.newGift", { n: pcN + 1, max: SLOT_P });
         desc = P.desc;
       } else if (c.kind === "a") {
         const A = ACT[c.id],
@@ -2886,14 +2894,14 @@
         icon = c.id;
         ref = A.ref;
         if (cur) {
-          tag = "Ativa | Nível " + cur + " → " + (cur + 1);
+          tag = i18t("levelUp.tag.activeLevel", { from: cur, to: cur + 1 });
           desc = A.up + ".";
         } else {
-          tag =
-            "Habilidade ativa | " +
-            (TOUCH_UI ? "botão " : "tecla ") +
-            ((G.A ? G.A.length : 0) + 1);
-          desc = A.d + " Recarga de " + A.cd + " s.";
+          tag = i18t("levelUp.tag.newActive", {
+            control: TOUCH_UI ? i18t("levelUp.control.button") : i18t("levelUp.control.key"),
+            n: (G.A ? G.A.length : 0) + 1,
+          });
+          desc = A.d + " " + i18t("levelUp.desc.cooldown", { seconds: A.cd });
         }
       } else if (c.kind === "slingBranch") {
         const T = SLING_TREE[c.id];
@@ -2903,7 +2911,7 @@
         treePath = c.id;
         iconSrc = evolutionIconURL(treeOwner, treePath, false);
         ref = T.ref;
-        tag = "Evolução | Caminho";
+        tag = i18t("levelUp.tag.evoPath");
         desc = T.desc;
       } else if (c.kind === "slingNode") {
         const T = SLING_TREE[G.slingTree.path];
@@ -2914,7 +2922,7 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, true);
         isMastery = true;
         ref = T.node.ref;
-        tag = "✦ Maestria Lendária ✦";
+        tag = i18t("levelUp.tag.mastery");
         desc = T.node.desc;
       } else if (c.kind === "weaponBranch" || c.kind === "weaponNode") {
         const E = EVOLUTION_TREES.weapon[c.ownerId].paths[c.id],
@@ -2926,7 +2934,7 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, isMastery);
         name = isMastery ? E.node.name : E.name;
         ref = isMastery ? E.node.ref : E.ref;
-        tag = isMastery ? "✦ Maestria Lendária ✦" : "Evolução | " + W.name;
+        tag = isMastery ? i18t("levelUp.tag.mastery") : i18t("levelUp.tag.evolution", { name: W.name });
         desc = isMastery ? E.node.desc : E.desc;
       } else if (c.kind === "passiveBranch" || c.kind === "passiveNode") {
         const E = EVOLUTION_TREES.passive[c.ownerId].paths[c.id],
@@ -2938,7 +2946,7 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, isMastery);
         name = isMastery ? E.node.name : E.name;
         ref = isMastery ? E.node.ref : E.ref;
-        tag = isMastery ? "✦ Maestria Lendária ✦" : "Evolução | " + P.name;
+        tag = isMastery ? i18t("levelUp.tag.mastery") : i18t("levelUp.tag.evolution", { name: P.name });
         desc = isMastery ? E.node.desc : E.desc;
       } else if (c.kind === "activeBranch" || c.kind === "activeNode") {
         const E = EVOLUTION_TREES.active[c.ownerId].paths[c.id],
@@ -2950,20 +2958,20 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, isMastery);
         name = isMastery ? E.node.name : E.name;
         ref = isMastery ? E.node.ref : E.ref;
-        tag = isMastery ? "✦ Maestria Lendária ✦" : "Evolução | " + A.n;
+        tag = isMastery ? i18t("levelUp.tag.mastery") : i18t("levelUp.tag.evolution", { name: A.n });
         desc = isMastery ? E.node.desc : E.desc;
       } else if (c.kind === "heal") {
-        name = "Bênção do Pão";
+        name = i18t("levelUp.heal.name");
         icon = "heal";
-        tag = "Bênção";
-        desc = "Recupera " + 4 * HPS + " de Salvação.";
-        ref = "João 6:35";
+        tag = i18t("levelUp.tag.blessing");
+        desc = i18t("levelUp.heal.desc", { amount: 4 * HPS });
+        ref = i18t("levelUp.heal.ref");
       } else {
-        name = "Oferta";
+        name = i18t("levelUp.offer.name");
         icon = "coins";
-        tag = "Bênção";
-        desc = "+" + offerShown(0) + " moedas.";
-        ref = "Lucas 21:1";
+        tag = i18t("levelUp.tag.blessing");
+        desc = i18t("levelUp.offer.desc", { amount: offerShown(0) });
+        ref = i18t("levelUp.offer.ref");
       }
       if (CAT[c.id] && c.id && !/Branch|Node/.test(c.kind))
         tag += " | " + CAT[c.id];
@@ -2973,12 +2981,10 @@
         else if (c.kind === "a") {
           if (R.m > 1)
             desc +=
-              " Recarga −" +
-              Math.round((1 - 1 / (1 + (R.m - 1) * 0.5)) * 100) +
-              "%.";
+              " " + i18t("levelUp.desc.cooldownCut", { pct: Math.round((1 - 1 / (1 + (R.m - 1) * 0.5)) * 100) });
         } else if (c.kind === "heal")
-          desc = "Recupera " + Math.round(4 * HPS * R.m) + " de Salvação.";
-        else desc = "+" + offerShown(c.r || 0) + " moedas.";
+          desc = i18t("levelUp.heal.desc", { amount: Math.round(4 * HPS * R.m) });
+        else desc = i18t("levelUp.offer.desc", { amount: offerShown(c.r || 0) });
       }
       const isNew =
         !!c.id &&
@@ -3052,7 +3058,7 @@
       return;
     const c = curChoices[i];
     if (c.kind === "a" && !(G.al && G.al[c.id]) && !canGainActive(G)) {
-      toast("Você já possui 2 habilidades ativas neste modo.");
+      toast(i18t("gameplay.toast.activeSlotsFull"));
       return;
     }
     G.actLock = performance.now() + 700;
@@ -3079,7 +3085,7 @@
     } else if (c.kind === "slingNode") {
       if (G.slingTree && G.slingTree.path === c.id) {
         G.slingTree.tier = 1;
-        toast("Maestria alcançada: " + SLING_TREE[c.id].node.name);
+        toast(i18t("gameplay.toast.masteryReached", { name: SLING_TREE[c.id].node.name }));
       }
     } else if (c.kind === "weaponBranch") {
       G.weaponTrees[c.ownerId] = { path: c.id, tier: 0 };
@@ -3228,13 +3234,13 @@
       case "bread":
         healP(3 * HPS);
         SFX.play("heal");
-        toast("Pão da Vida +" + 3 * HPS + " Salvação");
+        toast(i18t("gameplay.toast.breadOfLife", { amount: 3 * HPS }));
         break;
       case "mana":
         for (const q of G.pk)
           if (q.type[0] === "f" || q.type === "coin") q.mag = true;
         SFX.play("heal");
-        toast("Maná do céu! Toda a fé vem até você");
+        toast(i18t("gameplay.toast.manna"));
         break;
       case "fire":
         holyFire();
@@ -3245,12 +3251,12 @@
       case "shield":
         G.p.sh = 6;
         SFX.play("shield");
-        toast("Escudo Divino: 6s invencível");
+        toast(i18t("gameplay.toast.divineShield", { seconds: 6 }));
         break;
       case "ark":
         G.pending.push({ kind: "ark" });
         G.arks = (G.arks || 0) + 1;
-        toast("Arca da Aliança!");
+        toast(i18t("gameplay.toast.ark"));
         break;
     }
     burst(k.x, k.y, 4, "#f2c14e", 40);
@@ -3259,7 +3265,7 @@
     G.flash = 0.7;
     G.shake = 0.5;
     SFX.play("boom");
-    toast("Fogo do Céu!");
+    toast(i18t("gameplay.toast.fireFromHeaven"));
     for (const e of G.enemies) {
       if (e.dead) continue;
       if (e.boss) hurtBy("holy_fire", e, 60 + e.mhp * 0.08, 0, 0, 0);
@@ -3272,7 +3278,7 @@
   function freezeAll() {
     G.freezeT = Math.max(G.freezeT || 0, FREEZE_T);
     SFX.play("shield");
-    toast("Gelo do Céu! Inimigos congelados por " + FREEZE_T + "s");
+    toast(i18t("gameplay.toast.iceFromHeaven", { seconds: FREEZE_T }));
     G.fx.push({
       wid: damageSrc || null,
       k: "pulse",
@@ -3409,7 +3415,7 @@
       G.flash = 0.25;
       burst(p.x, p.y, 24, "#fff0a3", 100);
       SFX.play("heal");
-      toast("Manto da Ressurreição! Você foi restaurado.");
+      toast(i18t("gameplay.toast.resurrectionMantle"));
       G.fx.push({
         wid: damageSrc || null,
         k: "ring",
@@ -4196,15 +4202,15 @@
       );
       toast(
         bats
-          ? "Uma revoada de morcegos demoníacos!"
-          : "Os demônios cercam você!",
+          ? i18t("gameplay.toast.batSwarm")
+          : i18t("gameplay.toast.demonsSurround"),
       );
     }
     if (g.t >= g.tElite) {
       g.tElite += 70;
       const n = scaledEventCount(1 + Math.floor(g.t / 240));
       for (let i = 0; i < n; i++) spawnEnemy("elite");
-      toast("Um demônio poderoso se aproxima");
+      toast(i18t("gameplay.toast.eliteApproaches"));
     }
     if (
       (g.inf || g.bossIdx < BOSS_T.length) &&
@@ -5379,14 +5385,14 @@
   function updHud() {
     const g = G;
     H$.xpfill.style.width = ((g.xp / g.need) * 100).toFixed(1) + "%";
-    setT(H$.lvl, "lvl", "NÍVEL " + g.lvl);
+    setT(H$.lvl, "lvl", i18t("hud.level", { level: g.lvl }));
     setHtml(H$.kills, "k", '<span class="uic i-kills"></span> ' + g.kills);
     const mh = g.mods.maxhp;
     H$.hpfill.style.width = clamp((g.p.hp / mh) * 100, 0, 100).toFixed(1) + "%";
     setT(
       H$.hptxt,
       "hp",
-      "SALVAÇÃO " + Math.max(0, Math.ceil(g.p.hp)) + "/" + mh,
+      i18t("hud.salvation", { hp: Math.max(0, Math.ceil(g.p.hp)), max: mh }),
     );
     setHtml(H$.timer, "t", '<span class="uic i-hourglass"></span> ' + fmt(g.t));
     const cv = String(runCoins(g));
@@ -5395,19 +5401,13 @@
       H$.coins.innerHTML = '<span class="uic i-coin"></span> ' + cv;
     }
     let o;
-    if (g.boss) o = "Derrote " + (g.boss.xmName || BOSSES[g.boss.idx].name) + "!";
+    if (g.boss) o = i18t("hud.objective.defeat", { name: g.boss.xmName || BOSSES[g.boss.idx].name });
     else if (g.inf || g.bossIdx < BOSS_T.length)
-      o =
-        "Sobreviva | " +
-        (g.bossIdx === 0 ? "primeiro chefe" : "próximo chefe") +
-        " em " +
-        Math.max(0, Math.ceil(bossTime(g.bossIdx) - g.t)) +
-        "s";
+      o = i18t(g.bossIdx === 0 ? "hud.objective.surviveFirstBoss" : "hud.objective.surviveNextBoss", {
+        seconds: Math.max(0, Math.ceil(bossTime(g.bossIdx) - g.t)),
+      });
     else
-      o =
-        "Resista até o amanhecer | faltam " +
-        Math.max(0, Math.ceil(WIN_T - g.t)) +
-        "s";
+      o = i18t("hud.objective.dawn", { seconds: Math.max(0, Math.ceil(WIN_T - g.t)) });
     setT(H$.obj, "o", o);
     {
       const ohv = !!g.boss;
@@ -5424,9 +5424,9 @@
       setT(
         H$.bosstxt,
         "bt",
-        Math.max(0, Math.ceil(g.boss.hp)).toLocaleString("pt-BR") +
+        Math.max(0, Math.ceil(g.boss.hp)).toLocaleString(window.FEI18N.intlLocale()) +
         " / " +
-        Math.ceil(g.boss.mhp).toLocaleString("pt-BR"),
+        Math.ceil(g.boss.mhp).toLocaleString(window.FEI18N.intlLocale()),
       );
     } else H$.bossbar.hidden = true;
   }
@@ -5453,19 +5453,18 @@
         (rdy ? " evo-ready" : "");
     const def = isW ? WEAPONS[id] : PASSIVES[id];
     const title =
-      def.name +
-      " | Nv " +
-      lvl +
+      i18t("hud.slot.title", { name: def.name, level: lvl }) +
       // (def.desc ? "&#10;" + def.desc : "") +
       (path
         ? "&#10;" +
-        path.name +
-        (mastered ? " | MAESTRIA: " + path.node.name : " | caminho evolutivo")
+        (mastered
+          ? i18t("hud.slot.pathMastered", { path: path.name, mastery: path.node.name })
+          : i18t("hud.slot.pathEvolving", { path: path.name }))
         : "") +
       (sup
-        ? "&#10;✦ Evolução Suprema: " + NX_EVO[id].n
+        ? "&#10;" + i18t("hud.slot.supreme", { name: NX_EVO[id].n })
         : rdy
-          ? "&#10;✦ Evolução Suprema pronta: aparece na próxima Arca"
+          ? "&#10;" + i18t("hud.slot.supremeReady")
           : "");
     return (
       '<div class="' +
@@ -5493,11 +5492,11 @@
     for (const id in G.W) h += slotHTML(id, G.W[id].lvl, true);
     if (ph)
       for (let i = Object.keys(G.W).length; i < SLOT_W; i++)
-        h += '<div class="slot empty" data-tip="Espaço de arma livre"></div>';
+        h += '<div class="slot empty" data-tip="' + i18t("hud.slot.emptyWeapon") + '"></div>';
     for (const id in G.P) h += slotHTML(id, G.P[id], false);
     if (ph)
       for (let i = Object.keys(G.P).length; i < SLOT_P; i++)
-        h += '<div class="slot empty" data-tip="Espaço de dom livre"></div>';
+        h += '<div class="slot empty" data-tip="' + i18t("hud.slot.emptyGift") + '"></div>';
     return h;
   }
   /* tela final: armas e dons em grupos rotulados (a pausa e a HUD continuam com buildHTML) */
@@ -5514,7 +5513,7 @@
           h +
           "</div></div>"
         : "";
-    return grp("ARMAS", w) + grp("DONS", p);
+    return grp(i18t("endScreen.weapons"), w) + grp(i18t("endScreen.gifts"), p);
   }
   function buildRack() {
     H$.rack.innerHTML = buildHTML();
@@ -5689,8 +5688,8 @@
     syncFpsHud();
     toast(
       G.inf
-        ? "Vigília Eterna: não há amanhecer. Sobreviva o quanto puder!"
-        : "Resista às trevas! Sua fé é sua força",
+        ? i18t("gameplay.toast.vigilStart")
+        : i18t("gameplay.toast.nightStart"),
     );
   }
   function endRun(won, ret, quiet) {
@@ -5728,16 +5727,22 @@
     }
     if (!quiet) SFX.play(won ? "win" : "lose");
     $("#hud").hidden = true;
-    const v = ret
-      ? END_VERSES.interrupted
-      : pick(END_VERSES[won ? "win" : "lose"]);
+    /* versículo no idioma ativo: o sorteio continua o mesmo (pick), só o texto vem do i18n */
+    const v = (() => {
+      const L = window.FEContentL10n;
+      if (ret) return L ? L.endVerse("interrupted") : END_VERSES.interrupted;
+      const kind = won ? "win" : "lose",
+        arr = END_VERSES[kind],
+        pk = pick(arr);
+      return L ? L.endVerse(kind, arr.indexOf(pk)) : pk;
+    })();
     $("#endT").textContent = ret
-      ? "Jornada interrompida"
+      ? i18t("endScreen.title.interrupted")
       : won
-        ? "Vitória na fé!"
+        ? i18t("endScreen.title.victory")
         : G.inf
-          ? "Vigília encerrada"
-          : "A fé fraquejou";
+          ? i18t("endScreen.title.vigilEnded")
+          : i18t("endScreen.title.defeat");
     $("#endV").innerHTML = "“" + v[0] + "” <b>" + v[1] + "</b>";
     {
       /* estado visual da tela final (cor do título e do fundo) */
@@ -5761,14 +5766,14 @@
       endTile(
         "i-hourglass",
         fmt(G.t),
-        "Tempo",
-        newBest && !won ? '<span class="newrec">NOVO RECORDE</span>' : "",
+        i18t("endScreen.stat.time"),
+        newBest && !won ? '<span class="newrec">' + i18t("endScreen.newRecord") + "</span>" : "",
       ) +
-      endTile("i-kills", G.kills, "Derrotados") +
-      endTile("i-star", G.lvl, "Nível de fé") +
-      endTile("i-coin", runCoins(), "Moedas", "", "sumCoins");
+      endTile("i-kills", G.kills, i18t("endScreen.stat.defeated")) +
+      endTile("i-star", G.lvl, i18t("endScreen.stat.faithLevel")) +
+      endTile("i-coin", runCoins(), i18t("endScreen.stat.coins"), "", "sumCoins");
     $("#endBuild").innerHTML = endBuildHTML();
-    $("#againBtn").textContent = won ? "Reiniciar" : "Reiniciar";
+    $("#againBtn").textContent = i18t("endScreen.restart");
     endNote(won, ret);
     reviveSetup(won, ret);
     $("#end").hidden = false;
@@ -5829,12 +5834,7 @@
     /* tela de menu (home) recebe um fundo próprio */
     $("#menu").style.setProperty("--menu-bg", screenBgUrl("Menu"));
     $("#meta").textContent =
-      "Moedas guardadas: " +
-      save.coins +
-      " | Melhor tempo: " +
-      (save.best ? fmt(save.best) : "—") +
-      " | Partidas: " +
-      save.runs;
+      i18t("menu.meta", { coins: save.coins, best: save.best ? fmt(save.best) : "—", runs: save.runs });
     refreshBuildInfo();
     starterCardSync();
     homeWalletSync();
@@ -5874,15 +5874,15 @@
   SFX.on = !!save.set.sound;
   SFX.vol = save.set.vol;
   const LEGACY_SHOP = [
-    ["sharpen", "Afiar a Espada", "+5% de dano", 60],
-    ["vigor", "Vigor da Fé", "+1 de Salvação máxima", 50],
-    ["feet", "Pés Ligeiros", "+3% de velocidade", 45],
-    ["discern", "Discernimento", "+5% de Fé ganha", 70],
-    ["greed", "Generosidade", "+10% de moedas", 80],
-    ["area", "Alcance da Luz", "+4% de área das armas", 60],
-    ["skin", "Pele de Ferro", "−1 de dano recebido (mín. 1)", 260, 3],
-    ["crit", "Golpe Certeiro", "+2% de chance de crítico", 300],
-    ["magnet", "Ímã da Graça", "+17% de alcance de coleta", 200],
+    ["sharpen", i18t("runes.sharpen.name"), i18t("runes.sharpen.desc"), 60],
+    ["vigor", i18t("runes.vigor.name"), i18t("runes.vigor.desc"), 50],
+    ["feet", i18t("runes.feet.name"), i18t("runes.feet.desc"), 45],
+    ["discern", i18t("runes.discern.name"), i18t("runes.discern.desc"), 70],
+    ["greed", i18t("runes.greed.name"), i18t("runes.greed.desc"), 80],
+    ["area", i18t("runes.area.name"), i18t("runes.area.desc"), 60],
+    ["skin", i18t("runes.skin.name"), i18t("runes.skin.desc"), 260, 3],
+    ["crit", i18t("runes.crit.name"), i18t("runes.crit.desc"), 300],
+    ["magnet", i18t("runes.magnet.name"), i18t("runes.magnet.desc"), 200],
   ];
   const slv = (id) => save.shop[id] || 0,
     scost = (x) => Math.round(x[3] * (1 + 0.4 * slv(x[0])));
@@ -5893,10 +5893,10 @@
     RT_RESPEC = ECO.RUNE_RESPEC,
     RT_NEED = { key: 0, t1: 1, t2: 2, t3: 3 };
   const RT_LBL = {
-    key: "Pedra-chave",
-    t1: "Nível 1",
-    t2: "Nível 2",
-    t3: "Nível 3",
+    key: i18t("runes.tier.key"),
+    t1: i18t("runes.tier.t1"),
+    t2: i18t("runes.tier.t2"),
+    t3: i18t("runes.tier.t3"),
   };
   const CHOICE_TOOL_BASE_USES = 2,
     CHOICE_TOOL_MAX_USES = 5,
@@ -5942,7 +5942,7 @@
     const cost = choiceToolCost(id);
     if (save.coins < cost)
       return notify(
-        "Faltam " + (cost - save.coins) + " moedas para esse aprimoramento.",
+        i18t("ui.upgrade.needCoins", { missing: cost - save.coins }),
         "warn",
       );
     save.coins -= cost;
@@ -5956,20 +5956,20 @@
     box.className = "rt-choice-upgrades";
     box.innerHTML =
       "<b>" +
-      "CONTROLE DAS BÊNÇÃOS" +
+      i18t("runes.choiceControl.title") +
       "</b><small>" +
-      "Aprimoramentos permanentes do ramo Utilidade | cada nível concede +1 uso por partida." +
+      i18t("runes.choiceControl.sub") +
       "</small>";
     for (const [id, label, description] of [
       [
         "banish",
-        "BANIR",
-        "Remove uma bênção das próximas escolhas desta partida.",
+        i18t("choiceTools.banish"),
+        i18t("choiceTools.banishTitle"),
       ],
       [
         "skip",
-        "PULAR",
-        "Encerra esta escolha sem selecionar uma bênção e concede um pouco de XP.",
+        i18t("choiceTools.skip"),
+        i18t("runes.choiceControl.skipDesc"),
       ],
     ]) {
       const level = save.choiceToolUpgrades[id],
@@ -5983,13 +5983,11 @@
         "<span><b>" +
         label +
         " | " +
-        uses +
-        "/" +
-        CHOICE_TOOL_MAX_USES +
-        " usos</b><small>" +
+        i18t("runes.choiceControl.uses", { uses: uses, max: CHOICE_TOOL_MAX_USES }) +
+        "</b><small>" +
         description +
         "</small></span><strong>" +
-        (maxed ? "MÁX." : "↑ " + cost) +
+        (maxed ? i18t("common.max") : "↑ " + cost) +
         "</strong>";
       if (!maxed) button.onclick = () => upgradeChoiceTool(id, shopBox);
       box.appendChild(button);
@@ -5998,172 +5996,172 @@
   }
   const RT_CAT = {
     atk: {
-      title: "Ataque",
+      title: i18t("settings.controls.attack.title"),
       color: "#e0573a",
       icon: "sword",
       key: [
         [
           "k_blade",
-          "Lâmina Ardente",
-          "+10% de dano em todas as armas.",
+          i18t("runes.k_blade.name"),
+          i18t("runes.k_blade.desc"),
           "sword",
         ],
         [
           "k_crit",
-          "Olho Sagrado",
-          "+6% de chance de crítico. Críticos causam 2,5× de dano, em vez de 2×.",
+          i18t("runes.k_crit.name"),
+          i18t("runes.k_crit.desc"),
           "eye",
         ],
         [
           "k_wrath",
-          "Fúria do Justo",
-          "Ao abater um inimigo, causa +15% de dano por 2 s.",
+          i18t("runes.k_wrath.name"),
+          i18t("runes.k_wrath.desc"),
           "flame",
         ],
       ],
       t1: [
         [
           "a1_exec",
-          "Julgamento",
-          "+20% de dano contra inimigos com menos de 30% de vida.",
+          i18t("runes.a1_exec.name"),
+          i18t("runes.a1_exec.desc"),
           "target",
         ],
         [
           "a1_tempo",
-          "Cadência Sagrada",
-          "Suas armas disparam 8% mais rápido.",
+          i18t("runes.a1_tempo.name"),
+          i18t("runes.a1_tempo.desc"),
           "hourglass",
         ],
       ],
       t2: [
         [
           "a2_area",
-          "Alcance da Luz",
-          "+10% de área e alcance das armas.",
+          i18t("runes.a2_area.name"),
+          i18t("runes.a2_area.desc"),
           "sun",
         ],
         [
           "a2_kb",
-          "Impacto Divino",
-          "Golpes empurram os inimigos 40% mais longe.",
+          i18t("runes.a2_kb.name"),
+          i18t("runes.a2_kb.desc"),
           "wind",
         ],
       ],
       t3: [
         [
           "a3_sede",
-          "Sede de Justiça",
-          "Cada abate restaura 1 de Salvação (máximo de 4 por segundo).",
+          i18t("runes.a3_sede.name"),
+          i18t("runes.a3_sede.desc"),
           "drop",
         ],
         [
           "a3_guil",
-          "Juízo Súbito",
-          "Inimigos com menos de 20% de vida têm 5% de chance de cair na hora. Não afeta chefes.",
+          i18t("runes.a3_guil.name"),
+          i18t("runes.a3_guil.desc"),
           "bolt",
         ],
       ],
     },
     def: {
-      title: "Defesa",
+      title: i18t("runes.branch.def"),
       color: "#4a9ee8",
       icon: "shield",
       key: [
         [
           "k_fort",
-          "Fortaleza da Fé",
-          "+20% da Salvação base do herói.",
+          i18t("runes.k_fort.name"),
+          i18t("runes.k_fort.desc"),
           "cross",
         ],
         [
           "k_thorn",
-          "Coroa de Espinhos",
-          "Ao ser atingido, reflete 4 de dano nos inimigos próximos.",
+          i18t("runes.k_thorn.name"),
+          i18t("runes.k_thorn.desc"),
           "thorn",
         ],
         [
           "k_mercy",
-          "Misericórdia",
-          "Recupera 10 de Salvação a cada 8 s.",
+          i18t("runes.k_mercy.name"),
+          i18t("runes.k_mercy.desc"),
           "heart",
         ],
       ],
       t1: [
         [
           "d1_block",
-          "Couraça de Fé",
-          "+7% de chance de bloquear golpes.",
+          i18t("runes.d1_block.name"),
+          i18t("runes.d1_block.desc"),
           "shield",
         ],
         [
           "d1_dr",
-          "Pele de Ferro",
-          "−3 de dano recebido (mínimo 40% do golpe).",
+          i18t("runes.d1_dr.name"),
+          i18t("runes.d1_dr.desc"),
           "armor",
         ],
       ],
       t2: [
         [
           "d2_refuge",
-          "Refúgio",
-          "Depois de ser atingido, fica invulnerável por 1,0 s (em vez de 0,8 s).",
+          i18t("runes.d2_refuge.name"),
+          i18t("runes.d2_refuge.desc"),
           "dove",
         ],
-        ["d2_vigor", "Vigor da Fé", "+15% da Salvação base do herói.", "cross"],
+        ["d2_vigor", i18t("runes.d2_vigor.name"), i18t("runes.d2_vigor.desc"), "cross"],
       ],
       t3: [
         [
           "d3_divine",
-          "Escudo Divino",
-          "A cada 30 s, fica invulnerável por 2 s.",
+          i18t("runes.d3_divine.name"),
+          i18t("runes.d3_divine.desc"),
           "halo",
         ],
         [
           "d3_aura",
-          "Aura Sagrada",
-          "Inimigos próximos perdem 2 de vida por segundo.",
+          i18t("runes.d3_aura.name"),
+          i18t("runes.d3_aura.desc"),
           "ring",
         ],
       ],
     },
     util: {
-      title: "Utilidade",
+      title: i18t("runes.branch.util"),
       color: "#8bd16b",
       icon: "staff",
       key: [
-        ["k_ascend", "Ascensão", "+8% de velocidade de movimento.", "boot"],
+        ["k_ascend", i18t("runes.k_ascend.name"), i18t("runes.k_ascend.desc"), "boot"],
         [
           "k_grace",
-          "Graça Abundante",
-          "+10% de Fé ganha e +10% de moedas.",
+          i18t("runes.k_grace.name"),
+          i18t("runes.k_grace.desc"),
           "star",
         ],
         [
           "k_pilgrim",
-          "Peregrino",
-          "+3% de velocidade e +20% de alcance de coleta.",
+          i18t("runes.k_pilgrim.name"),
+          i18t("runes.k_pilgrim.desc"),
           "staff",
         ],
       ],
       t1: [
-        ["u1_magnet", "Ímã da Graça", "+15% de alcance de coleta.", "magnet"],
-        ["u1_wisdom", "Sabedoria", "+10% de Fé ganha.", "scroll"],
+        ["u1_magnet", i18t("runes.u1_magnet.name"), i18t("runes.u1_magnet.desc"), "magnet"],
+        ["u1_wisdom", i18t("runes.u1_wisdom.name"), i18t("runes.u1_wisdom.desc"), "scroll"],
       ],
       t2: [
-        ["u2_tithe", "Dízimo", "+20% de moedas ao fim da partida.", "coin"],
-        ["u2_swift", "Passos Leves", "+6% de velocidade de movimento.", "wing"],
+        ["u2_tithe", i18t("runes.u2_tithe.name"), i18t("runes.u2_tithe.desc"), "coin"],
+        ["u2_swift", i18t("runes.u2_swift.name"), i18t("runes.u2_swift.desc"), "wing"],
       ],
       t3: [
         [
           "u3_acc",
-          "Juízo Acumulado",
-          "A cada 20 abates, o próximo golpe causa 50% a mais.",
+          i18t("runes.u3_acc.name"),
+          i18t("runes.u3_acc.desc"),
           "stack",
         ],
         [
           "u3_harvest",
-          "Colheita",
-          "3% de chance de cada abate render 1 moeda extra (limite de 30 moedas-base por partida).",
+          i18t("runes.u3_harvest.name"),
+          i18t("runes.u3_harvest.desc"),
           "wheat",
         ],
       ],
@@ -6574,7 +6572,7 @@
                 const wi = WORLDS.findIndex((w) => w.key === k);
                 if (wi > 0) {
                   wLbl();
-                  notify("Mundo liberado: " + WORLDS[wi].n + "!", "ok");
+                  notify(i18t("gameplay.worldUnlocked", { name: WORLDS[wi].n }), "ok");
                 }
               }
           } catch (e) { }
@@ -6598,7 +6596,7 @@
     d.className = "ach" + (state !== "play" ? " low" : "");
     d.innerHTML =
       "<small>" +
-      (a.h || "TESTEMUNHO ALCANÇADO") +
+      (a.h || i18t("achievements.popup.default")) +
       "</small><b>" +
       a[1] +
       "</b><span>" +
@@ -6639,7 +6637,7 @@
   SCR.className = "ov subscreen";
   SCR.hidden = true;
   SCR.innerHTML =
-    '<div class="ov-in subscreen-panel"><h2 id="sT"></h2><div id="sB"></div><button class="mb back-btn" id="sBack" type="button" aria-label="Voltar"><span class="pxchev" aria-hidden="true"></span></button></div>';
+    '<div class="ov-in subscreen-panel"><h2 id="sT"></h2><div id="sB"></div><button class="mb back-btn" id="sBack" type="button" aria-label="' + i18t("common.back") + '"><span class="pxchev" aria-hidden="true"></span></button></div>';
   gameEl.appendChild(SCR);
   /* ===== Fundos das telas: imagens de assets/loading ===== */
   const SCREEN_BG_FILES = Array.from(
@@ -6653,6 +6651,25 @@
     Biblioteca: "loading/biblioteca.png",
     Loja: "loading/loja.png",
     "Selecione o Mundo": "loading/mode_select.png",
+  };
+  /* IDs estáveis das telas -> título original em português. O texto serve SÓ de semente para escolher o fundo
+     (mantém as mesmas imagens de sempre em qualquer idioma); o título visível vem de i18t("screen.<id>"). */
+  const SCREEN_SEEDS = {
+    shop: "Tesouros do Reino",
+    achievements: "Testemunhos",
+    ranking: "Ranking",
+    settings: "Configurações",
+    hero: "Escolha seu herói",
+    evolutions: "Evoluções de Armas",
+    worlds: "Selecione o Mundo",
+    daily: "Desafio do Dia",
+    library: "Biblioteca",
+    store: "Loja",
+    modes: "Escolha o modo",
+    prep: "Preparar a jornada",
+    rate: "Avaliar jogo",
+    profile: "Perfil",
+    xmas: "Evento de Natal",
   };
   function screenBgHash(s) {
     let h = 0;
@@ -6669,8 +6686,9 @@
     return 'url("' + base + file + '")';
   }
   /* CSS moved to style.css: shared modal, rows, tooltips and achievements. */
-  function scr(t, fn) {
-    $("#sT").textContent = t;
+  function scr(id, fn) {
+    SCR.dataset.screen = id;
+    $("#sT").textContent = i18t("screen." + id);
 
     const body = $("#sB");
 
@@ -6681,7 +6699,7 @@
     // Renderiza a tela atual.
     fn(body);
 
-    SCR.style.setProperty("--scr-bg", screenBgUrl(t));
+    SCR.style.setProperty("--scr-bg", screenBgUrl(SCREEN_SEEDS[id] || id));
     const wasOpen = !SCR.hidden;
     SCR.hidden = false;
     resetScrollTree(SCR);
@@ -6699,7 +6717,7 @@
   function renderShop(b) {
     b.innerHTML = "";
     if (save.rtMsg) {
-      notify("Tesouros antigos convertidos: +" + save.rtMsg + " moedas.", "ok");
+      notify(i18t("store.legacyConverted", { amount: save.rtMsg }), "ok");
       delete save.rtMsg;
       persist();
     }
@@ -6717,22 +6735,18 @@
       bt.className = "mb adcoin";
       bt.innerHTML =
         left > 0
-          ? '<span class="uic i-play"></span> +' +
-          AD_COIN +
-          " grátis <em>" +
+          ? '<span class="uic i-play"></span> ' + i18t("store.adCoin.free", { amount: AD_COIN }) + " <em>" +
           left +
           "/" +
           AD_COIN_MAX +
           "</em>"
-          : "Grátis amanhã";
+          : i18t("store.adCoin.tomorrow");
       if (left <= 0) bt.style.opacity = 0.55;
       bt.onclick = () => {
         if (adGoldUsed() >= AD_COIN_MAX)
           return deny(
             bt,
-            "Você já usou os " +
-            AD_COIN_MAX +
-            " anúncios de hoje. Volte amanhã!",
+            i18t("store.adCoin.limit", { max: AD_COIN_MAX }),
           );
         ADS.rewarded((ok) => {
           if (!ok) return;
@@ -6741,7 +6755,7 @@
           save.coins += AD_COIN;
           persist();
           SFX.play("coin");
-          notify("+" + AD_COIN + " moedas!", "ok");
+          notify(i18t("store.adCoin.gained", { amount: AD_COIN }), "ok");
           renderShop(b);
         });
       };
@@ -6751,9 +6765,9 @@
     info.className = "rw rt-info";
     const total = Object.keys(RT_CAT).reduce((a, c) => a + rtPicks(c), 0);
     info.innerHTML =
-      "<span>Runas escolhidas <b>" +
+      "<span>" + i18t("runes.chosen") + " <b>" +
       total +
-      "/12</b><small>Cada ramo tem uma pedra-chave e três níveis. Você escolhe uma runa por degrau; cada nível só abre depois do anterior. Trocar uma runa custa de novo.</small></span>";
+      "/12</b><small>" + i18t("runes.intro") + "</small></span>";
     b.appendChild(info);
     const grid = document.createElement("div");
     grid.className = "rt-grid";
@@ -6773,14 +6787,14 @@
       C.title +
       "</b><small>" +
       rtPicks(cat) +
-      "/4 escolhidas</small></div>";
+      "/4 " + i18t("runes.chosenShort") + "</small></div>";
     for (const slot of ["key", "t1", "t2", "t3"]) {
       const unl = rtUnlocked(cat, slot),
         row = document.createElement("div");
       row.className = "rt-row" + (unl ? "" : " lk");
       const lbl = document.createElement("div");
       lbl.className = "rt-lbl";
-      lbl.textContent = RT_LBL[slot] + (unl ? "" : " | bloqueado");
+      lbl.textContent = RT_LBL[slot] + (unl ? "" : " | " + i18t("runes.lockedLower"));
       row.appendChild(lbl);
       const nodes = document.createElement("div");
       nodes.className = "rt-nodes";
@@ -6807,7 +6821,7 @@
     const rs = document.createElement("button");
     rs.type = "button";
     rs.className = "rt-respec";
-    rs.textContent = "Refazer ramo | " + RT_RESPEC;
+    rs.textContent = i18t("runes.respec", { cost: RT_RESPEC });
     rs.onclick = () => rtRespec(cat, b);
     if (!rtPicks(cat)) rs.disabled = true;
     col.appendChild(rs);
@@ -6818,7 +6832,7 @@
     box.className = "rt-detail";
     if (!runeSel) {
       box.innerHTML =
-        '<span class="rt-hint">Toque em uma runa para ver o efeito, o custo e o que ela exige.</span>';
+        '<span class="rt-hint">' + i18t("runes.hint") + '</span>';
       return box;
     }
     const C = RT_CAT[runeSel.cat],
@@ -6830,18 +6844,12 @@
       cost = RT_COST[runeSel.slot];
     const need = RT_NEED[runeSel.slot];
     let status = on
-      ? "Equipada neste ramo."
+      ? i18t("runes.status.equipped")
       : !unl
-        ? "Exige " +
-        (need === 1 ? "a pedra-chave" : need + " escolhas anteriores") +
-        " do ramo " +
-        C.title +
-        "."
+        ? i18t(need === 1 ? "runes.status.needsKeystone" : "runes.status.needsPrevious", { count: need, branch: C.title })
         : cur
-          ? "Substitui a runa atual deste nível: " +
-          (rtFind(runeSel.cat, runeSel.slot, cur) || [0, "?"])[1] +
-          "."
-          : "Disponível.";
+          ? i18t("runes.status.replaces", { name: (rtFind(runeSel.cat, runeSel.slot, cur) || [0, "?"])[1] })
+          : i18t("runes.status.available");
     box.style.setProperty("--rc", C.color);
     box.innerHTML =
       '<span class="rt-big">' +
@@ -6861,13 +6869,13 @@
     bt.type = "button";
     bt.className = "mb rt-act";
     if (on) {
-      bt.textContent = "Equipada ✓";
+      bt.textContent = i18t("runes.button.equipped");
       bt.disabled = true;
     } else if (!unl) {
-      bt.textContent = "Bloqueada";
+      bt.textContent = i18t("runes.button.locked");
       bt.disabled = true;
     } else {
-      bt.textContent = (cur ? "Trocar" : "Escolher") + " | " + cost;
+      bt.textContent = i18t(cur ? "runes.button.swap" : "runes.button.pick", { cost: cost });
       bt.onclick = () => rtPick(runeSel.cat, runeSel.slot, o[0], b);
     }
     box.appendChild(bt);
@@ -6877,10 +6885,10 @@
     const o = rtFind(cat, slot, id),
       cost = RT_COST[slot];
     if (!rtUnlocked(cat, slot))
-      return notify("Esse nível ainda está bloqueado.", "warn");
+      return notify(i18t("runes.err.tierLocked"), "warn");
     if (save.coins < cost)
       return notify(
-        "Faltam " + (cost - save.coins) + " moedas para essa runa.",
+        i18t("runes.err.needCoins", { missing: cost - save.coins }),
         "warn",
       );
     save.coins -= cost;
@@ -6890,16 +6898,16 @@
     persist();
     SFX.play("coin");
     checkAch();
-    notify(o[1] + " escolhida!", "ok");
+    notify(i18t("runes.picked", { name: o[1] }), "ok");
     renderShop(b);
   }
   function rtRespec(cat, b) {
     if (!rtPicks(cat)) return;
     if (save.coins < RT_RESPEC)
-      return notify("Refazer o ramo custa " + RT_RESPEC + " moedas.", "warn");
+      return notify(i18t("runes.err.respecCost", { cost: RT_RESPEC }), "warn");
     if (!rtRespec.armed || rtRespec.armed !== cat) {
       rtRespec.armed = cat;
-      return notify('Toque de novo em "Refazer ramo" para confirmar.', "warn");
+      return notify(i18t("runes.respecConfirm"), "warn");
     }
     rtRespec.armed = null;
     save.coins -= RT_RESPEC;
@@ -6907,7 +6915,7 @@
     if (runeSel && runeSel.cat === cat) runeSel = null;
     persist();
     SFX.play("coin");
-    notify("Ramo " + RT_CAT[cat].title + " refeito.", "ok");
+    notify(i18t("runes.respecDone", { branch: RT_CAT[cat].title }), "ok");
     renderShop(b);
   }
   /* Ícones dos Testemunhos: moldura hexagonal + glifo por conquista [glifo, cor]. Bloqueado = tudo cinza (CSS). */
@@ -7084,7 +7092,7 @@
         FePGS.showAch().then((ok) => {
           if (!ok)
             notify(
-              "Entre no Google Play Games para ver as conquistas.",
+              i18t("ui.play.signInAch"),
               "warn",
             );
         });
@@ -7129,17 +7137,18 @@
   };
   const TERMS_URL = "";
   const SET_TABS = [
-    ["audio", "Áudio"],
-    ["video", "Vídeo"],
-    ["controls", "Controles"],
-    ["access", "Acessibilidade"],
-    ["lang", "Idioma"],
-    ["about", "Sobre"],
-    ["account", "Conta"],
+    ["audio", i18t("settings.tabs.audio")],
+    ["video", i18t("settings.tabs.video")],
+    ["controls", i18t("settings.tabs.controls")],
+    ["access", i18t("settings.tabs.access")],
+    ["lang", i18t("settings.tabs.language")],
+    ["about", i18t("settings.tabs.about")],
+    ["account", i18t("settings.tabs.account")],
   ];
   const SET_TABS_RUN = ["audio", "video", "controls"]; /* na pausa: só o que vale durante a partida */
   let setTab = "audio",
     setTabPrev = "";
+  let langBusy = false; /* evita duplo toque durante a transição de idioma */
   /* joystick: fixo ou flutuante; lado esquerdo ou direito (a mira manual fica no lado oposto) */
   const joyFixed = () => save.set.joyfix === 1;
   const joyRight = () => save.set.joyside === 1;
@@ -7252,7 +7261,7 @@
     const S_ = {
       /* ---------- Áudio ---------- */
       audio() {
-        R("Música", "mvol", musApply);
+        R(i18t("settings.audio.music"), "mvol", musApply);
         const v = document.createElement("div");
         v.className = "rw";
         v.innerHTML =
@@ -7277,16 +7286,16 @@
       /* ---------- Vídeo ---------- */
       video() {
         const GL = [
-          ["ALTA", "Visual completo. Reduz sozinha se o aparelho engasgar."],
-          ["MÉDIA", "Menos partículas, sombras suaves e névoa mais leve."],
+          [i18t("settings.video.quality.high.name"), i18t("settings.video.quality.high.desc")],
+          [i18t("settings.video.quality.medium.name"), i18t("settings.video.quality.medium.desc")],
           [
-            "ECONOMIA",
-            "Mais desempenho e bateria: sem brilhos aditivos e com contornos simples.",
+            i18t("settings.video.quality.saver.name"),
+            i18t("settings.video.quality.saver.desc"),
           ],
         ];
         const gi = clamp(save.set.gfx | 0, 0, 2);
         row(
-          "Qualidade gráfica",
+          i18t("settings.video.quality.title"),
           GL[gi][1],
           btn(GL[gi][0], () => {
             save.set.gfx = (gi + 1) % 3;
@@ -7296,15 +7305,15 @@
           }),
         );
         const LG = [
-          ["PADRÃO", "Efeitos das suas armas com opacidade normal."],
+          [i18t("settings.video.readability.standard.name"), i18t("settings.video.readability.standard.desc")],
           [
-            "REFORÇADA",
-            "Com muitos inimigos, seus efeitos de área ficam mais transparentes e o contorno dos inimigos aparece por cima deles.",
+            i18t("settings.video.readability.enhanced.name"),
+            i18t("settings.video.readability.enhanced.desc"),
           ],
         ];
         const li = save.set.leg === 0 ? 0 : 1;
         row(
-          "Legibilidade do combate",
+          i18t("settings.video.readability.title"),
           LG[li][1],
           btn(LG[li][0], () => {
             save.set.leg = li ? 0 : 1;
@@ -7313,11 +7322,11 @@
           }),
         );
         T(
-          "Mostrar hitboxes<small>Círculos de colisão: inimigos (branco), tiros inimigos (laranja) e herói (verde)</small>",
+          i18t("settings.video.hitbox.label") + "<small>" + i18t("settings.video.hitbox.desc") + "</small>",
           "hitbox",
         );
         T(
-          "Efeitos visuais<small>Tremor, neblina, flashes e partículas</small>",
+          i18t("settings.video.fx.label") + "<small>" + i18t("settings.video.fx.desc") + "</small>",
           "fx",
         );
         /* Neblina: só na pausa; mínimo 30%; desabilitada se Efeitos visuais OFF (fogPass já depende de fx) */
@@ -7327,10 +7336,10 @@
             fogRow = document.createElement("div");
           fogRow.className = "rw" + (fogOn ? "" : " is-disabled");
           fogRow.innerHTML =
-            "<span>Neblina<small>" +
+            "<span>" + i18t("settings.video.fog.label") + "<small>" +
             (fogOn
-              ? "Mínimo 30% (chefe e Hora Final)"
-              : "Ative Efeitos visuais para ajustar") +
+              ? i18t("settings.video.fog.descOn")
+              : i18t("settings.video.fog.descOff")) +
             "</small> <b>" +
             Math.round(fogVal * 100) +
             '%</b></span><input type="range" min="30" max="100" value="' +
@@ -7350,23 +7359,23 @@
         }
         const FP = [0, 60, 45, 30];
         row(
-          "Limite de FPS",
-          "Ajuda em celulares e PCs fracos",
-          btn(save.set.fps ? save.set.fps + " FPS" : "SEM LIMITE", () => {
+          i18t("settings.video.fps.title"),
+          i18t("settings.video.fps.desc"),
+          btn(save.set.fps ? save.set.fps + " FPS" : i18t("settings.video.fps.noLimit"), () => {
             save.set.fps = FP[(FP.indexOf(save.set.fps || 0) + 1) % FP.length];
             persist();
             again();
           }),
         );
         T(
-          "Mostrar FPS<small>Contador de quadros por segundo na tela de jogo</small>",
+          i18t("settings.video.showFps.label") + "<small>" + i18t("settings.video.showFps.desc") + "</small>",
           "showfps",
         );
       },
       /* ---------- Controles ---------- */
       controls() {
         const tch = isTouch ? "" : "is-disabled",
-          only = isTouch ? "" : " (vale para telas de toque)";
+          only = isTouch ? "" : i18t("settings.controls.touchOnly");
         const ab = btn(atkLbl(), () => {
           toggleAtk();
           joySync();
@@ -7374,16 +7383,16 @@
         });
         ab.id = "atkBtn";
         row(
-          "Ataque",
+          i18t("settings.controls.attack.title"),
           isTouch
-            ? "Manual: um lado move, o outro mira e atira"
-            : "Manual: mire com o mouse e clique (segure para repetir)",
+            ? i18t("settings.controls.attack.descTouch")
+            : i18t("settings.controls.attack.descMouse"),
           ab,
         );
         row(
-          "Joystick",
-          "Flutuante aparece onde você toca. Fixo fica sempre no mesmo lugar." + only,
-          btn(joyFixed() ? "FIXO" : "FLUTUANTE", () => {
+          i18t("settings.controls.joystick.title"),
+          i18t("settings.controls.joystick.desc") + only,
+          btn(joyFixed() ? i18t("settings.controls.joystick.fixed") : i18t("settings.controls.joystick.floating"), () => {
             save.set.joyfix = joyFixed() ? 0 : 1;
             persist();
             joySync();
@@ -7392,10 +7401,10 @@
           tch,
         );
         row(
-          "Lado do joystick",
-          "Esquerda: move na esquerda, mira na direita. Direita inverte os lados (e os botões de habilidade)." +
+          i18t("settings.controls.joystickSide.title"),
+          i18t("settings.controls.joystickSide.desc") +
           only,
-          btn(joyRight() ? "DIREITA" : "ESQUERDA", () => {
+          btn(joyRight() ? i18t("settings.controls.joystickSide.right") : i18t("settings.controls.joystickSide.left"), () => {
             save.set.joyside = joyRight() ? 0 : 1;
             persist();
             joySync();
@@ -7404,14 +7413,14 @@
           tch,
         );
         T(
-          "Vibração<small>Dano, habilidades e avisos no celular</small>",
+          i18t("settings.controls.vibration.label") + "<small>" + i18t("settings.controls.vibration.desc") + "</small>",
           "vib",
         );
-        const VL = ["FRACA", "NORMAL", "FORTE"],
+        const VL = [i18t("settings.controls.vibrationLevel.low"), i18t("settings.controls.vibrationLevel.normal"), i18t("settings.controls.vibrationLevel.strong")],
           vi = clamp(save.set.vibi == null ? 1 : save.set.vibi, 0, 2);
         row(
-          "Intensidade da vibração",
-          "Duração dos toques de vibração.",
+          i18t("settings.controls.vibrationStrength.title"),
+          i18t("settings.controls.vibrationStrength.desc"),
           btn(VL[vi], () => {
             save.set.vibi = (vi + 1) % 3;
             persist();
@@ -7421,55 +7430,119 @@
           save.set.vib ? "" : "is-disabled",
         );
         T(
-          "Pausa automática<small>Pausa a partida ao sair do jogo ou trocar de app</small>",
+          i18t("settings.access.autoPause.label") + "<small>" + i18t("settings.access.autoPause.desc") + "</small>",
           "auto",
         );
         if (menu)
           row(
-            "Tutorial",
-            "Reveja a partida de introdução. Nada é salvo.",
-            btn("JOGAR", () => TUT.start(false)),
+            i18t("settings.access.tutorial.title"),
+            i18t("settings.access.tutorial.desc"),
+            btn(i18t("settings.common.play"), () => TUT.start(false)),
           );
-        row("Como jogar", "Controles e objetivo", btn("ABRIR", () => showHelp()));
+        row(i18t("settings.access.howToPlay.title"), i18t("settings.access.howToPlay.desc"), btn(i18t("settings.common.open"), () => showHelp()));
       },
       /* ---------- Acessibilidade ---------- */
       access() {
         T(
-          "Fonte sem serifa<small>Troca a fonte do jogo pela Inter, sans-serif mais legível em textos pequenos</small>",
+          i18t("settings.access.sansFont.label") + "<small>" + i18t("settings.access.sansFont.desc") + "</small>",
           "sysfont",
         );
       },
       /* ---------- Idioma (futuro) ---------- */
       lang() {
-        row(
-          "Idioma",
-          "Mais idiomas em breve",
-          btn("PORTUGUÊS (BR)", () => { }),
-          "is-disabled",
-        );
+        /* Seletor de idioma (i18n/i18n.js): grade responsiva de botões com bandeira + nome nativo.
+           Preferência em chave própria (fora do save). Ao escolher, mostra uma transição e recarrega a tela,
+           porque as tabelas de texto do motor são montadas no carregamento; a aba reabre em seguida. */
+        const I = window.FEI18N;
+        const list = I ? I.getAvailableLocales() : [];
+        if (!list.length) {
+          row(i18t("settings.tabs.language"), "", btn("PORTUGUÊS (BR)", () => { }), "is-disabled");
+          return;
+        }
+        hdg(I.t("settings.language.title"));
+        const hint = document.createElement("div");
+        hint.className = "lang-hint";
+        hint.textContent = I.t("settings.language.hint");
+        body.appendChild(hint);
+        const grid = document.createElement("div");
+        grid.className = "lang-grid";
+        grid.setAttribute("role", "radiogroup");
+        grid.setAttribute("aria-label", I.t("settings.language.title"));
+        list.forEach((L) => {
+          const bt = document.createElement("button");
+          bt.type = "button";
+          bt.className = "lang-btn" + (L.current ? " on" : "");
+          bt.setAttribute("role", "radio");
+          bt.setAttribute("aria-checked", L.current ? "true" : "false");
+          bt.setAttribute("lang", L.code);
+          const url = window.FEFlags && L.flag ? window.FEFlags.url(L.flag) : "";
+          if (url) {
+            const fl = document.createElement("img");
+            fl.className = "lang-flag";
+            fl.alt = "";
+            fl.src = url;
+            fl.setAttribute("aria-hidden", "true");
+            bt.appendChild(fl);
+          }
+          const nm = document.createElement("span");
+          nm.className = "lang-name";
+          nm.textContent = L.nativeName;
+          const tx = document.createElement("span");
+          tx.className = "lang-text";
+          tx.appendChild(nm);
+          const pc = document.createElement("small");
+          pc.className = "lang-pct";
+          pc.textContent = i18t("ui.language.coverage", { pct: L.coverage });
+          tx.appendChild(pc);
+          bt.appendChild(tx);
+          bt.onclick = () => {
+            if (L.current || langBusy) return;
+            if (!I.setLocale(L.code)) return; /* grava a preferência */
+            langBusy = true;
+            persist();
+            try { sessionStorage.setItem("fe_reopen_lang", "1"); } catch (e) { }
+            const ov = document.createElement("div");
+            ov.className = "lang-applying";
+            ov.setAttribute("role", "status");
+            if (url) {
+              const f2 = document.createElement("img");
+              f2.className = "lang-flag";
+              f2.alt = "";
+              f2.src = url;
+              ov.appendChild(f2);
+            }
+            const tt = document.createElement("div");
+            tt.textContent = I.t("settings.language.applying"); /* já no idioma escolhido */
+            ov.appendChild(tt);
+            document.body.appendChild(ov);
+            setTimeout(() => window.location.reload(), 500);
+          };
+          grid.appendChild(bt);
+        });
+        body.appendChild(grid);
       },
       /* ---------- Sobre: documentos, avaliação e redes ---------- */
       about() {
-        hdg("Documentos");
+        hdg(i18t("settings.about.documents"));
         row(
-          "Termos de Serviço",
+          i18t("settings.about.terms.title"),
           "",
-          btn("ABRIR", () =>
+          btn(i18t("settings.common.open"), () =>
             TERMS_URL
               ? openExt(TERMS_URL)
-              : notify("Termos de Serviço em breve.", "warn"),
+              : notify(i18t("settings.about.terms.soon"), "warn"),
           ),
         );
         row(
-          "Política de privacidade",
+          i18t("settings.about.privacy"),
           "",
-          btn("ABRIR", () => openExt(PRIVACY_URL)),
+          btn(i18t("settings.common.open"), () => openExt(PRIVACY_URL)),
         );
-        hdg("Ajuda e avaliação");
+        hdg(i18t("settings.about.helpHeading"));
         row(
-          "Avaliar o jogo",
-          "Sua avaliação na Play Store ajuda muito",
-          btn("AVALIAR", () =>
+          i18t("settings.about.rate.title"),
+          i18t("settings.about.rate.desc"),
+          btn(i18t("settings.about.rate.button"), () =>
             openExt(
               IS_NATIVE
                 ? "market://details?id=" + PLAY_APP_ID
@@ -7478,11 +7551,11 @@
           ),
         );
         row(
-          "Suporte ou feedback",
-          "Fale com a gente por e-mail",
-          btn("ENVIAR", () => openExt("mailto:" + SUPPORT_EMAIL)),
+          i18t("settings.about.support.title"),
+          i18t("settings.about.support.desc"),
+          btn(i18t("settings.about.support.button"), () => openExt("mailto:" + SUPPORT_EMAIL)),
         );
-        hdg("Redes sociais");
+        hdg(i18t("settings.about.social"));
         const soc = document.createElement("div");
         soc.className = "set-social";
         Object.keys(SOCIAL_LINKS).forEach((k) => {
@@ -7498,7 +7571,7 @@
           x.onclick = () =>
             SOCIAL_LINKS[k]
               ? openExt(SOCIAL_LINKS[k])
-              : notify(SOCIAL_LABEL[k] + ": link em breve.", "warn");
+              : notify(i18t("settings.about.socialSoon", { name: SOCIAL_LABEL[k] }), "warn");
           soc.appendChild(x);
         });
         body.appendChild(soc);
@@ -7518,62 +7591,62 @@
           };
           return x;
         };
-        hdg("Conta");
+        hdg(i18t("settings.tabs.account"));
         const ver = document.createElement("b");
         ver.textContent = "v" + APP_VER;
-        row("Versão do app", "", ver);
+        row(i18t("settings.account.appVersion"), "", ver);
         const id = ensurePlayerId();
         row(
-          "ID do jogador",
-          "Informe este ID ao falar com o suporte. Toque para copiar.",
-          btn(id, () => shareCopy(id, "ID copiado!")),
+          i18t("settings.account.playerId.title"),
+          i18t("settings.account.playerId.desc"),
+          btn(id, () => shareCopy(id, i18t("settings.account.playerId.copied"))),
         );
-        hdg("Backup na nuvem");
+        hdg(i18t("settings.account.cloud.heading"));
         const cOk = Cloud.can(),
           off = cOk ? "" : "is-disabled",
           st = !cOk
-            ? "Disponível apenas no aplicativo instalado."
-            : "Google Play Games: " +
-            (window.FePGS && FePGS.signed ? "conectado" : "não conectado") +
-            ". " +
-            (save.set.cloudAt
-              ? "Último backup: " + cloudDate(save.set.cloudAt) + "."
-              : "Nenhum backup feito neste aparelho.");
+            ? i18t("settings.common.appOnly")
+            : i18t("settings.account.cloud.status", {
+              state: window.FePGS && FePGS.signed ? i18t("settings.account.cloud.connected") : i18t("settings.account.cloud.disconnected"),
+              backup: save.set.cloudAt
+                ? i18t("settings.account.cloud.lastBackup", { date: cloudDate(save.set.cloudAt) })
+                : i18t("settings.account.cloud.noBackup"),
+            });
         row(
-          "Salvar na nuvem",
+          i18t("settings.account.cloud.save.title"),
           st,
-          run(btn("SALVAR"), "SALVANDO…", () => Cloud.save(true)),
+          run(btn(i18t("settings.account.cloud.save.button")), i18t("settings.account.cloud.save.busy"), () => Cloud.save(true)),
           off,
         );
         row(
-          "Restaurar da nuvem",
-          "Substitui o progresso deste aparelho pelo backup. As compras são mantidas.",
-          run(btn("RESTAURAR"), "BUSCANDO…", () => Cloud.restore()),
+          i18t("settings.account.cloud.restore.title"),
+          i18t("settings.account.cloud.restore.desc"),
+          run(btn(i18t("settings.common.restore")), i18t("settings.account.cloud.restore.busy"), () => Cloud.restore()),
           off,
         );
         {
           const tr = T(
-            "Backup automático<small>Salva sozinho ao fim de cada partida</small>",
+            i18t("settings.account.cloud.auto.label") + "<small>" + i18t("settings.account.cloud.auto.desc") + "</small>",
             "cloudauto",
           );
           if (!cOk) tr.classList.add("is-disabled");
         }
-        hdg("Compras");
+        hdg(i18t("settings.account.purchases.heading"));
         row(
-          "Restaurar compras",
-          "Recupere \"Remover anúncios\" e pacotes comprados nesta conta Google.",
-          run(btn("RESTAURAR"), "VERIFICANDO…", () => Billing.restore()),
+          i18t("settings.account.purchases.restoreTitle"),
+          i18t("settings.account.purchases.restoreDesc"),
+          run(btn(i18t("settings.common.restore")), i18t("settings.account.purchases.restoreBusy"), () => Billing.restore()),
         );
-        hdg("Dados");
+        hdg(i18t("settings.account.data.heading"));
         let t = 0;
-        const r = btn("APAGAR", () => {
+        const r = btn(i18t("settings.account.data.delete"), () => {
           if (!t) {
-            r.textContent = "TOQUE DE NOVO";
+            r.textContent = i18t("settings.account.data.confirm");
             r.classList.add("is-confirming");
             t = setTimeout(() => {
               t = 0;
               if (r.isConnected) {
-                r.textContent = "APAGAR";
+                r.textContent = i18t("settings.account.data.delete");
                 r.classList.remove("is-confirming");
               }
             }, 3500);
@@ -7583,8 +7656,8 @@
           wipeProgress();
         });
         row(
-          "Apagar progresso",
-          "Remove o progresso deste aparelho. As compras são mantidas.",
+          i18t("settings.account.data.deleteTitle"),
+          i18t("settings.account.data.deleteDesc"),
           r,
         );
       },
@@ -7594,12 +7667,20 @@
   }
   $("#playBtn").insertAdjacentHTML(
     "afterend",
-    '<div class="menu-actions"><button class="mb" id="mHero"></button><button class="mb" id="mShop">Tesouros do Reino</button><button class="mb" id="mAch">Testemunhos</button><button class="mb" id="mRank">Ranking</button><button class="mb" id="mSet">Configurações</button></div>',
+    '<div class="menu-actions"><button class="mb" id="mHero"></button><button class="mb" id="mShop">' + i18t("menu.shop") + '</button><button class="mb" id="mAch">' + i18t("menu.achievements") + '</button><button class="mb" id="mRank">' + i18t("menu.ranking") + '</button><button class="mb" id="mSet">' + i18t("screen.settings") + '</button></div>',
   );
-  $("#mShop").onclick = () => scr("Tesouros do Reino", renderShop);
-  $("#mAch").onclick = () => scr("Testemunhos", renderAch);
-  $("#mSet").onclick = () => scr("Configurações", renderSet);
-  $("#mRank").onclick = () => scr("Ranking", renderRank);
+  $("#mShop").onclick = () => scr("shop", renderShop);
+  $("#mAch").onclick = () => scr("achievements", renderAch);
+  $("#mSet").onclick = () => scr("settings", renderSet);
+  $("#mRank").onclick = () => scr("ranking", renderRank);
+  /* depois de trocar o idioma, volta direto para Configurações > Idioma */
+  try {
+    if (sessionStorage.getItem("fe_reopen_lang") === "1") {
+      sessionStorage.removeItem("fe_reopen_lang");
+      setTab = "lang";
+      setTimeout(() => $("#mSet") && $("#mSet").click(), 0);
+    }
+  } catch (e) { }
 
   const RUN = { spawn: 1, coin: 1 };
   function goRun() {
@@ -7609,7 +7690,7 @@
     RUN.spawn = RUN.world.spawn;
     SCR.hidden = true;
     startRun();
-    toast("Resista às trevas!");
+    toast(i18t("gameplay.toast.resistDarkness"));
   }
   // Arredondamento estocástico mantém o total médio esperado e evita que pequenos multiplicadores
   // sejam sempre perdidos (por exemplo, +25% sobre um evento que gera apenas um elite).
@@ -7994,7 +8075,7 @@
   }
   let viewHero = null;
   function updHeroBtn() {
-    $("#mHero").textContent = "Herói: " + HEROES[selHero].name;
+    $("#mHero").textContent = i18t("daily.hero", { name: HEROES[selHero].name });
   }
   /* Retrato: colorido se liberado; silhueta preta fixa se bloqueado (sem data-hero → animação do menu não sobrescreve) */
   /* reveal: herói bloqueado mostrado com o sprite original e animado (usado na Loja); sem reveal vira silhueta preta */
@@ -8051,9 +8132,9 @@
         x.name +
         '</h3><div class="role">' +
         (x.locked
-          ? "Bloqueado"
+          ? i18t("hero.locked")
           : k === selHero
-            ? '<span class="uic i-check"></span> Escolhido'
+            ? '<span class="uic i-check"></span> ' + i18t("hero.selected")
             : "&nbsp;") +
         "</div>",
       );
@@ -8100,44 +8181,44 @@
       '</b><span class="hero-detail-role">' +
       (X.locked
         ? '<span class="uic i-lock"></span> ' + H.role
-        : H.role + (X.ch ? "" : " | Maestria Nv " + mlv(v))) +
+        : H.role + (X.ch ? "" : " | " + i18t("hero.masteryLevel", { level: mlv(v) }))) +
       "</span></div>" +
-      h("ATRIBUTOS") +
+      h(i18t("hero.section.attributes")) +
       attr(
         "heal",
-        "Salvação",
+        i18t("hero.attr.salvation"),
         String(H.hp),
         cl(3 + Math.round(dh / (1.5 * HPS))),
       ) +
-      attr("sword", "Poder", sgz(dd, "%"), cl(3 + Math.round(dd / 10))) +
-      attr("boots", "Passos", String(H.spd), cl(3 + Math.round(dp / 6))) +
+      attr("sword", i18t("hero.attr.power"), sgz(dd, "%"), cl(3 + Math.round(dd / 10))) +
+      attr("boots", i18t("hero.attr.steps"), String(H.spd), cl(3 + Math.round(dp / 6))) +
       attr(
         "wisdom",
-        "Sabedoria",
+        i18t("hero.attr.wisdom"),
         (H.xp || 1).toFixed(1),
         cl(3 + Math.round(dx / 10)),
       ) +
       attr(
         "sling",
-        "Alcance",
+        i18t("hero.attr.reach"),
         String(HRNG[v] || 90),
         cl(Math.round((HRNG[v] || 90) / 35)),
       );
     if (X.locked)
       o +=
-        h("ARMA INICIAL") +
+        h(i18t("hero.section.startWeapon")) +
         "<div>" +
         H.start +
         "</div>" +
-        h("GRAÇA") +
+        h(i18t("hero.section.grace")) +
         "<div>" +
         H.gr +
         "</div>" +
-        h("COMO DESBLOQUEAR") +
+        h(i18t("hero.section.unlock")) +
         '<b class="hero-gold">' +
         H.quest +
         '</b><div class="hero-hint">' +
-        (v === "lucifer" ? "Vença o confronto final da Vigília Eterna." : "Desbloqueie na Loja.") +
+        i18t(v === "lucifer" ? "hero.unlock.lucifer" : "hero.unlock.store") +
         "</div>";
     else {
       const compact = b.id === "prepH";
@@ -8157,16 +8238,16 @@
         o +=
           '<div class="hero-pans">' +
           panel(
-            "ARMA INICIAL",
+            i18t("hero.section.startWeapon"),
             iconURL(H.start),
             WEAPONS[H.start].name,
-            "Bônus: " + H.bonus,
+            i18t("hero.bonus", { bonus: H.bonus }),
           ) +
           panel(
-            "GRAÇA DO HERÓI",
+            i18t("hero.section.heroGrace"),
             iconURL("grace"),
-            gr ? gr.n : "Nenhuma",
-            gr ? gr.d : "Este herói não tem graça especial.",
+            gr ? gr.n : i18t("hero.noGrace.name"),
+            gr ? gr.d : i18t("hero.noGrace.desc"),
           ) +
           "</div>";
       } else {
@@ -8174,38 +8255,32 @@
         const l = mlv(v),
           nx = l < 4 ? X.perks[l - 1] : null;
         o +=
-          h("ARMA INICIAL") +
+          h(i18t("hero.section.startWeapon")) +
           '<div><img class="hero-weapon-icon" alt="" src="' +
           iconURL(H.start) +
           '"> ' +
           WEAPONS[H.start].name +
-          '</div><div class="hero-bonus">Bônus: ' +
-          H.bonus +
+          '</div><div class="hero-bonus">' +
+          i18t("hero.bonus", { bonus: H.bonus }) +
           "</div>" +
-          h("GRAÇA PESSOAL") +
+          h(i18t("hero.section.personalGrace")) +
           (X.grace
             ? "<b>" +
             X.grace.n +
             '</b><div class="hero-muted">' +
             X.grace.d +
             "</div>"
-            : '<b>NENHUMA</b><div class="hero-muted">Sem passiva, escudo ou cura. Desafio para experientes.</div>') +
-          h("MAESTRIA") +
+            : '<b>' + i18t("hero.noGraceLib.name") + '</b><div class="hero-muted">' + i18t("hero.noGraceLib.desc") + '</div>') +
+          h(i18t("hero.section.mastery")) +
           (X.ch
-            ? '<b class="hero-blood">SEM MAESTRIA</b><div class="hero-muted">Sem bônus de classe.</div>'
+            ? '<b class="hero-blood">' + i18t("hero.noMastery.name") + '</b><div class="hero-muted">' + i18t("hero.noMastery.desc") + '</div>'
             : nx
-              ? '<b class="hero-gold">PRÓXIMA M' +
-              (l + 1) +
-              " · " +
-              nx[0].toUpperCase() +
+              ? '<b class="hero-gold">' +
+              i18t("hero.nextMastery", { n: l + 1, name: nx[0].toUpperCase() }) +
               '</b><div class="hero-muted">' +
-              nx[1] +
-              " — " +
-              MQ[l - 1] +
-              " com " +
-              X.name +
+              i18t("hero.masteryReq", { perk: nx[1], quest: MQ[l - 1], hero: X.name }) +
               "</div>"
-              : '<b class="hero-gold">MAESTRIA MÁXIMA</b>');
+              : '<b class="hero-gold">' + i18t("hero.maxMastery") + "</b>");
       }
     }
     const p = document.createElement("div");
@@ -8224,26 +8299,23 @@
   $("#heroes").hidden = true;
   $("#menu .sub").hidden = true;
   $("#menu .meta:last-child").hidden = true;
-  $("#mHero").onclick = () => scr("Escolha seu herói", renderHeroes);
+  $("#mHero").onclick = () => scr("hero", renderHeroes);
   $("#menuBtn").insertAdjacentHTML(
     "afterend",
-    '<button id="setBtn" class="mb" type="button">Configurações</button><button id="evoBtn" class="mb" type="button">Evoluções de Armas</button>',
+    '<button id="setBtn" class="mb" type="button">' + i18t("screen.settings") + '</button><button id="evoBtn" class="mb" type="button">' + i18t("screen.evolutions") + '</button>',
   );
-  $("#setBtn").onclick = () => scr("Configurações", renderSet);
-  $("#evoBtn").onclick = () => scr("Evoluções de Armas", renderEvoGlossary);
+  $("#setBtn").onclick = () => scr("settings", renderSet);
+  $("#evoBtn").onclick = () => scr("evolutions", renderEvoGlossary);
 
   /* ================= v0.8: confirmação ao reiniciar ou sair para o menu durante a partida ================= */
   let okQuit = false,
     cfKind = null;
   function askQuit(kind) {
     const n = G ? runCoins() : 0;
-    $("#cfT").textContent = "Sair da partida?";
-    $("#cfP").innerHTML =
-      "Você guarda as <b>" +
-      n +
-      " moedas</b> ganhas, mas perde o progresso desta partida.";
-    $("#cfYes").textContent = "Sim, sair";
-    $("#cfNo").textContent = "Continuar jogando";
+    $("#cfT").textContent = i18t("quit.title");
+    $("#cfP").innerHTML = i18t("quit.body", { coins: "<b>" + n + "</b>" });
+    $("#cfYes").textContent = i18t("quit.yes");
+    $("#cfNo").textContent = i18t("quit.no");
     cfKind = kind;
     $("#confirm").hidden = false;
     $("#cfNo").focus();
@@ -8277,7 +8349,7 @@
       if (G && !G.over && (state === "paused" || state === "play")) {
         const gained = runCoins();
         endRun(false, true, true);
-        if (gained > 0) notify("+" + gained + " moedas guardadas");
+        if (gained > 0) notify(i18t("ui.run.coinsSaved", { amount: gained }));
       }
       $("#menuBtn").click();
     } finally {
@@ -8333,7 +8405,7 @@
      Deserto de Sur ← "Leviatã Vencido" (b4, derrote o 4º chefe) | Vale da Sombra ← "Dragão Vencido" (b5, derrote o chefe final).
      Na bateria de 60 partidas (Davi no Vale de Elá): Leviatã caiu em 38% das partidas e o Dragão em 25% (Legião 94%, Belzebu 81%).
      Para ajustar a dificuldade basta trocar o id da conquista aqui. A compra (save.iap) continua liberando o mundo. Elá é sempre aberto. */
-  const WORLD_ACH = { world1: ["b4", "Leviatã"], world2: ["b5", "O Dragão"] };
+  const WORLD_ACH = { world1: ["b4", BOSSES[3].name], world2: ["b5", BOSSES[4].name] };
   const achDone = (id) => !!(save.ach && save.ach[id]);
   const worldOwned = (i) =>
     !!(WORLDS[i] && WORLDS[i].key && save.iap[WORLDS[i].key]);
@@ -8348,11 +8420,7 @@
     if (!a) return "";
     const row = ACH.find((x) => x[0] === a[0]);
     return (
-      'DESBLOQUEIO GRATUITO: Conquiste "' +
-      (row ? row[1] : a[0]) +
-      '" derrotando ' +
-      a[1] +
-      "."
+      i18t("worlds.freeUnlock", { achievement: row ? row[1] : a[0], boss: a[1] })
     );
   }
   /* ---- Evento sazonal: janela de datas (config em registry.js → events). Relógio local, UTC-3 como o dayKey(). ---- */
@@ -8450,7 +8518,7 @@
     _rg = mul(c.seed);
     SCR.hidden = true;
     startRun();
-    toast("Desafio do Dia | " + HEROES[c.hero].name + " | " + w.n);
+    toast(i18t("ui.daily.toast", { hero: HEROES[c.hero].name, world: w.n }));
   }
   function leaveDaily() {
     if (RUN.daily) {
@@ -8496,11 +8564,11 @@
       "beforeend",
       "<div><b>" +
       sc +
-      "</b>Pontos do dia" +
+      "</b>" + i18t("ui.daily.points") +
       (nb ? '<br><span class="newrec">MELHOR DO DIA</span>' : "") +
       "</div>" +
       (bonus
-        ? "<div><b>+" + bonus + "</b>Bônus | sequência " + D.streak + "</div>"
+        ? "<div><b>+" + bonus + "</b>" + i18t("daily.bonusLine", { streak: D.streak }) + "</div>"
         : ""),
     );
   };
@@ -8525,9 +8593,9 @@
   );
   const infUnlocked = () => !!(save.winH && Object.keys(save.winH).length);
   function wLbl() {
-    $("#mWorld").textContent = "Mundo: " + curW().n;
+    $("#mWorld").textContent = i18t("menu.world", { name: curW().n });
     const pending = save.daily.last !== dayKey();
-    $("#mDaily").textContent = "Desafio do Dia" + (pending ? "" : " (feito)");
+    $("#mDaily").textContent = i18t(pending ? "menu.daily" : "menu.dailyDone");
     $("#mDaily").classList.toggle("has-dot", pending);
   }
   wLbl();
@@ -8548,7 +8616,7 @@
         "</b><small>" +
         (ok
           ? w.d
-          : worldHint(i) + " Ou compre por " + Billing.priceOf(w.key) + ".") +
+          : worldHint(i) + " " + i18t("worlds.orBuy", { price: Billing.priceOf(w.key) })) +
         "</small></span>";
       d.onclick = () => {
         if (!ok) {
@@ -8570,35 +8638,31 @@
       done = D.last === c.k,
       str = D.last === c.k || D.last === yday(c.k) ? D.streak : 0;
     b.innerHTML =
-      '<div class="rw"><span><b>Hoje | ' +
-      fmtDate(c.k) +
-      "</b><small>Herói: " +
-      HEROES[c.hero].name +
-      "<br>Mundo: " +
-      w.n +
-      '</small></span></div><div class="rw"><span>Melhor pontuação de hoje <b>' +
+      '<div class="rw"><span><b>' +
+      i18t("daily.today", { date: fmtDate(c.k) }) +
+      "</b><small>" +
+      i18t("daily.hero", { name: HEROES[c.hero].name }) +
+      "<br>" +
+      i18t("daily.world", { name: w.n }) +
+      '</small></span></div><div class="rw"><span>' + i18t("daily.bestToday") + ' <b>' +
       (D.date === c.k ? D.best : "—") +
-      "</b><small>Sequência: " +
-      str +
-      " dia(s) | Bônus: " +
-      (done
-        ? "já recebido hoje"
-        : ECO.DAILY_BASE +
-        " moedas (+" +
-        ECO.DAILY_WIN +
-        " na vitória) + " +
-        ECO.DAILY_STREAK_STEP +
-        " por dia de sequência") +
-      '</small></span></div><div class="rw"><span>Próximo desafio em <b id="dCount">--:--:--</b></span></div>';
+      "</b><small>" +
+      i18t("daily.streakLine", {
+        streak: str,
+        bonus: done
+          ? i18t("daily.claimed")
+          : i18t("daily.bonusRule", { base: ECO.DAILY_BASE, win: ECO.DAILY_WIN, step: ECO.DAILY_STREAK_STEP }),
+      }) +
+      '</small></span></div><div class="rw"><span>' + i18t("daily.nextIn") + ' <b id="dCount">--:--:--</b></span></div>';
     const g = document.createElement("button");
     g.className = "mb daily-action";
-    g.textContent = done ? "Jogar de novo" : "Começar desafio";
+    g.textContent = i18t(done ? "daily.playAgain" : "daily.start");
     g.onclick = startDaily;
     b.appendChild(g);
     dailyTick(b, c.k);
   }
-  $("#mWorld").onclick = () => scr("Selecione o Mundo", renderWorlds);
-  $("#mDaily").onclick = () => scr("Desafio do Dia", renderDaily);
+  $("#mWorld").onclick = () => scr("worlds", renderWorlds);
+  $("#mDaily").onclick = () => scr("daily", renderDaily);
 
   /* ================= v0.7: Hora Final, neblina, habilidades ativas, colisão ================= */
   const rage = (g) =>
@@ -9030,11 +9094,9 @@
   const canGainActive = (g) =>
     (g && g.A ? g.A.length : 0) < activeSkillLimit(g);
   const activeSkillCountLabel = (g) =>
-    "Ativas " +
-    (g.A ? g.A.length : 0) +
-    (activeSkillLimit(g) === Infinity
-      ? " (sem limite)"
-      : "/" + activeSkillLimit(g));
+    activeSkillLimit(g) === Infinity
+      ? i18t("levelUp.actives.unlimited", { count: g.A ? g.A.length : 0 })
+      : i18t("levelUp.actives.limited", { count: g.A ? g.A.length : 0, max: activeSkillLimit(g) });
   const ACTIVE_BEHAVIOR_HANDLERS = {
     judgment_wave(g, l, id) {
       const ev = g.activeTrees && g.activeTrees[id],
@@ -9137,7 +9199,7 @@
           life: 0.5,
           follow: true,
         });
-      toast(ACT[id].n + ": " + seconds + " s invencível");
+      toast(i18t("actives.invincible", { name: ACT[id].n, seconds: seconds }));
     },
     healing(g, l, id) {
       const ev = g.activeTrees && g.activeTrees[id],
@@ -9233,7 +9295,7 @@
           gold: true,
         });
       toast(
-        ACT[id].n + ": " + Math.round(seconds * 10) / 10 + " s parado no tempo",
+        i18t("ui.powers.stopped", { name: ACT[id].n, seconds: Math.round(seconds * 10) / 10 }),
       );
     },
     attack_speed_buff(g, l, id) {
@@ -9255,12 +9317,7 @@
       SFX.play("dash");
       burst(p.x, p.y, 12, "#ffe08a", 80);
       toast(
-        ACT[id].n +
-        ": +" +
-        Math.round(bonus * 100) +
-        "% de ataque por " +
-        Math.round(seconds * 10) / 10 +
-        " s",
+        i18t("ui.powers.attackBuff", { name: ACT[id].n, pct: Math.round(bonus * 100), seconds: Math.round(seconds * 10) / 10 }),
       );
     },
   };
@@ -9336,14 +9393,14 @@
       return true;
     }
     if (!canGainActive(g)) {
-      toast("Você já possui 2 habilidades ativas neste modo.");
+      toast(i18t("gameplay.toast.activeSlotsFull"));
       return false;
     }
     g.al[id] = 1;
     g.A.push(id);
     g.acd[id] = 6;
     g.sel = g.A.length - 1;
-    toast(ACT[id].n + (TOUCH_UI ? " | botão " : " | tecla ") + g.A.length);
+    toast(i18t("actives.slotToast", { name: ACT[id].n, control: i18t(TOUCH_UI ? "levelUp.control.button" : "levelUp.control.key"), n: g.A.length }));
     return true;
   }
   function useAct(i) {
@@ -9354,13 +9411,13 @@
     if (!id) return;
     if (g.p && g.p.stasisT > 0) {
       toast(
-        "O tempo está parado: você não pode se mover nem usar habilidades.",
+        i18t("actives.stasis"),
       );
       return;
     }
     g.sel = i;
     if (g.acd[id] > 0) {
-      toast(ACT[id].n + " em " + Math.ceil(g.acd[id]) + " s");
+      toast(i18t("ui.powers.cooldown", { name: ACT[id].n, seconds: Math.ceil(g.acd[id]) }));
       deny(AC.children[i], null);
       return;
     }
@@ -9431,12 +9488,7 @@
             ? ' style="--evo-color:' + evoAccent(id, ev.path, !!ev.tier) + '"'
             : "") +
           ' data-tip="' +
-          ACT[id].n +
-          " | Nv " +
-          g.al[id] +
-          " | ativa, " +
-          (TOUCH_UI ? "botão " : "tecla ") +
-          (g.A.indexOf(id) + 1) +
+          i18t("actives.tip", { name: ACT[id].n, level: g.al[id], control: i18t(TOUCH_UI ? "levelUp.control.button" : "levelUp.control.key"), n: g.A.indexOf(id) + 1 }) +
           (label
             ? " | " +
             label.name +
@@ -9509,7 +9561,7 @@
       g.fin = 1;
       g.tFin = g.t + 10;
       g.tFr = g.t + 30;
-      banner("HORA FINAL", "Os demônios se enfurecem");
+      banner(i18t("gameplay.banner.finalHour.title"), i18t("gameplay.banner.finalHour.sub"));
       SFX.play("boss");
       g.shake = 0.5;
       $("#timer").style.color = "#ff6b5e";
@@ -9584,7 +9636,7 @@
         G.nsh += 60;
         G.p.sh = 6;
         SFX.play("shield");
-        toast("Coragem da Rainha: Escudo Divino");
+        toast(i18t("ui.powers.royalShield"));
       }
     }
   }, 500);
@@ -9600,7 +9652,7 @@
         location.reload();
       } else {
         r.dataset.c = 1;
-        r.textContent = "apagar TUDO? clique de novo";
+        r.textContent = i18t("ui.settings.eraseConfirm");
         r.classList.add("is-confirming");
         setTimeout(() => {
           delete r.dataset.c;
@@ -9696,15 +9748,12 @@
       l = g.al[id];
     let d = A.d;
     if (id === "shepherd")
-      d = "Cura " + Math.round((0.2 + 0.05 * l) * 100) + "% da Salvação.";
-    else if (id === "refuge") d = "Invencível por " + (4 + l) + " s.";
+      d = i18t("actives.shepherdHeal", { pct: Math.round((0.2 + 0.05 * l) * 100) });
+    else if (id === "refuge") d = i18t("actives.refuge", { seconds: 4 + l });
     else if (id === "sunstop")
-      d =
-        "Invulnerável e imóvel por " +
-        (2.75 + 0.25 * l) +
-        " s. Suas armas continuam atirando.";
+      d = i18t("actives.sunstop", { seconds: window.FEI18N.formatNumber(2.75 + 0.25 * l) });
     else if (id === "handsbattle")
-      d = "+100% de velocidade de ataque por " + (4.5 + 0.5 * l) + " s.";
+      d = i18t("ui.powers.speedBuff", { pct: 100, seconds: 4.5 + 0.5 * l });
     return (
       A.n +
       " | Nv " +
@@ -9802,7 +9851,7 @@
       const ldT = setTimeout(() => {
         ADS.loading = false;
       }, 35000);
-      if (IS_NATIVE) notify("Carregando anúncio…", "info");
+      if (IS_NATIVE) notify(i18t("ads.loading"), "info");
       const start = () => {
         clearTimeout(ldT);
         ADS.loading = false;
@@ -9827,7 +9876,7 @@
             adMsg(
               typeof m === "string" && m
                 ? m
-                : "Anúncio indisponível agora. Tente de novo em instantes.",
+                : i18t("ads.unavailableRetry"),
             );
             done(false);
           },
@@ -9846,7 +9895,7 @@
             } catch (e) { }
           });
           if (!ok)
-            adMsg("Anúncio indisponível agora. Tente de novo em instantes.");
+            adMsg(i18t("ads.unavailableRetry"));
           done(ok);
         };
         const on = (ev, fn) =>
@@ -9890,7 +9939,7 @@
         const o = document.createElement("div");
         o.className = "ov ad-test-overlay";
         o.innerHTML =
-          '<div class="ov-in"><h2>Anúncio de teste</h2><p class="sub">Simulando anúncio recompensado…</p></div>';
+          '<div class="ov-in"><h2>' + i18t("ads.testTitle") + '</h2><p class="sub">' + i18t("ads.simRewarded") + '</p></div>';
         gameEl.appendChild(o);
         setTimeout(() => {
           o.remove();
@@ -9899,7 +9948,7 @@
       } else {
         clearTimeout(ldT);
         ADS.loading = false;
-        adMsg("Anúncio indisponível agora");
+        adMsg(i18t("ads.unavailable"));
       }
     },
   };
@@ -9908,7 +9957,7 @@
   rrb.type = "button";
   rrb.className = "mb alt";
   rrb.hidden = true;
-  rrb.innerHTML = '<span class="uic i-play"></span> Novas Bênçãos (ADS)';
+  rrb.innerHTML = '<span class="uic i-play"></span> ' + i18t("choiceTools.newBlessings");
   $("#cards").insertAdjacentElement("afterend", rrb);
   const choiceToolsUI = document.createElement("div");
   choiceToolsUI.id = "choiceTools";
@@ -9916,7 +9965,7 @@
   choiceToolsUI.hidden = true;
   choiceToolsUI.innerHTML =
     '<button id="banishBtn" class="mb alt" type="button"></button><button id="skipChoiceBtn" class="mb alt" type="button"></button><button id="choiceToolsAdBtn" class="mb" type="button">' +
-    "+1 de cada | AD" +
+    i18t("choiceTools.plusOneEach") +
     '</button><span id="choiceToolsHint" role="status" hidden></span>';
   rrb.insertAdjacentElement("beforebegin", choiceToolsUI);
   const banishBtn = choiceToolsUI.querySelector("#banishBtn"),
@@ -9936,19 +9985,19 @@
     const banishMax = tools.max.banish + (tools.adBonus ? 1 : 0),
       skipMax = tools.max.skip + (tools.adBonus ? 1 : 0);
     banishBtn.textContent =
-      "BANIR" + " | " + choiceToolUsesLeft("banish") + "/" + banishMax;
+      i18t("choiceTools.banish") + " | " + choiceToolUsesLeft("banish") + "/" + banishMax;
     skipChoiceBtn.innerHTML =
-      "PULAR" + " | " + choiceToolUsesLeft("skip") + "/" + skipMax;
-    banishBtn.title = "Remova uma bênção das próximas escolhas desta partida.";
+      i18t("choiceTools.skip") + " | " + choiceToolUsesLeft("skip") + "/" + skipMax;
+    banishBtn.title = i18t("choiceTools.banishTitle");
     skipChoiceBtn.title =
-      "Encerre esta escolha sem selecionar uma bênção e ganhe um pouco de XP.";
+      i18t("choiceTools.skipTitle");
     banishBtn.disabled = choiceToolUsesLeft("banish") <= 0;
     skipChoiceBtn.disabled = choiceToolUsesLeft("skip") <= 0;
     choiceToolsAdBtn.hidden = tools.adBonus;
     choiceToolsHint.hidden = tools.action !== "banish";
     choiceToolsHint.textContent =
       tools.action === "banish"
-        ? "Toque em uma bênção para bani-la desta partida."
+        ? i18t("choiceTools.banishPrompt")
         : "";
     choiceToolsUI.classList.toggle("banish-mode", tools.action === "banish");
     const box = $("#cards");
@@ -10008,7 +10057,7 @@
         (c, index) => index !== i && !tools.banished.includes(cardKey(c)),
       );
     if (!remaining.length) {
-      toast("Mantenha ao menos uma bênção disponível para esta escolha.");
+      toast(i18t("gameplay.toast.keepOneBlessing"));
       return;
     }
     tools.banished.push(key);
@@ -10033,7 +10082,7 @@
       }, 1000);
     }
     refreshChoiceToolUI();
-    toast("Bênção banida desta partida.");
+    toast(i18t("gameplay.toast.blessingBanished"));
   }
   banishBtn.onclick = () => {
     if (state !== "levelup" || !G || choiceToolUsesLeft("banish") <= 0) return;
@@ -10059,7 +10108,7 @@
       run.choiceTools.adBonus = true;
       refreshChoiceToolUI();
       toast(
-        "Anúncio recompensado: +1 uso de Banir e +1 uso de Pular nesta partida.",
+        i18t("ads.rewardChoiceTools"),
       );
     });
   };
@@ -10099,12 +10148,12 @@
     dbl.classList.toggle("is-limit", left <= 0);
     dbl.innerHTML =
       left <= 0
-        ? '<span class="ab-tx"><b>Limite diário</b><small>anúncios de moedas</small></span>'
-        : '<span class="uic i-play"></span><span class="ab-tx"><b>+' +
-          u +
-          " moedas</b><small>anúncio · restam " +
-          left +
-          " hoje</small></span>";
+        ? '<span class="ab-tx"><b>' + i18t("ads.dailyLimit") + '</b><small>' + i18t("ads.coinAds") + '</small></span>'
+        : '<span class="uic i-play"></span><span class="ab-tx"><b>' +
+          i18t("ads.plusCoins", { amount: u }) +
+          "</b><small>" +
+          i18t("ads.adLeft", { left: left }) +
+          "</small></span>";
     dbl.onclick = () => {
       if (adGoldUsed() >= AD_COIN_MAX || (G && (G.dblPaid || 0) > 0)) return;
       ADS.rewarded((ok) => {
@@ -10127,16 +10176,16 @@
     setTimeout(() => SFX.play("coin"), 140);
     setTimeout(() => SFX.play("coin"), 280);
     vib(30);
-    if (!box) return notify("+" + n + " moedas!", "ok");
+    if (!box) return notify(i18t("ui.run.coinsGained", { amount: n }), "ok");
     const b = box.querySelector("b"),
       t0 = performance.now(),
       base = parseInt(b.textContent, 10) || 0; /* moedas ganhas na partida */
     box.classList.add("boost");
     box.insertAdjacentHTML(
       "beforeend",
-      '<span class="newrec coin-doubled">BÔNUS DO ANÚNCIO</span><span class="coinpop">+' +
-      n +
-      " moedas</span>",
+      '<span class="newrec coin-doubled">' + i18t("ads.bonus") + '</span><span class="coinpop">' +
+      i18t("ads.plusCoins", { amount: n }) +
+      "</span>",
     );
     const step = () => {
       const k = Math.min(1, (performance.now() - t0) / 750);
@@ -10184,7 +10233,7 @@
     }
     G.shake = 0.25;
     SFX.play("boom");
-    toast("Os demônios recuam!");
+    toast(i18t("gameplay.toast.demonsRetreat"));
   }
   function explode(e) {
     const RD = 46;
@@ -10202,7 +10251,7 @@
     });
     const p = G.p;
     if (Math.hypot(p.x - e.x, p.y - e.y) < RD + 4) {
-      hurtPlayer(2 * HPS, "Demônio Explosivo");
+      hurtPlayer(2 * HPS, i18t("gameplay.hitBy.explosiveDemon"));
       pushP(p.x - e.x, p.y - e.y, 200);
     }
     for (const o of G.enemies.slice()) {
@@ -10220,28 +10269,28 @@
       .map(([id, d]) => [id, d.library]),
   );
   const LBL = {
-    dmg: "Dano",
-    cd: "Recarga",
-    count: "Qtde",
-    range: "Alcance",
-    radius: "Raio",
-    pierce: "Perfura",
-    r: "Raio",
-    speed: "Veloc.",
+    dmg: i18t("lib.stat.damage"),
+    cd: i18t("lib.stat.cooldown"),
+    count: i18t("lib.stat.count"),
+    range: i18t("lib.stat.range"),
+    radius: i18t("lib.stat.radius"),
+    pierce: i18t("lib.stat.pierce"),
+    r: i18t("lib.stat.radius"),
+    speed: i18t("lib.stat.speedShort"),
   };
   const LBL2 = Object.assign({}, LBL, {
-    maxr: "Alcance máx.",
-    knock: "Empurrão",
-    tick: "Pulso (s)",
-    slow: "Lentidão",
+    maxr: i18t("lib.stat.maxRange"),
+    knock: i18t("lib.stat.knockback"),
+    tick: i18t("lib.stat.pulse"),
+    slow: i18t("lib.stat.slow"),
   });
   const GLBL = {
-    w: "ARMA",
-    p: "DOM",
-    a: "ATIVA",
-    d: "DEMÔNIO",
-    b: "CHEFE",
-    h: "HERÓI",
+    w: i18t("lib.group.w"),
+    p: i18t("lib.group.p"),
+    a: i18t("lib.group.a"),
+    d: i18t("lib.group.d"),
+    b: i18t("lib.group.b"),
+    h: i18t("lib.group.h"),
   };
   const LIB_TIP = FE_CONTENT.libraryTips;
   const BPD = FE_CONTENT.bossPatternDescriptions;
@@ -10272,8 +10321,8 @@
         name: W.name,
         ref: W.ref,
         desc: W.desc,
-        tag: "Arma | " + (CAT[id] || ""),
-        badge: "Nv " + MAXW,
+        tag: i18t("lib.tag.weapon", { category: CAT[id] || "" }),
+        badge: i18t("hero.levelShort", { level: MAXW }),
         img: () => iconURL(id),
       });
     }
@@ -10285,8 +10334,8 @@
         name: P.name,
         ref: P.ref,
         desc: P.desc,
-        tag: "Dom | " + (CAT[id] || ""),
-        badge: "Nv " + passiveMaxLevel(id),
+        tag: i18t("lib.tag.gift", { category: CAT[id] || "" }),
+        badge: i18t("hero.levelShort", { level: passiveMaxLevel(id) }),
         img: () => iconURL(id),
       });
     }
@@ -10298,8 +10347,8 @@
         name: A.n,
         ref: A.ref,
         desc: A.d,
-        tag: "Ativa | " + (CAT[id] || ""),
-        badge: "Nv " + MAXA,
+        tag: i18t("lib.tag.active", { category: CAT[id] || "" }),
+        badge: i18t("hero.levelShort", { level: MAXA }),
         img: () => iconURL(id),
       });
     }
@@ -10313,9 +10362,9 @@
         ref: d[1],
         desc: d[2],
         tag:
-          T.faction === "angelic" ? "Criatura | Falsa luz" : T.summoned ? "Demônio | Invocado" : "Demônio",
-        lbl: T.faction === "angelic" ? "CRIATURA" : undefined,
-        badge: "Vida " + T.hp,
+          T.faction === "angelic" ? i18t("lib.tag.creatureFalseLight") : T.summoned ? i18t("lib.tag.demonSummoned") : i18t("lib.tag.demon"),
+        lbl: T.faction === "angelic" ? i18t("lib.group.creature") : undefined,
+        badge: i18t("lib.badge.health", { hp: T.hp }),
         img: () => sprURL(S[T.spr]),
       });
     }
@@ -10327,8 +10376,8 @@
         name: B.name,
         ref: p[1] || "",
         desc: p[0],
-        tag: "Chefe | " + fmt(BOSS_T[i]),
-        badge: "Vida " + B.hp,
+        tag: i18t("lib.tag.boss", { time: fmt(BOSS_T[i]) }),
+        badge: i18t("lib.badge.health", { hp: B.hp }),
         img: () => sprURL(S[B.spr]),
       });
     });
@@ -10340,8 +10389,8 @@
         name: LX.name,
         ref: LX.ref,
         desc: LX.sub.split(" — ")[0],
-        tag: "Chefe final | " + fmt(LX.trigger),
-        badge: "Vida " + LX.hp,
+        tag: i18t("lib.tag.finalBoss", { time: fmt(LX.trigger) }),
+        badge: i18t("lib.badge.health", { hp: LX.hp }),
         img: () => sprURL(S[LX.sprites[1]]),
       });
     return L;
@@ -10362,17 +10411,17 @@
       const graceD = X.grace
         ? X.grace.d
         : X.ch
-          ? "Sem passiva, escudo ou cura. Desafio para experientes."
+          ? i18t("hero.noGraceLib.desc")
           : X.gr || "";
-      let unlock = "Disponível desde o início";
+      let unlock = i18t("lib.unlock.fromStart");
       if (locked) {
         const parts = [];
         if (X.quest) parts.push(X.quest);
         if (typeof HU !== "undefined" && HU[id]) {
-          if (HU[id].coins) parts.push(HU[id].coins + " moedas");
-          else if (HU[id].ads) parts.push(HU[id].ads + " anúncios");
+          if (HU[id].coins) parts.push(i18t("store.coinsCount", { count: HU[id].coins }));
+          else if (HU[id].ads) parts.push(i18t("lib.unlock.ads", { count: HU[id].ads }));
         }
-        unlock = parts.length ? parts.join(" | ou ") : "Bloqueado";
+        unlock = parts.length ? parts.join(i18t("lib.unlock.or")) : i18t("hero.locked");
       }
       L.push({
         g: "h",
@@ -10380,8 +10429,8 @@
         name: X.name,
         ref: "",
         desc: H.role || X.role || "",
-        tag: "Herói | " + (H.role || X.role || ""),
-        badge: locked ? "BLOQ" : "M" + mlv(id),
+        tag: i18t("lib.tag.hero", { role: H.role || X.role || "" }),
+        badge: locked ? i18t("lib.badge.locked") : "M" + mlv(id),
         img: () => sprURL(S.hero[id] && S.hero[id][0]),
         locked,
         H,
@@ -10443,16 +10492,16 @@
     return L;
   }
   const libTreeCard = (e) =>
-    '<span class="lc-top"><i>ÁRVORE</i><em>3 caminhos</em></span><span class="lc-art evolution-art"><img alt="" src="' +
+    '<span class="lc-top"><i>' + i18t("lib.tree.label") + '</i><em>' + i18t("lib.tree.paths") + '</em></span><span class="lc-art evolution-art"><img alt="" src="' +
     iconURL(e.id) +
     '"></span><span class="lc-name">' +
     e.name +
     '</span><span class="lc-sep"></span><span class="lc-desc">' +
     e.desc +
     '</span><span class="lc-foot">' +
-    (e.g === "w" ? "Arma" : e.g === "p" ? "Dom" : "Habilidade ativa") +
-    " | Nv " +
-    e.max +
+    i18t(e.g === "w" ? "lib.tree.kindWeapon" : e.g === "p" ? "lib.tree.kindGift" : "lib.tree.kindActive") +
+    " | " +
+    i18t("hero.levelShort", { level: e.max }) +
     "</span>";
 
   /* ---------- Recomendado: liga uma arma ao seu dom da Evolução Suprema ---------- */
@@ -10468,18 +10517,14 @@
       if (!armas.length) return null;
       const nomes = armas
         .map((w) => (WEAPONS[w] ? WEAPONS[w].name : w))
-        .join(" e ");
-      return "Recomendado: completa a Evolução Suprema de " + nomes;
+        .join(i18t("lib.and"));
+      return i18t("lib.recommended", { name: nomes });
     }
     if (c.kind === "w") {
       const E = NX_EVO[c.id];
       if (!E || G.evo[c.id] || !PASSIVES[E.dom]) return null;
       if (!(G.P[E.dom] > 0)) return null;
-      return (
-        "Recomendado: com " +
-        PASSIVES[E.dom].name +
-        " na build, completa a Evolução Suprema"
-      );
+      return i18t("lib.recommendedWith", { gift: PASSIVES[E.dom].name });
     }
     return null;
   }
@@ -10552,13 +10597,13 @@
         '">' +
         (rec
           ? recFlagHTML(
-            "Recomendado: completa a Evolução Suprema de " + WEAPONS[id].name,
+            i18t("lib.recommended", { name: WEAPONS[id].name }),
           )
           : "") +
         '<div class="evo-eq">' +
-        piece(E.dom, "p", "Nv " + domLv + "+", dl, domLv) +
+        piece(E.dom, "p", i18t("hero.levelShort", { level: domLv }) + "+", dl, domLv) +
         '<span class="evo-op">+</span>' +
-        piece(id, "w", "Nv " + MAXW, wl, MAXW) +
+        piece(id, "w", i18t("hero.levelShort", { level: MAXW }), wl, MAXW) +
         '<span class="evo-op">=</span>' +
         '<div class="evo-p evo-res"><span class="evo-ic evo-sup"><img alt="" src="' +
         iconURL(id) +
@@ -10571,9 +10616,9 @@
         E.ref +
         "</small>" +
         (done
-          ? '<u class="evo-tag">EVOLUÍDA</u>'
+          ? '<u class="evo-tag">' + i18t("lib.tag.evolved") + '</u>'
           : ready
-            ? '<u class="evo-tag">PRONTA | próxima Arca</u>'
+            ? '<u class="evo-tag">' + i18t("lib.tag.ready") + '</u>'
             : "") +
         "</b><span>" +
         E.d +
@@ -10584,10 +10629,10 @@
   function renderEvoGlossary(b) {
     const live = state === "paused" && !!G;
     b.innerHTML =
-      '<div class="lib-tree-intro"><b>Monte sua build.</b><span>' +
+      '<div class="lib-tree-intro"><b>' + i18t("lib.intro.build.title") + '</b><span>' +
       (live
-        ? "Veja o que falta para cada Evolução Suprema da sua partida: ✓ marca o requisito cumprido."
-        : "Dom no nível 3 + arma no nível 6 = Evolução Suprema, revelada na próxima Arca.") +
+        ? i18t("lib.intro.build.live")
+        : i18t("lib.intro.build.idle")) +
       "</span></div>" +
       evoGlossaryHTML(live);
   }
@@ -10606,12 +10651,12 @@
       isHeroes = libTab === 4,
       isEvo = libTab === 5;
     const tabs = [
-      "Habilidades",
-      "Árvores",
-      "Inimigos",
-      "Chefes",
-      "Heróis",
-      "Evoluções",
+      i18t("lib.tab.abilities"),
+      i18t("lib.tab.trees"),
+      i18t("lib.tab.enemies"),
+      i18t("lib.tab.bosses"),
+      i18t("lib.tab.heroes"),
+      i18t("lib.tab.evolutions"),
     ];
     b.innerHTML =
       '<div class="lib-tabs">' +
@@ -10630,32 +10675,32 @@
       "</div>" +
       (isSkills || isTrees
         ? '<div class="lib-chips">' +
-        chip("all", "Todas") +
-        chip("w", "Armas") +
-        chip("p", "Dons") +
-        chip("a", "Ativas") +
+        chip("all", i18t("lib.chip.all")) +
+        chip("w", i18t("lib.chip.w")) +
+        chip("p", i18t("lib.chip.p")) +
+        chip("a", i18t("lib.chip.a")) +
         "</div>"
         : "") +
       (isTrees
-        ? '<div class="lib-tree-intro"><b>Planeje sua build antes da partida.</b><span>Cada árvore oferece três caminhos exclusivos. Depois de escolher um caminho, a Maestria correspondente pode aparecer nas escolhas seguintes. Esta tela é apenas uma prévia: não altera sua partida.</span></div>'
+        ? '<div class="lib-tree-intro"><b>' + i18t("lib.intro.trees.title") + '</b><span>' + i18t("lib.intro.trees.body") + '</span></div>'
         : "") +
       (isEvo
-        ? '<div class="lib-tree-intro"><b>Glossário de Evoluções de Armas.</b><span>Cada arma no nível 6 se une a um dom no nível 3 e revela sua Evolução Suprema na próxima Arca. Planeje sua build com antecedência. Esta tela é apenas consulta.</span></div>'
+        ? '<div class="lib-tree-intro"><b>' + i18t("lib.intro.evolutions.title") + '</b><span>' + i18t("lib.intro.evolutions.body") + '</span></div>'
         : "") +
       (isHeroes
-        ? '<div class="lib-tree-intro"><b>Conheça os heróis da fé.</b><span>Atributos, arma inicial, graça pessoal e maestrias. Esta tela é apenas consulta e não altera sua partida.</span></div>'
+        ? '<div class="lib-tree-intro"><b>' + i18t("lib.intro.heroes.title") + '</b><span>' + i18t("lib.intro.heroes.body") + '</span></div>'
         : "") +
       '<div id="libB" class="lib-grid' +
       (isHeroes ? " lib-grid-heroes" : "") +
       (isEvo ? " lib-grid-evo" : "") +
       '"></div><div class="lib-hint">' +
       (isTrees
-        ? "Toque em uma árvore para comparar os caminhos e as maestrias."
+        ? i18t("lib.hint.trees")
         : isEvo
-          ? "Dom Nv 3 + arma Nv 6 = Evolução Suprema."
+          ? i18t("lib.hint.evolutions")
           : isHeroes
-            ? "Toque em um herói para ver atributos, graça e maestrias."
-            : "Toque em uma carta para ver os detalhes") +
+            ? i18t("lib.hint.heroes")
+            : i18t("lib.hint.cards")) +
       "</div>";
     b.querySelectorAll("[data-t]").forEach(
       (x) =>
@@ -10686,7 +10731,7 @@
         c.type = "button";
         c.className = "lc g-" + e.g + " lc-tree";
         c.innerHTML = libTreeCard(e);
-        c.setAttribute("aria-label", "Ver árvore de " + e.name);
+        c.setAttribute("aria-label", i18t("lib.viewTree", { name: e.name }));
         c.onclick = () => openTreeDet(i);
         grid.appendChild(c);
       });
@@ -10698,7 +10743,7 @@
         c.type = "button";
         c.className = "lc g-h" + (e.locked ? " lc-locked" : "");
         c.innerHTML = libCard(e);
-        c.setAttribute("aria-label", "Ver herói " + e.name);
+        c.setAttribute("aria-label", i18t("lib.viewHero", { name: e.name }));
         c.onclick = () => openLibDet(i);
         grid.appendChild(c);
       });
@@ -10728,115 +10773,115 @@
     let tip = "";
     if (e.g === "w") {
       const W = WEAPONS[e.id];
-      st.push(["Nível máximo", MAXW]);
+      st.push([i18t("lib.stat.maxLevel"), MAXW]);
       for (const [k, v] of Object.entries(W.base))
         if (typeof v === "number") st.push([LBL2[k] || k, +v.toFixed(2)]);
-      W.up.forEach((u, j) => evo.push(["Nv " + (j + 2), u.d]));
+      W.up.forEach((u, j) => evo.push([i18t("hero.levelShort", { level: j + 2 }), u.d]));
       tip = LIB_TIP[e.id];
     } else if (e.g === "p") {
       st.push(
-        ["Nível máximo", passiveMaxLevel(e.id)],
-        ["Espaços de dom", SLOT_P + " por partida"],
-        ["Categoria", CAT[e.id]],
+        [i18t("lib.stat.maxLevel"), passiveMaxLevel(e.id)],
+        [i18t("lib.stat.giftSlots"), i18t("lib.perRun", { count: SLOT_P })],
+        [i18t("lib.stat.category"), CAT[e.id]],
       );
-      evo.push(["Cada nível", "Acumula: " + PASSIVES[e.id].desc]);
+      evo.push([i18t("lib.stat.eachLevel"), i18t("lib.stacks", { desc: PASSIVES[e.id].desc })]);
       tip = LIB_TIP[e.id];
     } else if (e.g === "a") {
       const A = ACT[e.id];
       st.push(
-        ["Recarga", A.cd + " s"],
-        ["Nível máximo", MAXA],
-        ["Categoria", CAT[e.id]],
+        [i18t("lib.stat.cooldown"), A.cd + " s"],
+        [i18t("lib.stat.maxLevel"), MAXA],
+        [i18t("lib.stat.category"), CAT[e.id]],
       );
-      evo.push(["Cada nível", A.up]);
+      evo.push([i18t("lib.stat.eachLevel"), A.up]);
       tip = LIB_TIP[e.id];
     } else if (e.g === "d") {
       const T = ET[e.id];
       st.push(
-        ["Vida", T.hp],
-        ["Dano", T.dmg],
-        ["Velocidade", T.spd],
-        ["Tamanho", T.r],
+        [i18t("lib.stat.health"), T.hp],
+        [i18t("lib.stat.damage"), T.dmg],
+        [i18t("lib.stat.speed"), T.spd],
+        [i18t("lib.stat.size"), T.r],
         [
-          "Surge",
+          i18t("lib.stat.appears"),
           T.summoned
-            ? "Invocado por Lúcifer"
+            ? i18t("lib.summonedByLucifer")
             : T.from >= 9999
-              ? "a cada 70 s desde 1:40"
-              : "aos " + fmt(T.from),
+              ? i18t("lib.every70")
+              : i18t("lib.atTime", { time: fmt(T.from) }),
         ],
-        ["Movimento", MV_TXT[T.mv]],
-        ["Habilidade", AB_TXT[T.ab] || "—"],
+        [i18t("lib.stat.movement"), MV_TXT[T.mv]],
+        [i18t("lib.stat.ability"), AB_TXT[T.ab] || "—"],
       );
       if (T.rangedAttack && T.rangedAttack.behavior === "poison_flask") {
         st.push(
           [
-            "Alcance do frasco",
+            i18t("lib.stat.flaskRange"),
             T.rangedAttack.minRange + "–" + T.rangedAttack.maxRange,
           ],
-          ["Dano de impacto", T.rangedAttack.damage],
-          ["Intervalo do frasco", T.rangedAttack.interval.join("–") + " s"],
-          ["Veneno", "5 de dano a cada 0,9 s por 3 s"],
+          [i18t("lib.stat.impactDamage"), T.rangedAttack.damage],
+          [i18t("lib.stat.flaskInterval"), T.rangedAttack.interval.join("–") + " s"],
+          [i18t("lib.stat.poison"), i18t("lib.poisonDesc")],
         );
       }
-      evo.push(["Vida", "Cresce com o tempo de partida (×(1 + tempo/200))."]);
+      evo.push([i18t("lib.stat.health"), i18t("lib.lifeGrowth")]);
       tip = LIB_TIP[e.id];
     } else if (e.g === "h") {
       const H = e.H,
         X = e.X;
       st.push(
-        ["Salvação", H.hp],
-        ["Velocidade", H.spd],
-        ["Dano", Math.round((H.dmg || 1) * 100) + "%"],
-        ["Fé ganha", Math.round((H.xp || 1) * 100) + "%"],
-        ["Coleta", Math.round((H.pickup || 1) * 100) + "%"],
-        ["Alcance", HRNG[e.id] || 90],
+        [i18t("hero.attr.salvation"), H.hp],
+        [i18t("lib.stat.speed"), H.spd],
+        [i18t("lib.stat.damage"), Math.round((H.dmg || 1) * 100) + "%"],
+        [i18t("lib.stat.faithGained"), Math.round((H.xp || 1) * 100) + "%"],
+        [i18t("lib.stat.pickup"), Math.round((H.pickup || 1) * 100) + "%"],
+        [i18t("hero.attr.reach"), HRNG[e.id] || 90],
       );
       evo.push([
-        "Arma inicial",
-        e.startName + (H.startLvl ? " | já no nível " + H.startLvl : ""),
+        i18t("lib.stat.startWeapon"),
+        e.startName + (H.startLvl ? " | " + i18t("lib.alreadyAtLevel", { level: H.startLvl }) : ""),
       ]);
-      evo.push(["Bônus", H.bonus || "—"]);
-      evo.push(["Graça", e.graceN + (e.graceD ? " — " + e.graceD : "")]);
+      evo.push([i18t("lib.stat.bonus"), H.bonus || "—"]);
+      evo.push([i18t("lib.stat.grace"), e.graceN + (e.graceD ? " — " + e.graceD : "")]);
       if (X.perks && X.perks.length)
         X.perks.forEach((p, i) =>
           evo.push([
-            "Maestria M" + (i + 2),
+            i18t("lib.stat.masteryN", { n: i + 2 }),
             p[0] + " | " + p[1] + (MQ[i] ? " | " + MQ[i] : ""),
           ]),
         );
-      else if (X.ch) evo.push(["Maestria", "Sem maestria (herói de desafio)"]);
-      evo.push(["Como desbloquear", e.unlock]);
+      else if (X.ch) evo.push([i18t("lib.stat.mastery"), i18t("lib.noMasteryChallenge")]);
+      evo.push([i18t("lib.stat.howToUnlock"), e.unlock]);
     } else if (e.lx) {
       const PN = FE_CONTENT.finalBossPatterns;
       st.push(
-        ["Chega aos", fmt(LX.trigger) + " (Vigília Eterna)"],
-        ["Vida", LX.hp + " (+até 35% pela sua build); uma barra para as 2 formas"],
-        ["Dano", LX.dmg],
-        ["Velocidade", LX.spd],
-        ["Arena", ARENA(LX_ARENA) * 2 + " px"],
+        [i18t("lib.stat.arrivesAt"), i18t("lib.arrivesVigil", { time: fmt(LX.trigger) })],
+        [i18t("lib.stat.health"), i18t("lib.lucifer.health", { hp: LX.hp })],
+        [i18t("lib.stat.damage"), LX.dmg],
+        [i18t("lib.stat.speed"), LX.spd],
+        [i18t("lib.stat.arena"), ARENA(LX_ARENA) * 2 + " px"],
       );
       LX.forms.forEach((F, i) => {
-        evo.push([(i + 1) + "ª forma: " + F.name, F.sub + (i ? " (a partir de 50% da vida)" : "")]);
+        evo.push([i18t("lib.formN", { n: i + 1, name: F.name }), F.sub + (i ? " " + i18t("lib.fromHalfLife") : "")]);
         F.patterns.forEach((k) => evo.push([PN[k][0], PN[k][1]]));
         evo.push([
-          "Criatura invocada",
+          i18t("lib.stat.summonedCreature"),
           (ET[F.summon] && DI[F.summon] ? DI[F.summon][0] + ": " + DI[F.summon][2] : F.summon),
         ]);
       });
-      evo.push(["Recompensa", "Desbloqueia o herói Lúcifer e a conquista A Queda do Adversário"]);
+      evo.push([i18t("lib.stat.reward"), i18t("lib.lucifer.reward")]);
       tip = LX.tip;
     } else {
       const B = BOSSES[e.id];
       st.push(
-        ["Chega aos", fmt(BOSS_T[e.id])],
-        ["Vida", B.hp + " (+até 35% pela sua build)"],
-        ["Dano", B.dmg],
-        ["Velocidade", B.spd],
-        ["Arena", ARENA(e.id) * 2 + " px"],
+        [i18t("lib.stat.arrivesAt"), fmt(BOSS_T[e.id])],
+        [i18t("lib.stat.health"), i18t("lib.boss.health", { hp: B.hp })],
+        [i18t("lib.stat.damage"), B.dmg],
+        [i18t("lib.stat.speed"), B.spd],
+        [i18t("lib.stat.arena"), ARENA(e.id) * 2 + " px"],
       );
       BOSS_PAT[e.id].forEach((k) => evo.push([BPN[k], BPD[k]]));
-      evo.push(["Recompensa", "Arca da Aliança (cartas mais raras)"]);
+      evo.push([i18t("lib.stat.reward"), i18t("lib.boss.reward")]);
       tip = BOSS_TIP[e.id];
     }
     return { st, evo, tip };
@@ -10867,39 +10912,33 @@
     const e = libList[libIdx],
       D = libDetail(e);
     const lab =
-      e.g === "b"
-        ? "Ataques"
-        : e.g === "d"
-          ? "Sobre"
-          : e.g === "h"
-            ? "Perfil"
-            : "Evolução";
+      i18t(e.g === "b" ? "lib.detail.attacks" : e.g === "d" ? "lib.detail.about" : e.g === "h" ? "lib.detail.profile" : "lib.detail.evolution");
     const sub =
       e.g === "h"
         ? e.locked
-          ? '<span class="uic i-lock"></span> Bloqueado | ' + e.tag
-          : e.tag + " | Maestria Nv " + mlv(e.id)
+          ? '<span class="uic i-lock"></span> ' + i18t("hero.locked") + " | " + e.tag
+          : e.tag + " | " + i18t("hero.masteryLevel", { level: mlv(e.id) })
         : e.tag;
     const bodyExtra =
       e.g === "h"
         ? '<div class="ld-hero-grid">' +
-        '<div class="ld-hero-block"><h4>ARMA INICIAL</h4><div class="ld-hero-weapon">' +
+        '<div class="ld-hero-block"><h4>' + i18t("hero.section.startWeapon") + '</h4><div class="ld-hero-weapon">' +
         (e.startId && WEAPONS[e.startId]
           ? '<img alt="" src="' + iconURL(e.startId) + '"> '
           : "") +
         e.startName +
-        (e.H.startLvl ? " <em>Nv " + e.H.startLvl + "</em>" : "") +
+        (e.H.startLvl ? " <em>" + i18t("hero.levelShort", { level: e.H.startLvl }) + "</em>" : "") +
         '</div><div class="ld-hero-muted">' +
         (e.H.bonus || "") +
         "</div></div>" +
-        '<div class="ld-hero-block"><h4>GRAÇA PESSOAL</h4><b>' +
+        '<div class="ld-hero-block"><h4>' + i18t("hero.section.personalGrace") + '</h4><b>' +
         e.graceN +
         '</b><div class="ld-hero-muted">' +
         e.graceD +
         "</div></div>" +
-        '<div class="ld-hero-block"><h4>MAESTRIA</h4>' +
+        '<div class="ld-hero-block"><h4>' + i18t("hero.section.mastery") + '</h4>' +
         (e.X.ch
-          ? '<b>Sem maestria</b><div class="ld-hero-muted">Herói de desafio — sem bônus de classe.</div>'
+          ? '<b>' + i18t("lib.detail.noMastery") + '</b><div class="ld-hero-muted">' + i18t("lib.detail.challengeHero") + '</div>'
           : e.X.perks && e.X.perks.length
             ? '<ol class="ld-hero-perks">' +
             e.X.perks
@@ -10952,7 +10991,7 @@
       libCard(e) +
       "</button>" +
       (e.g === "h"
-        ? '<div class="ld-acts"><button type="button" class="mb ld-act" data-act="story">História</button><button type="button" class="mb ld-act" data-act="skins">Aparências</button></div></div>'
+        ? '<div class="ld-acts"><button type="button" class="mb ld-act" data-act="story">' + i18t("lib.detail.story") + '</button><button type="button" class="mb ld-act" data-act="skins">' + i18t("lib.detail.skins") + '</button></div></div>'
         : "") +
       '<div class="ld-info"><h3>' +
       e.name +
@@ -10962,14 +11001,14 @@
       "</div><p>" +
       e.desc +
       "</p>" +
-      '<h4>ATRIBUTOS</h4><div class="ld-stats">' +
+      '<h4>' + i18t("hero.section.attributes") + '</h4><div class="ld-stats">' +
       D.st
         .map((r) => "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>")
         .join("") +
       "</div>" +
       bodyExtra +
       "</div></div>" +
-      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="Anterior"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="Próximo"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="Fechar"><span class="uic i-close"></span></button><div class="ld-close">Toque fora da carta para fechar</div>';
+      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="' + i18t("common.previous") + '"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="' + i18t("common.next") + '"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="' + i18t("common.close") + '"><span class="uic i-close"></span></button><div class="ld-close">' + i18t("lib.detail.tapOutsideCard") + '</div>';
     bindLibDetailNavigation();
     mountLibArt(e);
     /* v0.70: botões "História" e "Aparências" embaixo da carta do herói */
@@ -10987,8 +11026,7 @@
     libTreeIdx = (i + libTreeList.length) % libTreeList.length;
     const e = libTreeList[libTreeIdx],
       paths = Object.entries(e.paths || {}),
-      category =
-        e.g === "w" ? "Arma" : e.g === "p" ? "Dom" : "Habilidade ativa";
+      category = i18t(e.g === "w" ? "lib.tree.kindWeapon" : e.g === "p" ? "lib.tree.kindGift" : "lib.tree.kindActive");
     const branches = paths
       .map(
         ([key, path], n) =>
@@ -10997,13 +11035,9 @@
           '" style="--evo-color:' +
           evoAccent(e.id, key, false) +
           '">' +
-          '<div class="lt-path-head"><div class="lt-path-icon"><img alt="Ícone do caminho ' +
-          path.name +
-          '" src="' +
+          '<div class="lt-path-head"><div class="lt-path-icon"><img alt="' + i18t("lib.tree.pathIconAlt", { name: path.name }) + '" src="' +
           iconURL(e.id) +
-          '"></div><div class="lt-path-copy"><div class="lt-branch-kicker">CAMINHO ' +
-          (n + 1) +
-          " | EVOLUÇÃO</div>" +
+          '"></div><div class="lt-path-copy"><div class="lt-branch-kicker">' + i18t("lib.tree.pathKicker", { n: n + 1 }) + "</div>" +
           "<h4>" +
           path.name +
           "</h4>" +
@@ -11012,12 +11046,10 @@
           "<p>" +
           path.desc +
           "</p>" +
-          '<div class="lt-link"><span aria-hidden="true">↓</span> DESPERTA A MAESTRIA</div>' +
-          '<div class="lt-mastery is-mastered"><div class="lt-master-icon"><img alt="Ícone de Maestria ' +
-          path.node.name +
-          '" src="' +
+          '<div class="lt-link"><span aria-hidden="true">↓</span> ' + i18t("lib.tree.awakensMastery") + '</div>' +
+          '<div class="lt-mastery is-mastered"><div class="lt-master-icon"><img alt="' + i18t("lib.tree.masteryIconAlt", { name: path.node.name }) + '" src="' +
           iconURL(e.id) +
-          '"></div><div class="lt-master-copy"><span class="lt-master-ribbon">✦ MAESTRIA LENDÁRIA ✦</span><b>' +
+          '"></div><div class="lt-master-copy"><span class="lt-master-ribbon">' + i18t("lib.tag.mastery") + '</span><b>' +
           path.node.name +
           "</b>" +
           (path.node.ref ? "<small>" + path.node.ref + "</small>" : "") +
@@ -11028,27 +11060,23 @@
       )
       .join("");
     const unlock =
-      "A árvore é desbloqueada ao atingir o nível máximo (" +
-      e.max +
-      ") de " +
-      e.name +
-      ". Escolha apenas um dos três caminhos nesta partida. Depois, a carta de Maestria desse caminho volta às escolhas seguintes até ser selecionada.";
+      i18t("lib.tree.unlockText", { max: e.max, name: e.name });
     LIBD.innerHTML =
       '<div class="ld-tree-wrap"><div class="ld-tree-head"><div class="lt-title-art"><img alt="" src="' +
       e.img() +
       '"></div><div class="ld-tree-title"><div class="ld-sub">' +
-      category +
-      " | PRÉVIA DA ÁRVORE</div><h3>" +
+      i18t("lib.tree.preview", { category: category }) +
+      "</div><h3>" +
       e.name +
       (e.ref ? "<small>" + e.ref + "</small>" : "") +
       "</h3><p>" +
       e.desc +
-      '</p><div class="lt-unlock"><b>Como desbloquear</b><span>' +
+      '</p><div class="lt-unlock"><b>' + i18t("lib.stat.howToUnlock") + '</b><span>' +
       unlock +
-      '</span></div></div></div><div class="lt-branches-title"><h4>ESCOLHA SEU CAMINHO</h4><span>3 rotas | 1 escolha por partida</span></div><div class="lt-branches">' +
+      '</span></div></div></div><div class="lt-branches-title"><h4>' + i18t("lib.tree.choosePath") + '</h4><span>' + i18t("lib.tree.routesNote") + '</span></div><div class="lt-branches">' +
       branches +
-      '</div><div class="lt-footnote">Esta é uma biblioteca de consulta. As melhorias são aplicadas durante a partida quando você escolhe as cartas correspondentes.</div></div>' +
-      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="Anterior"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="Próximo"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="Fechar"><span class="uic i-close"></span></button><div class="ld-close">Toque fora para fechar</div>';
+      '</div><div class="lt-footnote">' + i18t("lib.tree.footnote") + '</div></div>' +
+      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="' + i18t("common.previous") + '"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="' + i18t("common.next") + '"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="' + i18t("common.close") + '"><span class="uic i-close"></span></button><div class="ld-close">' + i18t("lib.detail.tapOutside") + '</div>';
     bindLibDetailNavigation();
   }
   /* v0.53: a carta ampliada anima o sprite (herói, demônio ou chefe). Heróis e demônios são ampliados
@@ -11153,9 +11181,9 @@
   );
   $("#mRank").insertAdjacentHTML(
     "afterend",
-    '<button class="mb" id="mLib">Biblioteca</button>',
+    '<button class="mb" id="mLib">' + i18t("screen.library") + '</button>',
   );
-  $("#mLib").onclick = () => scr("Biblioteca", renderLib);
+  $("#mLib").onclick = () => scr("library", renderLib);
 
   /* ================= v0.11: mira manual, chefes com habilidades, arena ================= */
   const isTouch = matchMedia("(pointer:coarse)").matches;
@@ -11171,7 +11199,7 @@
     persist();
   } // padrão manual no celular
   const manualOn = () => save.set.atk === 1;
-  const atkLbl = () => "Ataque: " + (save.set.atk ? "Manual" : "Automático");
+  const atkLbl = () => i18t(save.set.atk ? "settings.controls.attack.manual" : "settings.controls.attack.auto");
   function toggleAtk() {
     save.set.atk = save.set.atk ? 0 : 1;
     persist();
@@ -11352,7 +11380,7 @@
         const t = e.idx >= 2 ? "bomber" : "imp",
           n = scaledEventCount(e.idx >= 2 ? 3 : 6);
         for (let i = 0; i < n; i++) spawnEnemy(t, rng() * 6.2832, 110);
-        toast("Os demônios são chamados!");
+        toast(i18t("gameplay.toast.demonsCalled"));
         e.atk = cd;
         break;
       }
@@ -11460,7 +11488,7 @@
           g.shake = Math.max(g.shake, 0.15);
         }
         if (f.dmg && Math.hypot(g.p.x - f.x, g.p.y - f.y) < f.r + 4)
-          hurtPlayer(f.dmg, f.who || "Chamas do chefe");
+          hurtPlayer(f.dmg, f.who || i18t("gameplay.hitBy.bossFlames"));
       }
     }
     g.tel = g.tel.filter((f) => f.t < f.life);
@@ -12599,14 +12627,8 @@
     Object.defineProperty(HX[k], "quest", {
       get: () =>
         HU[k].ads
-          ? "Assistir " +
-          HU[k].ads +
-          " anúncios (" +
-          (save.adw[k] || 0) +
-          "/" +
-          HU[k].ads +
-          ")"
-          : HU[k].coins + " moedas",
+          ? i18t("hero.questAds", { total: HU[k].ads, n: save.adw[k] || 0 })
+          : i18t("store.coinsCount", { count: HU[k].coins }),
       configurable: true,
     });
   if (HX[selHero] && HX[selHero].locked) {
@@ -12622,8 +12644,8 @@
     checkAch();
     achPop(
       Object.assign(
-        ["u" + k, HX[k].name + " desbloqueado!", "Escolha-o na tela de Herói"],
-        { h: "NOVO HERÓI" },
+        ["u" + k, i18t("hero.unlocked.title", { name: HX[k].name }), i18t("hero.unlocked.sub")],
+        { h: i18t("hero.unlocked.badge") },
       ),
     );
     SFX.play("level");
@@ -12643,18 +12665,14 @@
     bt.className = "btn";
     bt.type = "button";
     if (b.id === "prepH") {
-      bt.innerHTML = '<span class="uic i-store"></span> Ir à Loja';
+      bt.innerHTML = '<span class="uic i-store"></span> ' + i18t("hero.goToStore");
       bt.onclick = () => {
         shopSec = "heroes";
-        scr("Loja", renderStore);
+        scr("store", renderStore);
       };
     } else if (U.ads) {
       bt.innerHTML =
-        '<span class="uic i-play"></span> Assistir anúncio (' +
-        (save.adw[v] || 0) +
-        "/" +
-        U.ads +
-        ")";
+        '<span class="uic i-play"></span> ' + i18t("hero.watchAd", { n: save.adw[v] || 0, total: U.ads });
       bt.onclick = () =>
         ADS.rewarded((ok) => {
           if (!ok) return;
@@ -12664,22 +12682,18 @@
           renderHeroes(b);
         });
     } else {
-      const lb = "Desbloquear | " + U.coins + " moedas";
+      const lb = i18t("store.unlockCost", { cost: U.coins });
       bt.textContent = lb;
       if (save.coins < U.coins) bt.style.opacity = 0.6;
       bt.onclick = () => {
         if (save.coins < U.coins)
           return deny(
             bt,
-            "Faltam " +
-            (U.coins - save.coins) +
-            " moedas para desbloquear " +
-            X.name +
-            ".",
+            i18t("store.deny.hero", { missing: U.coins - save.coins, name: X.name }),
           );
         if (!bt.dataset.c) {
           bt.dataset.c = 1;
-          bt.textContent = "Confirmar compra? (" + U.coins + ")";
+          bt.textContent = i18t("ui.store.confirmBuy", { coins: U.coins });
           setTimeout(() => {
             if (bt.isConnected) {
               delete bt.dataset.c;
@@ -12695,8 +12709,8 @@
         refreshMeta();
         SFX.play("coin");
         buyPop(
-          "Herói desbloqueado",
-          X.name + " já está disponível na tela de Herói.",
+          i18t("store.heroUnlocked.title"),
+          i18t("store.heroUnlocked.sub", { name: X.name }),
         );
         renderHeroes(b);
       };
@@ -12705,12 +12719,9 @@
     if (!U.ads)
       row.insertAdjacentHTML(
         "beforeend",
-        '<small class="hero-wallet">Você tem ' +
-        save.coins +
-        " moedas" +
-        (avg
-          ? " | média de " + avg + " por partida (" + c.n + " partidas)"
-          : "") +
+        '<small class="hero-wallet">' +
+        i18t("hero.wallet", { coins: save.coins }) +
+        (avg ? i18t("hero.walletAvg", { avg: avg, runs: c.n }) : "") +
         "</small>",
       );
     b.appendChild(row);
@@ -12723,34 +12734,32 @@
   HLP.hidden = true;
   const K = (...a) => a.map((x) => '<i class="kc">' + x + "</i>").join("");
   const HLP_KEYS =
-    '<div class="hr"><b>Mover</b><span>' +
+    '<div class="hr"><b>' + i18t("help.keys.move.title") + "</b><span>" +
     K("W", "A", "S", "D") +
-    "<small>ou setas</small></span></div>" +
-    '<div class="hr"><b>Mirar e atacar</b><span>Automático: as armas acertam o demônio mais próximo.<small>Para mirar com o mouse, ative o modo Manual em Configurações e clique.</small></span></div>' +
-    '<div class="hr"><b>Habilidade ativa</b><span>' +
-    K("Espaço") +
-    "<small>usa a habilidade selecionada | " +
-    K("Q", "E") +
-    " trocam</small></span></div>" +
-    '<div class="hr"><b>Escolher bênção</b><span>' +
+    "<small>" + i18t("help.keys.move.alt") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.aim.title") + "</b><span>" + i18t("help.keys.aim.body") + "<small>" + i18t("help.keys.aim.note") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.keys.active.title") + "</b><span>" +
+    K(i18t("help.keys.space")) +
+    "<small>" + i18t("help.keys.active.note", { keys: K("Q", "E") }) + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.keys.bless.title") + "</b><span>" +
     K("1", "2", "3") +
     "<small>" +
-    "ou clique na carta | Banir remove uma opção desta partida e Pular continua sem escolher; ambos têm usos limitados." +
+    i18t("help.keys.bless.note") +
     "</small></span></div>" +
-    '<div class="hr"><b>Pausar</b><span>' +
+    '<div class="hr"><b>' + i18t("help.pause") + "</b><span>" +
     K("P") +
     K("Esc") +
     "</span></div>";
   const HLP_TOUCH =
-    '<div class="hr"><b>Mover</b><span>Arraste o dedo no <b class="jl-move">lado esquerdo</b> da tela.<small class="jl-note">O joystick aparece onde você toca.</small></span></div>' +
-    '<div class="hr"><b>Mirar e atirar</b><span>Arraste no <b class="jl-aim">lado direito</b>: a arma mira e atira para onde você arrasta. Um toque atira para a frente.<small>Em Configurações, o Ataque pode ser Automático (toque em qualquer lugar para mover).</small></span></div>' +
-    '<div class="hr"><b>Habilidades ativas</b><span>Toque nos botões grandes <b class="jl-acts">à direita</b> da tela, perto do polegar.</span></div>' +
-    '<div class="hr"><b>Bênçãos</b><span>' +
-    "A cada nível, toque na carta que quiser. Use Banir para remover uma opção desta partida ou Pular para continuar sem escolher; ambos têm usos limitados." +
+    '<div class="hr"><b>' + i18t("help.keys.move.title") + "</b><span>" + i18t("help.touch.move.body", { side: '<b class="jl-move">' + i18t("help.side.left") + "</b>" }) + '<small class="jl-note">' + i18t("help.joystick.floating") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.touch.aim.title") + "</b><span>" + i18t("help.touch.aim.body", { side: '<b class="jl-aim">' + i18t("help.side.right") + "</b>" }) + "<small>" + i18t("help.touch.aim.note") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.touch.acts.title") + "</b><span>" + i18t("help.touch.acts.body", { side: '<b class="jl-acts">' + i18t("help.at.right") + "</b>" }) + "</span></div>" +
+    '<div class="hr"><b>' + i18t("help.touch.bless.title") + "</b><span>" +
+    i18t("help.touch.bless.body") +
     "</span></div>" +
-    '<div class="hr"><b>Pausar</b><span>Botão <i class="kc">II</i> no canto superior ou o botão Voltar do Android.</span></div>';
+    '<div class="hr"><b>' + i18t("help.pause") + "</b><span>" + i18t("help.touch.pause.body", { key: '<i class="kc">II</i>' }) + "</span></div>";
   const HLP_OBJ =
-    '<div class="hg"><b>Objetivo:</b> resista até o amanhecer (ou, na Vigília Eterna, sobreviva o máximo que puder). Sobreviva 10 minutos de noite, derrote demônios para ganhar Fé, escolha uma bênção a cada nível e vença os chefes para ganhar a Arca da Aliança.</div>';
+    '<div class="hg"><b>' + i18t("help.objective.label") + "</b> " + i18t("help.objective.body") + "</div>";
   const IS_PHONE =
     isTouch ||
     !!(
@@ -12759,10 +12768,10 @@
       Capacitor.isNativePlatform()
     );
   HLP.innerHTML =
-    '<div class="ov-in hlp"><h2>Como jogar</h2>' +
+    '<div class="ov-in hlp"><h2>' + i18t("settings.access.howToPlay.title") + '</h2>' +
     (IS_PHONE ? HLP_TOUCH : HLP_KEYS) +
     HLP_OBJ +
-    '<div class="hbtn centered-content"><button id="hOk" class="btn" type="button">Entendi!</button></div></div>';
+    '<div class="hbtn centered-content"><button id="hOk" class="btn" type="button">' + i18t("help.gotIt") + '</button></div></div>';
   gameEl.appendChild(HLP);
   let hCb = null;
 
@@ -12774,14 +12783,14 @@
         const el = HLP.querySelector(c);
         if (el) el.textContent = t;
       };
-      q(".jl-move", joyRight() ? "lado direito" : "lado esquerdo");
-      q(".jl-aim", joyRight() ? "lado esquerdo" : "lado direito");
-      q(".jl-acts", joyRight() ? "à esquerda" : "à direita");
+      q(".jl-move", i18t(joyRight() ? "help.side.right" : "help.side.left"));
+      q(".jl-aim", i18t(joyRight() ? "help.side.left" : "help.side.right"));
+      q(".jl-acts", i18t(joyRight() ? "help.at.left" : "help.at.right"));
       q(
         ".jl-note",
         joyFixed()
-          ? "O joystick fica sempre no mesmo lugar: comece o toque nele."
-          : "O joystick aparece onde você toca.",
+          ? i18t("help.joystick.fixed")
+          : i18t("help.joystick.floating"),
       );
     }
     HLP.hidden = false;
@@ -12828,10 +12837,10 @@
 
   /* ================= v0.16: raridade das cartas (dons, habilidades ativas e bênçãos) ================= */
   const RAR = [
-    { n: "Comum", m: 1, c: "#9aa3b5" },
-    { n: "Incomum", m: 1.35, c: "#5ec26a" },
-    { n: "Rara", m: 1.7, c: "#4aa3ff" },
-    { n: "Lendária", m: 2.4, c: "#ff9a2a" },
+    { n: i18t("rarity.common"), m: 1, c: "#9aa3b5" },
+    { n: i18t("rarity.uncommon"), m: 1.35, c: "#5ec26a" },
+    { n: i18t("rarity.rare"), m: 1.7, c: "#4aa3ff" },
+    { n: i18t("rarity.legendary"), m: 2.4, c: "#ff9a2a" },
   ];
   const RAR_W = { lvl: [63, 26, 10, 1], ark: [0, 30, 50, 20] }; // pesos de sorteio por origem (ajuste aqui)
   function rollRar(ark) {
@@ -12850,7 +12859,7 @@
   const scaleDesc = (d, m) =>
     /^\+\d+/.test(d)
       ? d.replace(/\d+/, (n) => Math.round(n * m))
-      : d + " | Potência ×" + +m.toFixed(2);
+      : d + " | " + i18t("levelUp.desc.power", { value: window.FEI18N.formatNumber(+m.toFixed(2)) });
   function effP() {
     const P = {};
     for (const k in G.P) P[k] = G.Pw && G.Pw[k] != null ? G.Pw[k] : G.P[k];
@@ -13758,7 +13767,7 @@
   }; /* largura controlada por classe */
   function renderPrep(b) {
     b.innerHTML =
-      '<div class="prep-top"><button class="mb back-btn prep-back" id="prepBack" type="button" aria-label="Voltar"><span class="pxchev" aria-hidden="true"></span></button><button class="btn" id="prepGo" type="button"><span class="uic i-play"></span> Continuar</button></div><div id="prepH"></div>';
+      '<div class="prep-top"><button class="mb back-btn prep-back" id="prepBack" type="button" aria-label="' + i18t("common.back") + '"><span class="pxchev" aria-hidden="true"></span></button><button class="btn" id="prepGo" type="button"><span class="uic i-play"></span> ' + i18t("common.continue") + '</button></div><div id="prepH"></div>';
     viewHero = selHero;
     renderHeroes($("#prepH"));
     $("#prepBack").onclick = () => $("#sBack").click();
@@ -13774,7 +13783,7 @@
   /* Mundo: fica na tela "Escolha o modo". host recebe o bloco (#prepW, #prepD, #prepBuy). */
   function renderWorldPick(host) {
     host.innerHTML =
-      '<div class="hdg"><span class="uic i-globe"></span> Mundo</div><div id="prepW" class="prep-worlds"></div><small id="prepD" class="prep-description"></small><div id="prepBuy" class="prep-buy"></div>';
+      '<div class="hdg"><span class="uic i-globe"></span> ' + i18t("prep.world") + '</div><div id="prepW" class="prep-worlds"></div><small id="prepD" class="prep-description"></small><div id="prepBuy" class="prep-buy"></div>';
     WORLDS.forEach((w, i) => {
       if (w.event && !wOpen(i)) return;
       const ok = wOpen(i),
@@ -13820,16 +13829,13 @@
     box.appendChild(hint);
     const or = document.createElement("small");
     or.className = "prep-description world-or";
-    or.textContent = "Ou desbloqueie agora, de forma permanente:";
+    or.textContent = i18t("ui.store.orUnlock");
     box.appendChild(or);
     const bt = document.createElement("button");
     bt.type = "button";
     bt.className = "btn";
     bt.innerHTML =
-      '<span class="uic i-lock"></span> Comprar ' +
-      w.n +
-      " | " +
-      Billing.priceOf(w.key);
+      '<span class="uic i-lock"></span> ' + i18t("prep.buyWorld", { name: w.n, price: Billing.priceOf(w.key) });
     bt.onclick = () => buyWorld(i, () => renderWorldPick(host));
     box.appendChild(bt);
   }
@@ -13839,7 +13845,7 @@
     save.world = i;
     persist();
     wLbl();
-    notify("Mundo liberado: " + w.n + "!", "ok");
+    notify(i18t("gameplay.worldUnlocked", { name: w.n }), "ok");
     after && after();
   }
   /* ===== Arte dos cards de modo (tela "Escolha o modo") =====
@@ -13901,7 +13907,7 @@
   ["dawn", "vigil", "upcoming"].forEach((k) => modeArtResolve(k));
   function openModes() {
     if (!SCR.hidden) return;
-    scr("Escolha o modo", renderModes);
+    scr("modes", renderModes);
   }
   function renderModes(b) {
     b.innerHTML =
@@ -13945,7 +13951,7 @@
       const f = document.createElement("div");
       f.className = "mc-foot";
       if (state === "ok") {
-        f.innerHTML = '<span class="mc-play">Jogar</span>';
+        f.innerHTML = '<span class="mc-play">' + i18t("modes.play") + '</span>';
       } else if (state !== "soon") {
         f.innerHTML = '<span class="mc-st">' + foot + "</span>";
       }
@@ -13959,22 +13965,22 @@
     };
     mk(
       "dawn",
-      "Amanhecer",
-      "Modo padrão. Sobreviva 10 minutos de noite, derrote os 5 chefes e vença ao amanhecer.",
+      i18t("modes.dawn.name"),
+      i18t("modes.dawn.desc"),
       "ok",
       "",
       () => go("std"),
     );
     mk(
       "vigil",
-      "Vigília Eterna",
-      "Sem amanhecer: a partida só acaba com a morte. Os chefes voltam a cada 90 s, os inimigos ficam mais fortes sem parar e o limite sobe para 6 armas, 6 dons e 3 habilidades ativas. A Fé cresce mais devagar. Sobreviva o máximo que puder.",
+      i18t("modes.vigil.name"),
+      i18t("modes.vigil.desc"),
       unl ? "ok" : "lk",
-      "Vença o Amanhecer",
+      i18t("modes.vigil.unlockHint"),
       () => {
         if (!unl) {
           notify(
-            "Vença o Amanhecer uma vez para liberar a Vigília Eterna.",
+            i18t("modes.vigil.locked"),
             "warn",
           );
           return;
@@ -13984,8 +13990,8 @@
     );
     mk(
       "upcoming",
-      "Em breve",
-      "Um novo modo está em preparação.",
+      i18t("modes.upcoming.name"),
+      i18t("modes.upcoming.desc"),
       "soon",
       "",
       null,
@@ -13993,7 +13999,7 @@
     renderWorldPick(b.querySelector(".modes-worlds"));
   }
   function openPrep() {
-    scr("Preparar a jornada", renderPrep);
+    scr("prep", renderPrep);
   }
   $("#mHero").style.display = "none";
   $("#mWorld").style.display = "none";
@@ -14031,11 +14037,11 @@
         H.name +
         '</h3><div class="role">' +
         H.role +
-        '</div><div class="st">Salvação <b>' +
+        '</div><div class="st">' + i18t("hero.attr.salvation") + ' <b>' +
         H.hp +
-        "</b> | Velocidade <b>" +
+        "</b> | " + i18t("lib.stat.speed") + " <b>" +
         H.spd +
-        "</b><br>Inicia com: <b>" +
+        "</b><br>" + i18t("prep.startsWith") + " <b>" +
         WEAPONS[H.start].name +
         '</b><br><span class="hero-menu-bonus">' +
         H.bonus +
@@ -14179,35 +14185,30 @@
     }
     let h;
     if (won)
-      h =
-        "Você resistiu à noite inteira e derrotou <b>" +
-        G.kills +
-        "</b> demônios. Amanheceu!";
+      h = i18t("endScreen.note.won", { kills: "<b>" + G.kills + "</b>" });
     else if (ret)
-      h = "Suas moedas foram guardadas. Você chegou a <b>" + fmt(G.t) + "</b>.";
+      h = i18t("endScreen.note.interrupted", { time: "<b>" + fmt(G.t) + "</b>" });
     else
       h =
         (G.hitBy
-          ? "Você caiu para <b>" + G.hitBy + "</b> aos " + fmt(G.t) + ". "
+          ? i18t("endScreen.note.fellTo", { enemy: "<b>" + G.hitBy + "</b>", time: fmt(G.t) }) + " "
           : "") +
         (G.inf
-          ? "Sua vigília chegou ao fim."
-          : "Faltaram <b>" +
-          fmt(Math.max(0, WIN_T - G.t)) +
-          "</b> para o amanhecer.");
+          ? i18t("endScreen.note.vigilEnded")
+          : i18t("endScreen.note.shortOfDawn", { time: "<b>" + fmt(Math.max(0, WIN_T - G.t)) + "</b>" }));
     if (!won && !ret)
-      h += '<span class="end-tip">Dica: ' + pick(END_TIPS) + "</span>";
+      h += '<span class="end-tip">' + i18t("endScreen.tipPrefix") + " " + pick(END_TIPS) + "</span>";
     el.innerHTML = h;
   }
   /* ---- clima da partida: vida baixa, marcos, avisos e dicas iniciais ---- */
   const TIME_MSG = [
-    [62, "Você ainda está de pé. Continue!"],
-    [150, "Os demônios estão ficando mais fortes…"],
-    [300, "Metade da noite! Resista!"],
-    [420, "A escuridão se aprofunda…"],
-    [540, "Falta 1 minuto para o amanhecer!"],
-    [570, "O amanhecer está chegando!"],
-    [590, "Só mais um pouco…"],
+    [62, i18t("gameplay.timeMsg.stillStanding")],
+    [150, i18t("gameplay.timeMsg.demonsStronger")],
+    [300, i18t("gameplay.timeMsg.halfNight")],
+    [420, i18t("gameplay.timeMsg.darkness")],
+    [540, i18t("gameplay.timeMsg.oneMinute")],
+    [570, i18t("gameplay.timeMsg.dawnComing")],
+    [590, i18t("gameplay.timeMsg.littleMore")],
   ];
   function feel(dt) {
     const g = G,
@@ -14218,7 +14219,7 @@
     const low = p.hp > 0 && p.hp <= Math.max(2, mx * 0.3);
     if (low && !g.low) {
       g.low = true;
-      toast("Salvação baixa! Procure o Pão da Vida");
+      toast(i18t("gameplay.toast.lowSalvation"));
       SFX.play("warn");
       vib([60, 50, 60]);
     } else if (g.low && p.hp > mx * 0.45) g.low = false;
@@ -14243,31 +14244,27 @@
       !g.bw[bi]
     ) {
       g.bw[bi] = 1;
-      toast("Algo terrível se aproxima…");
+      toast(i18t("gameplay.toast.somethingTerrible"));
       SFX.play("warn");
     }
     if (g.boss && !g.boss.weak && g.boss.hp < g.boss.mhp * 0.25) {
       g.boss.weak = 1;
-      toast("O chefe está enfraquecendo!");
+      toast(i18t("gameplay.toast.bossWeakening"));
     }
     if ((save.runs || 0) < 3) {
       const H = [
         [
           1.5,
-          IS_PHONE
-            ? "Arraste no lado esquerdo para se mover"
-            : "Mova-se com WASD ou as setas",
+          i18t(IS_PHONE ? "gameplay.hint.moveTouch" : "gameplay.hint.moveKeys"),
         ],
         [
           6,
           manualOn()
-            ? IS_PHONE
-              ? "Arraste no lado direito para mirar e atirar"
-              : "Mire com o mouse e clique para atirar"
-            : "Suas armas atiram sozinhas",
+            ? i18t(IS_PHONE ? "gameplay.hint.aimTouch" : "gameplay.hint.aimMouse")
+            : i18t("gameplay.hint.autoFire"),
         ],
-        [12, "Colete os cristais azuis: eles dão Fé"],
-        [22, "Ao subir de nível, escolha com cuidado!"],
+        [12, i18t("gameplay.hint.crystals")],
+        [22, i18t("gameplay.hint.levelUp")],
       ];
       g.hd = g.hd || {};
       for (const h of H)
@@ -14320,7 +14317,7 @@
       const o = document.createElement("div");
       o.className = "ov ad-test-overlay";
       o.innerHTML =
-        '<div class="ov-in"><h2>Anúncio de teste</h2><p class="sub">Simulando anúncio intersticial…</p></div>';
+        '<div class="ov-in"><h2>' + i18t("ads.testTitle") + '</h2><p class="sub">' + i18t("ads.simInterstitial") + '</p></div>';
       gameEl.appendChild(o);
       setTimeout(() => {
         o.remove();
@@ -14341,8 +14338,8 @@
     let n = secs;
     const set = () => {
       d.innerHTML =
-        "<b>Um breve anúncio está vindo…</b><small>" +
-        (kind === "idle" ? "em " + n + " s" : "Obrigado por apoiar o jogo!") +
+        "<b>" + i18t("ads.interstitialIncoming") + "</b><small>" +
+        (kind === "idle" ? i18t("ads.inSeconds", { n: n }) : i18t("store.noads.thanks")) +
         "</small>";
     };
     set();
@@ -14400,23 +14397,23 @@
      Os SKUs coins_3500/coins_9000 foram mantidos; as quantidades entregues vêm apenas de PRODUCTS.coins. O preço real vem do Play Console;
      "fb" e "brl" abaixo servem só de reserva (navegador/offline) e para calcular o selo de bônus. */
   const PRODUCTS = Object.freeze({
-    noads: { sku: null, kind: "once", name: "Remover anúncios", fb: "" },
+    noads: { sku: null, kind: "once", name: i18t("store.product.noads"), fb: "" },
     world1: {
       sku: "world_sur",
       kind: "once",
-      name: "Deserto de Sur",
+      name: i18t("content.worlds.1.n"),
       fb: "R$ 3,49",
     },
     world2: {
       sku: "world_sombra",
       kind: "once",
-      name: "Vale da Sombra",
+      name: i18t("content.worlds.2.n"),
       fb: "R$ 5,49",
     },
     coins1: {
       sku: "coins_1000",
       kind: "coins",
-      name: "Bolsa de Moedas",
+      name: i18t("store.product.coins1"),
       coins: 1000,
       brl: 4.99,
       fb: "R$ 4,99",
@@ -14424,25 +14421,25 @@
     coins2: {
       sku: "coins_3500",
       kind: "coins",
-      name: "Cofre de Moedas",
+      name: i18t("store.product.coins2"),
       coins: 3000,
       brl: 12.99,
       fb: "R$ 12,99",
-      tag: "Mais popular",
+      tag: i18t("store.tag.mostPopular"),
     },
     coins3: {
       sku: "coins_9000",
       kind: "coins",
-      name: "Tesouro Real",
+      name: i18t("store.product.coins3"),
       coins: 7000,
       brl: 29.99,
       fb: "R$ 29,99",
-      tag: "Melhor valor",
+      tag: i18t("store.tag.bestValue"),
     },
     starter: {
       sku: "starter_pack",
       kind: "once",
-      name: "Pacote inicial",
+      name: i18t("store.product.starter"),
       brl: 24.9,
       fb: "R$ 24,90",
     },
@@ -14519,8 +14516,8 @@
     ui.card.hidden = !show;
     if (show)
       ui.card.innerHTML =
-        '<span class="sc-badge">Única</span><b>' +
-        "Pacote inicial" +
+        '<span class="sc-badge">' + i18t("store.badge.single") + '</span><b>' +
+        i18t("store.product.starter") +
         "</b><small>" +
         starterPrice() +
         "</small>";
@@ -14541,45 +14538,44 @@
     ui.ov.innerHTML =
       '<div class="starter-panel" role="document">' +
       '<button type="button" class="starter-x" aria-label="' +
-      "Fechar" +
+      i18t("common.close") +
       '">×</button>' +
-      '<span class="starter-badge">Oferta única</span>' +
+      '<span class="starter-badge">' + i18t("store.badge.oneTime") + '</span>' +
       '<h2 class="starter-title">' +
-      "Pacote inicial" +
+      i18t("store.product.starter") +
       "</h2>" +
       '<p class="starter-sub">' +
-      "Primeira compra | oferta única" +
+      i18t("store.starterModal.sub") +
       "</p>" +
       '<ul class="starter-list">' +
       "<li>" +
-      "Sansão, o Juiz: herói desbloqueado" +
+      i18t("store.starterModal.hero") +
       "</li><li>" +
-      "Deserto de Sur: mundo desbloqueado (+25% de moedas)" +
+      i18t("store.starterModal.world", { world: PRODUCTS.world1.name }) +
       "</li>" +
       "<li>" +
-      STARTER.coins.toLocaleString("pt-BR") +
-      " moedas" +
+      i18t("store.coinsCount", { count: STARTER.coins.toLocaleString(window.FEI18N.intlLocale()) }) +
       "</li><li>" +
-      "Sem anúncios intersticiais para sempre" +
+      i18t("store.starterModal.noAds") +
       "</li></ul>" +
       '<div class="starter-price"><b>' +
       starterPrice() +
       "</b></div>" +
       '<button type="button" class="mb starter-buy">' +
-      ("Comprar por " + starterPrice()) +
+      i18t("store.starterModal.buyFor", { price: starterPrice() }) +
       "</button>" +
       '<button type="button" class="starter-later">' +
-      "Agora não" +
+      i18t("common.notNow") +
       "</button>" +
       '<p class="starter-note">' +
-      "Oferta única. Não se repete." +
+      i18t("store.starterModal.note") +
       "</p></div>";
     ui.ov.querySelector(".starter-x").onclick = () => closeStarter(true);
     ui.ov.querySelector(".starter-later").onclick = () => closeStarter(true);
     ui.ov.querySelector(".starter-buy").onclick = async () => {
       if (await Billing.buy("starter")) {
         closeStarter(false);
-        notify("Pacote inicial liberado!", "ok");
+        notify(i18t("store.starter.unlocked"), "ok");
         starterCardSync();
       }
     };
@@ -14651,7 +14647,7 @@
     async buy(key) {
       const P = PRODUCTS[key];
       if (Billing.busy && Date.now() - (Billing.t || 0) < 150000) {
-        notify("Aguarde a compra anterior terminar.", "info");
+        notify(i18t("ui.store.waitPrev"), "info");
         return false;
       }
       if (P.kind === "once" && Billing.owned(key)) return true;
@@ -14668,14 +14664,14 @@
           ok = confirm('[TESTE] Simular a compra de "' + P.name + '"?');
           token = ok ? "sim-" + Date.now() : null;
         } else {
-          notify("As compras só funcionam no aplicativo instalado.", "warn");
+          notify(i18t("billing.appOnly"), "warn");
           return false;
         }
         if (!ok) {
           notify(
             window.FeIAP && FeIAP.lastError
-              ? "Compra não concluída [" + FeIAP.lastError + "]"
-              : "Compra cancelada.",
+              ? i18t("billing.notCompleted", { error: FeIAP.lastError })
+              : i18t("billing.cancelled"),
             window.FeIAP && FeIAP.lastError ? "warn" : "info",
           );
           return false;
@@ -14691,7 +14687,7 @@
         }
         return true;
       } catch (e) {
-        notify("Não foi possível concluir a compra. Tente de novo.", "warn");
+        notify(i18t("billing.failed"), "warn");
         return false;
       } finally {
         Billing.busy = false;
@@ -14733,9 +14729,9 @@
     },
     async restore() {
       if (Billing.busy)
-        return notify("Aguarde a operação anterior terminar.", "info");
+        return notify(i18t("billing.busy"), "info");
       if (!window.FeIAP)
-        return notify("Disponível apenas no aplicativo instalado.", "warn");
+        return notify(i18t("settings.common.appOnly"), "warn");
       Billing.busy = true;
       try {
         const snap = () => JSON.stringify([save.noAds, save.iap, save.coins]);
@@ -14746,17 +14742,17 @@
         const hasRights =
           !!save.noAds ||
           Object.keys(save.iap || {}).some((k) => !!save.iap[k]);
-        if (changed) notify("Compras restauradas!", "ok");
+        if (changed) notify(i18t("billing.restored"), "ok");
         else if (res && res.fail)
           notify(
-            "Não foi possível consultar a Google Play agora. Verifique a conexão e tente de novo.",
+            i18t("billing.queryFail"),
             "warn",
           );
         else if (hasRights)
-          notify("Suas compras já estão ativas neste aparelho.", "ok");
-        else notify("Nenhuma compra encontrada nesta conta.", "info");
+          notify(i18t("billing.alreadyActive"), "ok");
+        else notify(i18t("billing.none"), "info");
       } catch (e) {
-        notify("Não foi possível verificar suas compras agora.", "warn");
+        notify(i18t("billing.verifyFail"), "warn");
       } finally {
         Billing.busy = false;
       }
@@ -14775,7 +14771,7 @@
     ov.innerHTML =
       '<div class="buy-card"><span class="buy-ico uic i-' +
       (ico || "coin") +
-      '"></span><h2></h2><p></p><button type="button" class="btn buy-ok">Continuar</button></div>';
+      '"></span><h2></h2><p></p><button type="button" class="btn buy-ok">' + i18t("common.continue") + '</button></div>';
     ov.querySelector("h2").textContent = title;
     ov.querySelector("p").textContent = sub;
     const close = () => ov.remove();
@@ -14786,27 +14782,23 @@
     gameEl.appendChild(ov);
   }
   const SHOP_SECS = [
-    ["coins", "Moedas", "coin"],
-    ["starter", "Pacote inicial", "bag"],
-    ["heroes", "Heróis", "star"],
-    ["skins", "Skins", "play"],
-    ["icons", "Ícones", "flag"],
-    ["extras", "Anúncios e compras", "store"],
+    ["coins", i18t("store.section.coins"), "coin"],
+    ["starter", i18t("store.product.starter"), "bag"],
+    ["heroes", i18t("store.section.heroes"), "star"],
+    ["skins", i18t("store.section.skins"), "play"],
+    ["icons", i18t("store.section.icons"), "flag"],
+    ["extras", i18t("store.section.extras"), "store"],
   ];
   function buyHeroShop(k, bt, lbl, cost, refresh) {
     if (save.coins < cost)
       return deny(
         bt,
-        "Faltam " +
-        (cost - save.coins).toLocaleString("pt-BR") +
-        " moedas para desbloquear " +
-        HX[k].name +
-        ".",
+        i18t("store.deny.hero", { missing: (cost - save.coins).toLocaleString(window.FEI18N.intlLocale()), name: HX[k].name }),
       );
     if (!bt.dataset.c) {
       bt.dataset.c = 1;
       bt.textContent =
-        "Confirmar compra? (" + cost.toLocaleString("pt-BR") + ")";
+        i18t("store.confirmPurchase", { cost: cost.toLocaleString(window.FEI18N.intlLocale()) });
       setTimeout(() => {
         if (bt.isConnected) {
           delete bt.dataset.c;
@@ -14821,8 +14813,8 @@
     refreshMeta();
     SFX.play("coin");
     buyPop(
-      "Herói desbloqueado",
-      HX[k].name + " já está disponível na tela de Herói.",
+      i18t("store.heroUnlocked.title"),
+      i18t("store.heroUnlocked.sub", { name: HX[k].name }),
       "star",
     );
     refresh();
@@ -14832,16 +14824,12 @@
     if (save.coins < cost)
       return deny(
         bt,
-        "Faltam " +
-        (cost - save.coins).toLocaleString("pt-BR") +
-        " moedas para desbloquear o ícone " +
-        it.name +
-        ".",
+        i18t("store.deny.icon", { missing: (cost - save.coins).toLocaleString(window.FEI18N.intlLocale()), name: it.name }),
       );
     if (!bt.dataset.c) {
       bt.dataset.c = 1;
       bt.textContent =
-        "Confirmar compra? (" + cost.toLocaleString("pt-BR") + ")";
+        i18t("store.confirmPurchase", { cost: cost.toLocaleString(window.FEI18N.intlLocale()) });
       setTimeout(() => {
         if (bt.isConnected) {
           delete bt.dataset.c;
@@ -14858,14 +14846,14 @@
     } catch (e) { }
     SFX.play("coin");
     buyPop(
-      "Ícone desbloqueado",
-      it.name + " já está disponível no seu Perfil.",
+      i18t("store.iconUnlocked.title"),
+      i18t("store.iconUnlocked.sub", { name: it.name }),
     );
     refresh();
   }
   function renderStore(b) {
     const base = PRODUCTS.coins1.coins / PRODUCTS.coins1.brl,
-      n = (v) => v.toLocaleString("pt-BR");
+      n = (v) => v.toLocaleString(window.FEI18N.intlLocale());
     const refresh = () => {
       if (!SCR.hidden) renderStore(b);
     };
@@ -14960,7 +14948,7 @@
     };
 
     if (shopSec === "coins") {
-      head("Ofertas", "Arraste para o lado para ver mais.");
+      head(i18t("store.offers.title"), i18t("store.offers.hint"));
       const r1 = rail();
       if (!save.iap.starter)
         r1.appendChild(
@@ -14968,16 +14956,16 @@
             cls: "epic",
             art: heroCardPortrait("sansao", false),
             artCls: "hero-art",
-            badge: "Oferta única",
+            badge: i18t("store.badge.oneTime"),
             hot: true,
-            title: "Pacote inicial",
-            sub: n(STARTER.coins) + " moedas | Sansão | Deserto de Sur",
+            title: i18t("store.product.starter"),
+            sub: i18t("store.starter.subShort", { coins: n(STARTER.coins), hero: HX.sansao.name, world: PRODUCTS.world1.name }),
             cta: cta(
               Billing.priceOf("starter") || PRODUCTS.starter.fb,
               false,
               async () => {
                 if (await Billing.buy("starter"))
-                  buyPop("Pacote inicial", "Pacote inicial liberado!");
+                  buyPop(i18t("store.product.starter"), i18t("store.starter.unlocked"));
                 refresh();
               },
             ),
@@ -14989,20 +14977,20 @@
           cls: "epic",
           art: ico("coin"),
           artCls: "coin-art",
-          badge: "Melhor valor",
+          badge: i18t("store.tag.bestValue"),
           title: P3.name,
-          sub: n(P3.coins) + " moedas",
+          sub: i18t("store.coinsCount", { count: n(P3.coins) }),
           cta: cta(Billing.priceOf("coins3"), false, async () => {
             if (await Billing.buy("coins3"))
               buyPop(
                 P3.name,
-                "+" + n(P3.coins) + " moedas adicionadas à sua carteira.",
+                i18t("store.coinsAdded", { amount: n(P3.coins) }),
               );
             refresh();
           }),
         }),
       );
-      head("Pacotes de moedas", "");
+      head(i18t("store.coinPacks"), "");
       const r2 = rail();
       COIN_PACKS.forEach((key) => {
         const P = PRODUCTS[key],
@@ -15016,16 +15004,15 @@
             badge: P.tag || "",
             title: P.name,
             sub:
-              n(P.coins) +
-              " moedas" +
+              i18t("store.coinsCount", { count: n(P.coins) }) +
               (bonus > 0
-                ? ' | <span class="pk-bonus">+' + bonus + "% bônus</span>"
+                ? ' | <span class="pk-bonus">' + i18t("store.bonus", { pct: bonus }) + "</span>"
                 : ""),
             cta: cta(Billing.priceOf(key), false, async () => {
               if (await Billing.buy(key))
                 buyPop(
                   P.name,
-                  "+" + n(P.coins) + " moedas adicionadas à sua carteira.",
+                  i18t("store.coinsAdded", { amount: n(P.coins) }),
                 );
               refresh();
             }),
@@ -15035,27 +15022,26 @@
     }
 
     if (shopSec === "starter") {
-      head("Pacote inicial", "Oferta única para começar a jornada.");
+      head(i18t("store.product.starter"), i18t("store.starter.hint"));
       const owned = !!save.iap.starter;
       rail().appendChild(
         item({
           cls: "epic" + (owned ? " owned" : ""),
           art: heroCardPortrait("sansao", false),
           artCls: "hero-art",
-          badge: "Oferta única",
+          badge: i18t("store.badge.oneTime"),
           hot: true,
-          title: "Pacote inicial",
+          title: i18t("store.product.starter"),
           sub:
-            n(STARTER.coins) +
-            " moedas | herói Sansão | Deserto de Sur | sem anúncios intersticiais",
+            i18t("store.starter.subLong", { coins: n(STARTER.coins), hero: HX.sansao.name, world: PRODUCTS.world1.name }),
           cta: owned
-            ? cta("Adquirido", true, () => { })
+            ? cta(i18t("store.owned"), true, () => { })
             : cta(
               Billing.priceOf("starter") || PRODUCTS.starter.fb,
               false,
               async () => {
                 if (await Billing.buy("starter"))
-                  buyPop("Pacote inicial", "Pacote inicial liberado!");
+                  buyPop(i18t("store.product.starter"), i18t("store.starter.unlocked"));
                 refresh();
               },
             ),
@@ -15065,8 +15051,8 @@
 
     if (shopSec === "heroes") {
       head(
-        "Heróis",
-        "Desbloqueie com moedas. Depois, escolha o herói na tela de preparação.",
+        i18t("store.section.heroes"),
+        i18t("store.heroes.hint"),
       );
       const r = rail();
       Object.keys(HX).forEach((k) => {
@@ -15081,7 +15067,7 @@
               artCls: "hero-art",
               title: X.name,
               sub: X.role || "",
-              cta: cta("Desbloqueado", true, () => { }),
+              cta: cta(i18t("store.unlocked"), true, () => { }),
             }),
           );
           return;
@@ -15092,13 +15078,13 @@
               art: heroCardPortrait(k, true, true),
               artCls: "hero-art",
               title: X.name,
-              sub: "Conquiste em jogo",
-              cta: cta("Em breve", true, () => { }),
+              sub: i18t("store.heroes.earnInGame"),
+              cta: cta(i18t("common.comingSoon"), true, () => { }),
             }),
           );
           return;
         }
-        const lbl = "Desbloquear | " + n(U.coins) + " moedas";
+        const lbl = i18t("store.unlockCost", { cost: n(U.coins) });
         const bt = cta(
           '<span class="uic i-lock"></span> ' + lbl,
           save.coins < U.coins ? "dim" : false,
@@ -15118,10 +15104,8 @@
 
     if (shopSec === "skins") {
       head(
-        "Skins de heróis",
-        "Cada skin custa " +
-        n(SK_PRICE_DEFAULT) +
-        " moedas e traz um ícone de perfil exclusivo. Equipe aqui ou na tela de herói.",
+        i18t("store.skins.title"),
+        i18t("store.skins.hint", { price: n(SK_PRICE_DEFAULT) }),
       );
       const r = rail();
       Object.keys(HX).forEach((k) => {
@@ -15134,23 +15118,21 @@
           let bt;
           if (X.locked)
             bt = cta(
-              '<span class="uic i-lock"></span> Requer ' + X.name,
+              '<span class="uic i-lock"></span> ' + i18t("store.requires", { name: X.name }),
               true,
               () => { },
             );
-          else if (eq) bt = cta("Em uso", true, () => { });
+          else if (eq) bt = cta(i18t("store.inUse"), true, () => { });
           else if (own)
-            bt = cta("Equipar", false, () => {
+            bt = cta(i18t("store.equip"), false, () => {
               skEquip(k, d.id);
               SFX.play("pick");
-              notify("Skin equipada: " + d.name, "ok");
+              notify(i18t("store.skinEquipped", { name: d.name }), "ok");
               refresh();
             });
           else {
             const lbl =
-              '<span class="uic i-lock"></span> Comprar | ' +
-              n(price) +
-              " moedas";
+              '<span class="uic i-lock"></span> ' + i18t("store.buyCost", { cost: n(price) });
             bt = cta(lbl, save.coins < price ? "dim" : false, () =>
               skBuy(k, d.id, bt, lbl, refresh),
             );
@@ -15163,7 +15145,7 @@
               cls: "skinx " + (d.rarity || "") + (own ? " owned" : ""),
               art,
               artCls: "skin-art",
-              badge: price === 0 ? "Grátis" : SK_RARITY[d.rarity] || "",
+              badge: price === 0 ? i18t("store.free") : SK_RARITY[d.rarity] || "",
               hot: price === 0,
               title: d.name,
               sub: X.name + " | " + (d.tag || ""),
@@ -15185,19 +15167,17 @@
           let bt;
           if (!own) {
             const html =
-              '<span class="uic i-lock"></span> Comprar | ' +
-              n(cost) +
-              " moedas";
+              '<span class="uic i-lock"></span> ' + i18t("store.buyCost", { cost: n(cost) });
             bt = cta(html, save.coins < cost ? "dim" : false, () =>
               buyIconShop(it, bt, html, cost, refresh),
             );
-          } else if (P.icon === it.id) bt = cta("Em uso", true, () => { });
+          } else if (P.icon === it.id) bt = cta(i18t("store.inUse"), true, () => { });
           else
-            bt = cta("Usar no perfil", false, () => {
+            bt = cta(i18t("store.useOnProfile"), false, () => {
               P.icon = it.id;
               persist();
               profBtnSync();
-              notify("Ícone atualizado!", "ok");
+              notify(i18t("store.iconUpdated"), "ok");
               refresh();
             });
           r.appendChild(
@@ -15207,25 +15187,25 @@
               artCls: "icon-art",
               title: it.name,
               sub: own
-                ? "Desbloqueado"
+                ? i18t("store.unlocked")
                 : it.cat === "demon"
                   ? FE_CONTENT.libraryTips[it.id] ||
-                  "Ícone de demônio para seu perfil."
+                  i18t("store.demonIconDefault")
                   : "",
               cta: bt,
             }),
           );
         });
       head(
-        "Ícones de perfil",
-        "Compre ícones de demônios e chefes para usar no seu Perfil. Os ícones dos heróis são liberados com cada herói e o ícone de cada skin vem junto com a skin (aba Skins).",
+        i18t("store.icons.title"),
+        i18t("store.icons.hint"),
       );
-      head("Demônios", "Todos custam " + n(ECO.ICON_COST.demon) + " moedas.");
+      head(i18t("store.icons.demons"), i18t("store.icons.demonsHint", { cost: n(ECO.ICON_COST.demon) }));
       add(
         L.filter((x) => x.cat === "demon"),
         rail(),
       );
-      head("Chefes", "Quanto mais forte o chefe, mais caro o ícone.");
+      head(i18t("store.icons.bosses"), i18t("store.icons.bossesHint"));
       add(
         L.filter((x) => x.cat === "boss"),
         rail(),
@@ -15233,7 +15213,7 @@
     }
 
     if (shopSec === "extras") {
-      head("Anúncios e compras", "");
+      head(i18t("store.section.extras"), "");
       const r = rail();
       const done = Billing.owned("noads");
       r.appendChild(
@@ -15241,15 +15221,15 @@
           cls: done ? "owned" : "",
           art: ico("store"),
           artCls: "store-art",
-          title: "Remover anúncios",
-          sub: "Sem interrupções. Anúncios opcionais com recompensa continuam.",
+          title: i18t("store.product.noads"),
+          sub: i18t("store.noads.sub"),
           cta: cta(
-            done ? "Comprado" : Billing.priceOf("noads") || "Comprar",
+            done ? i18t("store.purchased") : Billing.priceOf("noads") || i18t("store.buy"),
             done,
             async () => {
               if (done) return;
               if (await Billing.buy("noads"))
-                buyPop("Anúncios removidos", "Obrigado por apoiar o jogo!");
+                buyPop(i18t("store.noads.removed"), i18t("store.noads.thanks"));
               refresh();
             },
           ),
@@ -15260,12 +15240,12 @@
   }
   $("#topRight").insertAdjacentHTML(
     "beforeend",
-    '<button class="mb ib i-store" id="mStore" type="button">Loja</button>',
+    '<button class="mb ib i-store" id="mStore" type="button">' + i18t("screen.store") + '</button>',
   );
   $("#mStore").onclick = () => {
-    scr("Loja", renderStore);
+    scr("store", renderStore);
     Promise.allSettled([Billing.loadPrices(), Billing.sync()]).then(() => {
-      if (!SCR.hidden && $("#sT") && $("#sT").textContent === "Loja")
+      if (!SCR.hidden && SCR.dataset.screen === "store")
         renderStore($("#sB"));
     });
   };
@@ -15298,7 +15278,7 @@
       /* se a gravação falhar, o save antigo continua valendo: avisa em vez de recarregar em silêncio */
       window.__wiping = false;
       notify(
-        "Não foi possível apagar o progresso agora. Tente de novo.",
+        i18t("settings.account.data.deleteFail"),
         "warn",
       );
       return;
@@ -15340,7 +15320,7 @@
   })();
   function renderRate(b) {
     b.innerHTML =
-      '<div class="rate-screen"><div class="rate-card"><img class="rate-art" src="assets/ui/rate_art.png" alt=""></div><div class="rate-main"><p class="rate-hint">Toque em uma estrela para avaliar na Play Store</p><div class="rate-row" role="radiogroup" aria-label="Avaliação"></div><button type="button" class="btn" id="rateGo">Avaliar</button></div></div>';
+      '<div class="rate-screen"><div class="rate-card"><img class="rate-art" src="assets/ui/rate_art.png" alt=""></div><div class="rate-main"><p class="rate-hint">' + i18t("rate.hint") + '</p><div class="rate-row" role="radiogroup" aria-label="' + i18t("rate.ariaGroup") + '"></div><button type="button" class="btn" id="rateGo">' + i18t("rate.yes") + '</button></div></div>';
     const art = b.querySelector(".rate-art");
     art.onerror = () => {
       const f = document.createElement("span");
@@ -15398,10 +15378,10 @@
   }
   $("#topRight").insertAdjacentHTML(
     "beforeend",
-    '<button class="mb ib i-rate" id="mRate" type="button">Avaliar</button>',
+    '<button class="mb ib i-rate" id="mRate" type="button">' + i18t("rate.yes") + '</button>',
   );
   $("#topRight").appendChild($("#mSet"));
-  $("#mRate").onclick = () => scr("Avaliar jogo", renderRate);
+  $("#mRate").onclick = () => scr("rate", renderRate);
 
   /* ================= v0.65: PERFIL DO JOGADOR =================
      Botão "Perfil" no canto superior esquerdo da tela inicial (Idioma e Notícias foram para o canto inferior direito).
@@ -15430,29 +15410,29 @@
     if (fb && !PROF_BOSSES.some((x) => x[0] === fb.profileId)) PROF_BOSSES.push([fb.profileId, fb.profileName || fb.name]);
   }
   const PROF_TITLES = [
-    ["Peregrino", 0],
-    ["Discípulo", 0.05],
-    ["Servo Fiel", 0.12],
-    ["Vigia", 0.2],
-    ["Guerreiro da Fé", 0.3],
-    ["Intercessor", 0.4],
-    ["Campeão da Fé", 0.52],
-    ["Guardião do Reino", 0.65],
-    ["Herdeiro da Glória", 0.8],
-    ["Lenda do Reino", 0.95],
+    [i18t("profile.title.0"), 0],
+    [i18t("profile.title.1"), 0.05],
+    [i18t("profile.title.2"), 0.12],
+    [i18t("profile.title.3"), 0.2],
+    [i18t("profile.title.4"), 0.3],
+    [i18t("profile.title.5"), 0.4],
+    [i18t("profile.title.6"), 0.52],
+    [i18t("profile.title.7"), 0.65],
+    [i18t("profile.title.8"), 0.8],
+    [i18t("profile.title.9"), 0.95],
   ]; /* [nome, fração das conquistas] — cada título tem a sua moldura */
   /* ---- molduras do perfil: 10 níveis em pixel art (grade 46x46; o buraco central de 20x20 recebe o ícone) ---- */
   const PROF_FRAME_NAMES = [
-    "Oliveira",
-    "Bronze",
-    "Prata",
-    "Aço da Vigília",
-    "Ouro Santo",
-    "Esmeralda",
-    "Safira",
-    "Ametista",
-    "Rubi da Glória",
-    "Luz Eterna",
+    i18t("profile.frame.0"),
+    i18t("profile.frame.1"),
+    i18t("profile.frame.2"),
+    i18t("profile.frame.3"),
+    i18t("profile.frame.4"),
+    i18t("profile.frame.5"),
+    i18t("profile.frame.6"),
+    i18t("profile.frame.7"),
+    i18t("profile.frame.8"),
+    i18t("profile.frame.9"),
   ];
   const PROF_FRAME_N = 46,
     PROF_FRAME_HOLE = 20,
@@ -16129,32 +16109,32 @@
       return {
         ok: false,
         name,
-        err: "Use pelo menos " + PROF.NAME_MIN + " caracteres.",
+        err: i18t("ui.profile.nameMin", { min: PROF.NAME_MIN }),
       };
     if (name.length > PROF.NAME_MAX)
       return {
         ok: false,
         name,
-        err: "Use no máximo " + PROF.NAME_MAX + " caracteres.",
+        err: i18t("profile.err.max", { max: PROF.NAME_MAX }),
       };
-    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ0-9 ]+$/.test(name))
-      return { ok: false, name, err: "Use só letras, números e espaços." };
-    if ((name.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g) || []).length < 2)
-      return { ok: false, name, err: "Inclua pelo menos 2 letras." };
+    if (!/^[\p{L}\p{N} ]+$/u.test(name))
+      return { ok: false, name, err: i18t("profile.err.chars") };
+    if ((name.match(/\p{L}/gu) || []).length < 2)
+      return { ok: false, name, err: i18t("profile.err.minLetters") };
     if (/(.)\1{3,}/i.test(name))
       return {
         ok: false,
         name,
-        err: "Evite repetir o mesmo caractere mais de 3 vezes.",
+        err: i18t("profile.err.repeat"),
       };
     const flat = profFold(name).replace(/ /g, "");
     if (PROF_RESERVED.some((r) => flat === r.replace(/ /g, "")))
-      return { ok: false, name, err: "Este nome é reservado." };
+      return { ok: false, name, err: i18t("profile.err.reserved") };
     if (profBadWord(name))
       return {
         ok: false,
         name,
-        err: "Este nome não é permitido. Escolha outro.",
+        err: i18t("profile.err.notAllowed"),
       };
     return { ok: true, name, err: "" };
   }
@@ -16174,7 +16154,7 @@
         ? m + "min " + String(s % 60).padStart(2, "0") + "s"
         : s + "s";
   }
-  const profNum = (n) => (n || 0).toLocaleString("pt-BR");
+  const profNum = (n) => (n || 0).toLocaleString(window.FEI18N.intlLocale());
   function profTitle() {
     const n = Object.keys(save.ach || {}).length,
       tot = ACH.length || 1,
@@ -16236,13 +16216,13 @@
   }
   function homeWalletSync() {
     const v = $("#homeWalletVal");
-    if (v) v.textContent = (save.coins || 0).toLocaleString("pt-BR");
+    if (v) v.textContent = (save.coins || 0).toLocaleString(window.FEI18N.intlLocale());
   }
   function profInit() {
     const btn = $("#profBtn");
     if (btn && !btn.dataset.ready) {
       btn.dataset.ready = 1;
-      btn.onclick = () => scr("Perfil", renderProfile);
+      btn.onclick = () => scr("profile", renderProfile);
     }
     profIconList().forEach((i) =>
       loadImg(
@@ -16250,7 +16230,7 @@
         (im) => {
           PROF_IMG[i.id] = im.src;
           profBtnSync();
-          if (!SCR.hidden && $("#sT").textContent === "Perfil")
+          if (!SCR.hidden && SCR.dataset.screen === "profile")
             renderProfile($("#sB"));
         },
         null,
@@ -16269,7 +16249,7 @@
     ov.setAttribute("aria-modal", "true");
     ov.setAttribute("aria-labelledby", "pfPickT");
     ov.innerHTML =
-      '<div class="ov-in pf-pick"><h2 id="pfPickT">Escolha seu ícone</h2><p class="sub">Heróis, demônios e chefes</p><div class="pf-pick-tabs" role="tablist"></div><div class="pf-pick-grid"></div><button type="button" class="mb pf-pick-shop" hidden>Comprar na Loja</button><button type="button" class="mb back-btn pf-pick-close" aria-label="Voltar"><span class="pxchev" aria-hidden="true"></span></button></div>';
+      '<div class="ov-in pf-pick"><h2 id="pfPickT">' + i18t("profile.pick.title") + '</h2><p class="sub">' + i18t("profile.pick.sub") + '</p><div class="pf-pick-tabs" role="tablist"></div><div class="pf-pick-grid"></div><button type="button" class="mb pf-pick-shop" hidden>' + i18t("profile.pick.buyInStore") + '</button><button type="button" class="mb back-btn pf-pick-close" aria-label="' + i18t("common.back") + '"><span class="pxchev" aria-hidden="true"></span></button></div>';
     gameEl.appendChild(ov);
     ov.addEventListener("pointerdown", (e) => {
       if (e.target === ov) profPickClose();
@@ -16278,7 +16258,7 @@
     ov.querySelector(".pf-pick-shop").onclick = () => {
       ov.hidden = true;
       shopSec = "icons";
-      scr("Loja", renderStore);
+      scr("store", renderStore);
     };
     profPick = { ov, tab: "hero" };
     return profPick;
@@ -16303,18 +16283,18 @@
       grid = p.ov.querySelector(".pf-pick-grid"),
       L = profIconList();
     const CATS = [
-      ["hero", "Heróis"],
-      ["demon", "Demônios"],
-      ["boss", "Chefes"],
+      ["hero", i18t("lib.tab.heroes")],
+      ["demon", i18t("store.icons.demons")],
+      ["boss", i18t("store.icons.bosses")],
     ],
-      n = (v) => v.toLocaleString("pt-BR");
+      n = (v) => v.toLocaleString(window.FEI18N.intlLocale());
     tabs.innerHTML = "";
     grid.innerHTML = "";
     p.ov.querySelector(".pf-pick-shop").hidden = p.tab === "hero";
     p.ov.querySelector(".sub").textContent =
       p.tab === "hero"
-        ? "Os ícones dos heróis saem com o herói; o ícone de cada skin sai ao comprar a skin na Loja."
-        : "Ícones bloqueados podem ser comprados na Loja.";
+        ? i18t("profile.pick.heroHint")
+        : i18t("profile.pick.lockedHint");
     for (const [c, label] of CATS) {
       const bt = document.createElement("button");
       bt.type = "button";
@@ -16362,21 +16342,17 @@
           return deny(
             bt,
             it.skin
-              ? "Compre a skin " +
-              it.name +
-              " na Loja (" +
-              n(cost) +
-              " moedas) para usar este ícone."
+              ? i18t("profile.pick.needSkin", { name: it.name, cost: n(cost) })
               : it.cat === "hero"
-                ? "Libere o herói " + it.name + " para usar este ícone."
-                : "Compre este ícone na Loja por " + n(cost) + " moedas.",
+                ? i18t("profile.pick.needHero", { name: it.name })
+                : i18t("profile.pick.needIcon", { cost: n(cost) }),
           );
         P.icon = it.id;
         persist();
         SFX.play("coin");
         profBtnSync();
         profPick.ov.hidden = true;
-        notify("Ícone atualizado!", "ok");
+        notify(i18t("store.iconUpdated"), "ok");
         if (!SCR.hidden) renderProfile($("#sB"));
       };
       grid.appendChild(bt);
@@ -16410,11 +16386,9 @@
     const f = document.createElement("div");
     f.className = "pf-form";
     f.innerHTML =
-      '<input class="pf-input" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nome do personagem"><div class="pf-count"></div><div class="pf-err" role="alert"></div><div class="pf-hint">' +
-      PROF.NAME_MIN +
-      " a " +
-      PROF.NAME_MAX +
-      ' caracteres. Só letras, números e espaços.</div><div class="pf-btns"></div>';
+      '<input class="pf-input" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="' + i18t("profile.nameField") + '"><div class="pf-count"></div><div class="pf-err" role="alert"></div><div class="pf-hint">' +
+      i18t("profile.nameHint", { min: PROF.NAME_MIN, max: PROF.NAME_MAX }) +
+      '</div><div class="pf-btns"></div>';
     host.appendChild(f);
     const inp = f.querySelector(".pf-input"),
       cnt = f.querySelector(".pf-count"),
@@ -16500,7 +16474,7 @@
     ov.setAttribute("aria-modal", "true");
     ov.setAttribute("aria-labelledby", "pfWelT");
     ov.innerHTML =
-      '<div class="ov-in pf-wel"><div class="pf-wel-av"></div><h2 id="pfWelT">Bem-vindo, peregrino!</h2><p class="sub">Como devemos te chamar na jornada?</p><div class="pf-wel-form"></div><p class="pf-wel-note">Você pode mudar o nome e o ícone quando quiser, no Perfil.</p></div>';
+      '<div class="ov-in pf-wel"><div class="pf-wel-av"></div><h2 id="pfWelT">' + i18t("profile.welcome.title") + '</h2><p class="sub">' + i18t("profile.welcome.sub") + '</p><div class="pf-wel-form"></div><p class="pf-wel-note">' + i18t("profile.welcome.note") + '</p></div>';
     gameEl.appendChild(ov);
     profWel = ov;
     ov.querySelector(".pf-wel-av").appendChild(
@@ -16518,9 +16492,9 @@
     };
     profNameForm(ov.querySelector(".pf-wel-form"), {
       value: "",
-      placeholder: "Seu nome",
-      saveLabel: "Começar",
-      cancelLabel: "Agora não",
+      placeholder: i18t("profile.welcome.placeholder"),
+      saveLabel: i18t("profile.welcome.start"),
+      cancelLabel: i18t("common.notNow"),
       onCancel: close,
       onSave: (name) => {
         P.name = name;
@@ -16546,9 +16520,9 @@
     const avb = document.createElement("button");
     avb.type = "button";
     avb.className = "pf-avatar";
-    avb.setAttribute("aria-label", "Trocar ícone");
+    avb.setAttribute("aria-label", i18t("profile.changeIcon"));
     const fr = profFramed(P.icon, 3, profFrameTier(T));
-    fr.insertAdjacentHTML("beforeend", "<em>TROCAR</em>");
+    fr.insertAdjacentHTML("beforeend", "<em>" + i18t("profile.change") + "</em>");
     avb.appendChild(fr);
     avb.onclick = profPickOpen;
     id.appendChild(avb);
@@ -16564,22 +16538,22 @@
       const eb = document.createElement("button");
       eb.type = "button";
       eb.className = "mb pf-edit";
-      eb.textContent = "Editar nome";
+      eb.textContent = i18t("profile.editName");
       eb.onclick = editName;
       nr.appendChild(eb);
     };
     const editName = () =>
       profNameForm(nr, {
         value: P.name,
-        saveLabel: "Salvar",
-        cancelLabel: "Cancelar",
+        saveLabel: i18t("common.save"),
+        cancelLabel: i18t("common.cancel"),
         onCancel: drawName,
         onSave: (name) => {
           P.name = name;
           persist();
           profBtnSync();
           SFX.play("coin");
-          notify("Nome atualizado!", "ok");
+          notify(i18t("profile.nameUpdated"), "ok");
           drawName();
         },
       });
@@ -16590,24 +16564,17 @@
       bar = T.next ? Math.round(((T.n - base) / span) * 100) : 100;
     id.insertAdjacentHTML(
       "beforeend",
-      '<div class="pf-title"></div><div class="pf-subt"></div><div class="pf-ach"><span></span><i><u></u></i></div><div class="pf-meta"><span>ID do jogador <b></b></span><span>Jogando desde <b></b></span></div>',
+      '<div class="pf-title"></div><div class="pf-subt"></div><div class="pf-ach"><span></span><i><u></u></i></div><div class="pf-meta"><span>' + i18t("profile.playerId") + ' <b></b></span><span>' + i18t("profile.playingSince") + ' <b></b></span></div>',
     );
     id.querySelector(".pf-title").textContent = T.cur;
     id.querySelector(".pf-subt").textContent =
-      "Título " +
-      T.tier +
-      " de " +
-      PROF_TITLES.length +
-      " | Moldura " +
-      T.frame;
+      i18t("profile.titleOf", { tier: T.tier, total: PROF_TITLES.length, frame: T.frame });
     id.querySelector(".pf-ach span").textContent =
-      "Conquistas " +
-      T.n +
-      "/" +
-      T.total +
+      i18t("profile.achProgress", { n: T.n, total: T.total }) +
+      " | " +
       (T.next
-        ? " | faltam " + (T.needNext - T.n) + " para " + T.next
-        : " | título máximo");
+        ? i18t("profile.achNext", { missing: T.needNext - T.n, next: T.next })
+        : i18t("profile.achMax"));
     id.querySelector(".pf-ach u").style.width =
       Math.max(0, Math.min(100, bar)) + "%";
     const mb = id.querySelectorAll(".pf-meta b");
@@ -16627,7 +16594,7 @@
     right.appendChild(fc);
     fc.insertAdjacentHTML(
       "beforeend",
-      '<div class="pf-cap">HERÓI MAIS JOGADO</div>',
+      '<div class="pf-cap">' + i18t("profile.mostPlayed") + '</div>',
     );
     const fb = document.createElement("div");
     fb.className = "pf-favbody";
@@ -16655,15 +16622,15 @@
     const wr = top.n ? Math.round((top.w / top.n) * 100) : 0,
       H = HEROES[top.k] || {};
     fi.innerHTML =
-      '<b class="pf-favname"></b><span class="pf-favrole"></span><div class="pf-favstats"><span><b></b>partidas</span><span><b></b>vitórias</span><span><b></b>maestria</span></div>';
+      '<b class="pf-favname"></b><span class="pf-favrole"></span><div class="pf-favstats"><span><b></b>' + i18t("profile.stat.runs") + '</span><span><b></b>' + i18t("profile.stat.wins") + '</span><span><b></b>' + i18t("profile.stat.mastery") + '</span></div>';
     fi.querySelector(".pf-favname").textContent = (FX && FX.name) || top.k;
     fi.querySelector(".pf-favrole").textContent = top.n
       ? H.role || ""
-      : "Jogue para registrar seu herói favorito";
+      : i18t("profile.playToRegister");
     const fs = fi.querySelectorAll(".pf-favstats b");
     fs[0].textContent = profNum(top.n);
     fs[1].textContent = top.n ? profNum(top.w) + " (" + wr + "%)" : "—";
-    fs[2].textContent = FX && !FX.ch ? "Nv " + mlv(top.k) : "—";
+    fs[2].textContent = FX && !FX.ch ? i18t("hero.levelShort", { level: mlv(top.k) }) : "—";
     if (fav.length > 1) {
       const lst = document.createElement("div");
       lst.className = "pf-top3";
@@ -16684,15 +16651,15 @@
     const ts = document.createElement("div");
     ts.className = "pf-sec";
     ts.innerHTML =
-      '<div class="pf-cap">TÍTULOS E MOLDURAS</div><p class="pf-capnote">Toque numa moldura liberada para usá-la no seu ícone.</p><div class="pf-titles"></div>';
+      '<div class="pf-cap">' + i18t("profile.titlesFrames") + '</div><p class="pf-capnote">' + i18t("profile.framesHint") + '</p><div class="pf-titles"></div>';
     let used = profFrameTier(T);
     const cells = [],
       cellLabel = (j) =>
         j + 1 === used
-          ? "Em uso"
+          ? i18t("store.inUse")
           : T.need[j]
-            ? T.need[j] + " conquistas"
-            : "Início";
+            ? i18t("profile.needAch", { count: T.need[j] })
+            : i18t("profile.start");
     const equip = (n) => {
       used = n;
       P.frame = n;
@@ -16713,7 +16680,7 @@
         "pf-trk" +
         (i + 1 === used ? " cur" : "") +
         (i + 1 > T.tier ? " lk" : "");
-      c.title = PROF_TITLES[i][0] + " | moldura " + PROF_FRAME_NAMES[i];
+      c.title = i18t("profile.frameTitle", { title: PROF_TITLES[i][0], frame: PROF_FRAME_NAMES[i] });
       c.setAttribute("aria-pressed", i + 1 === used ? "true" : "false");
       c.appendChild(profFramed(P.icon, 1, i + 1));
       c.insertAdjacentHTML("beforeend", "<b></b><small></small>");
@@ -16723,7 +16690,7 @@
         if (i + 1 > T.tier)
           return deny(
             c,
-            "Desbloqueie esta moldura com " + need + " conquistas.",
+            i18t("profile.unlockFrame", { count: need }),
           );
         equip(i + 1);
       };
@@ -16742,65 +16709,65 @@
       heroOpen = heroIds.filter((k) => !HX[k].locked).length;
     const tiles = [
       [
-        "JORNADA",
+        i18t("profile.tile.journey"),
         [
           [
-            "Partidas",
+            i18t("profile.tile.runs"),
             profNum(save.runs || 0),
-            st.q ? profNum(st.q) + " abandonadas" : "",
+            st.q ? i18t("profile.tile.abandoned", { count: profNum(st.q) }) : "",
           ],
-          ["Vitórias", profNum(st.w), "Amanhecer"],
-          ["Derrotas", profNum(st.l), "Amanhecer"],
+          [i18t("profile.tile.wins"), profNum(st.w), i18t("modes.dawn.name")],
+          [i18t("profile.tile.losses"), profNum(st.l), i18t("modes.dawn.name")],
           [
-            "Taxa de vitória",
-            rate == null ? "—" : String(rate).replace(".", ",") + "%",
+            i18t("profile.tile.winRate"),
+            rate == null ? "—" : window.FEI18N.formatNumber(rate) + "%",
             "",
             rate == null ? 0 : rate,
           ],
           [
-            "Maior tempo sobrevivido",
+            i18t("profile.tile.longestTime"),
             save.best ? fmt(save.best) : "—",
-            "Modo Amanhecer",
+            i18t("profile.tile.dawnMode"),
           ],
           [
-            "Vigília Eterna",
+            i18t("modes.vigil.name"),
             save.bestInf ? fmt(save.bestInf) : "—",
-            "Melhor tempo",
+            i18t("profile.tile.bestTime"),
           ],
         ],
       ],
       [
-        "COMBATE",
+        i18t("profile.tile.combat"),
         [
-          ["Demônios derrotados", profNum(st.kills), "Desde esta versão"],
-          ["Recorde de abates", profNum(st.maxKills), "Em uma partida"],
-          ["Chefes derrotados", profNum(st.bosses), "Desde esta versão"],
+          [i18t("profile.tile.demonsDefeated"), profNum(st.kills), i18t("profile.tile.sinceVersion")],
+          [i18t("profile.tile.killRecord"), profNum(st.maxKills), i18t("profile.tile.inOneRun")],
+          [i18t("profile.tile.bossesDefeated"), profNum(st.bosses), i18t("profile.tile.sinceVersion")],
           [
-            "Maior nível de fé",
+            i18t("profile.tile.highestLevel"),
             st.maxLvl ? String(st.maxLvl) : "—",
-            "Em uma partida",
+            i18t("profile.tile.inOneRun"),
           ],
           [
-            "Tempo jogado",
+            i18t("profile.tile.timePlayed"),
             st.time ? profDur(st.time) : "—",
-            "Desde esta versão",
+            i18t("profile.tile.sinceVersion"),
           ],
-          ["Moedas ganhas", profNum(st.coins), "Em partidas"],
+          [i18t("profile.tile.coinsEarned"), profNum(st.coins), i18t("profile.tile.inRuns")],
         ],
       ],
       [
-        "CONSTÂNCIA E COLEÇÃO",
+        i18t("profile.tile.streakSection"),
         [
           [
-            "Dias em sequência",
+            i18t("profile.tile.streakDays"),
             String(curStreak),
-            curStreak ? "jogando todo dia" : "Jogue hoje para começar",
+            curStreak ? i18t("profile.tile.playingDaily") : i18t("profile.tile.playToStart"),
           ],
-          ["Melhor sequência", String(st.bestStreak || 0) + " d", ""],
-          ["Dias jogados", String(st.days || 0), "No total"],
-          ["Desafio do Dia", String(dStr) + " d", "Sequência atual"],
-          ["Conquistas", T.n + "/" + T.total, pct + "%"],
-          ["Heróis liberados", heroOpen + "/" + heroIds.length, ""],
+          [i18t("profile.tile.bestStreak"), i18t("profile.tile.daysShort", { count: st.bestStreak || 0 }), ""],
+          [i18t("profile.tile.daysPlayed"), String(st.days || 0), i18t("profile.tile.inTotal")],
+          [i18t("screen.daily"), i18t("profile.tile.daysShort", { count: dStr }), i18t("profile.tile.currentStreak")],
+          [i18t("profile.tile.achievements"), T.n + "/" + T.total, pct + "%"],
+          [i18t("profile.tile.heroesUnlocked"), heroOpen + "/" + heroIds.length, ""],
         ],
       ],
     ];
@@ -16866,7 +16833,7 @@
     rev.hidden = !(g && g.pre && !won && !ret && !g.revived);
     rev.disabled = false;
     rev.innerHTML =
-      '<span class="uic i-play"></span><span class="ab-tx"><b>Reviver</b><small>assistir anúncio</small></span>';
+      '<span class="uic i-play"></span><span class="ab-tx"><b>' + i18t("endScreen.revive") + '</b><small>' + i18t("endScreen.watchAd") + '</small></span>';
   }
   rev.onclick = () =>
     ADS.rewarded((ok) => {
@@ -16954,7 +16921,7 @@
     last = performance.now();
     SFX.play("heal");
     vib([40, 40, 80]);
-    toast("Você renasceu! Escolha uma bênção");
+    toast(i18t("gameplay.toast.reborn"));
     openLevelUp();
   }
   /* ================= v0.24: links, desafio do dia (Brasília), Play Games, ranking e avaliação ================= */
@@ -16975,7 +16942,7 @@
       a.click();
       a.remove(); /* no app Android o Capacitor repassa mailto:, market: e https: ao app de e-mail, Play Store e navegador */
     } catch (e) {
-      notify("Não foi possível abrir o link.", "warn");
+      notify(i18t("common.linkError"), "warn");
     }
   }
   save.seen = save.seen || {};
@@ -16984,7 +16951,8 @@
   save.rate = save.rate || { n: 0 };
   const fmtDate = (k) => {
     const p = k.split("-");
-    return p[2] + "/" + p[1] + "/" + p[0];
+    /* dd/mm/aaaa em pt-BR; no formato regional do idioma ativo nos demais */
+    return window.FEI18N.formatDate(new Date(+p[0], +p[1] - 1, +p[2]), { year: "numeric", month: "2-digit", day: "2-digit" });
   };
   const secsToNext = () => {
     const sod = ((Date.now() - 10800000) / 1000) % 86400;
@@ -17039,7 +17007,7 @@
   };
   addEventListener("fepgs", () => {
     PGS.sync();
-    if (!SCR.hidden && $("#sT").textContent === "Ranking") renderRank($("#sB"));
+    if (!SCR.hidden && SCR.dataset.screen === "ranking") renderRank($("#sB"));
   });
   function recordRun(won) {
     const g = G,
@@ -17067,13 +17035,12 @@
   function renderRank(b) {
     const top = save.top || [];
     b.innerHTML =
-      '<div class="rw"><span>Seu melhor tempo <b>' +
+      '<div class="rw"><span>' + i18t("rank.yourBestTime") + ' <b>' + 
       (save.best ? fmt(save.best) : "—") +
-      "</b><small>Partidas jogadas: " +
-      (save.runs || 0) +
-      '</small></span></div><div class="rw"><span>Vigília Eterna | melhor tempo <b>' +
+      "</b><small>" + i18t("rank.runsPlayed", { count: save.runs || 0 }) +
+      '</small></span></div><div class="rw"><span>' + i18t("rank.vigilBest") + ' <b>' +
       (save.bestInf ? fmt(save.bestInf) : "—") +
-      '</b></span></div><div class="hdg">SUAS MELHORES PARTIDAS</div>' +
+      '</b></span></div><div class="hdg">' + i18t("rank.yourBestRuns") + '</div>' +
       (top.length
         ? top
           .map(
@@ -17083,11 +17050,9 @@
               ". " +
               fmt(r.t) +
               "</b>" +
-              (r.w ? " (vitória)" : "") +
+              (r.w ? " " + i18t("rank.victory") : "") +
               "<small>" +
-              r.k +
-              " abates | nível " +
-              r.l +
+              i18t("rank.runLine", { kills: r.k, level: r.l }) +
               " | " +
               ((HEROES[r.h] || {}).name || r.h) +
               " | " +
@@ -17095,12 +17060,12 @@
               "</small></span></div>",
           )
           .join("")
-        : '<div class="rw"><span><small>Jogue uma partida para registrar seus recordes.</small></span></div>') +
+        : '<div class="rw"><span><small>' + i18t("rank.playToRecord") + '</small></span></div>') +
       '<div class="hdg">GOOGLE PLAY GAMES</div><div id="rkGp"></div>';
     const box = b.querySelector("#rkGp");
     if (!window.FePGS) {
       box.innerHTML =
-        '<div class="rw"><span><small>O ranking mundial e as conquistas do Google Play Games ficam disponíveis no aplicativo Android.</small></span></div>';
+        '<div class="rw"><span><small>' + i18t("rank.androidOnly") + '</small></span></div>';
       return;
     }
     const add = (t, f) => {
@@ -17110,19 +17075,19 @@
       const bt = document.createElement("button");
       bt.type = "button";
       bt.className = "mb";
-      bt.textContent = "ABRIR";
+      bt.textContent = i18t("settings.common.open");
       bt.onclick = f;
       x.appendChild(bt);
       box.appendChild(x);
     };
     if (!FePGS.signed) {
       add(
-        "Entrar no Google Play Games<small>Entre para competir e salvar suas conquistas</small>",
+        i18t("ui.play.signIn") + "<small>" + i18t("ui.play.signInSub") + "</small>",
         () =>
           FePGS.signIn().then((ok) => {
             if (!ok)
               notify(
-                "Não foi possível entrar agora. Tente de novo mais tarde." +
+                i18t("rank.signInFail") +
                 (FePGS.lastError ? " [" + FePGS.lastError + "]" : ""),
                 "warn",
               );
@@ -17138,21 +17103,21 @@
     const gpFail = (ok) => {
       if (!ok)
         notify(
-          "Não foi possível abrir o Google Play Games." +
+          i18t("rank.openFail") +
           (FePGS.lastError ? " [" + FePGS.lastError + "]" : ""),
           "warn",
         );
     };
-    add("Ranking: Vigília Eterna - melhor tempo", () =>
+    add(i18t("rank.gp.vigilTime"), () =>
       FePGS.show("timeInf").then(gpFail),
     );
-    add("Ranking: Amanhecer - mais abates", () =>
+    add(i18t("rank.gp.kills"), () =>
       FePGS.show("kills").then(gpFail),
     );
-    add("Ranking: Amanhecer - maior nível", () =>
+    add(i18t("rank.gp.level"), () =>
       FePGS.show("level").then(gpFail),
     );
-    add("Conquistas", () => FePGS.showAch().then(gpFail));
+    add(i18t("profile.tile.achievements"), () => FePGS.showAch().then(gpFail));
   }
   /* ---- avaliação do jogo (a cada 3 partidas concluídas, ao voltar ao menu) ----
      'inapp' = chama direto o cartão de avaliação do Google Play (recomendado: a Play proíbe perguntas como "Está gostando?" antes dele e botões que o disparem).
@@ -17187,11 +17152,11 @@
     o.id = "rateBox";
     o.className = "ov rate-overlay";
     o.innerHTML =
-      '<div class="ov-in rate-panel"><h2>Está gostando do jogo?</h2><p class="sub">Avalie o Fé Survivor na Play Store</p><div class="rate-stars">' +
+      '<div class="ov-in rate-panel"><h2>' + i18t("rate.title") + '</h2><p class="sub">' + i18t("rate.sub") + '</p><div class="rate-stars">' +
       '<button type="button"><span class="uic big i-star"></span></button>'.repeat(
         5,
       ) +
-      '</div><div class="row"><button type="button" class="btn" id="rtYes">Avaliar</button><button type="button" class="btn alt" id="rtNo">Agora não</button></div></div>';
+      '</div><div class="row"><button type="button" class="btn" id="rtYes">' + i18t("rate.yes") + '</button><button type="button" class="btn alt" id="rtNo">' + i18t("common.notNow") + '</button></div></div>';
     gameEl.appendChild(o);
     const close = (done) => {
       save.rate.n = done ? RATE_AT.length : (save.rate.n || 0) + 1;
@@ -17355,6 +17320,35 @@
     "Velocidade demoníaca": "whip",
     Ressurreição: "sunstop",
   };
+  /* As chaves em português acima são identificadores internos; o texto exibido vem do idioma ativo. */
+  const ST_LABEL = {
+    "Dano": i18t("stats.damage"),
+    "Vel. de ataque": i18t("stats.attackSpeed"),
+    "Vel. de movimento": i18t("stats.moveSpeed"),
+    "Alcance de ataque": i18t("stats.attackRange"),
+    "Alcance de coleta": i18t("stats.pickupRange"),
+    "Salvação máx.": i18t("stats.maxSalvation"),
+    "Bloqueio": i18t("stats.block"),
+    "Crítico": i18t("stats.crit"),
+    "Fé ganha": i18t("stats.faithGained"),
+    "Redução de dano": i18t("stats.damageReduction"),
+    "Área dos ataques": i18t("stats.attackArea"),
+    "Duração dos efeitos": i18t("stats.effectDuration"),
+    "Unidades extras": i18t("stats.extraUnits"),
+    "Sorte": i18t("stats.luck"),
+    "Moedas ao fim": i18t("stats.coinsAtEnd"),
+    "Vida/aparição demoníaca": i18t("stats.demonHealth"),
+    "Velocidade demoníaca": i18t("stats.demonSpeed"),
+    "Ressurreição": i18t("stats.resurrection"),
+  };
+  const ST_SHORT = {
+    Dano: i18t("stats.short.damage"),
+    "Vel. de ataque": i18t("stats.short.attackSpeed"),
+    "Vel. de movimento": i18t("stats.short.moveSpeed"),
+    "Alcance de ataque": i18t("stats.short.attackRange"),
+  };
+  const stLabel = (k) => ST_LABEL[k] || k;
+  const stShort = (k) => ST_SHORT[k] || stLabel(k);
   function statIconURL(k) {
     const id = ST_ICON[k];
     return id ? iconURL(id) : "";
@@ -17385,12 +17379,12 @@
     if (m.curse > 0) stats["Vida/aparição demoníaca"] = m.curse * 100;
     if (m.curseSpd > 0) stats["Velocidade demoníaca"] = m.curseSpd * 100;
     if (G.P && G.P.manto > 0)
-      stats.Ressurreição = G.reviveUsed ? "Usada" : "Disponível";
+      stats.Ressurreição = G.reviveUsed ? i18t("stats.reviveUsed") : i18t("stats.reviveAvailable");
     return stats;
   }
   function statValue(k, value) {
     if (typeof value !== "number") return value;
-    return String(roundGameplayValue(value)).replace(".", ",");
+    return window.FEI18N.formatNumber(roundGameplayValue(value), { maximumFractionDigits: 3, useGrouping: false });
   }
   function statRows(cur, base, keys) {
     const rows =
@@ -17427,7 +17421,7 @@
           '<img class="st-ico" src="' +
           statIconURL(k) +
           '" alt="" width="16" height="16">' +
-          k +
+          stLabel(k) +
           "</span><b>" +
           v +
           u +
@@ -17441,7 +17435,7 @@
     const d = document.createElement("div");
     d.className = "rw st-box";
     d.innerHTML =
-      '<span><b>Status do personagem</b><div class="st-grid">' +
+      '<span><b>' + i18t("stats.characterStatus") + '</b><div class="st-grid">' +
       statRows(statRaw(), null) +
       "</div></span>";
     return d;
@@ -17454,7 +17448,7 @@
       g.stBase = g.stCur || null;
       g.stCur = statRaw();
     }
-    $("#stPanel").innerHTML = "<h4>STATUS</h4>" + statRows(g.stCur, g.stBase);
+    $("#stPanel").innerHTML = "<h4>" + i18t("stats.heading") + "</h4>" + statRows(g.stCur, g.stBase);
     $("#stLine").textContent = [
       "Dano",
       "Vel. de ataque",
@@ -17463,7 +17457,7 @@
     ]
       .map(
         (k) =>
-          k.replace("Vel. de ", "Vel. ") +
+          stShort(k) +
           " " +
           statValue(k, g.stCur[k]) +
           (ST_UNIT[k] || ""),
@@ -17689,7 +17683,7 @@
   $("#endMenuBtn").addEventListener("click", toMenu);
   $("#muteBtn").addEventListener("click", () => {
     SFX.on = !SFX.on;
-    $("#muteBtn").textContent = "Som: " + (SFX.on ? "ligado" : "desligado");
+    $("#muteBtn").textContent = i18t(SFX.on ? "pause.soundOn" : "pause.soundOff");
   });
   addEventListener("resize", resize);
   /* v0.66: rotação e barras dinâmicas do navegador (visualViewport) também recalculam o canvas */
@@ -17769,8 +17763,8 @@
       setSub = (x) => {
         sub.textContent = x;
       };
-    $("#bootTxt").textContent = "CARREGANDO";
-    setSub("Preparando o jogo…");
+    $("#bootTxt").textContent = i18t("ui.boot.loading");
+    setSub(i18t("ui.boot.preparing"));
     /* ===== Cenas de carregamento: vídeo curto (mudo, em loop) + imagem de fallback =====
        Arquivos: assets/loading/loading_01.mp4 … loading_21.mp4 e assets/loading/loading_01.png … loading_21.png.
        A imagem aparece primeiro e fica como reserva: se o vídeo não existir, der erro, travar ou o aparelho
@@ -17919,7 +17913,7 @@
         const go = () => {
           const G2 = window.FePGS;
           if (!G2) return res(null);
-          setSub("Entrando no Google Play Games…");
+          setSub(i18t("ui.boot.signingIn"));
           if (G2.signed) return res(true);
           let done = 0;
           const fin = (ok) => {
@@ -17963,8 +17957,8 @@
       persist();
       setSub(
         ok
-          ? "Google Play Games conectado"
-          : "Google Play Games indisponível. Você pode entrar depois, em Ranking.",
+          ? i18t("rank.gp.connected")
+          : i18t("rank.gp.unavailable"),
       );
     });
     let t0 = performance.now(),
@@ -18063,56 +18057,6 @@
       }
       S[k] = EA[k].loop[0];
     }
-    pilotEnemies();
-  }
-  /* ===== piloto de reanimação (art_pilot.js): Davi, Diabrete, Legião ===== */
-  const AP = (typeof window !== "undefined" && window.ART_PILOT) || null;
-  function pilotHero() {
-    if (!AP) return;
-    for (const k of ["davi", "paulo", "debora", "ester", "sansao", "elias", "mendigo", "moises", "gideao", "pedro", "jonathan", "josue", "baltasar"]) {
-      if (!AP[k] || !S.hero[k] || !HFR[k] || HFR[k].pilot) continue;
-      const A = AP[k],
-        b = (l) => a2build(l, A.pal),
-        idle = b(A.idle), walk = b(A.walk), atk = b(A.attack), hurtF = b(A.hurt), dash = b(A.dash);
-      HFR[k] = {
-        idle, walk, act: atk[2], actF: [atk[2], atk[3], atk[4], atk[5]],
-        hurt: hurtF[0], hurtF, dash, ant: atk.slice(0, 2), rel: atk.slice(2),
-        relT: [0.07, 0.08, 0.1, 0.13], victory: b(A.victory), defeat: b(A.defeat),
-        base0: idle[0], v2: true, pilot: true, antW: k === "davi" ? "sling" : null,
-      };
-      S.hero[k][0] = idle[0];
-      S.hero[k][1] = walk[0];
-    }
-  }
-  function pilotEnemies() {
-    if (!AP) return;
-    for (const k of ["imp", "bat", "fangbat", "shade", "wraith", "umbra"]) {
-      if (!AP[k] || !EA[k] || EA[k].pilot) continue;
-      const A = AP[k], b = (l) => a2build(l, A.pal), run = b(A.run), idle = b(A.idle), im = b(A.impact);
-      EA[k].loop = run;
-      EA[k].std = { idle, run, attack: [im[0], im[0], im[1], im[2], im[3]], hurt: b(A.hurt), death: b(A.death), base: run[0], arch: EA_CFG.archetypes[k] || (ET[k] && ET[k].fly ? "fly" : ET[k] && ET[k].mv === "wave" ? "spirit" : "ground") };
-      EA[k].pilot = true;
-      if (typeof EFR !== "undefined" && EFR) EFR[k] = run;
-      S[k] = run[0];
-    }
-    if (AP.legiao && EA.legiao && !EA.legiao.pilot) {
-      const A = AP.legiao, b = (l) => a2build(l, A.pal, 1);
-      EA.legiao.loop = b(A.idle);
-      EA.legiao.windup = b(A.windup);
-      EA.legiao.pilot = {
-        ring: b(A.ring), summon: b(A.summon), hurt: b(A.hurt), death: b(A.death),
-        cw: [0.13, 0.15, 0.17, 0.17, 0.12, 0.12, 0.14],
-      };
-      EA.legiao.pilot.cw = EA.legiao.pilot.cw.map((v, _, a) => v / a.reduce((x, y) => x + y, 0));
-      S.legiao = EA.legiao.loop[0];
-    }
-  }
-  function pilotBossDeath(e) {
-    const P = EA[e.spr] && EA[e.spr].pilot;
-    if (!P || !P.death || !G || !save.set.fx) return false;
-    G.fx.push({ k: "enemyDeath", x: e.x, y: e.y, sprite: P.death[0], sc: e.sc, syy: 1, flip: e.face < 0,
-      smoke: [], frames: P.death, t: 0, life: 1.75, fd: 0.13, hold: 1.5, fade: 0.25 });
-    return true;
   }
   function a2Hero(k) {
     const A = A2.hero[k],
@@ -18162,24 +18106,6 @@
           ];
       if (a.k === "spiral") return T[Math.floor(t * 9) % T.length];
       if (a.k === "blink") return W[1];
-    }
-    if (A.pilot) {
-      const P = A.pilot;
-      if (e.castT != null && t - e.castT < 0.45) {
-        const seq = e.lastP === "summon" ? P.summon : P.ring,
-          q = (t - e.castT) / 0.45;
-        let acc = 0;
-        for (let i = 0; i < P.cw.length; i++) {
-          acc += P.cw[i];
-          if (q < acc) return seq[i];
-        }
-        return seq[seq.length - 1];
-      }
-      if (e.hurtT > 0 && (e.flT == null || t - e.flT > 0.9)) e.flT = t;
-      if (e.flT != null && t - e.flT < 0.24)
-        return P.hurt[Math.min(P.hurt.length - 1, Math.floor((t - e.flT) / 0.08))];
-      if (e.atk > 0 && e.atk < 0.45) return W[Math.floor(t * 8) & 1];
-      return A.loop[Math.floor(t * 9 + e.ph) % A.loop.length];
     }
     if (e.castT != null && t - e.castT < 0.45)
       return T[
@@ -18314,8 +18240,8 @@
     if (e.hurtT > 0)
       return Z.hurt[
         Math.min(
-          Z.hurt.length - 1,
-          Math.max(0, Math.floor(((TM.hurt - e.hurtT) / TM.hurt) * Z.hurt.length)),
+          1,
+          Math.max(0, Math.floor(((TM.hurt - e.hurtT) / TM.hurt) * 2)),
         )
       ];
     const st = a ? a.st : 0;
@@ -20186,12 +20112,12 @@
   const FXR = {};
   FXR.enemyDeath = (f, k) => {
     if (f.frames) {
-      const frame = Math.min(f.frames.length - 1, Math.floor(f.t / (f.fd || 0.13)));
+      const frame = Math.min(f.frames.length - 1, Math.floor(f.t / 0.13));
       if (f.t < 2 / 60) spr(f.frames[0], f.x, f.y, f.sc, true, f.flip, f.syy);
-      else if (f.t < (f.hold || 0.52))
+      else if (f.t < 0.52)
         spr(f.frames[frame], f.x, f.y, f.sc, false, f.flip, f.syy);
       else {
-        const alpha = clamp(1 - (f.t - (f.hold || 0.52)) / (f.fade || 0.2), 0, 1);
+        const alpha = clamp(1 - (f.t - 0.52) / 0.2, 0, 1);
         if (alpha > 0)
           spr(f.frames[frame], f.x, f.y, f.sc, false, f.flip, f.syy, alpha);
       }
@@ -21456,7 +21382,6 @@
     }
     if (A2 && A2.hero)
       for (const k in A2.hero) if (!HFR[k] && S.hero[k]) a2Hero(k);
-    pilotHero();
   }
 
   /*SKIN-ENGINE-BEGIN*/
@@ -21728,12 +21653,12 @@
   /*SKIN-ENGINE-END*/
   /* ---- dados e estado (conteúdo em heroes_skins.js → window.FE_HERO_SKINS) ---- */
   const SKD = (typeof window !== "undefined" && window.FE_HERO_SKINS) || {
-    classic: { id: "classic", name: "Clássica", tag: "Visual original" },
+    classic: { id: "classic", name: i18t("content.skins.classic.name"), tag: i18t("content.skins.classic.tag") },
     heroes: {},
   };
   if (!SKD.classic)
-    SKD.classic = { id: "classic", name: "Clássica", tag: "Visual original" };
-  const SK_RARITY = { rare: "Rara", epic: "Épica", legendary: "Lendária" };
+    SKD.classic = { id: "classic", name: i18t("content.skins.classic.name"), tag: i18t("content.skins.classic.tag") };
+  const SK_RARITY = { rare: i18t("store.rarity.rare"), epic: i18t("store.rarity.epic"), legendary: i18t("store.rarity.legendary") };
   const SK_PRICE_DEFAULT = 200; /* preço de referência exibido na Loja; o valor real de cada skin vem de "price" em heroes_skins.js */
   const SKORIG =
     {}; /* herói → sprites clássicos { s: [parado, andando], hfr } */
@@ -21967,16 +21892,12 @@
     if (save.coins < cost)
       return deny(
         bt,
-        "Faltam " +
-        (cost - save.coins).toLocaleString("pt-BR") +
-        " moedas para a skin " +
-        d.name +
-        ".",
+        i18t("ui.skins.needCoins", { missing: (cost - save.coins).toLocaleString(window.FEI18N.intlLocale()), name: d.name }),
       );
     if (!bt.dataset.c) {
       bt.dataset.c = 1;
       bt.textContent =
-        "Confirmar compra? (" + cost.toLocaleString("pt-BR") + ")";
+        i18t("store.confirmPurchase", { cost: cost.toLocaleString(window.FEI18N.intlLocale()) });
       setTimeout(() => {
         if (bt.isConnected) {
           delete bt.dataset.c;
@@ -21992,11 +21913,8 @@
     refreshMeta();
     SFX.play("coin");
     buyPop(
-      "Skin desbloqueada",
-      d.name +
-      " já está equipada em " +
-      HX[h].name +
-      ". O ícone de perfil da skin também foi liberado.",
+      i18t("store.skinUnlocked.title"),
+      i18t("store.skinUnlocked.sub", { skin: d.name, hero: HX[h].name }),
       "star",
     );
     done && done();
@@ -22109,25 +22027,25 @@
     addEventListener("keydown", onKey, true);
     const nm = document.createElement("small");
     nm.className = "story-hero";
-    nm.textContent = "HISTÓRIA DE " + String(X.name).toUpperCase();
+    nm.textContent = i18t("skins.storyOf", { name: String(X.name).toUpperCase() });
     const t = document.createElement("h2");
     t.className = "story-title";
     t.textContent = st ? st.title : X.name;
     const p = document.createElement("p");
     p.className = "story-text";
-    p.textContent = st ? st.text : "A história deste herói chega em breve.";
+    p.textContent = st ? st.text : i18t("skins.storySoon");
     pan.append(nm, t, p);
     if (st && st.ref) {
       const r = document.createElement("div");
       r.className = "story-ref";
-      r.innerHTML = "<span>Referência</span><b></b>";
+      r.innerHTML = "<span>" + i18t("skins.reference") + "</span><b></b>";
       r.querySelector("b").textContent = st.ref;
       pan.appendChild(r);
     }
     const ok = document.createElement("button");
     ok.type = "button";
     ok.className = "btn story-close";
-    ok.textContent = "Fechar";
+    ok.textContent = i18t("common.close");
     ok.onclick = close;
     pan.appendChild(ok);
     ov.onclick = (e) => {
@@ -22145,13 +22063,13 @@
     pv.appendChild(skPreview(h, skEquipped(h), 72));
     const tx = document.createElement("div");
     tx.className = "skin-row-tx";
-    tx.innerHTML = "<small>APARÊNCIA</small><b></b><span></span>";
+    tx.innerHTML = "<small>" + i18t("skins.appearanceLabel") + "</small><b></b><span></span>";
     tx.querySelector("b").textContent = d.name;
     tx.querySelector("span").textContent = d.tag || "";
     const bt = document.createElement("button");
     bt.type = "button";
     bt.className = "mb skin-row-btn";
-    bt.textContent = "Trocar";
+    bt.textContent = i18t("ui.skins.change");
     bt.onclick = () => skModal(h, redo);
     row.appendChild(pv);
     row.appendChild(tx);
@@ -22184,13 +22102,13 @@
       pan.innerHTML = "";
       const t = document.createElement("h2");
       t.className = "skin-title";
-      t.textContent = (lib ? "Aparências de " : "Aparência de ") + X.name;
+      t.textContent = i18t(lib ? "skins.titleLib" : "skins.title", { name: X.name });
       pan.appendChild(t);
       if (!lib) {
         const wl = document.createElement("div");
         wl.className = "skin-coins";
         wl.innerHTML = '<span class="uic i-coin"></span> <b></b>';
-        wl.querySelector("b").textContent = save.coins.toLocaleString("pt-BR");
+        wl.querySelector("b").textContent = save.coins.toLocaleString(window.FEI18N.intlLocale());
         pan.appendChild(wl);
       }
       const grid = document.createElement("div");
@@ -22223,23 +22141,23 @@
           bt = document.createElement("button");
           bt.className = "btn dim skin-cta";
           bt.disabled = true;
-          bt.innerHTML = '<span class="uic i-check"></span> Equipada';
+          bt.innerHTML = '<span class="uic i-check"></span> ' + i18t("ui.skins.equipped");
         } else if (lib && !(own && !X.locked)) {
           /* Biblioteca: skin ainda não disponível (não comprada ou herói bloqueado) → leva à Loja */
           bt = document.createElement("button");
           bt.className = "btn alt skin-cta";
-          bt.innerHTML = '<span class="uic i-store"></span> LOJA';
+          bt.innerHTML = '<span class="uic i-store"></span> ' + i18t("ui.skins.shop");
           bt.onclick = () => {
             removeEventListener("keydown", onKey, true);
             ov.remove();
             closeLibDet();
             shopSec = "skins";
-            scr("Loja", renderStore);
+            scr("store", renderStore);
           };
         } else if (own) {
           bt = document.createElement("button");
           bt.className = "btn skin-cta";
-          bt.textContent = "Equipar";
+          bt.textContent = i18t("store.equip");
           bt.onclick = () => {
             skEquip(h, id);
             SFX.play("pick");
@@ -22248,8 +22166,7 @@
         } else {
           const lbl =
             '<span class="uic i-lock"></span> ' +
-            skPrice(d).toLocaleString("pt-BR") +
-            " moedas";
+            i18t("store.coinsCount", { count: skPrice(d).toLocaleString(window.FEI18N.intlLocale()) });
           bt = document.createElement("button");
           bt.className =
             "btn skin-cta" + (save.coins < skPrice(d) ? " dim" : "");
@@ -22263,7 +22180,7 @@
       const ok = document.createElement("button");
       ok.type = "button";
       ok.className = "btn skin-close";
-      ok.textContent = "Pronto";
+      ok.textContent = i18t("ui.skins.done");
       ok.onclick = close;
       pan.appendChild(ok);
     };
@@ -22638,31 +22555,6 @@
       if (p.moving) return H.walk[Math.floor(p.walk * 13) % H.walk.length];
       return H.idle[Math.floor(g.t * 2.2) % H.idle.length];
     }
-    if (H.pilot) {
-      const t = g.t;
-      if (g.hHurt != null && t - g.hHurt < 0.3)
-        return H.hurtF[Math.min(H.hurtF.length - 1, Math.floor((t - g.hHurt) / 0.1))];
-      if (p.dash)
-        return H.dash[Math.min(H.dash.length - 1, Math.max(0, Math.floor(((0.16 - p.dash.t) / 0.16) * H.dash.length)))];
-      const age = t - (g.hActS == null ? -9 : g.hActS);
-      if (g.hAct != null && t - g.hAct < 0.4 && age < 0.4) {
-        let acc = 0;
-        for (let i = 0; i < H.relT.length; i++) {
-          acc += H.relT[i];
-          if (age < acc) return H.rel[i];
-        }
-        return H.rel[H.rel.length - 1];
-      }
-      /* antecipação: lê o tempo de recarga da funda (somente leitura) */
-      const w = H.antW && g.W && g.W[H.antW];
-      if (w && w.cd > 0 && w.cd < 0.2 && t - (g.hAct == null ? -9 : g.hAct) > 0.45) {
-        let tg = null;
-        try { tg = nearestList(p.x, p.y, g.mods.rng, 1); } catch (er) {}
-        if (tg && tg.length) return H.ant[w.cd > 0.1 ? 0 : 1];
-      }
-      if (p.moving) return H.walk[Math.floor(p.walk * 16) % H.walk.length];
-      return H.idle[Math.floor(t * 5) % H.idle.length];
-    }
     if (H.v2) {
       if (g.hHurt != null && g.t - g.hHurt < 0.2) return H.hurt;
       if (p.dash) return H.dash[p.dash.t > 0.08 ? 0 : 1];
@@ -22837,15 +22729,15 @@
   /* ---------- dados das armas ---------- */
 
   Object.assign(LBL2, {
-    wall: "Largura",
-    dist: "Distância",
-    reach: "Alcance",
-    pull: "Puxão",
-    hold: "Prisão (s)",
-    dur: "Duração (s)",
-    beams: "Orbes de luz",
-    waves: "Anéis",
-    bread: "Pão (Salvação)",
+    wall: i18t("lib.stat.wall"),
+    dist: i18t("lib.stat.distance"),
+    reach: i18t("lib.stat.reach"),
+    pull: i18t("lib.stat.pull"),
+    hold: i18t("lib.stat.hold"),
+    dur: i18t("lib.stat.durationSec"),
+    beams: i18t("lib.stat.lightOrbs"),
+    waves: i18t("lib.stat.rings"),
+    bread: i18t("lib.stat.breadSalvation"),
   });
 
   /* ---------- ícones ---------- */
@@ -24894,8 +24786,8 @@
       life: 0.9,
       follow: true,
     });
-    banner(E.n, "Evolução Suprema");
-    toast("Evolução Suprema: " + E.n + "!");
+    banner(E.n, i18t("gameplay.banner.supremeEvolution"));
+    toast(i18t("gameplay.toast.supremeEvolution", { name: E.n }));
     if (id === "shield" || id === "angels") w.ang = w.ang || 0;
   }
   function nxState() {
@@ -24978,7 +24870,7 @@
           (i + 1) +
           '</kbd><div class="cb"><span class="cn">' +
           E.n +
-          '</span><span class="mastery-stamp">✦ EVOLUÇÃO SUPREMA ✦</span></div><div class="ca"><img class="ci" alt="" src="' +
+          '</span><span class="mastery-stamp">'+ i18t("levelUp.stamp.supreme") + '</span></div><div class="ca"><img class="ci" alt="" src="' +
           evolutionIconURL(c.id, "supreme", true) +
           '"></div><div class="ct">' +
           W.name +
@@ -24994,7 +24886,7 @@
       if (g && g.hm) {
         const free =
           g.hm.rr > 0 && Number(HEROES[g.hk] && HEROES[g.hk].freeRerolls) > 0;
-        if (free) rrb.innerHTML = "Novas Bênçãos (" + g.hm.rr + " grátis)";
+        if (free) rrb.innerHTML = i18t("choiceTools.freeRerolls", { n: g.hm.rr });
         else if (rrb.dataset.nxd) rrb.innerHTML = rrb.dataset.nxd;
       }
     } catch (e) { }
@@ -25448,9 +25340,7 @@
           g.nx.ready[id] = 1;
           dirty = true;
           toast(
-            "Evolução Suprema pronta: " +
-            NX_EVO[id].n +
-            "! Ela aparece na próxima Arca",
+            i18t("gameplay.toast.supremeReady", { name: NX_EVO[id].n }),
           );
           SFX.play("level");
         }
@@ -25498,7 +25388,7 @@
             evolutionIconURL(id, "supreme", true) +
             '"><span><b>' +
             NX_EVO[id].n +
-            "</b><small>✦ Evolução Suprema</small></span></div>";
+            "</b><small>" + i18t("hud.supremeTag") + "</small></span></div>";
     return h;
   };
   const _nxLibDetail = libDetail;
@@ -25507,19 +25397,8 @@
     if (e.g === "w" && NX_EVO[e.id]) {
       const E = NX_EVO[e.id];
       D.evo.push([
-        "Evolução Suprema",
-        E.n +
-        " — " +
-        E.d +
-        " Requer: " +
-        PASSIVES[E.dom].name +
-        " Nv " +
-        NXV.domLv +
-        "+ | " +
-        WEAPONS[e.id].name +
-        " Nv " +
-        MAXW +
-        ". A Arca revela a evolução.",
+        i18t("lib.supreme.label"),
+        i18t("lib.supreme.body", { name: E.n, desc: E.d, gift: PASSIVES[E.dom].name, giftLv: NXV.domLv, weapon: WEAPONS[e.id].name, weaponLv: MAXW }),
       ]);
     }
     return D;
@@ -25531,7 +25410,7 @@
 
   for (const k of NXH)
     Object.defineProperty(HX[k], "quest", {
-      get: () => HU[k].coins + " moedas",
+      get: () => i18t("store.coinsCount", { count: HU[k].coins }),
       configurable: true,
       enumerable: true,
     });
@@ -25591,11 +25470,11 @@
       hot = false;
     if (behavior === "covenant_archery") {
       const arrows = h.arrowCount || 0;
-      lab = "Flecha de Sinal";
+      lab = i18t("ui.powers.arrowLabel");
       val = (arrows % 5) / 5;
       hot = arrows % 5 === 4;
     } else if (behavior === "fifth_stone") {
-      lab = "Pedra Lisa";
+      lab = i18t("ui.powers.stoneLabel");
       val = (h.n % 5) / 5;
       hot = h.n % 5 === 4;
     } else if (behavior === "broken_chains") {
@@ -25603,7 +25482,7 @@
         h.stkT -= dt;
         if (h.stkT <= 0) h.stk = 0;
       }
-      lab = "Zelo ×" + h.stk;
+      lab = i18t("hero.hud.zeal", { n: h.stk });
       val = h.stk / 5;
       hot = h.stk >= 5;
     } else if (behavior === "palm_sentence") {
@@ -25626,7 +25505,7 @@
         h.tA = 0;
         for (const q of g.pk)
           if (q.type[0] === "f" || q.type === "coin") q.mag = true;
-        toast("Canto de Débora: a Fé vem até você");
+        toast(i18t("gameplay.toast.deborahSong"));
         SFX.play("heal");
         g.fx.push({
           wid: "hero_debora",
@@ -25649,7 +25528,7 @@
     } else if (behavior === "nazirite_fury") {
       if (h.fury > 0) {
         h.fury -= dt;
-        lab = "FÚRIA!";
+        lab = i18t("hero.hud.furyActive");
         val = h.fury / 8;
         hot = true;
         if (h.fury <= 0) {
@@ -25663,7 +25542,7 @@
           g.shake = 0.5;
           g.flash = 0.35;
           nxS("rage");
-          toast("Fúria Nazireia!");
+          toast(i18t("gameplay.toast.nazireeFury"));
           burst(p.x, p.y, 30, "#d9b27a", 130);
           g.fx.push({
             wid: "hero_sansao",
@@ -25681,7 +25560,7 @@
             follow: true,
           });
         }
-        lab = "Fúria";
+        lab = i18t("hero.hud.fury");
         val = h.rage / 10;
       }
     } else if (behavior === "royal_decree") {
@@ -25703,7 +25582,7 @@
         h.tA = 0;
         nxCarmel();
       }
-      lab = "Fogo do Céu";
+      lab = i18t("hero.hud.fireFromHeaven");
       val = h.tA / 18;
     } else if (behavior === "parting_waters") {
       h.tA += dt;
@@ -25711,10 +25590,10 @@
         h.tA = 0;
         nxWaters();
       }
-      lab = "Águas";
+      lab = i18t("hero.hud.waters");
       val = h.tA / 40;
     } else if (behavior === "keys_kingdom") {
-      lab = "Trocas grátis " + h.rr;
+      lab = i18t("hero.hud.freeSwaps", { n: h.rr });
       val = h.rr / 3;
     } else if (behavior === "jericho_march") {
       if (p.moving) h.tA += dt;
@@ -25727,7 +25606,7 @@
       hot = h.tA >= JT.hotAt;
     } else if (behavior === "fallen_form") {
       const caido = !!(g.lxh && g.lxh.f === "caido");
-      lab = caido ? "Anjo Caído" : "Anjo de Luz";
+      lab = i18t(caido ? "hero.hud.fallenAngel" : "hero.hud.angelOfLight");
       val = clamp(p.hp / g.mods.maxhp, 0, 1);
       hot = caido;
     } else if (behavior === "magi_gifts") {
@@ -25786,7 +25665,7 @@
     SFX.play("fire");
     if (!g.hm.first.carmel) {
       g.hm.first.carmel = 1;
-      toast("Fogo do Céu!");
+      toast(i18t("gameplay.toast.fireFromHeaven"));
     }
     for (const e of list)
       g.fx.push({
@@ -25809,7 +25688,7 @@
     const g = G,
       p = g.p;
     nxS("sea");
-    toast("As águas se abrem!");
+    toast(i18t("gameplay.toast.watersParted"));
     g.shake = 0.4;
     g.flash = 0.25;
     forNear(p.x, p.y, 210, (e) => {
@@ -25874,7 +25753,7 @@
     const wrap = document.createElement("div");
     wrap.className = "hero-sig";
     wrap.innerHTML =
-      '<div class="hero-section-title">PODER HEROICO</div><b class="hero-gold">' +
+      '<div class="hero-section-title">' + i18t("hero.section.heroicPower") + '</div><b class="hero-gold">' +
       SG.n +
       '</b><div class="hero-muted">' +
       SG.d +
@@ -25889,7 +25768,7 @@
       if (S)
         x.graceD =
           (x.graceD ? x.graceD + " " : "") +
-          "PODER HEROICO | " +
+          i18t("hero.section.heroicPower") + " | " +
           S.n +
           ": " +
           S.d;
@@ -25968,12 +25847,9 @@
   WORLDS.forEach((w, i) => {
     w.wi = i;
   });
-  WORLDS[0].d =
-    "O campo de batalha onde tudo começa. Chuva, trovoadas e as ruínas de um acampamento.";
-  WORLDS[1].d =
-    "Sol baixo, sombras longas e tempestades de areia que empurram tudo. Escorpiões de Sur atacam em investidas. Inimigos 12% mais rápidos e 10% mais frequentes. +25% de moedas.";
-  WORLDS[2].d =
-    "Escuridão: você só enxerga perto da sua luz, e as Sombras Rastejantes só sofrem dano pleno quando iluminadas. Menorá, Jarros e Fogo iluminam mais. Inimigos com 30% mais vida e 20% mais frequentes. +60% de moedas.";
+  WORLDS[0].d = i18t("worlds.long.0");
+  WORLDS[1].d = i18t("worlds.long.1");
+  WORLDS[2].d = i18t("worlds.long.2");
   WORLDS[1].tint = null;
   WORLDS[2].tint = null; /* a cor agora vem do próprio terreno */
   const nxWi = () => {
@@ -26813,7 +26689,7 @@
   const nxZn = (cx, cy, ox, oy, k, th) => vnoise(cx * k + ox, cy * k + oy) > th;
   const NXW = {
     0: {
-      name: "Vale de Elá",
+      name: i18t("content.worlds.0.n"),
       den: [0.18, 0.5, 0.45],
       zone: (cx, cy) =>
         nxZn(cx, cy, 40, 17, 0.09, 0.72)
@@ -26867,7 +26743,7 @@
       ],
     },
     1: {
-      name: "Deserto de Sur",
+      name: i18t("content.worlds.1.n"),
       den: [0.2, 0.46, 0.3],
       zone: (cx, cy) =>
         nxZn(cx, cy, 10, 55, 0.08, 0.64)
@@ -26912,7 +26788,7 @@
       ],
     },
     2: {
-      name: "Vale da Sombra",
+      name: i18t("content.worlds.2.n"),
       den: [0.2, 0.5, 0.42],
       zone: (cx, cy) =>
         nxZn(cx, cy, 25, 70, 0.08, 0.64)
@@ -27611,8 +27487,8 @@
           const a = (rng() < 0.5 ? 0 : Math.PI) + rnd(-0.4, 0.4);
           st.dx = Math.cos(a);
           st.dy = Math.sin(a) * 0.5;
-          banner("Tempestade de Areia", "O vento empurra tudo");
-          toast("Tempestade de Areia!");
+          banner(i18t("ui.weather.sandstorm"), i18t("ui.weather.sandstormSub"));
+          toast(i18t("ui.weather.sandstormNow"));
           SFX.play("warn");
         }
       } else {
@@ -27651,7 +27527,7 @@
           st.t = 0;
           st.dur = 10;
           st.dx = rng() < 0.5 ? 1 : -1;
-          banner("Nevasca", "A neve cobre o caminho");
+          banner(i18t("ui.weather.snow"), i18t("ui.weather.snowSub"));
           toast("Nevasca!");
         }
       } else {
@@ -28552,7 +28428,7 @@
             k: "txt",
             x: G.p.x,
             y: G.p.y - 16,
-            s: "Fé ×" + P.chain,
+            s: i18t("hud.faithMult", { n: P.chain }),
             t: 0,
             life: 0.8,
             col: "#9fe0ff",
@@ -29252,11 +29128,11 @@
     }
     function show(o) {
       const u = build();
-      u.step.textContent = o.step ? "Dica " + o.step + "/" + TOTAL : "";
+      u.step.textContent = o.step ? i18t("tutorial.step", { step: o.step, total: TOTAL }) : "";
       u.t.textContent = o.title;
       u.p.textContent = o.text;
       u.ok.textContent = o.btn;
-      u.skip.textContent = "Pular tutorial";
+      u.skip.textContent = i18t("tutorial.skip");
       u.skip.hidden = !!o.noSkip;
       u.block.style.pointerEvents = o.block === false ? "none" : "auto";
       spotTg = o.target || null;
@@ -29330,9 +29206,9 @@
       freeze();
       show({
         step: 1,
-        title: "Bem-vindo, " + G.hero.name + "!",
-        btn: "Entendi",
-        text: "Você é um herói da fé e acabou de chegar ao campo de batalha. Sua arma ataca sozinha o demônio mais próximo: você só precisa se mover e sobreviver.",
+        title: i18t("tutorial.welcome.title", { name: G.hero.name }),
+        btn: i18t("tutorial.gotIt"),
+        text: i18t("tutorial.welcome.text"),
         target: { pts: () => [{ x: G.p.x, y: G.p.y, r: 15 }] },
         onOk() {
           unfreeze();
@@ -29343,8 +29219,8 @@
           TUT.t0 = TUT.clock;
           hint(
             phoneUI()
-              ? "Arraste o dedo pela tela para andar"
-              : "Use W A S D ou as setas para andar",
+              ? i18t("tutorial.moveTouch")
+              : i18t("tutorial.moveKeys"),
             0,
           );
         },
@@ -29354,9 +29230,9 @@
       freeze();
       show({
         step: 2,
-        title: "Salvação (sua vida)",
-        btn: "Entendi",
-        text: "Esta é a sua barra de Salvação. Cada golpe de um demônio a reduz. Se ela chegar a zero, a fé fraqueja e a partida termina.",
+        title: i18t("tutorial.salvation.title"),
+        btn: i18t("tutorial.gotIt"),
+        text: i18t("tutorial.salvation.text"),
         target: { el: "#hpbar" },
         onOk() {
           unfreeze();
@@ -29371,9 +29247,9 @@
       TUT.ph = "enemyCard";
       show({
         step: 3,
-        title: "Demônios!",
-        btn: "Entendi",
-        text: "Eles vão perseguir você sem parar. Continue se movendo para não ser cercado: sua arma já atira neles automaticamente.",
+        title: i18t("tutorial.demons.title"),
+        btn: i18t("tutorial.gotIt"),
+        text: i18t("tutorial.demons.text"),
         target: {
           pts: () =>
             live()
@@ -29392,9 +29268,9 @@
       TUT.ph = "gemCard";
       show({
         step: 4,
-        title: "Cristal de Fé",
-        btn: "Entendi",
-        text: "Todo demônio derrotado deixa um cristal de Fé. Chegue perto para coletar: ele enche a sua barra de Fé.",
+        title: i18t("tutorial.crystal.title"),
+        btn: i18t("tutorial.gotIt"),
+        text: i18t("tutorial.crystal.text"),
         target: {
           pts: () =>
             G.pk.includes(gem) ? [{ x: gem.x, y: gem.y, r: 10 }] : [],
@@ -29411,10 +29287,10 @@
       hintHide();
       show({
         step: 5,
-        title: "Você subiu de nível!",
-        btn: "Entendi",
+        title: i18t("tutorial.levelUp.title"),
+        btn: i18t("tutorial.gotIt"),
         pos: "top",
-        text: "A cada nível você escolhe 1 entre 3 bênçãos: armas, dons ou habilidades. Cartas mais raras são mais fortes. Escolha uma para continuar.",
+        text: i18t("tutorial.levelUp.text"),
         target: { el: "#cards" },
         onOk() {
           hide();
@@ -29427,9 +29303,9 @@
       const b = G.boss;
       show({
         step: 6,
-        title: "Um chefe apareceu!",
-        btn: "Entendi",
-        text: "Chefes são demônios gigantes, muito mais fortes que os comuns. A vida dele aparece na barra lá em cima. Enquanto ele estiver vivo, você fica preso na arena: desvie dos ataques e continue atirando.",
+        title: i18t("tutorial.boss.title"),
+        btn: i18t("tutorial.gotIt"),
+        text: i18t("tutorial.boss.text"),
         target: {
           pts: () =>
             b && !b.dead
@@ -29449,9 +29325,9 @@
       gameEl.classList.add("t-time");
       show({
         step: 7,
-        title: "O amanhecer",
-        btn: "Ver o amanhecer",
-        text: "Este é o relógio da noite. Se você resistir até 10:00, o sol nasce, a luz destrói todos os demônios e você vence a partida. Vamos ver como é!",
+        title: i18t("tutorial.dawn.title"),
+        btn: i18t("tutorial.dawn.button"),
+        text: i18t("tutorial.dawn.text"),
         target: { el: "#timer" },
         onOk() {
           hide();
@@ -29520,7 +29396,7 @@
           if (!g.pk.includes(this.gem)) {
             gameEl.classList.add("t-xp");
             hint(
-              "A barra de FÉ enche! Colete mais cristais para subir de nível.",
+              i18t("tutorial.hint.faithBar"),
               5500,
               "#xp",
             );
@@ -29540,7 +29416,7 @@
             hide();
             g.need = 1e9;
             gameEl.classList.add("t-rack");
-            hint("Suas armas e dons ficam guardados aqui.", 5000, "#rack");
+            hint(i18t("tutorial.hint.rack"), 5000, "#rack");
             this.ph = "post";
             this.t0 = this.clock;
           }
@@ -29571,11 +29447,11 @@
       freeze();
       hintHide();
       show({
-        title: "Tutorial concluído!",
-        btn: "Ir para o menu",
+        title: i18t("tutorial.done.title"),
+        btn: i18t("tutorial.done.button"),
         noSkip: true,
         pos: "bottom",
-        text: "Agora você conhece o básico: sobreviva, colete Fé, escolha bênçãos, derrote os chefes e resista até o amanhecer. Nada desta partida foi salvo. Boa jornada!",
+        text: i18t("tutorial.done.text"),
         onOk() {
           TUT.exit(false);
         },
@@ -29686,9 +29562,9 @@
       if (state !== "play") return;
       freeze();
       show({
-        title: "Tutorial pausado",
-        btn: "Continuar",
-        text: "Respire fundo. Quando estiver pronto, continue de onde parou.",
+        title: i18t("tutorial.paused.title"),
+        btn: i18t("common.continue"),
+        text: i18t("tutorial.paused.text"),
         onOk: unfreeze,
       });
     };
@@ -29863,34 +29739,34 @@
     try {
       world = ((RUN.world || curW()) || {}).n || "";
     } catch (e) { }
-    const mode = g.inf ? "Vigília Eterna" : RUN.daily ? "Desafio do Dia" : "";
+    const mode = g.inf ? i18t("modes.vigil.name") : RUN.daily ? i18t("screen.daily") : "";
     let kind, title, sub;
     if (ret) {
       kind = "ret";
-      title = "JORNADA INTERROMPIDA";
-      sub = "Cheguei a " + fmt(g.t) + " nesta jornada.";
+      title = i18t("share.title.interrupted");
+      sub = i18t("share.sub.interrupted", { time: fmt(g.t) });
     } else if (won) {
       kind = "win";
-      title = "VITÓRIA NA FÉ!";
-      sub = "Sobrevivi à noite inteira e derrotei " + g.kills + " demônios. Amanheceu!";
+      title = i18t("share.title.victory");
+      sub = i18t("share.sub.victory", { kills: g.kills });
     } else if (g.inf) {
       kind = "lose";
-      title = "VIGÍLIA ENCERRADA";
+      title = i18t("share.title.vigilEnded");
       sub =
-        (g.hitBy ? "Caí para " + g.hitBy + " aos " + fmt(g.t) + ". " : "") +
-        "Resisti por " + fmt(g.t) + " na vigília.";
+        (g.hitBy ? i18t("share.fellTo", { enemy: g.hitBy, time: fmt(g.t) }) + " " : "") +
+        i18t("share.heldOutVigil", { time: fmt(g.t) });
     } else {
       kind = "lose";
-      title = "A FÉ FRAQUEJOU";
+      title = i18t("share.title.defeat");
       sub =
-        (g.hitBy ? "Caí para " + g.hitBy + " aos " + fmt(g.t) + ". " : "") +
-        "Faltaram " + fmt(Math.max(0, WIN_T - g.t)) + " para o amanhecer.";
+        (g.hitBy ? i18t("share.fellTo", { enemy: g.hitBy, time: fmt(g.t) }) + " " : "") +
+        i18t("share.shortOfDawn", { time: fmt(Math.max(0, WIN_T - g.t)) });
     }
     return {
       kind,
       title,
       sub,
-      heroName: hero.name || "Herói",
+      heroName: hero.name || i18t("hero.defaultName"),
       t: g.t,
       kills: g.kills,
       lvl: g.lvl,
@@ -29908,15 +29784,15 @@
   }
   function shareText(d) {
     const g = G,
-      who = g.hitBy ? " contra " + g.hitBy : "";
+      who = g.hitBy ? i18t("share.against", { enemy: g.hitBy }) : "";
     const L = [];
     if (d.kind === "win")
-      L.push("Sobrevivi até o amanhecer no Fé Survivor com " + d.heroName + "! " + d.kills + " derrotados, nível de fé " + d.lvl + ".");
+      L.push(i18t("share.text.win", { hero: d.heroName, kills: d.kills, level: d.lvl }));
     else if (d.kind === "ret")
-      L.push("Cheguei a " + fmt(d.t) + " no Fé Survivor com " + d.heroName + ", nível de fé " + d.lvl + ".");
+      L.push(i18t("share.text.interrupted", { time: fmt(d.t), hero: d.heroName, level: d.lvl }));
     else
-      L.push("Resisti " + fmt(d.t) + who + " no Fé Survivor com " + d.heroName + " (nível de fé " + d.lvl + "). Você aguenta mais?");
-    L.push("Resista às trevas até o amanhecer! Baixe grátis na Play Store:");
+      L.push(i18t("share.text.defeat", { time: fmt(d.t), who: who, hero: d.heroName, level: d.lvl }));
+    L.push(i18t("share.text.cta"));
     L.push(SHARE_URL);
     return L.join("\n");
   }
@@ -30018,7 +29894,7 @@
     x.fillStyle = C.goldD;
     x.fillRect(M + 40, 116, 250, 4);
     x.fillRect(CW - M - 40 - 250, 116, 250, 4);
-    T("ROGUELIKE BÍBLICO", CW / 2, 126, 22, C.dim, "center", FB);
+    T(i18t("share.card.subtitle"), CW / 2, 126, 22, C.dim, "center", FB);
     /* foto do momento mais frenético */
     const FY = 150,
       FH = 430,
@@ -30112,10 +29988,10 @@
     fitT(d.heroName.toUpperCase(), tx0, HY + 52, twd, 38, C.gold, "left", FT);
     const tw = Math.floor((twd - 3 * 10) / 4),
       tiles = [
-        ["Tempo", fmt(d.t), "hourglass"],
-        ["Derrotados", String(d.kills), "kills"],
-        ["Nível de fé", String(d.lvl), "star"],
-        ["Moedas", String(d.coins), "coin"],
+        [i18t("endScreen.stat.time"), fmt(d.t), "hourglass"],
+        [i18t("endScreen.stat.defeated"), String(d.kills), "kills"],
+        [i18t("endScreen.stat.faithLevel"), String(d.lvl), "star"],
+        [i18t("endScreen.stat.coins"), String(d.coins), "coin"],
       ];
     const tIco = {};
     if (!o.noImg)
@@ -30147,7 +30023,7 @@
       box(px, py, pw, ph, C.panel, C.line, 4);
       T(label, px + 16, py + 28, 20, C.gold, "left", FB);
       if (!list.length) {
-        T("nenhum", px + 16, py + 84, 22, C.dim, "left", FB);
+        T(i18t("share.card.none"), px + 16, py + 84, 22, C.dim, "left", FB);
         return;
       }
       const avail = pw - 32,
@@ -30180,11 +30056,11 @@
     };
     const BY = HY + HH + 18,
       cw = Math.floor((IW - 16) / 2);
-    slots("ARMAS", d.weapons, M, BY, cw);
-    slots("DONS", d.gifts, M + cw + 16, BY, cw);
+    slots(i18t("share.card.weapons"), d.weapons, M, BY, cw);
+    slots(i18t("share.card.gifts"), d.gifts, M + cw + 16, BY, cw);
     let py = BY + 128 + 14;
     if (d.actives.length) {
-      slots("ATIVAS", d.actives, M, py, IW);
+      slots(i18t("share.card.actives"), d.actives, M, py, IW);
       py += 128 + 14;
     } else if (d.verse) {
       /* sem ativas: o versículo da tela final ocupa o espaço livre */
@@ -30214,8 +30090,8 @@
     box(M, py, IW, PH, C.panel, C.gold, 4);
     const cy0 = py + PH / 2,
       big = PH > 110;
-    fitT("Resista às trevas até o amanhecer!", CW / 2, cy0 - (big ? 18 : 14), IW - 40, big ? 30 : 24, C.cream, "center", FB);
-    fitT("Baixe grátis na Play Store e prove sua fé:", CW / 2, cy0 + (big ? 16 : 12), IW - 40, big ? 26 : 22, C.dim, "center", FB);
+    fitT(i18t("share.card.line1"), CW / 2, cy0 - (big ? 18 : 14), IW - 40, big ? 30 : 24, C.cream, "center", FB);
+    fitT(i18t("share.card.line2"), CW / 2, cy0 + (big ? 16 : 12), IW - 40, big ? 26 : 22, C.dim, "center", FB);
     fitT(SHARE_URL, CW / 2, cy0 + (big ? 52 : 40), IW - 40, big ? 24 : 21, C.gold, "center", FB);
     return c;
   }
@@ -30257,7 +30133,7 @@
     if (IS_NATIVE && window.FeShare && window.FeShare.image) {
       try {
         const r = await window.FeShare.image(card.dataUrl.split(",")[1], text, "Fé Survivor");
-        if (r && r.caption === false) shareCopy(text, "Texto copiado! Cole na legenda da imagem.");
+        if (r && r.caption === false) shareCopy(text, i18t("share.copiedCaption"));
         return "native";
       } catch (e) {
         if (shareCanceled(e)) return "cancel";
@@ -30315,7 +30191,7 @@
       } catch (e2) { }
       t.remove();
     }
-    notify(ok ? msg || "Texto copiado!" : "Não foi possível copiar.", ok ? "ok" : "warn");
+    notify(ok ? msg || i18t("share.copied") : i18t("share.copyFail"), ok ? "ok" : "warn");
     return ok;
   }
   function shareClosePreview() {
@@ -30328,15 +30204,15 @@
     ov.id = "sharePrev";
     ov.className = "share-prev";
     ov.innerHTML =
-      '<div class="share-prev-box"><img alt="Imagem da run" src="' +
+      '<div class="share-prev-box"><img alt="' + i18t("share.imageAlt") + '" src="' +
       card.dataUrl +
-      '"><div class="share-prev-act"><p>Sua imagem está pronta. Use os botões abaixo para enviá-la.</p>' +
-      '<button type="button" class="btn" data-a="send">Compartilhar</button>' +
+      '"><div class="share-prev-act"><p>' + i18t("share.ready") + '</p>' +
+      '<button type="button" class="btn" data-a="send">' + i18t("share.send") + '</button>' +
       '<a class="btn" data-a="save" download="fe-survivor-run.png" href="' +
       card.dataUrl +
-      '">Salvar imagem</a>' +
-      '<button type="button" class="btn" data-a="copy">Copiar texto</button>' +
-      '<button type="button" class="btn" data-a="close">Fechar</button></div></div>';
+      '">' + i18t("share.saveImage") + '</a>' +
+      '<button type="button" class="btn" data-a="copy">' + i18t("share.copyText") + '</button>' +
+      '<button type="button" class="btn" data-a="close">' + i18t("common.close") + '</button></div></div>';
     ov.addEventListener("click", async (ev) => {
       const a = ev.target.closest && ev.target.closest("[data-a]");
       if (!a) {
@@ -30347,7 +30223,7 @@
       if (k === "close") shareClosePreview();
       else if (k === "send") {
         const r = await shareSend(card, text);
-        if (r === "none") notify("Compartilhar não está disponível neste aparelho. Copie o texto.", "warn");
+        if (r === "none") notify(i18t("share.unavailable"), "warn");
       } else if (k === "copy") shareCopy(text);
     });
     gameEl.appendChild(ov);
@@ -30368,7 +30244,7 @@
       if (how === "none") sharePreview(card, text);
     } catch (e) {
       console.warn("[share]", e);
-      notify("Não foi possível gerar a imagem.", "warn");
+      notify(i18t("share.imageFail"), "warn");
     } finally {
       SHARE.busy = false;
       if (b) {
@@ -30408,7 +30284,7 @@
   const CLOUD_SKIP = ["set", "pid", "iapTok", "newsVer"];
   const cloudDate = (t) => {
     try {
-      return new Date(t).toLocaleString("pt-BR", {
+      return new Date(t).toLocaleString(window.FEI18N.intlLocale(), {
         dateStyle: "short",
         timeStyle: "short",
       });
@@ -30472,12 +30348,12 @@
     },
     why() {
       return /entre|sign.?in|login|auth/i.test(FeCloud.lastError || "")
-        ? "Entre no Google Play Games e tente de novo."
-        : "Verifique a conexão e tente de novo.";
+        ? i18t("cloud.signIn")
+        : i18t("cloud.checkConnection");
     },
     async save(manual) {
       if (!Cloud.can()) {
-        if (manual) notify("Disponível apenas no aplicativo instalado.", "warn");
+        if (manual) notify(i18t("settings.common.appOnly"), "warn");
         return false;
       }
       if (Cloud.busy) return false;
@@ -30485,7 +30361,7 @@
       try {
         const rm = await Cloud.remote();
         if (rm.err) {
-          if (manual) notify("Não foi possível acessar o backup. " + Cloud.why(), "warn");
+          if (manual) notify(i18t("cloud.accessFail", { reason: Cloud.why() }), "warn");
           return false;
         }
         /* nunca troca um backup com mais progresso por um save menor sem perguntar (ex.: reinstalou o jogo) */
@@ -30494,36 +30370,30 @@
             if (!Cloud.warned) {
               Cloud.warned = true;
               notify(
-                "Há um backup na nuvem com mais progresso. Veja em Configurações > Conta.",
+                i18t("cloud.moreProgress"),
                 "info",
               );
             }
             return false;
           }
           const yes = await askBox(
-            "Substituir o backup?",
-            "O backup na nuvem (<b>" +
-            cloudDate(rm.j.t) +
-            "</b>) tem <b>" +
-            rm.j.runs +
-            "</b> partidas e este aparelho tem <b>" +
-            (save.runs || 0) +
-            "</b>. Salvar agora troca o backup por um progresso menor.",
-            "Substituir",
-            "Cancelar",
+            i18t("ui.backup.replaceTitle"),
+            i18t("ui.backup.replaceBody", { date: "<b>" + cloudDate(rm.j.t) + "</b>", runs: "<b>" + rm.j.runs + "</b>", localRuns: "<b>" + (save.runs || 0) + "</b>" }),
+            i18t("ui.backup.replaceBtn"),
+            i18t("common.cancel"),
           );
           if (!yes) return false;
         }
         const ok = await FeCloud.save(
           Cloud.pack(),
-          "Fé Survivor | " + (save.runs || 0) + " partidas",
+          i18t("cloud.label", { runs: save.runs || 0 }),
         );
         if (ok) {
           save.set.cloudAt = Date.now();
           persist();
-          if (manual) notify("Backup salvo na nuvem!", "ok");
+          if (manual) notify(i18t("cloud.saved"), "ok");
         } else if (manual)
-          notify("Não foi possível salvar o backup. " + Cloud.why(), "warn");
+          notify(i18t("cloud.saveFail", { reason: Cloud.why() }), "warn");
         return ok;
       } finally {
         Cloud.busy = false;
@@ -30531,39 +30401,35 @@
     },
     async restore() {
       if (!Cloud.can())
-        return notify("Disponível apenas no aplicativo instalado.", "warn");
+        return notify(i18t("settings.common.appOnly"), "warn");
       if (Cloud.busy) return;
       Cloud.busy = true;
       let j = null;
       try {
         const rm = await Cloud.remote();
         if (rm.err)
-          return notify("Não foi possível acessar o backup. " + Cloud.why(), "warn");
+          return notify(i18t("cloud.accessFail", { reason: Cloud.why() }), "warn");
         if (rm.none)
-          return notify("Nenhum backup encontrado nesta conta do Google Play Games.", "info");
+          return notify(i18t("cloud.none"), "info");
         if (rm.bad)
-          return notify("O backup da nuvem está ilegível. Salve um novo backup.", "warn");
+          return notify(i18t("cloud.unreadable"), "warn");
         j = rm.j;
       } finally {
         Cloud.busy = false;
       }
       const yes = await askBox(
-        "Restaurar o backup?",
-        "Backup de <b>" +
-        cloudDate(j.t) +
-        "</b>: " +
-        (j.runs || 0) +
-        " partidas, melhor tempo " +
-        fmt(j.best || 0) +
-        ", " +
-        (j.coins || 0) +
-        " moedas.<br>Este aparelho: " +
-        (save.runs || 0) +
-        " partidas, melhor tempo " +
-        fmt(save.best || 0) +
-        ".<br>O progresso deste aparelho será substituído.",
-        "Restaurar",
-        "Cancelar",
+        i18t("cloud.restoreTitle"),
+        i18t("cloud.restoreBody", {
+          date: "<b>" + cloudDate(j.t) + "</b>",
+          runs: j.runs || 0,
+          best: fmt(j.best || 0),
+          coins: j.coins || 0,
+          localRuns: save.runs || 0,
+          localBest: fmt(save.best || 0),
+          br: "<br>",
+        }),
+        i18t("cloud.restoreBtn"),
+        i18t("common.cancel"),
       );
       if (yes) Cloud.apply(j);
     },
@@ -30591,7 +30457,7 @@
         localStorage.setItem(SAVE_KEY, JSON.stringify(m));
       } catch (e) {
         window.__wiping = false;
-        return notify("Não foi possível restaurar o backup agora. Tente de novo.", "warn");
+        return notify(i18t("cloud.restoreFail"), "warn");
       }
       location.reload();
     },
@@ -30609,7 +30475,7 @@
       if ((save.runs || 0) > 0 || save.set.cloudAt || state !== "menu") return;
       const rm = await Cloud.remote();
       if (rm.j && (rm.j.runs || 0) > 0)
-        notify("Backup na nuvem encontrado! Restaure em Configurações > Conta.", "info");
+        notify(i18t("cloud.found"), "info");
     },
   };
   setTimeout(() => Cloud.hint().catch(() => { }), 8000);
@@ -31429,7 +31295,7 @@
   });
 
   NXW[XM_WI] = {
-    name: "Belém sob a Estrela",
+    name: i18t("content.worlds.3.n"),
     den: [0.2, 0.46, 0.34],
     zone: (cx, cy) =>
       nxZn(cx, cy, 30, 12, 0.08, 0.66)
@@ -31622,7 +31488,7 @@
       save.coins += q.reward;
       persist();
       try {
-        toast("Missão cumprida: " + q.name + " (+" + q.reward + " ouro)");
+        toast(i18t("gameplay.toast.questComplete", { name: q.name, reward: q.reward }));
       } catch (e) {}
     } else persist();
   }
@@ -31650,17 +31516,17 @@
   /* ---------- botão e tela "Evento de Natal" ---------- */
   $("#mDaily").insertAdjacentHTML(
     "beforebegin",
-    '<button class="mb xm-btn" id="mXmas" type="button" hidden><span class="xm-ico"></span>Evento de Natal</button>',
+    '<button class="mb xm-btn" id="mXmas" type="button" hidden><span class="xm-ico"></span>' + i18t("screen.xmas") + '</button>',
   );
-  const fmtD = (s) => s.split("-").reverse().join("/");
+  const fmtD = (s) => fmtDate(s); /* aaaa-mm-dd -> data no formato do idioma */
   function xmLeft() {
     const ms = Date.parse(XM_CFG.end + "T23:59:59-03:00") - Date.now(),
       d = Math.floor(ms / 864e5),
       h = Math.floor((ms % 864e5) / 36e5);
-    if (ms <= 0) return "Encerrado";
+    if (ms <= 0) return i18t("xmas.ended");
     return d > 0
-      ? "Termina em " + d + (d === 1 ? " dia" : " dias") + " e " + h + " h"
-      : "Termina em " + h + " h";
+      ? i18tp("xmas.endsIn", d, { days: d, hours: h })
+      : i18t("xmas.endsInHours", { hours: h });
   }
   let xmTimer = 0;
   function renderXmas(b) {
@@ -31677,12 +31543,10 @@
       XM_CFG.subtitle +
       '</p></div></div><canvas class="xm-art"></canvas>' +
       '<p class="xm-when">' +
-      fmtD(XM_CFG.start) +
-      " a " +
-      fmtD(XM_CFG.end) +
+      i18t("xmas.dateRange", { start: fmtD(XM_CFG.start), end: fmtD(XM_CFG.end) }) +
       ' · <b class="xm-left"></b></p><p class="xm-desc">' +
       WORLDS[xmIdx()].d +
-      '</p><button type="button" class="mb xm-play" id="xmPlay">Jogar em Belém</button><div class="xm-q"></div>';
+      '</p><button type="button" class="mb xm-play" id="xmPlay">' + i18t("xmas.play") + '</button><div class="xm-q"></div>';
     b.appendChild(el);
     const cv = el.querySelector(".xm-art"),
       g = cv.getContext("2d");
@@ -31724,16 +31588,14 @@
           '</span><div class="xm-bar"><i style="width:' +
           Math.round((100 * s.p) / q.goal) +
           '%"></i></div></div><div class="xm-rw">' +
-          (s.claimed ? "Concluída<br>+" + q.reward + " ouro resgatado" : s.p + "/" + q.goal + "<br>+" + q.reward + " ouro") +
+          (s.claimed ? i18t("xmas.questClaimed", { reward: q.reward, br: "<br>" }) : i18t("xmas.questProgress", { p: s.p, goal: q.goal, reward: q.reward, br: "<br>" })) +
           "</div>";
         list.appendChild(row);
       }
       const n = document.createElement("p");
       n.className = "xm-note";
       n.textContent =
-        "Total das missões: " +
-        tot +
-        " moedas de ouro. As skins natalinas (200 ouro cada) ficam na aba Aparência de cada herói e são suas para sempre.";
+        i18t("xmas.note", { total: tot });
       list.appendChild(n);
     };
     paint();
@@ -31751,14 +31613,14 @@
     };
     clearInterval(xmTimer);
     xmTimer = setInterval(() => {
-      if (SCR.hidden || $("#sT").textContent !== "Evento de Natal") {
+      if (SCR.hidden || SCR.dataset.screen !== "xmas") {
         clearInterval(xmTimer);
         return;
       }
       paint();
     }, 30000);
   }
-  $("#mXmas").onclick = () => scr("Evento de Natal", renderXmas);
+  $("#mXmas").onclick = () => scr("xmas", renderXmas);
 
   /* ---------- neve DOM: só em #menu e nas subtelas, só com state==="menu"; nunca na run/pausa/level-up/fim ---------- */
   function xmSnowMake(parent) {
@@ -32034,7 +31896,7 @@
         B.act.tk = (B.act.tk || 0) - dt;
         if (B.act.tk <= 0) {
           B.act.tk = 0.8;
-          hurtPlayer(Math.round(B.dmg * 0.3), "Geada do decreto");
+          hurtPlayer(Math.round(B.dmg * 0.3), i18t("ui.enemy.frostDecree"));
         }
       }
     }
@@ -32216,7 +32078,7 @@
               r = i ? rnd(25, 80) : 0,
               o = { x: g.p.x + Math.cos(aa) * r, y: g.p.y + Math.sin(aa) * r };
             if (g.arena) clampArena(o, 8);
-            T.push({ k: "circ", x: o.x, y: o.y, r: 22, t: 0, delay: 1.15, life: 1.5, dmg: e.dmg, done: false, ice: true, who: "Decreto de Herodes" });
+            T.push({ k: "circ", x: o.x, y: o.y, r: 22, t: 0, delay: 1.15, life: 1.5, dmg: e.dmg, done: false, ice: true, who: i18t("ui.enemy.herodDecree") });
           }
         } else if (k === "cone") {
           e.castT = g.t;
@@ -32230,12 +32092,12 @@
           do safe = Math.floor(rng() * 4);
           while (safe === pq);
           e.act = { k: "xq", fr: 1, t: 0, tel: 1.7, dur: 4.2, safe, tk: 0 };
-          toast("Corra para a luz dourada!");
+          toast(i18t("ui.toast.runToLight"));
         } else {
           e.castT = g.t;
           const n = scaledEventCount(ph ? 4 : 3);
           for (let i = 0; i < n; i++) spawnEnemy("gelido", rng() * 6.2832, 110);
-          toast("Os espíritos do inverno são chamados!");
+          toast(i18t("gameplay.toast.winterSpirits"));
           e.atk = cd();
         }
       }
@@ -32375,7 +32237,7 @@
       t: "boss", x: L.ax, y: L.ay - 2400, hp: mhp, mhp, spd: LX.spd * worldSpd, dmg: LX.dmg, r: 6 * LX.sc,
       spr: LX.sprites[0], sc: LX.sc, mv: "chase", col: LX.col, flash: 0, kx: 0, ky: 0, slowT: 0, shCd: 0, ph: 0, face: 1,
       elite: false, boss: true, dead: false, atk: 2.2, idx: 4, act: null, mass: 10, xmBoss: true, lxBoss: true, lxIntro: true,
-      xmName: "Lúcifer · " + LX.forms[0].name.replace("O ", ""), pi: 0, lastP: "",
+      xmName: i18t("lucifer.bossName", { form: i18t("hero.hud.angelOfLight") }), pi: 0, lastP: "",
     };
     if (S[e.spr] && S[e.spr].hd) e.sc = 1;
     g.enemies.push(e);
@@ -32453,7 +32315,7 @@
     const L = lxState(g);
     if (L.st === "idle" && g.t >= LX.warn && g.t < LX.trigger) {
       L.st = "warn";
-      toast("O céu se cala… algo se aproxima");
+      toast(i18t("gameplay.toast.skyFallsSilent"));
       SFX.play("warn");
     }
     if (L.st === "warn" && g.t >= LX.trigger) lxBegin(g, L);
@@ -32527,7 +32389,7 @@
         burst(e.x, e.y, 40, "#ffe27a", 140);
         burst(e.x, e.y, 20, "#ffffff", 100);
         lxRing(L, e.x, e.y, "#ffe27a", 0.9, 150, 3);
-        banner("LÚCIFER", "O ANJO DE LUZ");
+        banner(i18t("lucifer.banner.name"), i18t("lucifer.banner.light"));
       }
       if (t >= 5.4) lxFightStart(g, L);
     } else if (L.st === "trans") lxTransStep(g, L, dt);
@@ -32681,7 +32543,7 @@
           if (g.arena) clampArena(o, 12);
           L.tz.push({ x: o.x, y: o.y, r: 24, t: 0, delay: 1.25 + i * 0.07, dmg: e.dmg, boom: 0, tk: 0, burn: 3.6 });
         }
-        toast("Fogo Infernal! Saia das marcas");
+        toast(i18t("ui.toast.hellFire"));
         break;
       }
       case "lx_summon":
@@ -32783,7 +32645,7 @@
             const o = spawnEnemy(type, rng() * 6.2832, 100);
             if (o) o.lxSum = true;
           }
-          toast(a.ph ? "Espectros Demoníacos são invocados!" : "Anjos de Luz são invocados!");
+          toast(a.ph ? i18t("gameplay.toast.summonWraiths") : i18t("gameplay.toast.summonAngels"));
         }
         if (a.t >= a.dur) end();
         break;
@@ -32830,7 +32692,7 @@
       L.f2 = 1;
       e.x = L.bx;
       e.spr = LX.sprites[1];
-      e.xmName = "Lúcifer · " + LX.forms[1].name.replace("O ", "");
+      e.xmName = i18t("lucifer.bossName", { form: i18t("hero.hud.fallenAngel") });
       L.env = "F";
       L.dark = 0.4;
       g.flash = 1;
@@ -32839,7 +32701,7 @@
       burst(e.x, e.y, 22, "#7a4fc0", 110);
       lxRing(L, e.x, e.y, "#ff3a2a", 1.0, 170, 3);
       lxRing(L, e.x, e.y, "#a04dff", 1.3, 120, 2);
-      banner("LÚCIFER", "O ANJO CAÍDO");
+      banner(i18t("lucifer.banner.name"), i18t("lucifer.banner.fallen"));
       SFX.play("boss");
     }
     if (t >= 2.6) L.dark = Math.max(0, (L.dark || 0) - dt * 0.2);
@@ -32971,9 +32833,8 @@
     return r;
   };
   function lxEndFx(g) {
-    $("#endT").textContent = "LÚCIFER DERROTADO!";
-    $("#endV").innerHTML =
-      "A Vigília Eterna chegou ao fim.<br>“Eu vi Satanás cair do céu como um relâmpago.” <b>Lucas 10:18</b>";
+    $("#endT").textContent = i18t("lucifer.end.title");
+    $("#endV").innerHTML = i18t("lucifer.end.body", { br: "<br>", ref: "<b>" + i18t("lucifer.end.ref") + "</b>" });
     $("#end").classList.add("end-lucifer");
     if (g.lx && g.lx.first) setTimeout(lxUnlockModal, 650);
   }
@@ -32984,9 +32845,9 @@
     d.id = "lxUnlock";
     d.className = "lxu";
     d.innerHTML =
-      '<div class="lxu-box"><div class="lxu-t">LÚCIFER DERROTADO!</div><canvas id="lxuC" width="64" height="64"></canvas>' +
-      '<div class="lxu-n">Lúcifer</div><p>Você venceu o confronto final da Vigília Eterna. Lúcifer agora está disponível como herói jogável!</p>' +
-      '<small>Escolha-o na seleção de heróis.</small><button id="lxuOk" class="btn">Continuar</button></div>';
+      '<div class="lxu-box"><div class="lxu-t">' + i18t("lucifer.end.title") + '</div><canvas id="lxuC" width="64" height="64"></canvas>' +
+      '<div class="lxu-n">' + i18t("lucifer.unlock.name") + '</div><p>' + i18t("lucifer.unlock.body") + '</p>' +
+      '<small>' + i18t("lucifer.unlock.hint") + '</small><button id="lxuOk" class="btn">' + i18t("common.continue") + '</button></div>';
     document.body.appendChild(d);
     LXU = d;
     lxHeroArt();
@@ -33020,7 +32881,7 @@
   const LXH = { main: null, alt: null };
   if (HX.lucifer)
     Object.defineProperty(HX.lucifer, "quest", {
-      get: () => "Derrote Lúcifer na Vigília Eterna (30:00)",
+      get: () => i18t("lucifer.quest"),
       configurable: true,
       enumerable: true,
     });

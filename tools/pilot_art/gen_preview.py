@@ -12,6 +12,12 @@ for _e,_ok in (('bat','windup'),('fangbat','attack')):
     SPEC[_e]=[('Voo parado','idle','loop'),('Voo','run','loop'),('Impacto no contato','impact',_ok),('Dano','hurt',None),('Morte','death',None)]
 for _e in ('shade','wraith','umbra'):
     SPEC[_e]=[('Flutuar parado','idle','loop'),('Deslocamento','run','loop'),('Impacto no contato','impact','windup'),('Dano','hurt',None),('Morte','death',None)]
+for _e in ('bomber','brute','elite','hexer'):
+    SPEC[_e]=[('Parado','idle','loop'),('Andar','run','loop'),('Impacto/ataque','impact','windup'),('Dano','hurt',None),('Morte','death',None)]
+for _e in ('stalker','scorp'):
+    SPEC[_e]=[('Parado','idle','loop'),('Correr/andar','run','loop'),('Impacto/ataque','impact','windup'),('Dano','hurt',None),('Morte','death',None)]
+for _e in ('gelido','angel_light','abyss_spectre'):
+    SPEC[_e]=[('Parado','idle','loop'),('Deslocamento','run','loop'),('Impacto/ataque','impact','windup'),('Dano','hurt',None),('Morte','death',None)]
 OA=json.load(open('../origall.json'))
 OLDKEY={'davi':'davi','imp':'imp','legiao':'legiao'}
 data={}

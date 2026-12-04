@@ -1,0 +1,40 @@
+{
+ "pt-BR": {
+  "store": {
+   "badge": {
+    "single": "Única"
+   },
+   "starterModal": {
+    "sub": "Primeira compra | oferta única",
+    "hero": "Sansão, o Juiz: herói desbloqueado",
+    "world": "{world}: mundo desbloqueado (+25% de moedas)",
+    "noAds": "Sem anúncios intersticiais para sempre",
+    "buyFor": "Comprar por {price}",
+    "note": "Oferta única. Não se repete."
+   }
+  },
+  "common": {
+   "close": "Fechar",
+   "notNow": "Agora não"
+  }
+ },
+ "en-US": {
+  "store": {
+   "badge": {
+    "single": "One-time"
+   },
+   "starterModal": {
+    "sub": "First purchase | one-time offer",
+    "hero": "Samson, the Judge: hero unlocked",
+    "world": "{world}: world unlocked (+25% coins)",
+    "noAds": "No interstitial ads, forever",
+    "buyFor": "Buy for {price}",
+    "note": "One-time offer. It will not return."
+   }
+  },
+  "common": {
+   "close": "Close",
+   "notNow": "Not now"
+  }
+ }
+}

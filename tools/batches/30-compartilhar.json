@@ -1,0 +1,86 @@
+{
+ "pt-BR": {
+  "share": {
+   "title": {
+    "interrupted": "JORNADA INTERROMPIDA",
+    "victory": "VITÓRIA NA FÉ!",
+    "vigilEnded": "VIGÍLIA ENCERRADA",
+    "defeat": "A FÉ FRAQUEJOU"
+   },
+   "sub": {
+    "interrupted": "Cheguei a {time} nesta jornada.",
+    "victory": "Sobrevivi à noite inteira e derrotei {kills} demônios. Amanheceu!"
+   },
+   "fellTo": "Caí para {enemy} aos {time}.",
+   "heldOutVigil": "Resisti por {time} na vigília.",
+   "shortOfDawn": "Faltaram {time} para o amanhecer.",
+   "against": " contra {enemy}",
+   "text": {
+    "win": "Sobrevivi até o amanhecer no Fé Survivor com {hero}! {kills} derrotados, nível de fé {level}.",
+    "interrupted": "Cheguei a {time} no Fé Survivor com {hero}, nível de fé {level}.",
+    "defeat": "Resisti {time}{who} no Fé Survivor com {hero} (nível de fé {level}). Você aguenta mais?",
+    "cta": "Resista às trevas até o amanhecer! Baixe grátis na Play Store:"
+   },
+   "card": {
+    "subtitle": "ROGUELIKE BÍBLICO",
+    "line1": "Resista às trevas até o amanhecer!",
+    "line2": "Baixe grátis na Play Store e prove sua fé:"
+   },
+   "copiedCaption": "Texto copiado! Cole na legenda da imagem.",
+   "copied": "Texto copiado!",
+   "copyFail": "Não foi possível copiar.",
+   "imageAlt": "Imagem da run",
+   "ready": "Sua imagem está pronta. Use os botões abaixo para enviá-la.",
+   "send": "Compartilhar",
+   "saveImage": "Salvar imagem",
+   "copyText": "Copiar texto",
+   "unavailable": "Compartilhar não está disponível neste aparelho. Copie o texto.",
+   "imageFail": "Não foi possível gerar a imagem."
+  },
+  "hero": {
+   "defaultName": "Herói"
+  }
+ },
+ "en-US": {
+  "share": {
+   "title": {
+    "interrupted": "JOURNEY INTERRUPTED",
+    "victory": "VICTORY IN FAITH!",
+    "vigilEnded": "VIGIL ENDED",
+    "defeat": "FAITH HAS FALTERED"
+   },
+   "sub": {
+    "interrupted": "I reached {time} on this journey.",
+    "victory": "I survived the whole night and defeated {kills} demons. Dawn has come!"
+   },
+   "fellTo": "I fell to {enemy} at {time}.",
+   "heldOutVigil": "I held out for {time} in the vigil.",
+   "shortOfDawn": "I was {time} short of dawn.",
+   "against": " against {enemy}",
+   "text": {
+    "win": "I survived until dawn in Fé Survivor with {hero}! {kills} defeated, faith level {level}.",
+    "interrupted": "I reached {time} in Fé Survivor with {hero}, faith level {level}.",
+    "defeat": "I held out {time}{who} in Fé Survivor with {hero} (faith level {level}). Can you last longer?",
+    "cta": "Resist the darkness until dawn! Download it free on the Play Store:"
+   },
+   "card": {
+    "subtitle": "BIBLICAL ROGUELIKE",
+    "line1": "Resist the darkness until dawn!",
+    "line2": "Download it free on the Play Store and prove your faith:"
+   },
+   "copiedCaption": "Text copied! Paste it in the image caption.",
+   "copied": "Text copied!",
+   "copyFail": "Could not copy.",
+   "imageAlt": "Run image",
+   "ready": "Your image is ready. Use the buttons below to send it.",
+   "send": "Share",
+   "saveImage": "Save image",
+   "copyText": "Copy text",
+   "unavailable": "Sharing is not available on this device. Copy the text.",
+   "imageFail": "Could not generate the image."
+  },
+  "hero": {
+   "defaultName": "Hero"
+  }
+ }
+}

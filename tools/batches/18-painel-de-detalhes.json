@@ -1,0 +1,84 @@
+{
+ "pt-BR": {
+  "lib": {
+   "tree": {
+    "label": "ÁRVORE",
+    "paths": "3 caminhos",
+    "kindWeapon": "Arma",
+    "kindGift": "Dom",
+    "kindActive": "Habilidade ativa",
+    "pathIconAlt": "Ícone do caminho {name}",
+    "pathKicker": "CAMINHO {n} | EVOLUÇÃO",
+    "awakensMastery": "DESPERTA A MAESTRIA",
+    "masteryIconAlt": "Ícone de Maestria {name}",
+    "unlockText": "A árvore é desbloqueada ao atingir o nível máximo ({max}) de {name}. Escolha apenas um dos três caminhos nesta partida. Depois, a carta de Maestria desse caminho volta às escolhas seguintes até ser selecionada.",
+    "preview": "{category} | PRÉVIA DA ÁRVORE",
+    "choosePath": "ESCOLHA SEU CAMINHO",
+    "routesNote": "3 rotas | 1 escolha por partida",
+    "footnote": "Esta é uma biblioteca de consulta. As melhorias são aplicadas durante a partida quando você escolhe as cartas correspondentes."
+   },
+   "and": " e ",
+   "recommendedWith": "Recomendado: com {gift} na build, completa a Evolução Suprema",
+   "detail": {
+    "attacks": "Ataques",
+    "about": "Sobre",
+    "profile": "Perfil",
+    "evolution": "Evolução",
+    "noMastery": "Sem maestria",
+    "challengeHero": "Herói de desafio — sem bônus de classe.",
+    "story": "História",
+    "skins": "Aparências",
+    "tapOutsideCard": "Toque fora da carta para fechar",
+    "tapOutside": "Toque fora para fechar"
+   },
+   "tag": {
+    "mastery": "✦ MAESTRIA LENDÁRIA ✦"
+   }
+  },
+  "common": {
+   "previous": "Anterior",
+   "next": "Próximo"
+  }
+ },
+ "en-US": {
+  "lib": {
+   "tree": {
+    "label": "TREE",
+    "paths": "3 paths",
+    "kindWeapon": "Weapon",
+    "kindGift": "Gift",
+    "kindActive": "Active ability",
+    "pathIconAlt": "Path icon: {name}",
+    "pathKicker": "PATH {n} | EVOLUTION",
+    "awakensMastery": "AWAKENS THE MASTERY",
+    "masteryIconAlt": "Mastery icon: {name}",
+    "unlockText": "The tree unlocks when {name} reaches its maximum level ({max}). Choose only one of the three paths this run. After that, that path's Mastery card returns in later choices until it is picked.",
+    "preview": "{category} | TREE PREVIEW",
+    "choosePath": "CHOOSE YOUR PATH",
+    "routesNote": "3 routes | 1 choice per run",
+    "footnote": "This is a reference library. Upgrades are applied during a run when you pick the matching cards."
+   },
+   "and": " and ",
+   "recommendedWith": "Recommended: with {gift} in your build, completes the Supreme Evolution",
+   "detail": {
+    "attacks": "Attacks",
+    "about": "About",
+    "profile": "Profile",
+    "evolution": "Evolution",
+    "noMastery": "No mastery",
+    "challengeHero": "Challenge hero — no class bonus.",
+    "story": "Story",
+    "skins": "Appearances",
+    "tapOutsideCard": "Tap outside the card to close",
+    "tapOutside": "Tap outside to close"
+   },
+   "tag": {
+    "mastery": "✦ LEGENDARY MASTERY ✦"
+   }
+  },
+  "common": {
+   "previous": "Previous",
+   "next": "Next"
+  }
+ }
+}

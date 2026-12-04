@@ -1,0 +1,152 @@
+{
+ "pt-BR": {
+  "help": {
+   "keys": {
+    "move": {
+     "title": "Mover",
+     "alt": "ou setas"
+    },
+    "aim": {
+     "body": "Automático: as armas acertam o demônio mais próximo.",
+     "note": "Para mirar com o mouse, ative o modo Manual em Configurações e clique."
+    },
+    "active": {
+     "title": "Habilidade ativa",
+     "note": "usa a habilidade selecionada | {keys} trocam"
+    },
+    "space": "Espaço",
+    "bless": {
+     "title": "Escolher bênção",
+     "note": "ou clique na carta | Banir remove uma opção desta partida e Pular continua sem escolher; ambos têm usos limitados."
+    }
+   },
+   "aim": {
+    "title": "Mirar e atacar"
+   },
+   "pause": "Pausar",
+   "touch": {
+    "move": {
+     "body": "Arraste o dedo no {side} da tela."
+    },
+    "aim": {
+     "title": "Mirar e atirar",
+     "body": "Arraste no {side}: a arma mira e atira para onde você arrasta. Um toque atira para a frente.",
+     "note": "Em Configurações, o Ataque pode ser Automático (toque em qualquer lugar para mover)."
+    },
+    "acts": {
+     "title": "Habilidades ativas",
+     "body": "Toque nos botões grandes {side} da tela, perto do polegar."
+    },
+    "bless": {
+     "title": "Bênçãos",
+     "body": "A cada nível, toque na carta que quiser. Use Banir para remover uma opção desta partida ou Pular para continuar sem escolher; ambos têm usos limitados."
+    },
+    "pause": {
+     "body": "Botão {key} no canto superior ou o botão Voltar do Android."
+    }
+   },
+   "objective": {
+    "label": "Objetivo:",
+    "body": "resista até o amanhecer (ou, na Vigília Eterna, sobreviva o máximo que puder). Sobreviva 10 minutos de noite, derrote demônios para ganhar Fé, escolha uma bênção a cada nível e vença os chefes para ganhar a Arca da Aliança."
+   },
+   "gotIt": "Entendi!",
+   "side": {
+    "right": "lado direito",
+    "left": "lado esquerdo"
+   },
+   "at": {
+    "left": "à esquerda",
+    "right": "à direita"
+   },
+   "joystick": {
+    "fixed": "O joystick fica sempre no mesmo lugar: comece o toque nele.",
+    "floating": "O joystick aparece onde você toca."
+   }
+  },
+  "hero": {
+   "unlocked": {
+    "title": "{name} desbloqueado!",
+    "sub": "Escolha-o na tela de Herói",
+    "badge": "NOVO HERÓI"
+   },
+   "watchAd": "Assistir anúncio ({n}/{total})",
+   "wallet": "Você tem {coins} moedas",
+   "walletAvg": " | média de {avg} por partida ({runs} partidas)"
+  }
+ },
+ "en-US": {
+  "help": {
+   "keys": {
+    "move": {
+     "title": "Move",
+     "alt": "or arrow keys"
+    },
+    "aim": {
+     "body": "Automatic: your weapons hit the nearest demon.",
+     "note": "To aim with the mouse, turn on Manual mode in Settings and click."
+    },
+    "active": {
+     "title": "Active ability",
+     "note": "uses the selected ability | {keys} switch"
+    },
+    "space": "Space",
+    "bless": {
+     "title": "Choose a blessing",
+     "note": "or click the card | Banish removes an option for this run and Skip continues without choosing; both have limited uses."
+    }
+   },
+   "aim": {
+    "title": "Aim and attack"
+   },
+   "pause": "Pause",
+   "touch": {
+    "move": {
+     "body": "Drag your finger on the {side} of the screen."
+    },
+    "aim": {
+     "title": "Aim and fire",
+     "body": "Drag on the {side}: your weapon aims and fires where you drag. A tap fires forward.",
+     "note": "In Settings, Attack can be Automatic (tap anywhere to move)."
+    },
+    "acts": {
+     "title": "Active abilities",
+     "body": "Tap the large buttons {side} of the screen, near your thumb."
+    },
+    "bless": {
+     "title": "Blessings",
+     "body": "At each level, tap the card you want. Use Banish to remove an option for this run or Skip to continue without choosing; both have limited uses."
+    },
+    "pause": {
+     "body": "The {key} button in the top corner or the Android Back button."
+    }
+   },
+   "objective": {
+    "label": "Objective:",
+    "body": "hold out until dawn (or, in the Eternal Vigil, survive as long as you can). Survive 10 minutes of night, defeat demons to earn Faith, pick a blessing at each level and beat the bosses to earn the Ark of the Covenant."
+   },
+   "gotIt": "Got it!",
+   "side": {
+    "right": "right side",
+    "left": "left side"
+   },
+   "at": {
+    "left": "on the left",
+    "right": "on the right"
+   },
+   "joystick": {
+    "fixed": "The joystick always stays in the same place: start your touch on it.",
+    "floating": "The joystick appears where you touch."
+   }
+  },
+  "hero": {
+   "unlocked": {
+    "title": "{name} unlocked!",
+    "sub": "Pick it on the Hero screen",
+    "badge": "NEW HERO"
+   },
+   "watchAd": "Watch ad ({n}/{total})",
+   "wallet": "You have {coins} coins",
+   "walletAvg": " | average of {avg} per run ({runs} runs)"
+  }
+ }
+}

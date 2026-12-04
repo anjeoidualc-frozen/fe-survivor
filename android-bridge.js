@@ -99,6 +99,8 @@
       }),
     ]).finally(() => clearTimeout(id));
   };
+  /* textos mostrados ao jogador: vêm do idioma ativo (i18n/i18n.js é carregado antes deste arquivo) */
+  const bt = (k, p) => (window.FEI18N ? window.FEI18N.t(k, p) : k);
   const errTxt = (e) =>
     String(
       (e && e.code != null ? e.code + ": " : "") +
@@ -194,7 +196,7 @@
   /* Anúncio premiado. Emula a API do CrazyGames que o jogo usa. adError recebe o motivo. */
   async function rewarded(cb) {
     if (busy) {
-      cb.adError && cb.adError("Aguarde o anúncio atual terminar.");
+      cb.adError && cb.adError(bt("bridge.adBusy"));
       return;
     }
     busy = true;
@@ -222,7 +224,7 @@
         () =>
           end(
             false,
-            "O anúncio demorou demais para carregar. Verifique a internet e tente de novo.",
+            bt("bridge.adTimeout"),
           ),
         30000,
       );
@@ -238,7 +240,7 @@
               got,
               got
                 ? ""
-                : "Assista o anúncio até o fim para receber a recompensa.",
+                : bt("bridge.adWatchFull"),
             ),
           300,
         ),
@@ -247,14 +249,12 @@
         console.warn("[ads] load", e);
         end(
           false,
-          "Sem anúncio disponível agora" +
-          code(e) +
-          ". Tente de novo em instantes.",
+          bt("bridge.adNoFill", { code: code(e) }),
         );
       });
       await on("onRewardedVideoAdFailedToShow", (e) => {
         console.warn("[ads] show", e);
-        end(false, "Não foi possível exibir o anúncio" + code(e) + ".");
+        end(false, bt("bridge.adShowFail", { code: code(e) }));
       });
       await AdMob.prepareRewardVideoAd({
         adId: adId(),
@@ -264,7 +264,7 @@
       await AdMob.showRewardVideoAd();
     } catch (e) {
       console.warn("[ads]", e);
-      end(false, "Falha ao iniciar anúncios" + code(e) + ".");
+      end(false, bt("bridge.adInitFail", { code: code(e) }));
     }
   }
 
@@ -412,7 +412,7 @@
           });
           const token = t && t.purchaseToken;
           if (!token) {
-            window.FeIAP.lastError = "compra sem token";
+            window.FeIAP.lastError = bt("bridge.purchaseNoToken");
             return false;
           } /* sem token não dá para entregar com segurança */
           tokens[id] = token;

@@ -1,0 +1,98 @@
+{
+ "pt-BR": {
+  "gameplay": {
+   "worldUnlocked": "Mundo liberado: {name}!"
+  },
+  "achievements": {
+   "popup": {
+    "default": "TESTEMUNHO ALCANÇADO"
+   }
+  },
+  "store": {
+   "legacyConverted": "Tesouros antigos convertidos: +{amount} moedas.",
+   "adCoin": {
+    "free": "+{amount} grátis",
+    "tomorrow": "Grátis amanhã",
+    "limit": "Você já usou os {max} anúncios de hoje. Volte amanhã!",
+    "gained": "+{amount} moedas!"
+   }
+  },
+  "runes": {
+   "chosen": "Runas escolhidas",
+   "intro": "Cada ramo tem uma pedra-chave e três níveis. Você escolhe uma runa por degrau; cada nível só abre depois do anterior. Trocar uma runa custa de novo.",
+   "chosenShort": "escolhidas",
+   "lockedLower": "bloqueado",
+   "respec": "Refazer ramo | {cost}",
+   "hint": "Toque em uma runa para ver o efeito, o custo e o que ela exige.",
+   "status": {
+    "equipped": "Equipada neste ramo.",
+    "needsKeystone": "Exige a pedra-chave do ramo {branch}.",
+    "needsPrevious": "Exige {count} escolhas anteriores do ramo {branch}.",
+    "replaces": "Substitui a runa atual deste nível: {name}.",
+    "available": "Disponível."
+   },
+   "button": {
+    "equipped": "Equipada ✓",
+    "locked": "Bloqueada",
+    "swap": "Trocar | {cost}",
+    "pick": "Escolher | {cost}"
+   },
+   "err": {
+    "tierLocked": "Esse nível ainda está bloqueado.",
+    "needCoins": "Faltam {missing} moedas para essa runa.",
+    "respecCost": "Refazer o ramo custa {cost} moedas."
+   },
+   "picked": "{name} escolhida!",
+   "respecConfirm": "Toque de novo em \"Refazer ramo\" para confirmar.",
+   "respecDone": "Ramo {branch} refeito."
+  }
+ },
+ "en-US": {
+  "gameplay": {
+   "worldUnlocked": "World unlocked: {name}!"
+  },
+  "achievements": {
+   "popup": {
+    "default": "TESTIMONY ACHIEVED"
+   }
+  },
+  "store": {
+   "legacyConverted": "Old treasures converted: +{amount} coins.",
+   "adCoin": {
+    "free": "+{amount} free",
+    "tomorrow": "Free tomorrow",
+    "limit": "You have used all {max} ads for today. Come back tomorrow!",
+    "gained": "+{amount} coins!"
+   }
+  },
+  "runes": {
+   "chosen": "Runes chosen",
+   "intro": "Each branch has a keystone and three tiers. You pick one rune per step; each tier only opens after the previous one. Swapping a rune costs coins again.",
+   "chosenShort": "chosen",
+   "lockedLower": "locked",
+   "respec": "Redo branch | {cost}",
+   "hint": "Tap a rune to see its effect, cost and requirements.",
+   "status": {
+    "equipped": "Equipped in this branch.",
+    "needsKeystone": "Requires the keystone of the {branch} branch.",
+    "needsPrevious": "Requires {count} earlier picks in the {branch} branch.",
+    "replaces": "Replaces the current rune in this tier: {name}.",
+    "available": "Available."
+   },
+   "button": {
+    "equipped": "Equipped ✓",
+    "locked": "Locked",
+    "swap": "Swap | {cost}",
+    "pick": "Pick | {cost}"
+   },
+   "err": {
+    "tierLocked": "That tier is still locked.",
+    "needCoins": "You need {missing} more coins for this rune.",
+    "respecCost": "Redoing the branch costs {cost} coins."
+   },
+   "picked": "{name} chosen!",
+   "respecConfirm": "Tap \"Redo branch\" again to confirm.",
+   "respecDone": "{branch} branch redone."
+  }
+ }
+}

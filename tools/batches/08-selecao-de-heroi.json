@@ -1,0 +1,88 @@
+{
+ "pt-BR": {
+  "hero": {
+   "locked": "Bloqueado",
+   "selected": "Escolhido",
+   "masteryLevel": "Maestria Nv {level}",
+   "section": {
+    "attributes": "ATRIBUTOS",
+    "startWeapon": "ARMA INICIAL",
+    "grace": "GRAÇA",
+    "unlock": "COMO DESBLOQUEAR",
+    "heroGrace": "GRAÇA DO HERÓI",
+    "personalGrace": "GRAÇA PESSOAL",
+    "mastery": "MAESTRIA"
+   },
+   "attr": {
+    "salvation": "Salvação",
+    "power": "Poder",
+    "steps": "Passos",
+    "wisdom": "Sabedoria",
+    "reach": "Alcance"
+   },
+   "unlock": {
+    "lucifer": "Vença o confronto final da Vigília Eterna.",
+    "store": "Desbloqueie na Loja."
+   },
+   "bonus": "Bônus: {bonus}",
+   "noGrace": {
+    "name": "Nenhuma",
+    "desc": "Este herói não tem graça especial."
+   },
+   "noGraceLib": {
+    "name": "NENHUMA",
+    "desc": "Sem passiva, escudo ou cura. Desafio para experientes."
+   },
+   "noMastery": {
+    "name": "SEM MAESTRIA",
+    "desc": "Sem bônus de classe."
+   },
+   "nextMastery": "PRÓXIMA M{n} · {name}",
+   "masteryReq": "{perk} — {quest} com {hero}",
+   "maxMastery": "MAESTRIA MÁXIMA"
+  }
+ },
+ "en-US": {
+  "hero": {
+   "locked": "Locked",
+   "selected": "Selected",
+   "masteryLevel": "Mastery Lv {level}",
+   "section": {
+    "attributes": "ATTRIBUTES",
+    "startWeapon": "STARTING WEAPON",
+    "grace": "GRACE",
+    "unlock": "HOW TO UNLOCK",
+    "heroGrace": "HERO'S GRACE",
+    "personalGrace": "PERSONAL GRACE",
+    "mastery": "MASTERY"
+   },
+   "attr": {
+    "salvation": "Salvation",
+    "power": "Power",
+    "steps": "Steps",
+    "wisdom": "Wisdom",
+    "reach": "Reach"
+   },
+   "unlock": {
+    "lucifer": "Win the final showdown of the Eternal Vigil.",
+    "store": "Unlock it in the Store."
+   },
+   "bonus": "Bonus: {bonus}",
+   "noGrace": {
+    "name": "None",
+    "desc": "This hero has no special grace."
+   },
+   "noGraceLib": {
+    "name": "NONE",
+    "desc": "No passive, shield or healing. A challenge for veterans."
+   },
+   "noMastery": {
+    "name": "NO MASTERY",
+    "desc": "No class bonus."
+   },
+   "nextMastery": "NEXT M{n} · {name}",
+   "masteryReq": "{perk} — {quest} with {hero}",
+   "maxMastery": "MAX MASTERY"
+  }
+ }
+}

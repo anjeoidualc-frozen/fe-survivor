@@ -1,0 +1,36 @@
+{
+ "pt-BR": {
+  "ads": {
+   "testTitle": "Anúncio de teste",
+   "simRewarded": "Simulando anúncio recompensado…",
+   "simInterstitial": "Simulando anúncio intersticial…",
+   "unavailable": "Anúncio indisponível agora"
+  },
+  "choiceTools": {
+   "newBlessings": "Novas Bênçãos (ADS)",
+   "plusOneEach": "+1 de cada | AD",
+   "banish": "BANIR",
+   "skip": "PULAR",
+   "banishTitle": "Remova uma bênção das próximas escolhas desta partida.",
+   "skipTitle": "Encerre esta escolha sem selecionar uma bênção e ganhe um pouco de XP.",
+   "banishPrompt": "Toque em uma bênção para bani-la desta partida."
+  }
+ },
+ "en-US": {
+  "ads": {
+   "testTitle": "Test ad",
+   "simRewarded": "Simulating rewarded ad…",
+   "simInterstitial": "Simulating interstitial ad…",
+   "unavailable": "Ad unavailable right now"
+  },
+  "choiceTools": {
+   "newBlessings": "New Blessings (ADS)",
+   "plusOneEach": "+1 of each | AD",
+   "banish": "BANISH",
+   "skip": "SKIP",
+   "banishTitle": "Remove a blessing from the upcoming choices this run.",
+   "skipTitle": "End this choice without picking a blessing and gain a little XP.",
+   "banishPrompt": "Tap a blessing to banish it for this run."
+  }
+ }
+}

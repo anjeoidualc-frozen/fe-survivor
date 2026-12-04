@@ -1,0 +1,86 @@
+{
+ "pt-BR": {
+  "hud": {
+   "level": "NÍVEL {level}",
+   "salvation": "SALVAÇÃO {hp}/{max}",
+   "objective": {
+    "defeat": "Derrote {name}!",
+    "surviveFirstBoss": "Sobreviva | primeiro chefe em {seconds}s",
+    "surviveNextBoss": "Sobreviva | próximo chefe em {seconds}s",
+    "dawn": "Resista até o amanhecer | faltam {seconds}s"
+   },
+   "slot": {
+    "title": "{name} | Nv {level}",
+    "pathMastered": "{path} | MAESTRIA: {mastery}",
+    "pathEvolving": "{path} | caminho evolutivo",
+    "supreme": "✦ Evolução Suprema: {name}",
+    "supremeReady": "✦ Evolução Suprema pronta: aparece na próxima Arca",
+    "emptyWeapon": "Espaço de arma livre",
+    "emptyGift": "Espaço de dom livre"
+   }
+  },
+  "endScreen": {
+   "weapons": "ARMAS",
+   "gifts": "DONS",
+   "title": {
+    "interrupted": "Jornada interrompida",
+    "victory": "Vitória na fé!",
+    "vigilEnded": "Vigília encerrada",
+    "defeat": "A fé fraquejou"
+   },
+   "stat": {
+    "time": "Tempo",
+    "defeated": "Derrotados",
+    "faithLevel": "Nível de fé",
+    "coins": "Moedas"
+   },
+   "newRecord": "NOVO RECORDE",
+   "restart": "Reiniciar"
+  },
+  "menu": {
+   "meta": "Moedas guardadas: {coins} | Melhor tempo: {best} | Partidas: {runs}"
+  }
+ },
+ "en-US": {
+  "hud": {
+   "level": "LEVEL {level}",
+   "salvation": "SALVATION {hp}/{max}",
+   "objective": {
+    "defeat": "Defeat {name}!",
+    "surviveFirstBoss": "Survive | first boss in {seconds}s",
+    "surviveNextBoss": "Survive | next boss in {seconds}s",
+    "dawn": "Hold out until dawn | {seconds}s left"
+   },
+   "slot": {
+    "title": "{name} | Lv {level}",
+    "pathMastered": "{path} | MASTERY: {mastery}",
+    "pathEvolving": "{path} | evolution path",
+    "supreme": "✦ Supreme Evolution: {name}",
+    "supremeReady": "✦ Supreme Evolution ready: appears at the next Ark",
+    "emptyWeapon": "Free weapon slot",
+    "emptyGift": "Free gift slot"
+   }
+  },
+  "endScreen": {
+   "weapons": "WEAPONS",
+   "gifts": "GIFTS",
+   "title": {
+    "interrupted": "Journey interrupted",
+    "victory": "Victory in faith!",
+    "vigilEnded": "Vigil ended",
+    "defeat": "Faith has faltered"
+   },
+   "stat": {
+    "time": "Time",
+    "defeated": "Defeated",
+    "faithLevel": "Faith level",
+    "coins": "Coins"
+   },
+   "newRecord": "NEW RECORD",
+   "restart": "Restart"
+  },
+  "menu": {
+   "meta": "Saved coins: {coins} | Best time: {best} | Runs: {runs}"
+  }
+ }
+}

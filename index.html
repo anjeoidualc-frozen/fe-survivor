@@ -14,6 +14,16 @@
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
 
+    <!-- i18n: núcleo e idiomas ANTES de android-bridge.js e game.js (scripts clássicos, sem fetch) -->
+    <script src="i18n/i18n.js"></script>
+    <script src="i18n/flags.js"></script>
+    <script src="i18n/locales/pt-BR.js"></script>
+    <script src="i18n/locales/en-US.js"></script>
+    <script src="i18n/locales/es-419.js"></script>
+    <script src="i18n/locales/fr-FR.js"></script>
+    <script src="i18n/locales/de-DE.js"></script>
+    <script src="i18n/locales/it-IT.js"></script>
+    <script src="i18n/locales/nl-NL.js"></script>
     <script src="android-bridge.js"></script>
   </head>
 
@@ -21,10 +31,10 @@
     <div id="game">
       <canvas id="c"></canvas>
       <div id="hud" hidden>
-        <div id="xp"><i id="xpfill"></i><span id="xplbl">FÉ</span></div>
-        <div id="obj" class="chip">Sobreviva</div>
+        <div id="xp"><i id="xpfill"></i><span id="xplbl" data-i18n="hud.faith">FÉ</span></div>
+        <div id="obj" class="chip" data-i18n="hud.objective.survive">Sobreviva</div>
         <div id="timer">0:00</div>
-        <button id="pauseBtn" class="icon-only" aria-label="Pausar">
+        <button id="pauseBtn" class="icon-only" aria-label="Pausar" data-i18n-attr="aria-label:hud.pause">
           <span class="uic i-pause"></span>
         </button>
         <div id="fps" class="chip" hidden>FPS: 0</div>
@@ -50,10 +60,10 @@
       </div>
       <div id="stick" hidden><i></i></div>
       <div id="dawnTxt" hidden>
-        <h2>AMANHECEU</h2>
+        <h2 data-i18n="dawn.title">AMANHECEU</h2>
         <p>
-          <span>O choro pode durar uma noite,</span>
-          <span>mas a alegria vem pela manhã. Salmos 30:5</span>
+          <span data-i18n="dawn.line1">O choro pode durar uma noite,</span>
+          <span data-i18n="dawn.line2">mas a alegria vem pela manhã. Salmos 30:5</span>
         </p>
       </div>
 
@@ -79,6 +89,7 @@
             type="button"
             aria-haspopup="dialog"
             aria-label="Perfil"
+            data-i18n-attr="aria-label:screen.profile"
           >
             <span class="prof-frame" id="profBtnFrame"
               ><span class="prof-av" data-icon="davi"></span
@@ -93,6 +104,7 @@
             id="homeWallet"
             class="shop-wallet home-wallet"
             aria-label="Moedas"
+            data-i18n-attr="aria-label:hud.coinsLabel"
           >
             <span class="uic i-coin"></span> <b id="homeWalletVal">0</b>
           </div>
@@ -110,7 +122,7 @@
               class="icon-stack-face mb ib i-book"
               aria-hidden="true"
             ></span>
-            <span class="icon-stack-label">Notícias</span>
+            <span class="icon-stack-label" data-i18n="menu.news">Notícias</span>
           </button>
         </div>
         <div id="topRight" class="top-right"></div>
@@ -123,9 +135,9 @@
             >
             <b id="homeVerseRef">Efésios 6:12</b>
           </p>
-          <p class="sub">Escolha seu herói da fé</p>
+          <p class="sub" data-i18n="menu.chooseHero">Escolha seu herói da fé</p>
           <div id="heroes"></div>
-          <div class="row"><button id="playBtn" class="btn">Jogar</button></div>
+          <div class="row"><button id="playBtn" class="btn" data-i18n="modes.play">Jogar</button></div>
           <div class="meta" id="meta"></div>
         </div>
         <!-- versão e ID do jogador: agora em Configurações > Conta (game.js) -->
@@ -133,24 +145,24 @@
 
       <div id="lvlup" class="ov" hidden>
         <div class="ov-in">
-          <h2 id="lvTitle">Nível 2</h2>
-          <p class="sub" id="lvSub">Escolha uma habilidade</p>
+          <h2 id="lvTitle" data-i18n="levelUp.title.levelUp" data-i18n-params='{"level":2}'>Nível 2</h2>
+          <p class="sub" id="lvSub" data-i18n="levelUp.sub.choose">Escolha uma habilidade</p>
           <div id="cards"></div>
         </div>
       </div>
 
       <div id="pause" class="ov" hidden>
         <div class="ov-in">
-          <h2>Em oração</h2>
-          <p class="sub">Jogo pausado</p>
+          <h2 data-i18n="pause.title">Em oração</h2>
+          <p class="sub" data-i18n="pause.sub">Jogo pausado</p>
           <div class="build" id="pauseBuild"></div>
           <div class="pause-stats" id="pauseStats"></div>
           <div class="row">
-            <button id="resumeBtn" class="btn">Continuar</button>
-            <button id="muteBtn" class="mb">Som: ligado</button>
+            <button id="resumeBtn" class="btn" data-i18n="common.continue">Continuar</button>
+            <button id="muteBtn" class="mb" data-i18n="pause.soundOn">Som: ligado</button>
           </div>
           <div class="row pause-sub">
-            <button id="menuBtn" class="mb">Menu</button>
+            <button id="menuBtn" class="mb" data-i18n="pause.menu">Menu</button>
           </div>
         </div>
       </div>
@@ -158,15 +170,15 @@
       <div id="end" class="ov" hidden>
         <div class="ov-in">
           <div class="end-l">
-            <h2 id="endT">A fé fraquejou</h2>
+            <h2 id="endT" data-i18n="endScreen.title.defeat">A fé fraquejou</h2>
             <p class="verse" id="endV"></p>
             <div class="sumgrid" id="endSum"></div>
             <div class="build" id="endBuild"></div>
           </div>
           <div class="end-r">
             <div class="row">
-              <button id="againBtn" class="btn">Tentar de novo</button>
-              <button id="endMenuBtn" class="btn alt">Menu</button>
+              <button id="againBtn" class="btn" data-i18n="endScreen.tryAgain">Tentar de novo</button>
+              <button id="endMenuBtn" class="btn alt" data-i18n="endScreen.menu">Menu</button>
             </div>
           </div>
         </div>
@@ -182,10 +194,10 @@
         aria-describedby="cfP"
       >
         <div class="ov-in confirm-dialog">
-          <h2 id="cfT">Perder as moedas?</h2>
+          <h2 id="cfT" data-i18n="quit.loseCoins">Perder as moedas?</h2>
           <p class="verse" id="cfP"></p>
           <div class="row">
-            <button id="cfNo" class="btn" type="button">
+            <button id="cfNo" class="btn" type="button" data-i18n="quit.no">
               Continuar jogando
             </button>
             <button id="cfYes" class="btn alt danger" type="button">
@@ -204,13 +216,14 @@
         aria-labelledby="newsT"
       >
         <div class="news-panel">
-          <h2 id="newsT" class="news-title">Notas da Versão</h2>
+          <h2 id="newsT" class="news-title" data-i18n="ui.news.title">Notas da Versão</h2>
           <div id="newsBody" class="news-body"></div>
           <button
             type="button"
             id="newsBack"
             class="mb back-btn"
             aria-label="Voltar"
+            data-i18n-attr="aria-label:common.back"
           >
             <span class="pxchev" aria-hidden="true"></span>
           </button>
@@ -259,6 +272,8 @@
     <script src="content/registry.js"></script>
     <script src="heroes_skins.js"></script>
     <script src="heroes_stories.js"></script>
+    <!-- i18n: aplica o idioma ao catálogo e aos arquivos de conteúdo (depois de todos eles, antes do motor) -->
+    <script src="i18n/content-l10n.js"></script>
     <script src="game.js"></script>
   </body>
 </html>

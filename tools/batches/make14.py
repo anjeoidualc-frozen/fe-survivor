@@ -1,0 +1,17 @@
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
+from i18n_batch import *
+R('''<span class="sc-badge">Única</span><b>\'''','''<span class="sc-badge">' + tx("store.badge.single") + '</span><b>\'''')
+T("store.badge.single","Única","One-time")
+S("Fechar","common.close","Close")
+R('''<span class="starter-badge">Oferta única</span>\'''','''<span class="starter-badge">' + tx("store.badge.oneTime") + '</span>\'''')
+R('''      "Primeira compra | oferta única" +''','''      tx("store.starterModal.sub") +''');T("store.starterModal.sub","Primeira compra | oferta única","First purchase | one-time offer")
+R('''      "Sansão, o Juiz: herói desbloqueado" +''','''      tx("store.starterModal.hero") +''');T("store.starterModal.hero","Sansão, o Juiz: herói desbloqueado","Samson, the Judge: hero unlocked")
+R('''      "Deserto de Sur: mundo desbloqueado (+25% de moedas)" +''','''      tx("store.starterModal.world", { world: PRODUCTS.world1.name }) +''');T("store.starterModal.world","{world}: mundo desbloqueado (+25% de moedas)","{world}: world unlocked (+25% coins)")
+R('''      STARTER.coins.toLocaleString(window.FEI18N.intlLocale()) +
+      " moedas" +''','''      tx("store.coinsCount", { count: STARTER.coins.toLocaleString(window.FEI18N.intlLocale()) }) +''')
+R('''      "Sem anúncios intersticiais para sempre" +''','''      tx("store.starterModal.noAds") +''');T("store.starterModal.noAds","Sem anúncios intersticiais para sempre","No interstitial ads, forever")
+R('''      ("Comprar por " + starterPrice()) +''','''      tx("store.starterModal.buyFor", { price: starterPrice() }) +''');T("store.starterModal.buyFor","Comprar por {price}","Buy for {price}")
+S("Agora não","common.notNow","Not now")
+R('''      "Oferta única. Não se repete." +''','''      tx("store.starterModal.note") +''');T("store.starterModal.note","Oferta única. Não se repete.","One-time offer. It will not return.")
+R('notify("Pacote inicial liberado!", "ok");','notify(tx("store.starter.unlocked"), "ok");')
+finish("14-modal-pacote-inicial")

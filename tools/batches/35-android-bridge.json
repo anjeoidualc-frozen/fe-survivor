@@ -1,0 +1,24 @@
+{
+ "pt-BR": {
+  "bridge": {
+   "adBusy": "Aguarde o anúncio atual terminar.",
+   "adTimeout": "O anúncio demorou demais para carregar. Verifique a internet e tente de novo.",
+   "adWatchFull": "Assista o anúncio até o fim para receber a recompensa.",
+   "adNoFill": "Sem anúncio disponível agora{code}. Tente de novo em instantes.",
+   "adShowFail": "Não foi possível exibir o anúncio{code}.",
+   "adInitFail": "Falha ao iniciar anúncios{code}.",
+   "purchaseNoToken": "compra sem token"
+  }
+ },
+ "en-US": {
+  "bridge": {
+   "adBusy": "Wait for the current ad to finish.",
+   "adTimeout": "The ad took too long to load. Check your internet and try again.",
+   "adWatchFull": "Watch the ad to the end to receive the reward.",
+   "adNoFill": "No ad available right now{code}. Try again in a moment.",
+   "adShowFail": "Could not show the ad{code}.",
+   "adInitFail": "Failed to start ads{code}.",
+   "purchaseNoToken": "purchase without token"
+  }
+ }
+}

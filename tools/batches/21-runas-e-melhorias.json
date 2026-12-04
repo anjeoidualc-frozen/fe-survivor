@@ -1,0 +1,336 @@
+{
+ "pt-BR": {
+  "runes": {
+   "sharpen": {
+    "name": "Afiar a Espada",
+    "desc": "+5% de dano"
+   },
+   "vigor": {
+    "name": "Vigor da Fé",
+    "desc": "+1 de Salvação máxima"
+   },
+   "feet": {
+    "name": "Pés Ligeiros",
+    "desc": "+3% de velocidade"
+   },
+   "discern": {
+    "name": "Discernimento",
+    "desc": "+5% de Fé ganha"
+   },
+   "greed": {
+    "name": "Generosidade",
+    "desc": "+10% de moedas"
+   },
+   "area": {
+    "name": "Alcance da Luz",
+    "desc": "+4% de área das armas"
+   },
+   "skin": {
+    "name": "Pele de Ferro",
+    "desc": "−1 de dano recebido (mín. 1)"
+   },
+   "crit": {
+    "name": "Golpe Certeiro",
+    "desc": "+2% de chance de crítico"
+   },
+   "magnet": {
+    "name": "Ímã da Graça",
+    "desc": "+17% de alcance de coleta"
+   },
+   "k_blade": {
+    "name": "Lâmina Ardente",
+    "desc": "+10% de dano em todas as armas."
+   },
+   "k_crit": {
+    "name": "Olho Sagrado",
+    "desc": "+6% de chance de crítico. Críticos causam 2,5× de dano, em vez de 2×."
+   },
+   "k_wrath": {
+    "name": "Fúria do Justo",
+    "desc": "Ao abater um inimigo, causa +15% de dano por 2 s."
+   },
+   "a1_exec": {
+    "name": "Julgamento",
+    "desc": "+20% de dano contra inimigos com menos de 30% de vida."
+   },
+   "a1_tempo": {
+    "name": "Cadência Sagrada",
+    "desc": "Suas armas disparam 8% mais rápido."
+   },
+   "a2_area": {
+    "name": "Alcance da Luz",
+    "desc": "+10% de área e alcance das armas."
+   },
+   "a2_kb": {
+    "name": "Impacto Divino",
+    "desc": "Golpes empurram os inimigos 40% mais longe."
+   },
+   "a3_sede": {
+    "name": "Sede de Justiça",
+    "desc": "Cada abate restaura 1 de Salvação (máximo de 4 por segundo)."
+   },
+   "a3_guil": {
+    "name": "Juízo Súbito",
+    "desc": "Inimigos com menos de 20% de vida têm 5% de chance de cair na hora. Não afeta chefes."
+   },
+   "k_fort": {
+    "name": "Fortaleza da Fé",
+    "desc": "+20% da Salvação base do herói."
+   },
+   "k_thorn": {
+    "name": "Coroa de Espinhos",
+    "desc": "Ao ser atingido, reflete 4 de dano nos inimigos próximos."
+   },
+   "k_mercy": {
+    "name": "Misericórdia",
+    "desc": "Recupera 10 de Salvação a cada 8 s."
+   },
+   "d1_block": {
+    "name": "Couraça de Fé",
+    "desc": "+7% de chance de bloquear golpes."
+   },
+   "d1_dr": {
+    "name": "Pele de Ferro",
+    "desc": "−3 de dano recebido (mínimo 40% do golpe)."
+   },
+   "d2_refuge": {
+    "name": "Refúgio",
+    "desc": "Depois de ser atingido, fica invulnerável por 1,0 s (em vez de 0,8 s)."
+   },
+   "d2_vigor": {
+    "name": "Vigor da Fé",
+    "desc": "+15% da Salvação base do herói."
+   },
+   "d3_divine": {
+    "name": "Escudo Divino",
+    "desc": "A cada 30 s, fica invulnerável por 2 s."
+   },
+   "d3_aura": {
+    "name": "Aura Sagrada",
+    "desc": "Inimigos próximos perdem 2 de vida por segundo."
+   },
+   "k_ascend": {
+    "name": "Ascensão",
+    "desc": "+8% de velocidade de movimento."
+   },
+   "k_grace": {
+    "name": "Graça Abundante",
+    "desc": "+10% de Fé ganha e +10% de moedas."
+   },
+   "k_pilgrim": {
+    "name": "Peregrino",
+    "desc": "+3% de velocidade e +20% de alcance de coleta."
+   },
+   "u1_magnet": {
+    "name": "Ímã da Graça",
+    "desc": "+15% de alcance de coleta."
+   },
+   "u1_wisdom": {
+    "name": "Sabedoria",
+    "desc": "+10% de Fé ganha."
+   },
+   "u2_tithe": {
+    "name": "Dízimo",
+    "desc": "+20% de moedas ao fim da partida."
+   },
+   "u2_swift": {
+    "name": "Passos Leves",
+    "desc": "+6% de velocidade de movimento."
+   },
+   "u3_acc": {
+    "name": "Juízo Acumulado",
+    "desc": "A cada 20 abates, o próximo golpe causa 50% a mais."
+   },
+   "u3_harvest": {
+    "name": "Colheita",
+    "desc": "3% de chance de cada abate render 1 moeda extra (limite de 30 moedas-base por partida)."
+   },
+   "branch": {
+    "def": "Defesa",
+    "util": "Utilidade"
+   },
+   "tier": {
+    "key": "Pedra-chave",
+    "t1": "Nível 1",
+    "t2": "Nível 2",
+    "t3": "Nível 3"
+   },
+   "choiceControl": {
+    "title": "CONTROLE DAS BÊNÇÃOS",
+    "sub": "Aprimoramentos permanentes do ramo Utilidade | cada nível concede +1 uso por partida.",
+    "skipDesc": "Encerra esta escolha sem selecionar uma bênção e concede um pouco de XP.",
+    "uses": "{uses}/{max} usos"
+   }
+  },
+  "common": {
+   "max": "MÁX."
+  }
+ },
+ "en-US": {
+  "runes": {
+   "sharpen": {
+    "name": "Sharpen the Sword",
+    "desc": "+5% damage"
+   },
+   "vigor": {
+    "name": "Vigor of Faith",
+    "desc": "+1 max Salvation"
+   },
+   "feet": {
+    "name": "Swift Feet",
+    "desc": "+3% speed"
+   },
+   "discern": {
+    "name": "Discernment",
+    "desc": "+5% Faith gained"
+   },
+   "greed": {
+    "name": "Generosity",
+    "desc": "+10% coins"
+   },
+   "area": {
+    "name": "Reach of Light",
+    "desc": "+4% weapon area"
+   },
+   "skin": {
+    "name": "Iron Skin",
+    "desc": "−1 damage taken (min. 1)"
+   },
+   "crit": {
+    "name": "True Strike",
+    "desc": "+2% critical chance"
+   },
+   "magnet": {
+    "name": "Magnet of Grace",
+    "desc": "+17% pickup range"
+   },
+   "k_blade": {
+    "name": "Blazing Blade",
+    "desc": "+10% damage on all weapons."
+   },
+   "k_crit": {
+    "name": "Holy Eye",
+    "desc": "+6% critical chance. Critical hits deal 2.5× damage instead of 2×."
+   },
+   "k_wrath": {
+    "name": "Wrath of the Righteous",
+    "desc": "On kill, deal +15% damage for 2 s."
+   },
+   "a1_exec": {
+    "name": "Judgment",
+    "desc": "+20% damage against enemies below 30% health."
+   },
+   "a1_tempo": {
+    "name": "Sacred Cadence",
+    "desc": "Your weapons fire 8% faster."
+   },
+   "a2_area": {
+    "name": "Reach of Light",
+    "desc": "+10% weapon area and range."
+   },
+   "a2_kb": {
+    "name": "Divine Impact",
+    "desc": "Hits push enemies 40% farther."
+   },
+   "a3_sede": {
+    "name": "Thirst for Justice",
+    "desc": "Each kill restores 1 Salvation (max 4 per second)."
+   },
+   "a3_guil": {
+    "name": "Sudden Judgment",
+    "desc": "Enemies below 20% health have a 5% chance to drop instantly. Does not affect bosses."
+   },
+   "k_fort": {
+    "name": "Fortress of Faith",
+    "desc": "+20% of the hero's base Salvation."
+   },
+   "k_thorn": {
+    "name": "Crown of Thorns",
+    "desc": "When hit, reflects 4 damage to nearby enemies."
+   },
+   "k_mercy": {
+    "name": "Mercy",
+    "desc": "Restores 10 Salvation every 8 s."
+   },
+   "d1_block": {
+    "name": "Breastplate of Faith",
+    "desc": "+7% chance to block hits."
+   },
+   "d1_dr": {
+    "name": "Iron Skin",
+    "desc": "−3 damage taken (minimum 40% of the hit)."
+   },
+   "d2_refuge": {
+    "name": "Refuge",
+    "desc": "After being hit, you are invulnerable for 1.0 s (instead of 0.8 s)."
+   },
+   "d2_vigor": {
+    "name": "Vigor of Faith",
+    "desc": "+15% of the hero's base Salvation."
+   },
+   "d3_divine": {
+    "name": "Divine Shield",
+    "desc": "Every 30 s, you are invulnerable for 2 s."
+   },
+   "d3_aura": {
+    "name": "Sacred Aura",
+    "desc": "Nearby enemies lose 2 health per second."
+   },
+   "k_ascend": {
+    "name": "Ascension",
+    "desc": "+8% movement speed."
+   },
+   "k_grace": {
+    "name": "Abundant Grace",
+    "desc": "+10% Faith gained and +10% coins."
+   },
+   "k_pilgrim": {
+    "name": "Pilgrim",
+    "desc": "+3% speed and +20% pickup range."
+   },
+   "u1_magnet": {
+    "name": "Magnet of Grace",
+    "desc": "+15% pickup range."
+   },
+   "u1_wisdom": {
+    "name": "Wisdom",
+    "desc": "+10% Faith gained."
+   },
+   "u2_tithe": {
+    "name": "Tithe",
+    "desc": "+20% coins at the end of the run."
+   },
+   "u2_swift": {
+    "name": "Light Steps",
+    "desc": "+6% movement speed."
+   },
+   "u3_acc": {
+    "name": "Accumulated Judgment",
+    "desc": "Every 20 kills, your next hit deals 50% more."
+   },
+   "u3_harvest": {
+    "name": "Harvest",
+    "desc": "3% chance for each kill to yield 1 extra coin (cap of 30 base coins per run)."
+   },
+   "branch": {
+    "def": "Defense",
+    "util": "Utility"
+   },
+   "tier": {
+    "key": "Keystone",
+    "t1": "Tier 1",
+    "t2": "Tier 2",
+    "t3": "Tier 3"
+   },
+   "choiceControl": {
+    "title": "BLESSING CONTROLS",
+    "sub": "Permanent upgrades from the Utility branch | each level grants +1 use per run.",
+    "skipDesc": "Ends this choice without picking a blessing and grants a little XP.",
+    "uses": "{uses}/{max} uses"
+   }
+  },
+  "common": {
+   "max": "MAX"
+  }
+ }
+}
