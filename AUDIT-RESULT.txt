@@ -1,0 +1,16 @@
+1) Integridade dos idiomas
+  de-DE: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  en-US: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  es-419: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  fr-FR: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  it-IT: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  nl-NL: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  pt-BR: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  ro-RO: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status draft
+2) Chaves usadas no código existem em todos os idiomas
+  chaves referenciadas: 1037 | inexistentes: 0
+3) Regra +N (scaleDesc) e 4) marcação HTML nas traduções
+5) Chaves órfãs (informativo)
+  não referenciadas literalmente (podem ser dinâmicas): 10
+
+AUDITORIA APROVADA

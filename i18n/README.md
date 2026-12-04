@@ -1,6 +1,6 @@
 # Fé Survivor — Internacionalização (i18n)
 
-Sistema de idiomas do jogo. Idioma padrão e *fallback*: **pt-BR**. Idiomas completos: **en-US**, **es-419**, **fr-FR**, **de-DE**, **it-IT** e **nl-NL** (100% das chaves). O `es-419` usa espanhol neutro latino-americano; a bandeira é dividida em diagonal, com a Espanha acima e a Argentina abaixo (`flag: "ES-AR"`, em `flags.js`). O `fr-FR` usa francês da França (`flag: "FR"`). O `de-DE` usa alemão da Alemanha (`flag: "DE"`) e os versículos da Lutherbibel 1912 (L1912, domínio público). O `it-IT` usa italiano da Itália (`flag: "IT"`) e os versículos da Diodati 1885 (DB1885, domínio público). O `nl-NL` usa neerlandês dos Países Baixos (`flag: "NL"`) e os versículos da De Heilige Schrift 1917 (SV1917, domínio público).
+Sistema de idiomas do jogo. Idioma padrão e *fallback*: **pt-BR**. Idiomas completos: **en-US**, **es-419**, **fr-FR**, **de-DE**, **it-IT** e **nl-NL** (100% das chaves). **ro-RO** está integrado com 100% do catálogo traduzido e auditado. O `es-419` usa espanhol neutro latino-americano; a bandeira é dividida em diagonal, com a Espanha acima e a Argentina abaixo (`flag: "ES-AR"`, em `flags.js`). O `fr-FR` usa francês da França (`flag: "FR"`). O `de-DE` usa alemão da Alemanha (`flag: "DE"`) e os versículos da Lutherbibel 1912 (L1912, domínio público). O `it-IT` usa italiano da Itália (`flag: "IT"`) e os versículos da Diodati 1885 (DB1885, domínio público). O `nl-NL` usa neerlandês dos Países Baixos (`flag: "NL"`) e os versículos da De Heilige Schrift 1917 (SV1917, domínio público).
 Funciona offline, sem módulos ES nem `fetch`: compatível com Capacitor / Android WebView.
 
 ## Estrutura
@@ -16,6 +16,7 @@ i18n/
   locales/de-DE.js     alemão da Alemanha (DE-DE)
   locales/it-IT.js     italiano da Itália (IT-IT)
   locales/nl-NL.js     neerlandês dos Países Baixos (NL-NL)
+  locales/ro-RO.js     romeno da Romênia (RO-RO)
   GLOSSARY.md          termos oficiais e regras de tradução
 tools/                 auditoria, extração, testes e lotes de migração (não vão para o app)
 ```
@@ -37,7 +38,7 @@ Ordem de carregamento no `index.html`: `i18n.js` → `flags.js` → `locales/*.j
    meta: { name: "Spanish (Latin America)", nativeName: "Español (Latinoamérica)", direction: "ltr", intlLocale: "es-419", flag: "", status: "draft" }
    ```
    `status: "draft"` esconde o idioma do jogador até ele ficar completo. Para testar rascunhos, abra o jogo com `?i18nDrafts` na URL.
-2. Traduza todas as chaves, seguindo o `GLOSSARY.md`. Veja o que falta com `node tools/i18n-dump.js "" --missing es-419`.
+2. Traduza todas as chaves, seguindo o `GLOSSARY.md`. Para `ro-RO`, o catálogo já está preenchido em 100%; mantenha `status: "draft"` até cumprir as pendências de fonte e Android descritas em `i18n/README.md` e no pacote de localização. Veja o que falta com `node tools/i18n-dump.js "" --missing es-419`.
    Para gravar lotes planos: `node tools/i18n-merge-flat.js es-419 lote.json` (valida chave, parâmetros e a regra `+N`).
 3. Inclua `<script src="i18n/locales/<código>.js"></script>` no `index.html`, depois dos demais catálogos.
 4. Se a bandeira não existir em `flags.js`, adicione-a (SVG 30×20) ou deixe `flag` vazio.
@@ -47,7 +48,7 @@ Ordem de carregamento no `index.html`: `i18n.js` → `flags.js` → `locales/*.j
 - O validador de nome do jogador já aceita letras de qualquer alfabeto (`\p{L}`).
 
 ## Regras de tradução (resumo)
-Parâmetros `{x}` intactos · sem HTML nas traduções · descrições que começam com `+N` continuam começando com `+N` (`scaleDesc`) · plural com categorias do idioma · versículos em inglês: KJV · versículos em espanhol: Reina-Valera 1909 (RV1909, domínio público) · versículos em francês: Louis Segond 1910 (LS1910, domínio público) · versículos em alemão: Lutherbibel 1912 (L1912, domínio público) · versículos em italiano: Diodati 1885 (DB1885, domínio público) · versículos em neerlandês: De Heilige Schrift 1917 (SV1917, domínio público) · detalhes no `GLOSSARY.md`.
+Parâmetros `{x}` intactos · sem HTML nas traduções · descrições que começam com `+N` continuam começando com `+N` (`scaleDesc`) · plural com categorias do idioma · versículos em inglês: KJV · versículos em espanhol: Reina-Valera 1909 (RV1909, domínio público) · versículos em francês: Louis Segond 1910 (LS1910, domínio público) · versículos em alemão: Lutherbibel 1912 (L1912, domínio público) · versículos em italiano: Diodati 1885 (DB1885, domínio público) · versículos em neerlandês: De Heilige Schrift 1917 (SV1917, domínio público) · versículos em romeno: tradução própria dos excertos ingleses do catálogo-base; não são transcrições integrais de uma edição romena publicada. A licença de uma edição específica deve ser confirmada antes de reproduzi-la · detalhes no `GLOSSARY.md`.
 
 ## Ferramentas
 | Comando | O que faz |
@@ -75,6 +76,12 @@ Ao mudar o `registry.js`: rode `i18n-extract-registry.js --write`, depois `i18n-
 - Preços de reserva em reais (`R$ …`) mostrados só quando a Google Play não responde; com a Play ativa o preço vem na moeda local.
 - Nome padrão do jogador (`Peregrino` + número) é gravado no save no idioma em que foi criado.
 - Mensagens vindas de plugins nativos do Android (Google Play Games/Billing) aparecem no idioma do plugin.
+
+## Estado específico de `ro-RO`
+- O locale foi adicionado ao `index.html`, depois de `nl-NL.js`, e está carregado no runtime. Como `meta.status` é `draft`, não aparece na seleção normal; `?i18nDrafts` libera o idioma para teste.
+- `node tools/i18n-audit.js` retorna cobertura de 100%, sem chaves ausentes/extras/vazias, parâmetros divergentes ou erros de plural.
+- A revisão visual ainda é obrigatória. As fontes incorporadas no pacote têm subconjuntos Latin sem todos os glifos romenos; testar `ă`, `â`, `î`, `ș`, `ț` e maiúsculas em Pixelify Sans, Inter e Press Start 2P. Adicionar fontes Latin Extended licenciadas ou configurar fallbacks antes de liberar.
+- Não usar uma edição bíblica romena publicada como fonte literal sem verificar a licença específica. O locale atual traduz os excertos ingleses existentes no projeto.
 
 ## Limitações conhecidas
 - Testado no Chromium (desktop). A varredura visual percorre tutorial, menus, configurações, loja, perfil e Biblioteca; o início de uma partida com HUD/pausa não é automatizado neste ambiente de navegador em memória. Não houve teste em aparelho Android real.

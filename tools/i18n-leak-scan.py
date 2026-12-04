@@ -18,6 +18,10 @@ elif LOC.lower()=="fr-fr":
 elif LOC.lower()=="it-it":
     # Rileva residui tipici del portoghese senza confondere accenti e parole italiane.
     PTW=re.compile(r"\b(não|você|vocês|nível|dano|inimigos?|demônios?|moedas?|herói|heróis|salvação|jogar|loja|estão|também|ainda|poderão|configurações|opções|ações|informação|coração|oração|missão|missões|bênção|bênçãos|armazenamento|desempenho|aparelho|celular|celulares|jogue|ganhou|consegue|último|última|nenhum|nenhuma|partida|vitória|derrota|habilidade|habilidades|melhoria|melhorias)\b|[ãõ]",re.I)
+elif LOC.lower()=="ro-ro":
+    # O romeno usa diacríticos próprios (ă, â, î, ș, ț); não tratar esses caracteres como vazamento.
+    # Detectar somente palavras e sinais inequívocos de texto português residual.
+    PTW=re.compile(r"[ãõç]|\b(não|você|vocês|nível|dano|inimigos?|demônios?|moedas?|heróis?|salvação|jogar|loja|estão|também|poderão|configurações|opções|ações|informação|coração|oração|missões?|bênçãos?|armazenamento|desempenho|aparelho|celulares?|jogue|ganhou|consegue|últimos?|últimas?|nenhum[ao]?|vitória|derrota|habilidades?|melhorias?|iniciar|continuar|retomar|pausar|comprar|selecionar|seleção|carregando|carregamento|dons)\b",re.I)
 elif LOC.lower()=="nl-nl":
     # Nederlandse diakritische tekens (ë, ï, é) zijn normaal; alleen duidelijke Portugese resten zoeken.
     PTW=re.compile(r"[ãõç]|\b(não|você|vocês|nível|dano|inimigos?|demônios?|moedas?|herói|heróis|salvação|jogar|loja|estão|também|poderão|configurações|opções|ações|informação|coração|oração|missão|missões|bênção|bênçãos|armazenamento|desempenho|aparelho|celular|celulares|jogue|ganhou|consegue|último|última|nenhum|nenhuma|partida|vitória|derrota|habilidade|habilidades|melhoria|melhorias)\b",re.I)

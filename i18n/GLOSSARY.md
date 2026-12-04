@@ -1,10 +1,10 @@
 # Fé Survivor — Glossário de tradução
 
 Termos oficiais usados no jogo. **Traduza sempre do mesmo jeito**: o mesmo termo aparece em menus, cartas, dicas, Biblioteca e notas de versão.
-Idioma-base: `pt-BR`. Idiomas localizados: `en-US`, `es-419`, `fr-FR`, `de-DE`, `it-IT` e `nl-NL`. Para novos idiomas, preencha a coluna do idioma e siga as regras abaixo.
+Idioma-base: `pt-BR`. Idiomas localizados: `en-US`, `es-419`, `fr-FR`, `de-DE`, `it-IT` e `nl-NL`; `ro-RO` está traduzido e auditado, mas permanece em rascunho para revisão visual/Android. Para novos idiomas, preencha a coluna do idioma e siga as regras abaixo.
 
 ## Regras gerais
-1. **Versículos bíblicos:** em `en-US`, use a King James Version (KJV, domínio público); em `es-419`, use a Reina-Valera 1909 (RV1909, domínio público); em `fr-FR`, use a Louis Segond 1910 (LS1910, domínio público); em `de-DE`, use a Lutherbibel 1912 (L1912, domínio público); em `it-IT`, use a Diodati 1885 (DB1885, domínio público); em `nl-NL`, use De Heilige Schrift 1917 (SV1917, domínio público). Preserve a mesma referência e o trecho exibido no jogo, usando `…` quando houver omissão. Para referências em espanhol, use os nomes dos livros localizados (`Salmos 91:1`, `1 Reyes 18:46`); em francês, use os nomes franceses (`Psaume 91:1`, `1 Rois 18:46`); em alemão, use os nomes alemães (`Psalm 91,1`, `1. Könige 18,46`); em italiano, use os nomes italianos (`Salmo 91:1`, `1 Re 18:46`); em neerlandês, use os nomes neerlandeses (`Psalm 91:1`, `1 Koningen 18:46`). A NVI não é de domínio público e não deve ser incorporada sem licença.
+1. **Versículos bíblicos:** em `en-US`, use a King James Version (KJV, domínio público); em `es-419`, use a Reina-Valera 1909 (RV1909, domínio público); em `fr-FR`, use a Louis Segond 1910 (LS1910, domínio público); em `de-DE`, use a Lutherbibel 1912 (L1912, domínio público); em `it-IT`, use a Diodati 1885 (DB1885, domínio público); em `nl-NL`, use De Heilige Schrift 1917 (SV1917, domínio público). Preserve a mesma referência e o trecho exibido no jogo, usando `…` quando houver omissão. Para referências em espanhol, use os nomes dos livros localizados (`Salmos 91:1`, `1 Reyes 18:46`); em francês, use os nomes franceses (`Psaume 91:1`, `1 Rois 18:46`); em alemão, use os nomes alemães (`Psalm 91,1`, `1. Könige 18,46`); em italiano, use os nomes italianos (`Salmo 91:1`, `1 Re 18:46`); em neerlandês, use os nomes neerlandeses (`Psalm 91:1`, `1 Koningen 18:46`). A NVI não é de domínio público e não deve ser incorporada sem licença. Em `ro-RO`, os excertos atuais foram traduzidos a partir dos textos ingleses existentes no projeto; não são transcrições de uma edição romena publicada. Confirme a licença específica antes de adotar literalmente outra tradução bíblica.
 2. **Não traduza:** `Fé Survivor` (marca), `Snow Studio`, `Google Play Games`, `SFX`. O nome nativo do idioma (`Português (Brasil)`, `English (US)`) fica no próprio idioma.
 3. **Nomes bíblicos** seguem a forma consagrada do idioma de destino (ex.: Sansão → Samson, Gideão → Gideon, Débora → Deborah, Elias → Elijah, Jônatas → Jonathan, Baltasar → Balthazar).
 4. **Parâmetros** `{nome}` nunca são traduzidos nem removidos; podem mudar de posição na frase.
@@ -88,3 +88,33 @@ Damage → Danni · Attack speed → Velocità d’attacco · Move speed → Vel
 
 ## Termos neerlandeses
 Faith (XP) → Geloof · Salvation (HP) → Levenspunten · Coins → Munten · Blessing → Zegen · Gift (passiva) → Gave · Active ability → Actieve vaardigheid · Mastery → Meesterschap · Supreme Evolution → Ultieme Evolutie · Eternal Vigil → Eeuwige Wacht · Dawn → Dageraad · Final Hour → Laatste Uur · Ark of the Covenant → Ark van het Verbond · Treasures of the Kingdom → Schatten van het Koninkrijk · Testimonies → Getuigenissen.
+
+
+## Termos romenos (`ro-RO`)
+
+O locale romeno deve manter estas formas de maneira consistente:
+
+| Conceito | Română (`ro-RO`) | Observação |
+|---|---|---|
+| Faith (XP) | Credință | Experiência do jogador |
+| Salvation / HP | Viață | Vida/saúde do herói na interface |
+| Coins | Monede | Moedas comuns |
+| Blessing | Binecuvântare | Carta de escolha ao subir de nível |
+| Gift / Passive | Dar | Dom/passiva |
+| Active ability | Abilitate activă | Habilidade ativa |
+| Grace | Har | Graça pessoal do herói |
+| Boss | Șef | Chefe de fase |
+| Eternal Vigil | Veghea veșnică | Modo de jogo |
+| Dawn | Zori | Modo de jogo |
+| Supreme Evolution | Evoluție supremă | Evolução de equipamento |
+| Mastery | Măiestrie | Maestria |
+| Ark of the Covenant | Chivotul Legământului | Nome bíblico |
+| Testimonies | Mărturii | Conquistas |
+| Library | Bibliotecă | Menu de conteúdo |
+| Appearance / Skin | Aspect | Aparência cosmética |
+
+### Referências bíblicas romenas
+
+Usar nomes romenos dos livros e preservar o padrão capítulo:versículo. Formas usadas no catálogo: Geneza, Exodul, Leviticul, Numeri, Deuteronomul, Iosua, Judecători, Rut, 1 Samuel, 2 Samuel, 1 Regi, 2 Regi, 1 Cronici, 2 Cronici, Ezra, Neemia, Estera, Iov, Psalmul/Psalmii, Proverbe, Eclesiastul, Isaia, Ieremia, Plângerile lui Ieremia, Ezechiel, Daniel, Osea, Ioel, Amos, Obadia, Iona, Mica, Naum, Habacuc, Țefania, Hagai, Zaharia, Maleahi, Matei, Marcu, Luca, Ioan, Faptele Apostolilor, Romani, 1 Corinteni, 2 Corinteni, Galateni, Efeseni, Filipeni, Coloseni, 1 Tesaloniceni, 2 Tesaloniceni, 1 Timotei, 2 Timotei, Tit, Filimon, Evrei, Iacov, 1 Petru, 2 Petru, 1 Ioan, 2 Ioan, 3 Ioan, Iuda e Apocalipsa.
+
+**Atenção tipográfica:** preservar os caracteres romenos `ă`, `â`, `î`, `ș`, `ț` e suas maiúsculas. Não substituir `ș` por `ş` nem `ț` por `ţ` (letras com cedilha), pois são caracteres Unicode distintos.

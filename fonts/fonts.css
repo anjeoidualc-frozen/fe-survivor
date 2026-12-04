@@ -1,5 +1,84 @@
-@font-face{font-family:'Pixelify Sans';font-weight:400;font-style:normal;font-display:swap;src:url(pixelify-sans-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Pixelify Sans';font-weight:600;font-style:normal;font-display:swap;src:url(pixelify-sans-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Press Start 2P';font-weight:400;font-style:normal;font-display:swap;src:url(press-start-2p-latin-400-normal.woff2) format('woff2')}
-/* Inter (SIL OFL 1.1, ver Inter-OFL.txt): variável, latim com acentos, pesos 100-900 */
-@font-face{font-family:'Inter';font-weight:100 900;font-style:normal;font-display:swap;src:url(inter-latin-var.woff) format('woff')}
+/* Fé Survivor — fontes do jogo (v0.72 · i18n)
+ *
+ * Cada família é declarada uma vez por arquivo. As pilhas de fallback (--f-title / --f-body
+ * em style.css e CF / SYS_STACK em game.js) dizem em que ordem o navegador procura cada
+ * caractere; a unicode-range de cada rosto impede o download de arquivos grandes
+ * (Noto CJK, ~10 MB cada) quando o texto é só latim.
+ *
+ * Cobertura (medida nos arquivos incluídos):
+ *   Pixelify Sans  : ASCII, Latin-1, Latin Extended-A, Cirílico parcial, grego parcial
+ *   Press Start 2P : ASCII, Latin-1, Latin Extended-A parcial, Cirílico (quase todo)
+ *   Inter          : Latin Extended-A/B completo, Cirílico completo (inclui ukrainiano Є Ї І Ґ), grego
+ *   DotGothic16    : kana completo (pixel), Kanji JIS nível 1, Latin-1
+ *   Noto Sans JP   : kana, Kanji japonês, Latin Extended
+ *   Noto Sans TC   : Hanzi tradicional (chinês de Taiwan/Hong Kong)
+ *   Noto Sans KR   : Hangul completo, Hanja comum
+ *   Chinês simplificado (ex.: 简) NÃO está coberto por nenhum arquivo: ver README do i18n.
+ *
+ * Licenças: SIL OFL 1.1 (ver OFL.txt em cada pasta).
+ */
+
+/* ---------- Pixel (títulos e corpo) ---------- */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("Press_Start_2P/PressStart2P-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("Pixelify_Sans/PixelifySans-VariableFont_wght.ttf") format("truetype");
+}
+
+/* DotGothic16: pixel japonês; usado só para kana e Kanji, mantendo o visual de pixel */
+@font-face {
+  font-family: 'DotGothic16';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("DotGothic16/DotGothic16-Regular.ttf") format("truetype");
+  unicode-range: U+3000-303F, U+3040-30FF, U+31F0-31FF, U+FF00-FFEF, U+3400-4DBF, U+4E00-9FFF;
+}
+
+/* ---------- Inter: sans-serif com Latin Extended-A/B, cirílico e grego ---------- */
+/* Variável (wght 100–900). Usada no modo "Fonte sem serifa" e como fallback de acentos. */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+}
+
+/* ---------- CJK (Noto Sans, SIL OFL 1.1) ---------- */
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf") format("truetype");
+  unicode-range: U+3000-303F, U+3040-30FF, U+31F0-31FF, U+FF00-FFEF, U+3400-4DBF, U+4E00-9FFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("Noto_Sans_TC/NotoSansTC-VariableFont_wght.ttf") format("truetype");
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("Noto_Sans_KR/NotoSansKR-VariableFont_wght.ttf") format("truetype");
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+3400-4DBF, U+4E00-9FFF, U+AC00-D7AF, U+FF00-FFEF;
+}

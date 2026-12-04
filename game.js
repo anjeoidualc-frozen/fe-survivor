@@ -1887,11 +1887,15 @@
     ctx = cv.getContext("2d");
   /* v0.46: fontes do canvas e opção "Fonte sem serifa" (as fontes de HTML vêm de --f-title/--f-body no CSS).
      v0.53: a opção usa a Inter embutida em fonts/ (igual em todos os aparelhos); mesma pilha no CSS (html.sysfont). */
+  /* v0.72: pilhas com fallback (latim estendido, cirílico e CJK) — iguais às de style.css (--f-title / --f-body). */
+  const CJK_STACK = '"DotGothic16","Noto Sans JP","Noto Sans TC","Noto Sans KR"';
+  const PIXEL_BODY_STACK = '"Pixelify Sans","Inter",' + CJK_STACK + ',monospace';
+  const PIXEL_TITLE_STACK = '"Press Start 2P","Pixelify Sans","Inter",' + CJK_STACK + ',monospace';
   const CF = {
-    body: '"Pixelify Sans",monospace',
-    title: '"Press Start 2P","Pixelify Sans",monospace',
+    body: PIXEL_BODY_STACK,
+    title: PIXEL_TITLE_STACK,
   };
-  const SYS_STACK = "Inter,Verdana,Tahoma,Arial,Helvetica,sans-serif";
+  const SYS_STACK = "Inter,\"Noto Sans JP\",\"Noto Sans TC\",\"Noto Sans KR\",Verdana,Tahoma,Arial,Helvetica,sans-serif";
   function applyFont() {
     const sys = !!(save && save.set && save.set.sysfont);
     document.documentElement.classList.toggle("sysfont", sys);
@@ -1900,8 +1904,8 @@
         document.fonts.load("16px Inter");
       } catch (e) { }
     }
-    CF.body = sys ? SYS_STACK : '"Pixelify Sans",monospace';
-    CF.title = sys ? SYS_STACK : '"Press Start 2P","Pixelify Sans",monospace';
+    CF.body = sys ? SYS_STACK : PIXEL_BODY_STACK;
+    CF.title = sys ? SYS_STACK : PIXEL_TITLE_STACK;
   }
   let VW = 480,
     VH = 270,

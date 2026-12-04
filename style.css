@@ -13,8 +13,10 @@
   --blood: #e0475a;
   --blood-d: #5c1626;
   --mute: #a79ec7;
-  --f-title: "Press Start 2P", "Courier New", monospace;
-  --f-body: "Pixelify Sans", "Courier New", monospace;
+  /* v0.72: pilhas com fallback para latim estendido, cirílico (ru/uk) e CJK (ja/ko/zh-TW).
+     Ordem: fonte de pixel > Inter (acentos/cirílico que a pixel não tem) > pixel japonesa > Noto CJK. */
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", "Courier New", monospace;
+  --f-body: "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", "Courier New", monospace;
   color-scheme: dark;
   /*margens seguras: o Capacitor injeta --safe-area-inset-*; em WebViews novos o env() também funciona*/
   --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
@@ -3342,8 +3344,8 @@ span b {
 
 /* Opção "Fonte sem serifa" (Configurações): Inter embutida no jogo, igual em todos os aparelhos */
 html.sysfont {
-  --f-title: Inter, Verdana, Tahoma, Arial, Helvetica, sans-serif;
-  --f-body: Inter, Verdana, Tahoma, Arial, Helvetica, sans-serif;
+  --f-title: Inter, "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", Verdana, Tahoma, Arial, Helvetica, sans-serif;
+  --f-body: Inter, "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", Verdana, Tahoma, Arial, Helvetica, sans-serif;
 }
 
 html.sysfont .ov h1,
