@@ -10863,7 +10863,8 @@ canvas.xm-art {
 .lang-btn:hover { border-color: var(--gold-d); }
 .lang-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .lang-btn.on { border-color: var(--gold); color: var(--gold); background: var(--panel-2); }
-.lang-btn.on::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: auto; background: var(--gold); }
+/* v0.72: marca do idioma ativo = assets/ui/check.png, pequena e um pouco mais para baixo */
+.lang-btn.on::after { content: ""; flex: none; align-self: flex-end; width: 12px; height: 12px; margin: 0 2px 4px auto; background: url("assets/ui/check.png") center / contain no-repeat; image-rendering: pixelated; }
 .lang-flag { width: 30px; height: 20px; flex: none; border: 1px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); image-rendering: pixelated; }
 .lang-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lang-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
@@ -10875,3 +10876,33 @@ canvas.xm-art {
 .lang-note { align-self: flex-start; max-width: 100%; margin: 0; color: var(--mute); font-size: 12px; line-height: 1.4; }
 @keyframes langFade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .lang-applying { animation: none; opacity: 1; } }
+
+/* v0.72: "Toque para iniciar" pulsante, no fim do carregamento da abertura */
+.boot-tap { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #f2c14e; font-family: var(--f-title, monospace); font-size: clamp(12px, 4vw, 18px); text-shadow: 3px 3px #000; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.boot-tap.show { opacity: 1; animation: bootTapPulse 1.6s ease-in-out infinite; }
+@keyframes bootTapPulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+
+/* v0.72: estrelas em PNG (assets/ui/star.png). Vazia = apagada; prévia e acesa = cores originais do PNG, com brilho dourado */
+.rate-star .rate-star-img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: grayscale(1) brightness(0.55) sepia(0.35) hue-rotate(215deg) saturate(2.2);
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+.rate-star.pre .rate-star-img,
+.rate-star.on .rate-star-img {
+  filter: none;
+}
+.rate-star.pre:not(.on) .rate-star-img {
+  opacity: 0.72;
+}
+.rate-star.on .rate-star-img {
+  filter: drop-shadow(0 0 5px rgba(242, 193, 78, 0.65));
+}
+.rate-star.pop .rate-star-img {
+  animation: starPop 0.38s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}

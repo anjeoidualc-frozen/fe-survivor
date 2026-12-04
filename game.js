@@ -7134,14 +7134,14 @@
   /* ================= Configurações em seções (menu inicial e pausa) =================
      Links: preencha SOCIAL_LINKS e TERMS_URL. Link vazio = o botão avisa "em breve".
      Ícones das redes: assets/ui/instagram.png, youtube.png, tiktok.png e discord.png (opcionais). */
-  const SOCIAL_LINKS = { instagram: "", youtube: "", tiktok: "", discord: "" };
+  const SOCIAL_LINKS = { instagram: "https://www.instagram.com/fe_survivor_roguelike", youtube: "https://www.youtube.com/@fe_survivor_roguelike", tiktok: "https://www.tiktok.com/@fe_survivor_roguelike", discord: "" };
   const SOCIAL_LABEL = {
     instagram: "Instagram",
     youtube: "YouTube",
     tiktok: "TikTok",
     discord: "Discord",
   };
-  const TERMS_URL = "";
+  const TERMS_URL = "https://anjeoidualc-frozen.github.io/fe-survivor-docs/";
   const SET_TABS = [
     ["audio", i18t("settings.tabs.audio")],
     ["video", i18t("settings.tabs.video")],
@@ -7744,7 +7744,9 @@
     icons: {},
     ach: {} /* opcional: { k25: 'icons/ach/outro.png' } */,
     ui: {},
-    loading: {}, /* opcional: { scenes: [{ video: 'loading/a.mp4', image: 'loading/a.png' }, …] } */
+    /* Cena oficial da abertura (antes da splash Snow Studio): assets/loading/video_oficial.mp4 e assets/loading/imagem_oficial.png.
+       Para voltar às 21 cenas aleatórias, remova o bloco 'scenes' abaixo. */
+    loading: { scenes: [{ video: "loading/video_oficial.mp4", image: "loading/imagem_oficial.png" }] },
     modes:
       {} /* opcional: { dawn: 'modes/amanhecer.jpg', vigil: '...', upcoming: '...' } */,
     sfx: {},
@@ -15369,7 +15371,20 @@
       st.setAttribute("role", "radio");
       st.setAttribute("aria-checked", "false");
       st.setAttribute("aria-label", i + " / 5");
-      st.innerHTML = STAR_SVG;
+      /* v0.72: estrela em PNG (assets/ui/star.png; reserva assets/ui/rate.png) com as cores do estado pelo CSS;
+         se nenhum PNG existir, desenha a estrela pixel (STAR_SVG), como antes */
+      const im = document.createElement("img");
+      im.className = "rate-star-img";
+      im.alt = "";
+      im.draggable = false;
+      im.onerror = () => {
+        if (!im.dataset.fb) {
+          im.dataset.fb = "1";
+          im.src = ASSET_DIR + "ui/rate.png";
+        } else st.innerHTML = STAR_SVG;
+      };
+      im.src = ASSET_DIR + "ui/star.png";
+      st.appendChild(im);
       st.onmouseenter = () => paint(i, "pre");
       /* qualquer estrela: acende de 1 até ela (com a animação) e, logo depois, abre a Play Store, igual ao botão amarelo */
       st.onclick = () => {
@@ -17789,6 +17804,7 @@
       };
     $("#bootTxt").textContent = i18t("ui.boot.loading");
     setSub(i18t("ui.boot.preparing"));
+    try { musSet("menu"); musApply(); } catch (e) { } /* v0.72: a música do menu já começa na splash (se o navegador bloquear, o 1º toque inicia) */
     /* ===== Cenas de carregamento: vídeo curto (mudo, em loop) + imagem de fallback =====
        Arquivos: assets/loading/loading_01.mp4 … loading_21.mp4 e assets/loading/loading_01.png … loading_21.png.
        A imagem aparece primeiro e fica como reserva: se o vídeo não existir, der erro, travar ou o aparelho
@@ -17997,11 +18013,32 @@
       tL = performance.now();
       startBootVideo();
     }, 2500);
-    const done = () => {
-      fin = 1;
-      fill.style.width = "100%";
-      pct.textContent = "100%";
-      setTimeout(() => {
+    /* v0.72: barra com 5,305 s no total e "travadas" (como se ainda carregasse algo). Nunca passa do progresso real. */
+    const BAR_MS = 5305,
+      STALLS = [[0.19, 420], [0.43, 640], [0.68, 380], [0.9, 520]],
+      runMs = BAR_MS - STALLS.reduce((a, q) => a + q[1], 0);
+    let tlFrac = 0,
+      stallUntil = 0,
+      stallI = 0,
+      lastT = 0;
+    const BOX = $("#bootBox");
+    if (BOX) BOX.style.transition = "opacity .4s ease";
+    /* fim do carregamento: some com a HUD (barra, % e textos) e mostra "Toque para iniciar" */
+    const showTap = () => {
+      if (!B || B.querySelector(".boot-tap")) return;
+      const tap = document.createElement("div");
+      tap.className = "boot-tap";
+      tap.textContent = i18t("ui.boot.tapToStart");
+      B.appendChild(tap);
+      requestAnimationFrame(() => tap.classList.add("show"));
+      let going = false;
+      const go = () => {
+        if (going) return;
+        going = true;
+        tap.classList.remove("show");
+        B.removeEventListener("pointerdown", go);
+        removeEventListener("keydown", go);
+        try { musSet("menu"); musApply(); } catch (e) { }
         if (!save.tut) {
           if (save.runs > 0 || save.help) {
             save.tut = 1;
@@ -18018,18 +18055,43 @@
             else profWelcomeMaybe();
           } catch (e) { }
         }, 650);
-      }, 350);
+      };
+      B.addEventListener("pointerdown", go);
+      addEventListener("keydown", go);
+    };
+    const done = () => {
+      fin = 1;
+      fill.style.width = "100%";
+      pct.textContent = "100%";
+      setTimeout(() => {
+        if (BOX) BOX.style.opacity = "0";
+        setTimeout(() => {
+          if (BOX) BOX.style.display = "none";
+          showTap();
+        }, 450);
+      }, 250);
     };
     const iv = setInterval(() => {
       if (!tL || fin) return;
-      const now = performance.now(),
-        as = BOOT.total ? BOOT.done / BOOT.total : 1;
+      const now = performance.now();
+      if (!lastT) lastT = now;
+      const dt = now - lastT;
+      lastT = now;
+      if (now >= stallUntil && tlFrac < 1) {
+        tlFrac = Math.min(1, tlFrac + dt / runMs);
+        if (stallI < STALLS.length && tlFrac >= STALLS[stallI][0]) {
+          tlFrac = STALLS[stallI][0];
+          stallUntil = now + STALLS[stallI][1];
+          stallI++;
+        }
+      }
+      const as = BOOT.total ? BOOT.done / BOOT.total : 1;
       const tg = Math.min(1, (P.fonts + as * 6 + P.init + P.pgs * 3) / 11);
-      shown = Math.min(tg, shown + Math.max((tg - shown) * 0.12, 0.006));
+      shown = Math.min(tlFrac, tg);
       const v = Math.floor(shown * 100);
       fill.style.width = v + "%";
       pct.textContent = v + "%";
-      if ((shown >= 0.999 && now - tL > 1600) || now - tL > 14000) {
+      if ((tlFrac >= 1 && tg >= 0.999) || now - tL > 14000) {
         clearInterval(iv);
         done();
       }

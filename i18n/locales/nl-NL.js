@@ -217,7 +217,8 @@ FEI18N.registerLocale("nl-NL", {
       "boot": {
         "loading": "LADEN",
         "preparing": "Het spel wordt voorbereid…",
-        "signingIn": "Aanmelden bij Google Play Games…"
+        "signingIn": "Aanmelden bij Google Play Games…",
+        "tapToStart": "Tik om te starten"
       },
       "skins": {
         "change": "Wijzigen",

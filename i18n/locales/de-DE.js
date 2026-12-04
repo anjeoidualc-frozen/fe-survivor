@@ -215,7 +215,8 @@ FEI18N.registerLocale("de-DE", {
       "boot": {
         "loading": "LADEN",
         "preparing": "Spiel wird vorbereitet…",
-        "signingIn": "Anmeldung bei Google Play Games…"
+        "signingIn": "Anmeldung bei Google Play Games…",
+        "tapToStart": "Zum Starten tippen"
       },
       "skins": {
         "change": "Ändern",
