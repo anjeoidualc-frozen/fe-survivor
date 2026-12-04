@@ -26,7 +26,10 @@ FEI18N.registerLocale("en-US", {
         "desc": "Choose the game language",
         "applied": "Language changed",
         "hint": "The game reloads briefly to apply the language. Your progress is kept.",
-        "applying": "Applying language…"
+        "applying": "Applying language…",
+        "aiNote": "Translation made by a human with the support of generative artificial intelligence.",
+        "reportButton": "Report error",
+        "reportSubject": "Fé Survivor · translation error ({lang})"
       },
       "audio": {
         "music": "Music"

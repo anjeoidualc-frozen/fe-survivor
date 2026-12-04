@@ -10870,5 +10870,8 @@ canvas.xm-art {
 .lang-pct { display: block; margin-top: 2px; font-size: 11px; line-height: 1.2; opacity: 0.8; white-space: nowrap; }
 .lang-applying { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(12, 9, 24, 0.94); color: var(--gold); font: 10px var(--f-title); text-align: center; opacity: 0; animation: langFade 0.25s ease forwards; }
 .lang-applying .lang-flag { width: 60px; height: 40px; }
+/* v0.72: aviso de tradução e botão "Informar erro" abaixo da grade de idiomas */
+.lang-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
+.lang-note { align-self: flex-start; max-width: 100%; margin: 0; color: var(--mute); font-size: 12px; line-height: 1.4; }
 @keyframes langFade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .lang-applying { animation: none; opacity: 1; } }

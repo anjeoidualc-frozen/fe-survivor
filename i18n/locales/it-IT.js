@@ -24,7 +24,10 @@ FEI18N.registerLocale("it-IT", {
         "desc": "Scegli la lingua del gioco",
         "applied": "Lingua modificata",
         "hint": "Il gioco si ricaricherà brevemente per applicare la lingua. I tuoi progressi saranno mantenuti.",
-        "applying": "Applicazione della lingua…"
+        "applying": "Applicazione della lingua…",
+        "aiNote": "Traduzione effettuata da un essere umano con il supporto dell'intelligenza artificiale generativa.",
+        "reportButton": "Segnala l'errore",
+        "reportSubject": "Fé Survivor · errore di traduzione ({lang})"
       },
       "audio": {
         "music": "Musica"

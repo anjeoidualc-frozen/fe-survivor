@@ -354,7 +354,10 @@ FEI18N.registerLocale("ro-RO", {
         "applying": "Se aplică limba…",
         "applied": "Limba a fost schimbată",
         "desc": "Alege limba jocului",
-        "title": "Limbă"
+        "title": "Limbă",
+        "aiNote": "Traducere realizată de o persoană, cu sprijinul inteligenței artificiale generative.",
+        "reportButton": "Raportează o eroare",
+        "reportSubject": "Fé Survivor · eroare de traducere ({lang})"
       }
     },
     "menu": {

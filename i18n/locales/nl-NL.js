@@ -26,7 +26,10 @@ FEI18N.registerLocale("nl-NL", {
         "desc": "Kies de taal van het spel",
         "applied": "Taal gewijzigd",
         "hint": "Het spel wordt kort opnieuw geladen om de taal toe te passen. Je voortgang blijft behouden.",
-        "applying": "Taal wordt toegepast…"
+        "applying": "Taal wordt toegepast…",
+        "aiNote": "Vertaling gemaakt door een mens met ondersteuning van generatieve kunstmatige intelligentie.",
+        "reportButton": "Fout melden",
+        "reportSubject": "Fé Survivor · vertaalfout ({lang})"
       },
       "audio": {
         "music": "Muziek"

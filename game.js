@@ -7526,6 +7526,24 @@
           grid.appendChild(bt);
         });
         body.appendChild(grid);
+        /* v0.72: aviso de tradução humana com apoio de IA + "Informar erro" (mesmo mailto do Suporte) */
+        const foot = document.createElement("div");
+        foot.className = "lang-foot";
+        const note = document.createElement("p");
+        note.className = "lang-note";
+        note.textContent = I.t("settings.language.aiNote");
+        foot.appendChild(note);
+        foot.appendChild(
+          btn(I.t("settings.language.reportButton"), () =>
+            openExt(
+              "mailto:" +
+                SUPPORT_EMAIL +
+                "?subject=" +
+                encodeURIComponent(I.t("settings.language.reportSubject", { lang: I.getLocale() })),
+            ),
+          ),
+        );
+        body.appendChild(foot);
       },
       /* ---------- Sobre: documentos, avaliação e redes ---------- */
       about() {
@@ -16931,7 +16949,7 @@
     openLevelUp();
   }
   /* ================= v0.24: links, desafio do dia (Brasília), Play Games, ranking e avaliação ================= */
-  const SUPPORT_EMAIL = "anjeoidualc@gmail.com",
+  const SUPPORT_EMAIL = "fe.survivor.roguelike.biblico.2026@gmail.com",
     PRIVACY_URL = "https://anjeoidualc-frozen.github.io/fe-survivor-docs/",
     PLAY_APP_ID = "com.fesurvivor.game";
   function openExt(url) {
