@@ -5191,6 +5191,29 @@ FEI18N.registerLocale("de-DE", {
       "adShowFail": "Die Anzeige konnte nicht angezeigt werden{code}.",
       "adInitFail": "Die Anzeigen konnten nicht gestartet werden{code}.",
       "purchaseNoToken": "Kauf ohne Token"
+    },
+    "toasts": {
+      "getReady": "Mach dich bereit…",
+      "blizzard": "Schneesturm!",
+      "royalDecree": "Königlicher Erlass!",
+      "lightCorrupts": "Das Licht verdirbt…",
+      "newPath": "Neuer Pfad: {name}",
+      "wallsFall": "Die Mauern fallen!",
+      "starGift": "Der Stern bringt eine Gabe!",
+      "giftNamed": "{name}!",
+      "fallen": "Das Licht erlischt: Gefallener Engel!",
+      "rise": "Erlösung: Lichtengel!"
+    },
+    "powerHud": {
+      "canto": "Gesang",
+      "decree": "Erlass",
+      "march": "Marsch",
+      "gift": "Gabe: {name}"
+    },
+    "gifts": {
+      "gold": "Gold",
+      "incense": "Weihrauch",
+      "myrrh": "Myrrhe"
     }
   }
 });

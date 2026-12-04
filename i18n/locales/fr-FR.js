@@ -5191,6 +5191,29 @@ FEI18N.registerLocale("fr-FR", {
       "adShowFail": "Impossible d'afficher la publicité{code}.",
       "adInitFail": "Impossible de démarrer les publicités{code}.",
       "purchaseNoToken": "achat sans jeton"
+    },
+    "toasts": {
+      "getReady": "Préparez-vous…",
+      "blizzard": "Blizzard !",
+      "royalDecree": "Décret royal !",
+      "lightCorrupts": "La lumière se corrompt…",
+      "newPath": "Nouvelle voie : {name}",
+      "wallsFall": "Les murailles tombent !",
+      "starGift": "L'étoile apporte un présent !",
+      "giftNamed": "{name} !",
+      "fallen": "La lumière s'éteint : Ange déchu !",
+      "rise": "Rédemption : Ange de lumière !"
+    },
+    "powerHud": {
+      "canto": "Chant",
+      "decree": "Décret",
+      "march": "Marche",
+      "gift": "Présent : {name}"
+    },
+    "gifts": {
+      "gold": "Or",
+      "incense": "Encens",
+      "myrrh": "Myrrhe"
     }
   }
 });

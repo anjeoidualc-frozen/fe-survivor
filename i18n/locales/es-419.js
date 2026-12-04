@@ -5191,6 +5191,29 @@ FEI18N.registerLocale("es-419", {
       "adShowFail": "No se pudo mostrar el anuncio{code}.",
       "adInitFail": "No se pudieron iniciar los anuncios{code}.",
       "purchaseNoToken": "compra sin token"
+    },
+    "toasts": {
+      "getReady": "Prepárate…",
+      "blizzard": "¡Ventisca!",
+      "royalDecree": "¡Decreto Real!",
+      "lightCorrupts": "La luz se corrompe…",
+      "newPath": "Nuevo camino: {name}",
+      "wallsFall": "¡Caen las murallas!",
+      "starGift": "¡La estrella trae un regalo!",
+      "giftNamed": "¡{name}!",
+      "fallen": "La luz se apaga: ¡Ángel Caído!",
+      "rise": "Redención: ¡Ángel de Luz!"
+    },
+    "powerHud": {
+      "canto": "Canto",
+      "decree": "Decreto",
+      "march": "Marcha",
+      "gift": "Regalo: {name}"
+    },
+    "gifts": {
+      "gold": "Oro",
+      "incense": "Incienso",
+      "myrrh": "Mirra"
     }
   }
 });

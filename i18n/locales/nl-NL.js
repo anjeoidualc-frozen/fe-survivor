@@ -5193,6 +5193,29 @@ FEI18N.registerLocale("nl-NL", {
       "adShowFail": "De advertentie kon niet worden weergegeven{code}.",
       "adInitFail": "Het starten van advertenties is mislukt{code}.",
       "purchaseNoToken": "aankoop zonder token"
+    },
+    "toasts": {
+      "getReady": "Maak je klaar…",
+      "blizzard": "Sneeuwstorm!",
+      "royalDecree": "Koninklijk decreet!",
+      "lightCorrupts": "Het licht wordt bedorven…",
+      "newPath": "Nieuw pad: {name}",
+      "wallsFall": "De muren vallen!",
+      "starGift": "De ster brengt een geschenk!",
+      "giftNamed": "{name}!",
+      "fallen": "Het licht dooft: Gevallen engel!",
+      "rise": "Verlossing: Engel des lichts!"
+    },
+    "powerHud": {
+      "canto": "Gezang",
+      "decree": "Decreet",
+      "march": "Mars",
+      "gift": "Geschenk: {name}"
+    },
+    "gifts": {
+      "gold": "Goud",
+      "incense": "Wierook",
+      "myrrh": "Mirre"
     }
   }
 });

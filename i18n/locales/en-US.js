@@ -5193,6 +5193,29 @@ FEI18N.registerLocale("en-US", {
       "adShowFail": "Could not show the ad{code}.",
       "adInitFail": "Failed to start ads{code}.",
       "purchaseNoToken": "purchase without token"
+    },
+    "toasts": {
+      "getReady": "Get ready…",
+      "blizzard": "Blizzard!",
+      "royalDecree": "Royal Decree!",
+      "lightCorrupts": "The light is corrupted…",
+      "newPath": "New path: {name}",
+      "wallsFall": "The walls fall!",
+      "starGift": "The star brings a gift!",
+      "giftNamed": "{name}!",
+      "fallen": "The light goes out: Fallen Angel!",
+      "rise": "Redemption: Angel of Light!"
+    },
+    "powerHud": {
+      "canto": "Song",
+      "decree": "Decree",
+      "march": "March",
+      "gift": "Gift: {name}"
+    },
+    "gifts": {
+      "gold": "Gold",
+      "incense": "Incense",
+      "myrrh": "Myrrh"
     }
   }
 });

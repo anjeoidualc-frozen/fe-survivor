@@ -5197,6 +5197,29 @@ FEI18N.registerLocale("ro-RO", {
           }
         }
       }
+    },
+    "toasts": {
+      "getReady": "Pregătește-te…",
+      "blizzard": "Viscol!",
+      "royalDecree": "Decret regal!",
+      "lightCorrupts": "Lumina se corupe…",
+      "newPath": "Cale nouă: {name}",
+      "wallsFall": "Zidurile cad!",
+      "starGift": "Steaua aduce un dar!",
+      "giftNamed": "{name}!",
+      "fallen": "Lumina se stinge: Înger căzut!",
+      "rise": "Răscumpărare: Înger de Lumină!"
+    },
+    "powerHud": {
+      "canto": "Cânt",
+      "decree": "Decret",
+      "march": "Marș",
+      "gift": "Dar: {name}"
+    },
+    "gifts": {
+      "gold": "Aur",
+      "incense": "Tămâie",
+      "myrrh": "Smirnă"
     }
   }
 });

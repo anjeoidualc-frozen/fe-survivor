@@ -1881,6 +1881,8 @@
     return EVOLUTION_ICONS[key];
   }
 
+  /* i18n: chaves dos presentes de Baltasar (mesma ordem de MG.names: Ouro, Incenso, Mirra) */
+  const GIFT_KEYS = ["gifts.gold", "gifts.incense", "gifts.myrrh"];
   /* ================= estado ================= */
   const gameEl = $("#game"),
     cv = $("#c"),
@@ -3085,7 +3087,7 @@
       } else addWeapon(c.id);
     } else if (c.kind === "slingBranch") {
       G.slingTree = { path: c.id, tier: 0 };
-      toast("Novo caminho: " + SLING_TREE[c.id].name);
+      toast(i18t("toasts.newPath", { name: SLING_TREE[c.id].name }));
     } else if (c.kind === "slingNode") {
       if (G.slingTree && G.slingTree.path === c.id) {
         G.slingTree.tier = 1;
@@ -3187,7 +3189,7 @@
       syncFpsHud();
       if (G.t > 1) {
         G.resumeT = 0.9;
-        toast("Prepare-se…");
+        toast(i18t("toasts.getReady"));
       }
     }
   }
@@ -10044,7 +10046,7 @@
       syncFpsHud();
       if (G.t > 1) {
         G.resumeT = 0.9;
-        toast("Prepare-se…");
+        toast(i18t("toasts.getReady"));
       }
     }
     refreshChoiceToolUI();
@@ -24251,7 +24253,7 @@
     nxS("jericho");
     if (!g.hm.first.jericho) {
       g.hm.first.jericho = 1;
-      toast(JT.firstToast);
+      toast(i18t("toasts.wallsFall"));
     }
     g.shake = JT.shake;
     g.flash = JT.flash;
@@ -24940,7 +24942,7 @@
         syncFpsHud();
         if (G.t > 1) {
           G.resumeT = 0.9;
-          toast("Prepare-se…");
+          toast(i18t("toasts.getReady"));
         }
       }
       return;
@@ -25527,7 +25529,7 @@
           follow: true,
         });
       }
-      lab = "Canto";
+      lab = i18t("powerHud.canto");
       val = h.tA / 40;
     } else if (behavior === "nazirite_fury") {
       if (h.fury > 0) {
@@ -25574,10 +25576,10 @@
           g.nx.lastNsh = g.nsh;
           nxDecree();
         }
-        lab = "Decreto";
+        lab = i18t("powerHud.decree");
         val = clampNx(1 - (g.nsh - g.t) / 60);
       } else {
-        lab = "Decreto";
+        lab = i18t("powerHud.decree");
         val = clampNx(g.t / 60);
       }
     } else if (behavior === "heaven_fire") {
@@ -25605,7 +25607,7 @@
         h.tA = 0;
         nxJericho();
       }
-      lab = JT.label;
+      lab = i18t("powerHud.march");
       val = h.tA / JT.period;
       hot = h.tA >= JT.hotAt;
     } else if (behavior === "fallen_form") {
@@ -25619,7 +25621,7 @@
         h.tA = 0;
         xmGift(g);
       }
-      lab = MG.label + ": " + MG.names[(h.gift | 0) % 3];
+      lab = i18t("powerHud.gift", { name: i18t(GIFT_KEYS[(h.gift | 0) % 3]) });
       val = h.tA / MG.period;
       hot = h.tA >= MG.hotAt;
     }
@@ -25631,7 +25633,7 @@
     const g = G,
       p = g.p;
     nxS("decree");
-    toast("Decreto Real!");
+    toast(i18t("toasts.royalDecree"));
     g.flash = 0.3;
     forNear(p.x, p.y, 130, (e) => {
       if (e.boss) {
@@ -27532,7 +27534,7 @@
           st.dur = 10;
           st.dx = rng() < 0.5 ? 1 : -1;
           banner(i18t("ui.weather.snow"), i18t("ui.weather.snowSub"));
-          toast("Nevasca!");
+          toast(i18t("toasts.blizzard"));
         }
       } else {
         st.t += dt;
@@ -32679,7 +32681,7 @@
     L.by = e.y;
     g.shake = 0.4;
     SFX.play("warn");
-    toast("A luz se corrompe…");
+    toast(i18t("toasts.lightCorrupts"));
   }
   function lxTransStep(g, L, dt) {
     const e = L.boss,
@@ -32951,7 +32953,7 @@
     lxRing(lxState(g), p.x, p.y, f === "caido" ? "#ff3a2a" : "#ffe27a", T.ringLife, 40, 2);
     g.flash = Math.max(g.flash, T.flash);
     g.shake = Math.max(g.shake, T.shake);
-    toast(f === "caido" ? T.fallToast : T.riseToast);
+    toast(i18t(f === "caido" ? "toasts.fallen" : "toasts.rise"));
   }
   function lxHeroTick(g, dt) {
     if (g.hk !== "lucifer" || !FE_CONTENT.heroPowerTuning.fallen_form) return;
@@ -33284,7 +33286,7 @@
       h = g.hm,
       i = (h.gift | 0) % 3;
     h.gift = (h.gift | 0) + 1;
-    toast(h.first.gift ? MG.names[i] + "!" : MG.firstToast);
+    toast(h.first.gift ? i18t("toasts.giftNamed", { name: i18t(GIFT_KEYS[i]) }) : i18t("toasts.starGift"));
     h.first.gift = 1;
     if (i === 0) {
       SFX.play("coin");
