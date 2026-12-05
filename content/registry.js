@@ -6,6 +6,14 @@ const C={"schemaVersion":3,"heroes":{"davi":{"name":"Davi","role":"Pastor de ove
   "lead": "Confira as novidades, melhorias e correções desta atualização do Fé Survivor.",
   "sections": [
     {
+      "tag": "Novidades · v0.72 · Internacionalização e melhorias",
+      "items": [
+        "O jogo agora oferece suporte a 15 idiomas: português, inglês, espanhol (América Latina), francês, alemão, indonésio, italiano, japonês, coreano, neerlandês, romeno, russo, ucraniano, chinês simplificado e chinês tradicional (Taiwan).",
+        "Melhorias e correções na jogabilidade e na inteligência artificial dos inimigos.",
+        "Adicionado um banner nas Configurações para acessar a versão de navegador do jogo no itch.io."
+      ]
+    },
+    {
       "tag": "Novidades · v0.71 · Lúcifer e a Vigília Eterna",
       "items": [
         "Novo chefe final da Vigília Eterna: Lúcifer. Ao completar 30:00 de sobrevivência o confronto começa, com cena de entrada. A partida só termina vitoriosa se você derrotar as duas formas dele.",
@@ -28,15 +36,6 @@ const C={"schemaVersion":3,"heroes":{"davi":{"name":"Davi","role":"Pastor de ove
         "3 missões do evento com 500 moedas de ouro no total.",
         "12 skins natalinas, uma para cada herói (200 moedas cada). As skins compradas ficam para sempre.",
         "Menus com fundos, neve e música de Natal durante o evento. Nada disso aparece durante a partida."
-      ]
-    },
-    {
-      "tag": "Novidades · v0.69",
-      "items": [
-        "12 novas skins adicionadas: agora cada um dos 12 heróis possui uma aparência alternativa.",
-        "Adicionados 12 novos ícones correspondentes às novas skins.",
-        "Novo item especial coletável: Gelo do Céu (Frozen).",
-        "Adicionados backgrounds dinâmicos às telas do jogo, enriquecendo a ambientação de cada menu."
       ]
     },
     {

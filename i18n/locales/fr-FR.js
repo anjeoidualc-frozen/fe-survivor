@@ -3112,6 +3112,14 @@ FEI18N.registerLocale("fr-FR", {
         "lead": "Découvrez les nouveautés, les améliorations et les corrections de cette mise à jour de Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "Nouveautés · v0.72 · Internationalisation et améliorations",
+            "items": {
+              "0": "L’interface et le contenu du jeu sont désormais disponibles en 15 langues : portugais, anglais, espagnol (Amérique latine), français, allemand, indonésien, italien, japonais, coréen, néerlandais, roumain, russe, ukrainien, chinois simplifié et chinois traditionnel (Taïwan).",
+              "1": "Améliorations et corrections du gameplay et de l’IA des ennemis.",
+              "2": "Une bannière a été ajoutée aux Paramètres avec un lien vers la version navigateur sur itch.io."
+            }
+          },
+          "1": {
             "tag": "Nouveautés · v0.71 · Lucifer et la Veillée éternelle",
             "items": {
               "0": "Nouveau boss final de la Veillée éternelle : Lucifer. Lorsque vous atteignez 30:00 de survie, l'affrontement commence avec une cinématique d'entrée. La partie ne se termine par une victoire que si vous vainquez ses deux formes.",
@@ -3126,7 +3134,7 @@ FEI18N.registerLocale("fr-FR", {
               "9": "Correction : le changement de forme du héros Lucifer modifie désormais son apparence pendant la partie, et le Profil compte maintenant 51 succès."
             }
           },
-          "1": {
+          "2": {
             "tag": "Nouveautés · v0.70 · Événement de Noël",
             "items": {
               "0": "Événement L'Étoile de Bethléem — Un voyage d'espérance, du 10 décembre 2026 au 7 janvier 2027.",
@@ -3134,15 +3142,6 @@ FEI18N.registerLocale("fr-FR", {
               "2": "3 quêtes événementielles avec un total de 500 pièces d'or.",
               "3": "12 apparences de Noël, une pour chacun des héros (200 pièces chacune). Les apparences achetées vous appartiennent pour toujours.",
               "4": "Menus avec arrière-plans, neige et musique de Noël pendant l'événement. Rien de tout cela n'apparaît pendant une partie."
-            }
-          },
-          "2": {
-            "tag": "Nouveautés · v0.69",
-            "items": {
-              "0": "12 nouvelles apparences ajoutées : chacun des 12 héros dispose maintenant d'un style alternatif.",
-              "1": "12 nouvelles icônes ajoutées pour correspondre aux nouvelles apparences.",
-              "2": "Nouvel objet spécial à collectionner : Glace venue du ciel (Gelé).",
-              "3": "Des arrière-plans dynamiques ont été ajoutés aux écrans du jeu, enrichissant l'atmosphère de chaque menu."
             }
           },
           "3": {

@@ -3114,6 +3114,14 @@ FEI18N.registerLocale("en-US", {
         "lead": "Check out the news, improvements and fixes in this update of Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "News · v0.72 · Localization and Improvements",
+            "items": {
+              "0": "The game now offers its interface and content in 15 languages: Portuguese, English, Spanish (Latin America), French, German, Indonesian, Italian, Japanese, Korean, Dutch, Romanian, Russian, Ukrainian, Simplified Chinese, and Traditional Chinese (Taiwan).",
+              "1": "Gameplay and enemy AI improvements and fixes.",
+              "2": "A banner has been added to Settings with a link to the browser version on itch.io."
+            }
+          },
+          "1": {
             "tag": "News · v0.71 · Lucifer and the Eternal Vigil",
             "items": {
               "0": "New final boss of the Eternal Vigil: Lucifer. When you reach 30:00 of survival, the showdown begins, with an entrance cutscene. The run only ends in victory if you defeat both of his forms.",
@@ -3128,7 +3136,7 @@ FEI18N.registerLocale("en-US", {
               "9": "Fix: the form change of the hero Lucifer now changes the sprite during the run, and the Profile now counts 51 achievements."
             }
           },
-          "1": {
+          "2": {
             "tag": "News · v0.70 · Christmas Event",
             "items": {
               "0": "Event The Star of Bethlehem — A Journey of Hope, from December 10, 2026 to January 7, 2027.",
@@ -3136,15 +3144,6 @@ FEI18N.registerLocale("en-US", {
               "2": "3 event quests with 500 gold coins in total.",
               "3": "12 Christmas skins, one for each hero (200 coins each). Purchased skins are yours forever.",
               "4": "Menus with backgrounds, snow and Christmas music during the event. None of this appears during a run."
-            }
-          },
-          "2": {
-            "tag": "News · v0.69",
-            "items": {
-              "0": "12 new skins added: now each of the 12 heroes has an alternate look.",
-              "1": "12 new icons added to match the new skins.",
-              "2": "New collectible special item: Ice from Heaven (Frozen).",
-              "3": "Dynamic backgrounds added to the game screens, enriching the atmosphere of each menu."
             }
           },
           "3": {

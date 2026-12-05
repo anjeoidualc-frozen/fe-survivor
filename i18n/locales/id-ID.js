@@ -2985,6 +2985,14 @@ FEI18N.registerLocale("id-ID", {
         "lead": "Lihat fitur baru, peningkatan, dan perbaikan dalam pembaruan Fé Survivor ini.",
         "sections": {
           "0": {
+            "tag": "Fitur Baru · v0.72 · Lokalisasi dan Peningkatan",
+            "items": {
+              "0": "Antarmuka dan konten game kini tersedia dalam 15 bahasa: Portugis, Inggris, Spanyol (Amerika Latin), Prancis, Jerman, Indonesia, Italia, Jepang, Korea, Belanda, Rumania, Rusia, Ukraina, Mandarin Sederhana, dan Mandarin Tradisional (Taiwan).",
+              "1": "Gameplay dan AI musuh ditingkatkan dan diperbaiki.",
+              "2": "Banner ditambahkan di Pengaturan dengan tautan ke versi browser di itch.io."
+            }
+          },
+          "1": {
             "tag": "Fitur Baru · v0.71 · Lusifer dan Penjagaan Abadi",
             "items": {
               "0": "Bos terakhir baru di Penjagaan Abadi: Lusifer. Setelah kamu bertahan selama 30:00, pertarungan dimulai dengan adegan pembuka. Kamu hanya menang jika berhasil mengalahkan kedua wujudnya.",
@@ -2999,7 +3007,7 @@ FEI18N.registerLocale("id-ID", {
               "9": "Perbaikan: perubahan wujud pahlawan Lusifer kini langsung mengubah sprite selama permainan, dan Profil kini menghitung 51 pencapaian."
             }
           },
-          "1": {
+          "2": {
             "tag": "Fitur Baru · v0.70 · Acara Natal",
             "items": {
               "0": "Acara Bintang Betlehem — Perjalanan Penuh Harapan, dari 10/12/2026 hingga 07/01/2027.",
@@ -3007,15 +3015,6 @@ FEI18N.registerLocale("id-ID", {
               "2": "3 misi acara dengan total hadiah 500 koin emas.",
               "3": "12 skin Natal, satu untuk setiap pahlawan (masing-masing 200 koin). Skin yang dibeli akan menjadi milikmu selamanya.",
               "4": "Menu menampilkan latar, salju, dan musik Natal selama acara berlangsung. Semua efek ini tidak muncul saat bermain."
-            }
-          },
-          "2": {
-            "tag": "Fitur Baru · v0.69",
-            "items": {
-              "0": "12 skin baru ditambahkan: kini masing-masing dari 12 pahlawan memiliki tampilan alternatif.",
-              "1": "12 ikon baru yang sesuai dengan skin baru telah ditambahkan.",
-              "2": "Item khusus baru yang dapat dikumpulkan: Es dari Surga (Frozen).",
-              "3": "Latar dinamis ditambahkan ke layar permainan untuk memperkaya suasana setiap menu."
             }
           },
           "3": {

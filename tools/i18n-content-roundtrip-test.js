@@ -34,6 +34,25 @@ run("i18n/locales/zh-TW.js");
 run("i18n/locales/ko-KR.js");
 run("i18n/locales/ja-JP.js");
 run("i18n/locales/id-ID.js");
+const releaseNoteLocales = [
+  "pt-BR", "de-DE", "en-US", "es-419", "fr-FR", "id-ID", "it-IT", "ja-JP",
+  "ko-KR", "nl-NL", "ro-RO", "ru-RU", "uk-UA", "zh-CN", "zh-TW",
+];
+const ptV072FirstItem = w.FE_SURVIVOR_CONTENT.news.sections[0].items[0];
+releaseNoteLocales.forEach(locale => {
+  w.FEI18N.setLocale(locale);
+  const sections = w.FE_SURVIVOR_CONTENT.news.sections;
+  const tags = sections.slice(0, 3).map(section => section.tag);
+  ok(
+    tags[0].includes("v0.72") && tags[1].includes("v0.71") && tags[2].includes("v0.70") &&
+      !tags.some(tag => tag.includes("v0.69")),
+    locale + " exibe v0.72, v0.71 e v0.70 em ordem, sem v0.69",
+  );
+  if (locale !== "pt-BR") {
+    ok(sections[0].items[0] !== ptV072FirstItem, locale + " mostra a v0.72 traduzida, sem fallback para pt-BR");
+  }
+});
+w.FEI18N.setLocale("pt-BR");
 w.FEI18N.setLocale("es-419");
 const ES = w.FE_SURVIVOR_CONTENT;
 ok(ES.weapons.sling.name === "Honda de David", "arma traducida al español latinoamericano");

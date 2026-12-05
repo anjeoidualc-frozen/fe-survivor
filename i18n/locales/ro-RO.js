@@ -3272,6 +3272,14 @@ FEI18N.registerLocale("ro-RO", {
         "lead": "Descoperă noutățile, îmbunătățirile și remedierile din această actualizare Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "Noutăți · v0.72 · Localizare și îmbunătățiri",
+            "items": {
+              "0": "Interfața și conținutul jocului sunt acum disponibile în 15 limbi: portugheză, engleză, spaniolă (America Latină), franceză, germană, indoneziană, italiană, japoneză, coreeană, neerlandeză, română, rusă, ucraineană, chineză simplificată și chineză tradițională (Taiwan).",
+              "1": "Îmbunătățiri și remedieri pentru gameplay și inteligența artificială a inamicilor.",
+              "2": "În Setări a fost adăugat un banner cu link către versiunea de browser de pe itch.io."
+            }
+          },
+          "1": {
             "tag": "Noutăți · v0.71 · Lucifer și Veghea veșnică",
             "items": {
               "0": "Noul șef final din Veghea veșnică: Lucifer. Când ajungi la 30:00 de supraviețuire, începe confruntarea, cu o scenă de intrare. Partida se încheie cu victorie numai dacă îi învingi ambele forme.",
@@ -3286,7 +3294,7 @@ FEI18N.registerLocale("ro-RO", {
               "9": "Remediere: schimbarea formei eroului Lucifer actualizează acum sprite-ul în timpul partidei, iar Profilul numără acum 51 de mărturii."
             }
           },
-          "1": {
+          "2": {
             "tag": "Noutăți · v0.70 · Evenimentul de Crăciun",
             "items": {
               "0": "Evenimentul Steaua Betleemului — O călătorie a speranței, între 10.12.2026 și 07.01.2027.",
@@ -3294,15 +3302,6 @@ FEI18N.registerLocale("ro-RO", {
               "2": "3 misiuni de eveniment, cu un total de 500 de monede de aur.",
               "3": "12 aspecte de Crăciun, câte unul pentru fiecare dintre cei 12 eroi (200 de monede fiecare). Aspectele cumpărate rămân ale tale pentru totdeauna.",
               "4": "Meniuri cu fundaluri, zăpadă și muzică de Crăciun pe durata evenimentului. Nimic din toate acestea nu apare în timpul partidei."
-            }
-          },
-          "2": {
-            "tag": "Noutăți · v0.69",
-            "items": {
-              "0": "Au fost adăugate 12 aspecte noi: acum fiecare dintre cei 12 eroi are o înfățișare alternativă.",
-              "1": "Au fost adăugate 12 pictograme noi corespunzătoare noilor aspecte.",
-              "2": "Obiect special nou, care poate fi colectat: Gheață din cer (Înghețat).",
-              "3": "Au fost adăugate fundaluri dinamice pentru ecranele jocului, îmbogățind atmosfera fiecărui meniu."
             }
           },
           "3": {

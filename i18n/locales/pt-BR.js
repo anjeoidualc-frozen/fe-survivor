@@ -2984,6 +2984,14 @@ FEI18N.registerLocale("pt-BR", {
         "lead": "Confira as novidades, melhorias e correções desta atualização do Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "Novidades · v0.72 · Internacionalização e melhorias",
+            "items": {
+              "0": "O jogo agora oferece suporte a 15 idiomas: português, inglês, espanhol (América Latina), francês, alemão, indonésio, italiano, japonês, coreano, neerlandês, romeno, russo, ucraniano, chinês simplificado e chinês tradicional (Taiwan).",
+              "1": "Melhorias e correções na jogabilidade e na inteligência artificial dos inimigos.",
+              "2": "Adicionado um banner nas Configurações para acessar a versão de navegador do jogo no itch.io."
+            }
+          },
+          "1": {
             "tag": "Novidades · v0.71 · Lúcifer e a Vigília Eterna",
             "items": {
               "0": "Novo chefe final da Vigília Eterna: Lúcifer. Ao completar 30:00 de sobrevivência o confronto começa, com cena de entrada. A partida só termina vitoriosa se você derrotar as duas formas dele.",
@@ -2998,7 +3006,7 @@ FEI18N.registerLocale("pt-BR", {
               "9": "Correção: a troca de forma do herói Lúcifer agora muda o sprite durante a partida, e o Perfil passou a contar 51 conquistas."
             }
           },
-          "1": {
+          "2": {
             "tag": "Novidades · v0.70 · Evento de Natal",
             "items": {
               "0": "Evento A Estrela de Belém — Uma Jornada de Esperança, de 10/12/2026 a 07/01/2027.",
@@ -3006,15 +3014,6 @@ FEI18N.registerLocale("pt-BR", {
               "2": "3 missões do evento com 500 moedas de ouro no total.",
               "3": "12 skins natalinas, uma para cada herói (200 moedas cada). As skins compradas ficam para sempre.",
               "4": "Menus com fundos, neve e música de Natal durante o evento. Nada disso aparece durante a partida."
-            }
-          },
-          "2": {
-            "tag": "Novidades · v0.69",
-            "items": {
-              "0": "12 novas skins adicionadas: agora cada um dos 12 heróis possui uma aparência alternativa.",
-              "1": "Adicionados 12 novos ícones correspondentes às novas skins.",
-              "2": "Novo item especial coletável: Gelo do Céu (Frozen).",
-              "3": "Adicionados backgrounds dinâmicos às telas do jogo, enriquecendo a ambientação de cada menu."
             }
           },
           "3": {

@@ -3112,6 +3112,14 @@ FEI18N.registerLocale("es-419", {
         "lead": "Descubre las novedades, mejoras y correcciones de esta actualización de Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "Novedades · v0.72 · Internacionalización y mejoras",
+            "items": {
+              "0": "La interfaz y el contenido del juego ya están disponibles en 15 idiomas: portugués, inglés, español (Latinoamérica), francés, alemán, indonesio, italiano, japonés, coreano, neerlandés, rumano, ruso, ucraniano, chino simplificado y chino tradicional (Taiwán).",
+              "1": "Mejoras y correcciones en la jugabilidad y la IA de los enemigos.",
+              "2": "Se añadió un banner en Configuración con un enlace a la versión de navegador en itch.io."
+            }
+          },
+          "1": {
             "tag": "Novedades · v0.71 · Lucifer y la Vigilia eterna",
             "items": {
               "0": "Nuevo jefe final de la Vigilia eterna: Lucifer. Al llegar a 30:00 de supervivencia, comienza el enfrentamiento con una cinemática de entrada. La partida solo termina en victoria si derrotas sus dos formas.",
@@ -3126,7 +3134,7 @@ FEI18N.registerLocale("es-419", {
               "9": "Corrección: el cambio de forma del héroe Lucifer ahora actualiza el sprite durante la partida, y el Perfil cuenta ahora 51 logros."
             }
           },
-          "1": {
+          "2": {
             "tag": "Novedades · v0.70 · Evento de Navidad",
             "items": {
               "0": "Evento La estrella de Belén — Un viaje de esperanza, del 10 de diciembre de 2026 al 7 de enero de 2027.",
@@ -3134,15 +3142,6 @@ FEI18N.registerLocale("es-419", {
               "2": "3 misiones del evento con un total de 500 monedas de oro.",
               "3": "12 apariencias navideñas, una para cada héroe (200 monedas cada una). Las apariencias compradas son tuyas para siempre.",
               "4": "Menús con fondos, nieve y música navideña durante el evento. Nada de esto aparece durante las partidas."
-            }
-          },
-          "2": {
-            "tag": "Novedades · v0.69",
-            "items": {
-              "0": "Se añadieron 12 apariencias nuevas: ahora cada uno de los 12 héroes tiene un aspecto alternativo.",
-              "1": "Se añadieron 12 íconos nuevos para combinar con las nuevas apariencias.",
-              "2": "Nuevo objeto especial coleccionable: Hielo del cielo (Congelado).",
-              "3": "Se añadieron fondos dinámicos a las pantallas del juego, enriqueciendo la ambientación de cada menú."
             }
           },
           "3": {

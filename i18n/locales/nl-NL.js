@@ -3114,6 +3114,14 @@ FEI18N.registerLocale("nl-NL", {
         "lead": "Bekijk het nieuws, de verbeteringen en de oplossingen in deze update van Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "Nieuws · v0.72 · Internationalisering en verbeteringen",
+            "items": {
+              "0": "De interface en inhoud van de game zijn nu beschikbaar in 15 talen: Portugees, Engels, Spaans (Latijns-Amerika), Frans, Duits, Indonesisch, Italiaans, Japans, Koreaans, Nederlands, Roemeens, Russisch, Oekraïens, Vereenvoudigd Chinees en Traditioneel Chinees (Taiwan).",
+              "1": "Verbeteringen en fixes voor de gameplay en de vijandelijke AI.",
+              "2": "Er is een banner met een link naar de browserversie op itch.io toegevoegd aan Instellingen."
+            }
+          },
+          "1": {
             "tag": "Nieuws · v0.71 · Lucifer en de Eeuwige Wacht",
             "items": {
               "0": "Nieuwe eindbaas van de Eeuwige Wacht: Lucifer. Zodra je 30:00 overleeft, begint de confrontatie met een openingsscène. De run eindigt alleen in een overwinning als je beide gedaanten verslaat.",
@@ -3128,7 +3136,7 @@ FEI18N.registerLocale("nl-NL", {
               "9": "Oplossing: wanneer held Lucifer van gedaante verandert, verandert nu ook zijn sprite tijdens de run. Het Profiel telt nu 51 prestaties."
             }
           },
-          "1": {
+          "2": {
             "tag": "Nieuws · v0.70 · Kerstevenement",
             "items": {
               "0": "Evenement De Ster van Bethlehem — Een reis vol hoop, van 10 december 2026 tot en met 7 januari 2027.",
@@ -3136,15 +3144,6 @@ FEI18N.registerLocale("nl-NL", {
               "2": "3 evenementmissies met in totaal 500 gouden munten.",
               "3": "12 kerstarts, één voor elke held (200 munten per stuk). Gekochte skins blijven voor altijd van jou.",
               "4": "Tijdens het evenement hebben de menu's speciale achtergronden, sneeuw en kerstmuziek. Tijdens een run is dit allemaal niet te zien of te horen."
-            }
-          },
-          "2": {
-            "tag": "Nieuws · v0.69",
-            "items": {
-              "0": "12 nieuwe skins toegevoegd: elk van de 12 helden heeft nu een alternatieve uitstraling.",
-              "1": "12 nieuwe pictogrammen toegevoegd die bij de nieuwe skins passen.",
-              "2": "Nieuw speciaal verzamelvoorwerp: IJs uit de hemel (Bevroren).",
-              "3": "Dynamische achtergronden toegevoegd aan de spelschermen, voor een rijkere sfeer in elk menu."
             }
           },
           "3": {

@@ -3112,6 +3112,14 @@ FEI18N.registerLocale("de-DE", {
         "lead": "Entdecke die Neuigkeiten, Verbesserungen und Fehlerbehebungen dieses Fé-Survivor-Updates.",
         "sections": {
           "0": {
+            "tag": "Neuigkeiten · v0.72 · Lokalisierung und Verbesserungen",
+            "items": {
+              "0": "Spieloberfläche und Inhalte sind jetzt in 15 Sprachen verfügbar: Portugiesisch, Englisch, Spanisch (Lateinamerika), Französisch, Deutsch, Indonesisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Rumänisch, Russisch, Ukrainisch, vereinfachtes Chinesisch und traditionelles Chinesisch (Taiwan).",
+              "1": "Verbesserungen und Fehlerbehebungen am Gameplay und an der Gegner-KI.",
+              "2": "In den Einstellungen gibt es jetzt ein Banner mit einem Link zur Browserversion auf itch.io."
+            }
+          },
+          "1": {
             "tag": "Neuigkeiten · v0.71 · Luzifer und die Ewige Wacht",
             "items": {
               "0": "Neuer Endboss der Ewigen Wacht: Luzifer. Erreichst du 30:00 Überlebenszeit, beginnt der Showdown mit einer Eingangsszene. Der Durchlauf endet nur dann mit einem Sieg, wenn du beide Gestalten besiegst.",
@@ -3126,7 +3134,7 @@ FEI18N.registerLocale("de-DE", {
               "9": "Fehlerbehebung: Beim Gestaltwechsel des Helden Luzifer ändert sich nun während des Durchlaufs auch sein Sprite; außerdem zählt das Profil jetzt 51 Errungenschaften."
             }
           },
-          "1": {
+          "2": {
             "tag": "Neuigkeiten · v0.70 · Weihnachtsevent",
             "items": {
               "0": "Event „Der Stern von Bethlehem“ – Eine Reise der Hoffnung, vom 10. Dezember 2026 bis zum 7. Januar 2027.",
@@ -3134,15 +3142,6 @@ FEI18N.registerLocale("de-DE", {
               "2": "3 Event-Aufgaben mit insgesamt 500 Goldmünzen.",
               "3": "12 Weihnachtsskins, einer für jeden Helden (je 200 Münzen). Gekaufte Skins gehören dir für immer.",
               "4": "Menüs mit Hintergründen, Schnee und Weihnachtsmusik während des Events. Während eines Durchlaufs ist davon nichts zu sehen."
-            }
-          },
-          "2": {
-            "tag": "Neuigkeiten · v0.69",
-            "items": {
-              "0": "12 neue Skins hinzugefügt: Jetzt hat jeder der 12 Helden ein alternatives Erscheinungsbild.",
-              "1": "12 neue Symbole passend zu den neuen Skins hinzugefügt.",
-              "2": "Neuer sammelbarer Spezialgegenstand: Eis vom Himmel (Gefroren).",
-              "3": "Dynamische Hintergründe für die Spielbildschirme hinzugefügt, die die Atmosphäre jedes Menüs bereichern."
             }
           },
           "3": {

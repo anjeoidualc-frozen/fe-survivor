@@ -3112,6 +3112,14 @@ FEI18N.registerLocale("it-IT", {
         "lead": "Scopri le novità, i miglioramenti e le correzioni di questo aggiornamento di Fé Survivor.",
         "sections": {
           "0": {
+            "tag": "Novità · v0.72 · Internazionalizzazione e miglioramenti",
+            "items": {
+              "0": "L’interfaccia e i contenuti del gioco sono ora disponibili in 15 lingue: portoghese, inglese, spagnolo (America Latina), francese, tedesco, indonesiano, italiano, giapponese, coreano, olandese, rumeno, russo, ucraino, cinese semplificato e cinese tradizionale (Taiwan).",
+              "1": "Miglioramenti e correzioni al gameplay e all’IA dei nemici.",
+              "2": "È stato aggiunto nelle Impostazioni un banner con un link alla versione browser su itch.io."
+            }
+          },
+          "1": {
             "tag": "Novità · v0.71 · Lucifero e la Veglia eterna",
             "items": {
               "0": "Nuovo boss finale della Veglia eterna: Lucifero. Quando raggiungi 30:00 di sopravvivenza, inizia lo scontro con una scena introduttiva. La partita termina con una vittoria solo se sconfiggi entrambe le sue forme.",
@@ -3126,7 +3134,7 @@ FEI18N.registerLocale("it-IT", {
               "9": "Correzione: il cambio di forma dell’eroe Lucifero ora modifica lo sprite durante la partita e il Profilo conta correttamente 51 testimonianze."
             }
           },
-          "1": {
+          "2": {
             "tag": "Novità · v0.70 · Evento di Natale",
             "items": {
               "0": "Evento La stella di Betlemme — Un viaggio di speranza, dal 10 dicembre 2026 al 7 gennaio 2027.",
@@ -3134,15 +3142,6 @@ FEI18N.registerLocale("it-IT", {
               "2": "3 missioni evento con un totale di 500 monete d’oro.",
               "3": "12 skin natalizie, una per ogni eroe (200 monete ciascuna). Le skin acquistate saranno tue per sempre.",
               "4": "Durante l’evento, i menu avranno sfondi, neve e musica natalizia. Nulla di tutto questo apparirà durante la partita."
-            }
-          },
-          "2": {
-            "tag": "Novità · v0.69",
-            "items": {
-              "0": "Aggiunte 12 nuove skin: ora tutti e 12 gli eroi hanno un aspetto alternativo.",
-              "1": "Aggiunte 12 nuove icone abbinate alle nuove skin.",
-              "2": "Nuovo oggetto speciale da raccogliere: Gelo dal cielo (Congelato).",
-              "3": "Aggiunti sfondi dinamici alle schermate di gioco, per arricchire l’atmosfera di ogni menu."
             }
           },
           "3": {
