@@ -152,6 +152,7 @@ FEI18N.registerLocale("zh-CN", {
         },
         "privacy": "隐私政策",
         "helpHeading": "帮助与评价",
+        "desktopDemoHeading": "在桌面端游玩 - 浏览器演示版",
         "rate": {
           "title": "评价游戏",
           "desc": "你在 Play 商店的评价对我们帮助很大",

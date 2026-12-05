@@ -152,6 +152,7 @@ FEI18N.registerLocale("ko-KR", {
         },
         "privacy": "개인정보 처리방침",
         "helpHeading": "도움말 및 평가",
+        "desktopDemoHeading": "데스크톱에서 플레이 - 브라우저 데모 버전",
         "rate": {
           "title": "게임 평가하기",
           "desc": "Play 스토어에 남겨 주신 평가는 큰 도움이 됩니다.",

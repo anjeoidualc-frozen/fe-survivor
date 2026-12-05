@@ -7591,6 +7591,19 @@
           i18t("settings.about.support.desc"),
           btn(i18t("settings.about.support.button"), () => openExt("mailto:" + SUPPORT_EMAIL)),
         );
+        hdg(i18t("settings.about.desktopDemoHeading"));
+        const demo = document.createElement("iframe");
+        demo.setAttribute("frameborder", "0");
+        demo.src =
+          "https://itch.io/embed/5504963?linkback=true&border_width=4&bg_color=0c0918&fg_color=f1e4c3&link_color=e0475a&border_color=f2c14e";
+        demo.width = "214";
+        demo.height = "173";
+        demo.title = "Fé Survivor: Roguelike Bíblico no itch.io";
+        const demoLink = document.createElement("a");
+        demoLink.href = "https://anjeoidualc-frozen.itch.io/fe-survivor-roguelike-biblico";
+        demoLink.textContent = "Fé Survivor: Roguelike Bíblico by anjeoidualc-frozen";
+        demo.appendChild(demoLink);
+        body.appendChild(demo);
         hdg(i18t("settings.about.social"));
         const soc = document.createElement("div");
         soc.className = "set-social";

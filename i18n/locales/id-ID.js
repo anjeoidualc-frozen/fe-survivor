@@ -152,6 +152,7 @@ FEI18N.registerLocale("id-ID", {
         },
         "privacy": "Kebijakan Privasi",
         "helpHeading": "Bantuan dan ulasan",
+        "desktopDemoHeading": "Main di desktop - Versi demo browser",
         "rate": {
           "title": "Beri rating untuk game",
           "desc": "Ulasan Anda di Play Store sangat membantu kami",

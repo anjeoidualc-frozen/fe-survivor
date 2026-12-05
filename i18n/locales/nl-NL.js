@@ -151,6 +151,7 @@ FEI18N.registerLocale("nl-NL", {
         },
         "privacy": "Privacybeleid",
         "helpHeading": "Hulp en beoordeling",
+        "desktopDemoHeading": "Speel op desktop - Demoversie voor de browser",
         "rate": {
           "title": "Beoordeel het spel",
           "desc": "Je beoordeling in de Play Store helpt enorm.",

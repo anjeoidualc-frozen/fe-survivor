@@ -292,6 +292,7 @@ FEI18N.registerLocale("ro-RO", {
         },
         "privacy": "Politica de confidențialitate",
         "helpHeading": "Ajutor și evaluare",
+        "desktopDemoHeading": "Joacă pe desktop - Versiunea demo pentru browser",
         "rate": {
           "title": "Evaluează jocul",
           "desc": "Recenzia ta în Play Store ne ajută foarte mult",

@@ -152,6 +152,7 @@ FEI18N.registerLocale("ja-JP", {
         },
         "privacy": "プライバシーポリシー",
         "helpHeading": "ヘルプと評価",
+        "desktopDemoHeading": "デスクトップでプレイ - ブラウザ版デモ",
         "rate": {
           "title": "ゲームを評価",
           "desc": "Playストアでの評価が励みになります。",

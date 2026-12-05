@@ -8,6 +8,7 @@ ok(I.getAvailableLocales().some(x=>x.code==='zh-TW'),'zh-TW visible in productio
 ok(I.getAvailableLocales().find(x=>x.code==='zh-TW')?.coverage===100,'zh-TW reports 100% coverage');
 ok(I.setLocale('zh-TW'),'zh-TW can be selected');
 ok(I.t('settings.language.title')==='語言','Taiwan Traditional interface');
+ok(I.t('settings.about.desktopDemoHeading')==='在桌面端遊玩－瀏覽器示範版','demo heading is translated into Traditional Chinese');
 ok(I.t('settings.tabs.account')==='帳號','Taiwan account terminology');
 ok(I.t('settings.controls.attack.descMouse').includes('滑鼠'),'Taiwan mouse terminology');
 ok(I.t('hud.salvation').startsWith('生命值'),'consistent life-bar term');

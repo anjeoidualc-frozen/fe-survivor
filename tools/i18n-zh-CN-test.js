@@ -16,6 +16,7 @@ ok(meta && meta.intlLocale === 'zh-CN' && meta.direction === 'ltr' && meta.flag 
 ok(I.getAvailableLocales().find(x => x.code === 'zh-CN')?.coverage === 100, 'cobertura de zh-CN exibida como 100%');
 ok(I.setLocale('zh-CN'), 'FEI18N ativa zh-CN em produção, sem modo de rascunho');
 ok(I.t('settings.language.title') === '语言', 'interface do seletor traduzida');
+ok(I.t('settings.about.desktopDemoHeading') === '在桌面端游玩 - 浏览器演示版', 'título da demonstração web traduzido para chinês simplificado');
 ok(I.t('content.achievements.entries.h5.desc') === '解锁 {n} 名额外英雄', 'placeholder {n} preservado no texto chinês');
 ok(I.tPlural('xmas.endsIn', 7, { days: 7, hours: 2 }) === '还剩 7 天 2 小时', 'plural zh-CN utiliza categoria other');
 ok(I.t('content.verses.home.0.ref') === '以弗所书 6:10', 'referência bíblica localizada');

@@ -149,6 +149,7 @@ FEI18N.registerLocale("it-IT", {
         },
         "privacy": "Informativa sulla privacy",
         "helpHeading": "Aiuto e valutazione",
+        "desktopDemoHeading": "Gioca su desktop - Versione demo per browser",
         "rate": {
           "title": "Valuta il gioco",
           "desc": "La tua valutazione sul Play Store ci è di grande aiuto.",

@@ -151,6 +151,7 @@ FEI18N.registerLocale("en-US", {
         },
         "privacy": "Privacy Policy",
         "helpHeading": "Help and rating",
+        "desktopDemoHeading": "Play on desktop - Browser demo version",
         "rate": {
           "title": "Rate the game",
           "desc": "Your Play Store rating helps a lot",

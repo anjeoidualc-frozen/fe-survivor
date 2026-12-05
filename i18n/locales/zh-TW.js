@@ -153,6 +153,7 @@ FEI18N.registerLocale("zh-TW", {
         },
         "privacy": "隱私權政策",
         "helpHeading": "協助與評價",
+        "desktopDemoHeading": "在桌面端遊玩－瀏覽器示範版",
         "rate": {
           "title": "為遊戲評分",
           "desc": "你在 Play 商店留下的評價對我們幫助很大",

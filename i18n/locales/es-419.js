@@ -149,6 +149,7 @@ FEI18N.registerLocale("es-419", {
         },
         "privacy": "Política de privacidad",
         "helpHeading": "Ayuda y calificación",
+        "desktopDemoHeading": "Juega en computadora - Versión de demostración en navegador",
         "rate": {
           "title": "Califica el juego",
           "desc": "Tu calificación en Play Store nos ayuda mucho",
