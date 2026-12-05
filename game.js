@@ -5244,7 +5244,10 @@
       const frozen = p.stasisT > 0;
       const blink = !frozen && p.inv > 0 && Math.floor(g.t * 20) % 2 === 0;
       drawFrenzy(g, p, bob);
-      const hs = heroSpr(g, p) || S.hero[g.hk][frame];
+      const hs0 = heroSpr(g, p),
+        hs = hs0 || S.hero[g.hk][frame];
+      /* v0.73: retrato da HUD acompanha o sprite; heróis sem quadros de repouso alternam os 2 quadros devagar */
+      hudAvLive(hs0 || S.hero[g.hk][Math.floor(g.t * 2) & 1] || hs);
       spr(
         frozen ? goldSprite(hs) : hs,
         p.x,
@@ -15981,6 +15984,47 @@
     el.className = "prof-av";
     el.dataset.icon = G.hk;
     profPaintAvatar(el, G.hk, true);
+    hudAvInit(el);
+  }
+  /* v0.73: retrato vivo — o quadro do herói na HUD repete a animação do sprite na partida (parado, andando,
+     atacando, ferido). Só repinta quando o quadro do sprite muda (poucas vezes por segundo), então o custo é mínimo.
+     Para voltar ao busto estático: HUD_AV_LIVE = false. */
+  const HUD_AV_LIVE = true;
+  const HUD_AV = { cv: null, g: null, cw: 0, ch: 0, last: null };
+  function hudAvInit(el) {
+    HUD_AV.cv = HUD_AV.g = HUD_AV.last = null;
+    if (!HUD_AV_LIVE) return;
+    const sp = S.hero && G && S.hero[G.hk] && S.hero[G.hk][0];
+    if (!sp || !sp.c || !sp.w || !sp.h) return; /* sem sprite: mantém o avatar estático */
+    const F = profFace(sp),
+      c = document.createElement("canvas");
+    c.width = F.cw;
+    c.height = F.ch;
+    c.className = "prof-av-cv";
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = false;
+    el.textContent = "";
+    el.appendChild(c);
+    HUD_AV.cv = c;
+    HUD_AV.g = g;
+    HUD_AV.cw = F.cw;
+    HUD_AV.ch = F.ch;
+    hudAvPaint(sp);
+  }
+  function hudAvPaint(sp) {
+    const A = HUD_AV;
+    if (!A.cv || !sp || !sp.c) return;
+    A.last = sp;
+    const F = profFace(sp),
+      k = Math.min(A.cw / F.cw, A.ch / F.ch),
+      dw = Math.round(F.cw * k),
+      dh = Math.round(F.ch * k);
+    A.g.clearRect(0, 0, A.cw, A.ch);
+    A.g.drawImage(sp.c, F.x0, 0, F.cw, F.ch, (A.cw - dw) >> 1, 0, dw, dh);
+  }
+  /* chamado todo quadro do desenho do herói; só repinta se o sprite mudou */
+  function hudAvLive(sp) {
+    if (HUD_AV.cv && sp && sp !== HUD_AV.last) hudAvPaint(sp);
   }
 
   function profAvatar(id, px) {
