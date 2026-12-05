@@ -1,7 +1,7 @@
 # Fé Survivor — Glossário de tradução
 
 Termos oficiais usados no jogo. **Traduza sempre do mesmo jeito**: o mesmo termo aparece em menus, cartas, dicas, Biblioteca e notas de versão.
-Idioma-base: `pt-BR`. Idiomas localizados completos: `en-US`, `es-419`, `fr-FR`, `de-DE`, `it-IT`, `nl-NL`, `ro-RO`, `ru-RU` e `uk-UA`. O romeno foi revisado e aprovado pelo responsável pelo projeto; o russo foi testado e aprovado; o ucraniano está integralmente traduzido e aprovado na auditoria técnica. A próxima fila é `zh-CN`, `zh-TW`, `ko-KR` e `ja-JP`, sempre um idioma por vez. Os glossários específicos de russo e ucraniano estão em `staging/ru-RU/TERMS.md` e `staging/uk-UA/TERMS.md`.
+Idioma-base: `pt-BR`. Idiomas localizados completos: `en-US`, `es-419`, `fr-FR`, `de-DE`, `it-IT`, `nl-NL`, `ro-RO`, `ru-RU`, `uk-UA`, `zh-CN`, `zh-TW`, `ko-KR` e `ja-JP`. O romeno foi revisado e aprovado pelo responsável; o russo foi testado e aprovado; ucraniano, chinês simplificado, chinês tradicional, coreano e japonês concluíram suas etapas de localização e auditoria técnica. A sequência internacional solicitada está completa. Os glossários específicos de russo e ucraniano estão em `staging/ru-RU/TERMS.md` e `staging/uk-UA/TERMS.md`.
 
 ## Regras gerais
 1. **Versículos bíblicos:** em `en-US`, use a King James Version (KJV, domínio público); em `es-419`, use a Reina-Valera 1909 (RV1909, domínio público); em `fr-FR`, use a Louis Segond 1910 (LS1910, domínio público); em `de-DE`, use a Lutherbibel 1912 (L1912, domínio público); em `it-IT`, use a Diodati 1885 (DB1885, domínio público); em `nl-NL`, use De Heilige Schrift 1917 (SV1917, domínio público). Preserve a mesma referência e o trecho exibido no jogo, usando `…` quando houver omissão. Para referências em espanhol, use os nomes dos livros localizados (`Salmos 91:1`, `1 Reyes 18:46`); em francês, use os nomes franceses (`Psaume 91:1`, `1 Rois 18:46`); em alemão, use os nomes alemães (`Psalm 91,1`, `1. Könige 18,46`); em italiano, use os nomes italianos (`Salmo 91:1`, `1 Re 18:46`); em neerlandês, use os nomes neerlandeses (`Psalm 91:1`, `1 Koningen 18:46`). A NVI não é de domínio público e não deve ser incorporada sem licença. Em `ro-RO`, os excertos atuais foram traduzidos a partir dos textos ingleses existentes no projeto; não são transcrições de uma edição romena publicada. Confirme a licença específica antes de adotar literalmente outra tradução bíblica.
@@ -13,6 +13,23 @@ Idioma-base: `pt-BR`. Idiomas localizados completos: `en-US`, `es-419`, `fr-FR`,
 7. **Plural:** use objetos `{ "one": "...", "other": "..." }` com as categorias do idioma (`Intl.PluralRules`); a auditoria confere.
 8. Decimais e milhares seguem o idioma (o jogo formata números e datas com `Intl`). Nas traduções, escreva decimais como o idioma pede (`2.5 s` em inglês, `2,5 s` em português).
 9. Mantenha o tom: solene e acolhedor, frases curtas; botões em maiúsculas já vêm assim do CSS.
+
+
+## Coreano — ko-KR (대한민국)
+
+| Conceito (pt-BR) | Termo ko-KR | Observação |
+|---|---|---|
+| Fé (recurso) | 신앙 | Recurso/experiência do jogo; não confundir com vida. |
+| Vida / atributo de sobrevivência | 생명력 | Atributo de vida do herói. |
+| Graça | 은혜 | Termo cristão. |
+| Bênção | 축복 | Carta/recompensa de escolha. |
+| Dons / passivas | 은사 | Poderes passivos. |
+| Arca da Aliança | 언약궤 | Nome bíblico. |
+| Evolução Suprema | 궁극 진화 | Categoria de evolução. |
+| Maestria | 숙련도 | Progressão de domínio. |
+| Coroa da Salvação | 구원의 면류관 | Nome de evolução; manter distinto de `생명력`. |
+
+Use coreano padrão da Coreia do Sul, com formalidade consistente e `Noto Sans KR`. As referências bíblicas usam nomes coreanos dos livros; não reproduza literalmente uma edição bíblica moderna protegida sem licença.
 
 ## Termos centrais
 | pt-BR | en-US | es-419 | fr-FR | de-DE | it-IT | nl-NL | Observação |
@@ -145,3 +162,125 @@ Usar nomes romenos dos livros e preservar o padrão capítulo:versículo. Formas
 ## Termos do ucraniano (`uk-UA`)
 
 O glossário detalhado do ucraniano está em `staging/uk-UA/TERMS.md`. Termos centrais: `Віра` (recurso Fé), `здоров’я` (vida/saúde do herói), `забіг` (partida), `Майстерність` (Maestria), `Вища еволюція` (Evolução Suprema), `Благословення` (Bênção), `Ковчег Завіту` (Arca da Aliança) e `Лук Заповіту` (Covenant Bow).
+
+## Chinês simplificado — zh-CN
+
+| Conceito (pt-BR) | Termo zh-CN |
+|---|---|
+| Fé (recurso) | 信心 |
+| Salvação (valor de vida no HUD) | 生命值 |
+| Graça | 恩典 |
+| Bênção | 祝福 |
+| Dom / passiva | 恩赐 |
+| Arma | 武器 |
+| Habilidade ativa | 主动技能 |
+| Evolução | 进化 |
+| Evolução Suprema | 至高进化 |
+| Maestria | 精通 |
+| Arca da Aliança | 约柜 |
+| Pão da Vida | 生命之粮 |
+| Escudo da Fé | 信心之盾 |
+| Vigília Eterna | 永恒守望 |
+| Amanhecer | 黎明 |
+| Vale de Elá | 以拉谷 |
+| Deserto de Sur | 书珥旷野 |
+| Vale da Sombra | 暗影之谷 |
+| Belém sob a Estrela | 星光下的伯利恒 |
+| Lúcifer | 路西法 |
+| Anjo de Luz | 光明天使 |
+| Anjo Caído | 堕落天使 |
+
+Use `Noto Sans SC` para zh-CN e `Noto Sans TC` para zh-TW. As duas variantes possuem catálogos independentes. Os excertos bíblicos de zh-CN e zh-TW são traduções próprias do texto de referência em português, com referências preservadas, sem copiar uma edição moderna protegida.
+
+## Chinês tradicional — zh-TW（台灣）
+
+| Conceito (pt-BR) | Termo zh-TW |
+|---|---|
+| Fé (recurso) | 信心 |
+| Salvação (valor de vida no HUD) | 生命值 |
+| Graça | 恩典 |
+| Bênção | 祝福 |
+| Dom / passiva | 恩賜 |
+| Arma | 武器 |
+| Habilidade ativa | 主動技能 |
+| Evolução | 進化 |
+| Evolução Suprema | 究極進化 |
+| Maestria | 精通 |
+| Arca da Aliança | 約櫃 |
+| Pão da Vida | 生命之糧 |
+| Crítico | 爆擊 |
+| Configurações | 設定 |
+| Conta | 帳號 |
+| Rede | 網路 |
+| Mouse | 滑鼠 |
+| Tela / monitor | 螢幕 |
+| Software | 軟體 |
+| Frame rate | 影格率 |
+| Lúcifer | 路西法 |
+
+Use vocabulário de Taiwan, incluindo `設定`, `帳號`, `網路`, `滑鼠`, `螢幕`, `軟體` e `爆擊`. O catálogo está completo (2.963/2.963) e usa `Noto Sans TC`.
+
+
+## Termos japoneses (`ja-JP`)
+
+| Conceito | 日本語 | Observação |
+|---|---|---|
+| Fé (recurso) | 信仰 | Experiência/recurso; não confundir com HP |
+| Salvação / HP | 生命力 | Vida/saúde do herói na interface |
+| Graça | 恵み | Conceito cristão |
+| Esperança | 希望 | Virtude e nome de habilidade |
+| Bênção | 祝福 | Carta/efeito ao subir de nível |
+| Dons / passivas | 賜物 | Categoria de habilidades passivas |
+| Habilidade ativa | アクティブスキル | Habilidade ativada pelo jogador |
+| Demônio | 悪魔 | Inimigo |
+| Chefe | ボス | Convenção de jogos em japonês |
+| Dano | ダメージ | Valor de combate |
+| Recarga | クールダウン | Tempo até reutilização |
+| Projétil | 投射物 | Ataque à distância |
+| Evolução Suprema | 究極進化 | Evolução de equipamento |
+| Maestria | 熟練度 | Progressão dos caminhos |
+| Arca da Aliança | 契約の箱 | Forma bíblica |
+| Vigília Eterna | 永遠の見張り | Modo de jogo |
+
+### Referências bíblicas em japonês
+
+O catálogo usa nomes japoneses de livros bíblicos, como 創世記, 出エジプト記, 申命記, ヨシュア記, 士師記, サムエル記第一, 列王記第一, 詩篇, 箴言, イザヤ書, マタイによる福音書, ルカによる福音書, ヨハネによる福音書, ローマの信徒への手紙 e エフェソの信徒への手紙. Os números de capítulo e versículo são preservados. Os textos são redações próprias a partir do catálogo de referência, sem copiar traduções comerciais protegidas.
+
+### Tipografia
+
+`Noto Sans JP` é a família principal para kana e kanji. `DotGothic16` é reservado para elementos curtos de estilo pixel; não deve ser a única família de textos longos. As fontes são locais/offline.
+
+## Distinção das variantes chinesas
+
+- `zh-CN`: chinês simplificado da China, `flag: CN`, `Noto Sans SC`, nome nativo `简体中文（中国）`.
+- `zh-TW`: chinês tradicional de Taiwan, `flag: TW`, `Noto Sans TC`, nome nativo `繁體中文（台灣）`.
+
+A bandeira `TW` é desenhada como SVG local em `i18n/flags.js`; a bandeira `CN` continua exclusiva do `zh-CN`.
+
+
+## Termos de Bahasa Indonesia (`id-ID`) — catálogo completo
+
+| Conceito (pt-BR) | Termo id-ID | Observação |
+|---|---|---|
+| Fé (recurso) | Iman | Recurso de progressão; não confundir com Nyawa. |
+| Salvação / vida do herói | Nyawa | Valor de vida/saúde na interface. |
+| Graça | Anugerah | Conceito cristão. |
+| Bênção | Berkat | Escolha/efeito concedido durante a partida. |
+| Dons / passivas | Karunia | Categoria de melhorias passivas. |
+| Arma | Senjata | Termo geral de equipamento ofensivo. |
+| Habilidade ativa | Kemampuan aktif | Habilidade acionada pelo jogador. |
+| Inimigo | Musuh | Inimigo comum. |
+| Demônio | Iblis | Entidade/inimigo de tema bíblico. |
+| Chefe | Bos | Convenção curta de jogos. |
+| Evolução | Evolusi | Evolução de arma/habilidade. |
+| Evolução Suprema | Evolusi Tertinggi | Evolução de nível máximo. |
+| Maestria | Penguasaan | Progressão de domínio. |
+| Vigília Eterna | Penjagaan Abadi | Nome de modo/conceito do jogo. |
+| Arca da Aliança | Tabut Perjanjian | Forma bíblica indonésia. |
+| Pão da Vida | Roti Kehidupan | Referência cristã. |
+| Davi | Daud | Nome bíblico em Bahasa Indonesia. |
+| Sansão | Simson | Nome bíblico em Bahasa Indonesia. |
+| Paulo | Paulus | Nome bíblico em Bahasa Indonesia. |
+| Josué | Yosua | Nome bíblico em Bahasa Indonesia. |
+
+`id-ID` usa `Intl.PluralRules("id-ID")` com a categoria `other`. Os livros bíblicos e referências foram localizados para Bahasa Indonesia; os excertos são redações próprias a partir do texto-base, não transcrições integrais de uma edição moderna protegida. O catálogo contém 2.963/2.963 chaves (`status: "complete"`). As 17 partes de tradução incluem a conclusão integral dos caminhos de evolução.

@@ -1,18 +1,25 @@
-1) Integridade dos idiomas
-  de-DE: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  en-US: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  es-419: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  fr-FR: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  it-IT: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  nl-NL: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  pt-BR: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  ro-RO: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  ru-RU: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  uk-UA: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-2) Chaves usadas no código existem em todos os idiomas
-  chaves referenciadas: 1058 | inexistentes: 0
-3) Regra +N (scaleDesc) e 4) marcação HTML nas traduções
-5) Chaves órfãs (informativo)
-  não referenciadas literalmente (podem ser dinâmicas): 10
+AUDITORIA FINAL — FÉ SURVIVOR (15 IDIOMAS, INCLUINDO id-ID)
+Data: 2026-12-05
 
-AUDITORIA APROVADA
+Catálogos: 15 no total (pt-BR + 14 idiomas localizados). Todos os 15 possuem 2.963 chaves.
+
+Todos os catálogos: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | divergências de parâmetros 0 | divergências de plural 0 | status complete.
+
+Chaves referenciadas pelo código: 1.058 | inexistentes: 0.
+Regra +N (scaleDesc): aprovada em todos os idiomas.
+Marcações HTML indevidas nas traduções: nenhuma.
+Chaves órfãs: 10 (informativas/dinâmicas).
+
+Validações específicas de id-ID:
+- 17 lotes de staging: 2.963/2.963; zero pendências, duplicatas, valores vazios ou divergências de placeholders.
+- Locale registrado como complete e disponível no seletor normal.
+- Pluralização Intl.PluralRules(id-ID): other.
+- Bandeira ID SVG local; cores e presença aprovadas.
+- Conteúdo de armas, heróis, perfil, evoluções, referências bíblicas, Evolução Suprema e Maestria aprovado no roundtrip.
+- Smoke test Chromium: splash, seletor com 15 idiomas, bandeira ID, modal de aparência e pageErrors vazio.
+
+Demais validações: núcleo i18n, auditoria dos catálogos, roundtrip de conteúdo, bandeiras CN/TW/ID, fontes locais e glifos, sintaxe JS e lint de strings executados e aprovados.
+
+Limitações: a validação estrutural e o smoke test não substituem revisão linguística integral por revisor nativo de Bahasa Indonesia. A varredura ampla de todas as telas não foi concluída nesta etapa. Build Android e teste em aparelho físico não foram realizados, conforme escopo acordado.
+
+CONCLUSÃO: cobertura estrutural e testes executados aprovados, com limitações registradas acima.

@@ -1,0 +1,20 @@
+{
+  "locale": "ko-KR",
+  "sourceLocale": "pt-BR",
+  "batch": "16-events",
+  "status": "complete",
+  "translations": {
+    "content.events.christmas2026.name": "베들레헴의 별",
+    "content.events.christmas2026.subtitle": "희망의 여정",
+    "content.events.christmas2026.worldName": "별 아래의 베들레헴",
+    "content.events.christmas2026.quests.q1.name": "베들레헴으로 가는 길",
+    "content.events.christmas2026.quests.q1.desc": "별 아래의 베들레헴 세계에서 한 번의 플레이를 완료하세요.",
+    "content.events.christmas2026.quests.q2.name": "목자들의 밤샘",
+    "content.events.christmas2026.quests.q2.desc": "여러 번의 플레이를 합산해 베들레헴 세계에서 보스 3마리를 처치하세요.",
+    "content.events.christmas2026.quests.q3.name": "우리를 인도하는 별",
+    "content.events.christmas2026.quests.q3.desc": "베들레헴 세계의 새벽 모드에서 한 번 승리하세요.",
+    "content.events.christmas2026.boss.name": "헤롯",
+    "content.events.christmas2026.boss.sub": "왕위를 찬탈한 자 — 마태복음 2:16",
+    "content.events.christmas2026.boss.ref": "마태복음 2:3"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "locale": "id-ID",
+  "sourceLocale": "pt-BR",
+  "referenceLocales": [
+    "en-US",
+    "es-419",
+    "ru-RU",
+    "uk-UA",
+    "zh-CN",
+    "zh-TW",
+    "ko-KR",
+    "ja-JP"
+  ],
+  "status": "complete",
+  "runtimeRegistered": true,
+  "visibleInLanguageSelector": true,
+  "catalogEntries": 2963,
+  "translatedEntries": 2963,
+  "pendingEntries": 0,
+  "coveragePercent": 100.0,
+  "pluralCategories": [
+    "other"
+  ],
+  "fontFamily": "Inter (local Latin coverage; generic sans-serif fallback)",
+  "flag": "ID",
+  "batches": [
+    {
+      "file": "batch-01-settings-ui.json",
+      "entries": 120,
+      "label": "Antarmuka awal, pengaturan, dan navigasi"
+    },
+    {
+      "file": "batch-02-ui-gameplay.json",
+      "entries": 140,
+      "label": "Antarmuka dan pesan gameplay"
+    },
+    {
+      "file": "batch-03-hud-hero-modes-store.json",
+      "entries": 150,
+      "label": "HUD, pahlawan, mode, dan toko"
+    },
+    {
+      "file": "batch-04-store-profile.json",
+      "entries": 159,
+      "label": "Toko, profil, dan akun"
+    },
+    {
+      "file": "batch-05-library-ranking-stats.json",
+      "entries": 186,
+      "label": "Perpustakaan, peringkat, dan statistik"
+    },
+    {
+      "file": "batch-06-runes-daily-help.json",
+      "entries": 175,
+      "label": "Rune, tantangan harian, dan bantuan"
+    },
+    {
+      "file": "batch-07-tutorial-share-cloud-xmas.json",
+      "entries": 132,
+      "label": "Tutorial, berbagi, cloud, dan Natal"
+    },
+    {
+      "file": "batch-08-heroes.json",
+      "entries": 202,
+      "label": "Nama dan profil pahlawan"
+    },
+    {
+      "file": "batch-09-weapons.json",
+      "entries": 160,
+      "label": "Senjata"
+    },
+    {
+      "file": "batch-10-passives-actives.json",
+      "entries": 87,
+      "label": "Karunia pasif dan kemampuan aktif"
+    },
+    {
+      "file": "batch-11-enemies-bosses.json",
+      "entries": 157,
+      "label": "Musuh dan bos"
+    },
+    {
+      "file": "batch-12-library-worlds-tips.json",
+      "entries": 155,
+      "label": "Perpustakaan, dunia, dan kiat bermain"
+    },
+    {
+      "file": "batch-13-achievements-verses.json",
+      "entries": 228,
+      "label": "Pencapaian dan ayat Alkitab"
+    },
+    {
+      "file": "batch-14-stories-skins.json",
+      "entries": 149,
+      "label": "Kisah Alkitab dan tampilan pahlawan"
+    },
+    {
+      "file": "batch-15-version-notes.json",
+      "entries": 52,
+      "label": "Catatan versi"
+    },
+    {
+      "file": "batch-16-evolutions-85.json",
+      "entries": 267,
+      "label": "Bagian awal jalur evolusi untuk tahap kurasi 85%"
+    },
+    {
+      "file": "batch-17-evolutions-completion.json",
+      "entries": 444,
+      "label": "Penyelesaian jalur evolusi: senjata, karunia pasif, kemampuan aktif, evolusi tertinggi, dan tingkat penguasaan"
+    }
+  ],
+  "notes": [
+    "Bahasa Indonesia baku dengan gaya antarmuka gim yang ringkas dan mudah dipahami.",
+    "Katalog lengkap: 2.963 dari 2.963 kunci; status complete dan tersedia di pemilih bahasa produksi.",
+    "Semua referensi Alkitab mempertahankan pasal dan ayat; nama kitab menggunakan bentuk Bahasa Indonesia.",
+    "Validasi struktural tidak menggantikan tinjauan bahasa menyeluruh oleh penutur asli."
+  ]
+}

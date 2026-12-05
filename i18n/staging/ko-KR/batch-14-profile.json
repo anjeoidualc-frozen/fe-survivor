@@ -1,0 +1,27 @@
+{
+  "locale": "ko-KR",
+  "sourceLocale": "pt-BR",
+  "batch": "14-profile",
+  "status": "complete",
+  "translations": {
+    "content.profile.enemies.imp": "임프",
+    "content.profile.enemies.bat": "악마 박쥐",
+    "content.profile.enemies.shade": "그림자",
+    "content.profile.enemies.brute": "거한",
+    "content.profile.enemies.bomber": "폭발 악마",
+    "content.profile.enemies.wraith": "악령",
+    "content.profile.enemies.stalker": "어둠의 추적자",
+    "content.profile.enemies.fangbat": "흡혈 박쥐",
+    "content.profile.enemies.hexer": "어둠의 주술사",
+    "content.profile.enemies.elite": "강력한 악마",
+    "content.profile.enemies.scorp": "수르의 전갈",
+    "content.profile.enemies.umbra": "기어 다니는 그림자",
+    "content.profile.enemies.plague_rat": "역병 쥐",
+    "content.profile.enemies.gelido": "얼음 정령",
+    "content.profile.bosses.legiao": "군단",
+    "content.profile.bosses.belzebu": "바알세불",
+    "content.profile.bosses.abadom": "아바돈",
+    "content.profile.bosses.leviata": "리워야단",
+    "content.profile.bosses.dragao": "용"
+  }
+}

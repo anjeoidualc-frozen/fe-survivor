@@ -1,0 +1,23 @@
+{
+  "locale": "zh-CN",
+  "sourceLocale": "pt-BR",
+  "status": "complete",
+  "runtimeRegistered": true,
+  "visibleInLanguageSelector": true,
+  "catalogEntries": 2963,
+  "translatedEntries": 2963,
+  "pendingEntries": 0,
+  "coveragePercent": 100.0,
+  "completedBatches": 18,
+  "lastValidated": "2026-12-05",
+  "validation": "full locale structure, placeholders, plural categories, +N prefixes, core tests, content round-trip tests, font audit, CSS verification and Chromium smoke test passed",
+  "nextLocale": "zh-TW",
+  "notes": [
+    "Chinese Simplified is an independent regional localization; do not reuse this catalog as zh-TW.",
+    "Use Noto Sans SC for Simplified Chinese. Noto Sans TC remains reserved for Traditional Chinese.",
+    "Bible verse excerpts are original renderings of the provided Portuguese source excerpts; references are preserved and localized using standard Chinese book names.",
+    "Automated structural validation does not replace human native-speaker editorial review.",
+    "Android build intentionally not performed; project owner will compile in Android Studio.",
+    "The four project-owner CSS adjustments are applied to the main style.css file."
+  ]
+}

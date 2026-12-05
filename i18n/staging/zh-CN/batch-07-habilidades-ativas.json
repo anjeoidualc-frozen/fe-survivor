@@ -1,0 +1,32 @@
+{
+  "locale": "zh-CN",
+  "sourceLocale": "pt-BR",
+  "batch": "07-habilidades-ativas",
+  "status": "complete",
+  "translations": {
+    "content.actives.judgment.n": "神圣审判",
+    "content.actives.judgment.ref": "诗篇 96:13",
+    "content.actives.judgment.d": "神圣冲击波会伤害并击退恶魔。",
+    "content.actives.judgment.up": "伤害 +35%，范围 +15，冷却时间 −3 秒",
+    "content.actives.refuge.n": "至高者的避难所",
+    "content.actives.refuge.ref": "诗篇 91:1",
+    "content.actives.refuge.d": "无敌 5 秒。",
+    "content.actives.refuge.up": "+1 持续时间  秒，冷却时间 −4 秒",
+    "content.actives.shepherd.n": "牧者的祝福",
+    "content.actives.shepherd.ref": "诗篇 23:1",
+    "content.actives.shepherd.d": "恢复 25% 的生命值。",
+    "content.actives.shepherd.up": "治疗量 +5%，冷却时间 −3 秒",
+    "content.actives.dash.n": "以利亚疾行",
+    "content.actives.dash.ref": "列王纪上 18:46",
+    "content.actives.dash.d": "朝移动方向迅速冲刺，并在短时间内免疫伤害。",
+    "content.actives.dash.up": "冲刺距离 +20，无敌时间 +0.1 秒，冷却时间 −1 秒",
+    "content.actives.sunstop.n": "日头停住",
+    "content.actives.sunstop.ref": "约书亚记 10:13",
+    "content.actives.sunstop.d": "时间停止：你会无敌 3 秒并无法移动，但武器仍会继续攻击。",
+    "content.actives.sunstop.up": "+0,25 持续时间 +0.25 秒，冷却时间 −2 秒",
+    "content.actives.handsbattle.n": "受训之手",
+    "content.actives.handsbattle.ref": "诗篇 144:1",
+    "content.actives.handsbattle.d": "+100% 攻击速度提高 100%，持续 5 秒",
+    "content.actives.handsbattle.up": "+0,5 持续时间 +0.5 秒，冷却时间 −2 秒"
+  }
+}

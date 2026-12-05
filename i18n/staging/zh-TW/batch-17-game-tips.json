@@ -1,0 +1,18 @@
+{
+  "locale": "zh-TW",
+  "sourceLocale": "pt-BR",
+  "batch": "17-dicas-de-jogo",
+  "status": "draft",
+  "translations": {
+    "content.gameplay.endTips.0": "注意躲開地面上的橙色圓圈：它們很快就會爆炸。",
+    "content.gameplay.endTips.1": "你跳過的卡牌需要一段時間才會再次出現。選擇時要考慮你的流派搭配。",
+    "content.gameplay.endTips.2": "生命之糧可以治療，天火可以清理螢幕上的敵人，神聖之盾則能保護你 6 秒。",
+    "content.gameplay.endTips.3": "在被敵人包圍之前使用主動技能，不要等到被圍住之後。",
+    "content.gameplay.endTips.4": "擊敗首領後會留下約櫃，其中可以獲得更稀有的卡牌。",
+    "content.gameplay.endTips.5": "站著不動會讓惡魔包圍你。記得不斷移動。",
+    "content.gameplay.endTips.6": "生命值較低時，頭盔和胸甲等防禦恩賜會非常有用。",
+    "content.gameplay.endTips.7": "把金幣花在天國寶藏上：每項升級都會對所有單場遊戲生效。",
+    "content.gameplay.endTips.8": "地面上的紅線是首領的閃電攻擊軌跡。快離開紅線！",
+    "content.gameplay.endTips.9": "和平之靴能幫助你躲避首領。"
+  }
+}

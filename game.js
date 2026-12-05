@@ -1889,13 +1889,13 @@
     ctx = cv.getContext("2d");
   /* v0.46: fontes do canvas e opção "Fonte sem serifa" (as fontes de HTML vêm de --f-title/--f-body no CSS).
      v0.53: a opção usa a Inter embutida em fonts/ (igual em todos os aparelhos); mesma pilha no CSS (html.sysfont). */
-  /* Pilhas de canvas: a fonte regional CJK vem primeiro para evitar glifos de outra variante Han. */
+  /* Pilhas de canvas: a fonte regional CJK vem primeiro para evitar glifos de outra variante Han. Para ja-JP, Noto Sans JP é principal; DotGothic16 fica como alternativa pixel. */
   const CJK_STACKS = {
     "zh-CN": '"Noto Sans SC","Noto Sans JP","Noto Sans TC","Noto Sans KR"',
     "zh-TW": '"Noto Sans TC","Noto Sans JP","Noto Sans SC","Noto Sans KR"',
     "ko-KR": '"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC"',
-    "ja-JP": '"DotGothic16","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans KR"',
-    "default": '"DotGothic16","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans KR"'
+    "ja-JP": '"Noto Sans JP","DotGothic16","Noto Sans SC","Noto Sans TC","Noto Sans KR"',
+    "default": '"Noto Sans JP","DotGothic16","Noto Sans SC","Noto Sans TC","Noto Sans KR"'
   };
   const CF = { body: "sans-serif", title: "sans-serif" };
   function applyFont() {

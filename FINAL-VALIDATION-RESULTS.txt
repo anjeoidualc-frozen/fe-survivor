@@ -1,0 +1,35 @@
+FÉ SURVIVOR — VALIDAÇÃO FINAL id-ID (15 IDIOMAS)
+Data: 2026-12-05
+
+PASS node tools/i18n-staging-check.js id-ID
+  17 lotes; 2.963/2.963 chaves; 0 pendências; placeholders, +N e valores aprovados.
+
+PASS node tools/i18n-audit.js
+  15 catálogos (pt-BR + 14 idiomas localizados), todos 100%; 0 ausências, extras, vazias ou divergências de parâmetros/plural; 1.058 referências de código, 0 inexistentes.
+
+PASS node tools/i18n-core-test.js
+  id-ID completo no seletor, status complete, plural other, metadados regionais, idioma default pt-BR, demais locales e fallback validados.
+
+PASS node tools/i18n-content-roundtrip-test.js
+  Arma, herói, perfil, evoluções, referências bíblicas, Evolução Suprema, bônus numéricos e Maestria em id-ID; retorno a pt-BR restaura o catálogo-base.
+
+PASS node tools/i18n-flags-test.js
+  Bandeiras CN, TW e ID disponíveis; cores regionais verificadas.
+
+PASS python3 tools/i18n-font-audit.py
+  Fontes locais e cobertura de glifos dos conjuntos de teste aprovadas.
+
+PASS node --check i18n/locales/id-ID.js
+PASS node --check i18n/flags.js
+PASS node --check game.js
+PASS python3 tools/i18n-lint-game.py
+
+PASS Smoke test Chromium id-ID
+  Splash em Bahasa Indonesia; seletor de produção com 15 idiomas a 100%; bandeira ID visível; modal de aparência em indonésio; pageErrors: [].
+
+PASS testes de regressão específicos: ru-RU, uk-UA, ro-RO, zh-CN, zh-TW e ko-KR; regressão ja-JP coberta pelos testes gerais de núcleo/conteúdo e auditoria de catálogos.
+
+NÃO EXECUTADO: varredura ampliada de resíduos de português em todas as telas.
+FORA DO ESCOPO: build Android e teste em aparelho físico.
+
+CONCLUSÃO: catálogo id-ID completo (2.963/2.963) e conjunto de testes executados aprovados, com limitações acima registradas. Revisão linguística integral por revisor nativo continua recomendada.

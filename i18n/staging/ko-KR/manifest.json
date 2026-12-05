@@ -1,0 +1,142 @@
+{
+  "locale": "ko-KR",
+  "sourceLocale": "pt-BR",
+  "referenceLocales": [
+    "en-US",
+    "ru-RU",
+    "uk-UA",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "status": "complete",
+  "runtimeRegistered": true,
+  "visibleInLanguageSelector": true,
+  "catalogEntries": 2963,
+  "translatedEntries": 2963,
+  "pendingEntries": 0,
+  "coveragePercent": 100.0,
+  "pluralCategories": [
+    "other"
+  ],
+  "fontFamily": "Noto Sans KR",
+  "batches": [
+    {
+      "file": "batch-01-interface.json",
+      "entries": 1062,
+      "sourceBatch": "01-interface",
+      "label": "Interface e mensagens do jogo"
+    },
+    {
+      "file": "batch-02-heroes.json",
+      "entries": 202,
+      "sourceBatch": "02-heroes",
+      "label": "Heróis e atributos"
+    },
+    {
+      "file": "batch-03-stories.json",
+      "entries": 42,
+      "sourceBatch": "03-stories",
+      "label": "Histórias bíblicas"
+    },
+    {
+      "file": "batch-04-skins.json",
+      "entries": 107,
+      "sourceBatch": "04-skins",
+      "label": "Aparências"
+    },
+    {
+      "file": "batch-05-weapons.json",
+      "entries": 160,
+      "sourceBatch": "05-weapons",
+      "label": "Armas"
+    },
+    {
+      "file": "batch-06-passives.json",
+      "entries": 63,
+      "sourceBatch": "06-passives",
+      "label": "Passivas e dons"
+    },
+    {
+      "file": "batch-07-active-skills.json",
+      "entries": 24,
+      "sourceBatch": "07-active-skills",
+      "label": "Habilidades ativas"
+    },
+    {
+      "file": "batch-08-evolutions.json",
+      "entries": 711,
+      "sourceBatch": "08-evolutions",
+      "label": "Todos os caminhos e evoluções supremas"
+    },
+    {
+      "file": "batch-09-enemies.json",
+      "entries": 90,
+      "sourceBatch": "09-enemies",
+      "label": "Inimigos"
+    },
+    {
+      "file": "batch-10-bosses.json",
+      "entries": 67,
+      "sourceBatch": "10-bosses",
+      "label": "Chefes"
+    },
+    {
+      "file": "batch-11-achievements.json",
+      "entries": 114,
+      "sourceBatch": "11-achievements",
+      "label": "Conquistas"
+    },
+    {
+      "file": "batch-12-verses.json",
+      "entries": 114,
+      "sourceBatch": "12-verses",
+      "label": "Versículos e referências bíblicas"
+    },
+    {
+      "file": "batch-13-library.json",
+      "entries": 106,
+      "sourceBatch": "13-library",
+      "label": "Biblioteca"
+    },
+    {
+      "file": "batch-14-profile.json",
+      "entries": 19,
+      "sourceBatch": "14-profile",
+      "label": "Perfil"
+    },
+    {
+      "file": "batch-15-worlds.json",
+      "entries": 8,
+      "sourceBatch": "15-worlds",
+      "label": "Mundos"
+    },
+    {
+      "file": "batch-16-events.json",
+      "entries": 12,
+      "sourceBatch": "16-events",
+      "label": "Eventos"
+    },
+    {
+      "file": "batch-17-game-tips.json",
+      "entries": 10,
+      "sourceBatch": "17-game-tips",
+      "label": "Dicas de gameplay"
+    },
+    {
+      "file": "batch-18-version-notes.json",
+      "entries": 52,
+      "sourceBatch": "18-version-notes",
+      "label": "Notas de versão"
+    }
+  ],
+  "curationNotes": [
+    "Catálogo completo com 2.963 de 2.963 chaves preenchidas.",
+    "Traduções coreanas elaboradas de forma independente; idiomas de referência foram consultados apenas para contexto.",
+    "Interface e descrições usam coreano padrão da Coreia do Sul, com formalidade consistente.",
+    "Fé como recurso: 신앙; Salvação/vida como atributo: 생명력; Graça: 은혜; Bênção: 축복; Dons/passivas: 은사; Arca da Aliança: 언약궤.",
+    "As categorias CLDR do coreano usam other; estrutura de xmas.endsIn segue o catálogo-base e mantém texto invariável.",
+    "Placeholders, referências bíblicas, números, percentuais, prefixos e efeitos mecânicos foram preservados na validação estrutural.",
+    "Noto Sans KR é carregada localmente e funciona offline. A auditoria técnica não equivale a revisão integral por revisor nativo."
+  ],
+  "nextLocale": "ja-JP"
+}

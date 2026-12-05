@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const root=path.join(__dirname,'..');
+const w={console,location:{search:''},localStorage:{getItem:()=>null,setItem(){}}};w.window=w;vm.createContext(w);
+for(const f of ['i18n/i18n.js','i18n/locales/pt-BR.js','i18n/locales/zh-CN.js','i18n/locales/zh-TW.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),w,{filename:f});
+const I=w.FEI18N;let fails=0;const ok=(v,m)=>{console.log((v?'PASS ':'FAIL ')+m);if(!v)fails++;};
+const meta=I.getLocaleMeta('zh-TW');ok(!!meta&&meta.status==='complete'&&meta.intlLocale==='zh-TW'&&meta.flag==='TW','zh-TW registered as complete');
+ok(I.getAvailableLocales().some(x=>x.code==='zh-TW'),'zh-TW visible in production selector');
+ok(I.getAvailableLocales().find(x=>x.code==='zh-TW')?.coverage===100,'zh-TW reports 100% coverage');
+ok(I.setLocale('zh-TW'),'zh-TW can be selected');
+ok(I.t('settings.language.title')==='語言','Taiwan Traditional interface');
+ok(I.t('settings.tabs.account')==='帳號','Taiwan account terminology');
+ok(I.t('settings.controls.attack.descMouse').includes('滑鼠'),'Taiwan mouse terminology');
+ok(I.t('hud.salvation').startsWith('生命值'),'consistent life-bar term');
+ok(I.t('content.evolutions.supreme.sling.n')==='五塊光滑的石子','completed Supreme evolution content');
+ok(I.getLocaleMeta().nativeName==='繁體中文（台灣）','regional native name');
+const report=I.validateLocales();ok(report.locales['zh-TW'].missing.length===0,'zero missing zh-TW keys');ok(report.locales['zh-TW'].empty.length===0,'zero empty zh-TW values');
+console.log(fails?`\n${fails} FAILURES`:'\nAll zh-TW completion tests passed.');process.exit(fails?1:0);

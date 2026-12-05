@@ -1,0 +1,35 @@
+{
+  "locale": "ja-JP",
+  "sourceLocale": "pt-BR",
+  "referenceLocales": [
+    "en-US",
+    "ko-KR",
+    "zh-TW"
+  ],
+  "status": "complete",
+  "runtimeRegistered": true,
+  "visibleInLanguageSelector": true,
+  "catalogEntries": 2963,
+  "translatedEntries": 2963,
+  "pendingEntries": 0,
+  "coveragePercent": 100.0,
+  "pluralCategories": [
+    "other"
+  ],
+  "fontFamily": "Noto Sans JP",
+  "pixelFont": "DotGothic16",
+  "batches": [
+    {
+      "file": "batch-00-translations-through-85.json",
+      "entries": 2519,
+      "sourceBatch": "through-85",
+      "label": "Interface, personagens, conteúdo e primeira parte das evoluções"
+    },
+    {
+      "file": "batch-19-evolution-completion.json",
+      "entries": 444,
+      "sourceBatch": "evolution-completion",
+      "label": "Conclusão dos caminhos de armas, passivas, habilidades e Evoluções Supremas"
+    }
+  ]
+}

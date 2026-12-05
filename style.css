@@ -1149,8 +1149,9 @@ span b {
 
 #bootTxt {
   font-size: clamp(11px, 3.4vw, 16px);
-  letter-spacing: 0.2em;
   margin-bottom: 12px;
+  font-weight: 800;
+  text-shadow: 2px 2px #000;
 }
 
 #bootTxt::after {
@@ -3362,8 +3363,8 @@ html[data-locale="ko-KR"] {
   --f-body: "Pixelify Sans", "Inter", "Noto Sans KR", sans-serif;
 }
 html[data-locale="ja-JP"] {
-  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", sans-serif;
-  --f-body: "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", sans-serif;
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "Noto Sans JP", "DotGothic16", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", "Noto Sans JP", "DotGothic16", sans-serif;
 }
 
 
@@ -3386,8 +3387,8 @@ html.sysfont[data-locale="ko-KR"] {
   --f-body: "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
 }
 html.sysfont[data-locale="ja-JP"] {
-  --f-title: "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
-  --f-body: "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+  --f-title: "Inter", "Noto Sans JP", "DotGothic16", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+  --f-body: "Inter", "Noto Sans JP", "DotGothic16", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
 }
 
 html.sysfont .ov h1,
@@ -6561,7 +6562,7 @@ html.sysfont #dawnTxt h2 {
 
 .subscreen-panel.wide-prep #prepH .hero-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   align-content: space-evenly;
   justify-content: stretch;
@@ -9694,8 +9695,9 @@ body::-webkit-scrollbar,
 }
 
 .skin-card {
-  flex: 0 0 150px;
-  width: 150px;
+  flex: 0 0 160px;
+  flex-basis: 160px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9807,8 +9809,8 @@ body::-webkit-scrollbar,
   }
 
   .skin-card {
-    flex-basis: 128px;
-    width: 128px;
+    flex-basis: 160px;
+    width: 100%;
   }
 
   .skin-card-art {
@@ -10920,7 +10922,7 @@ canvas.xm-art {
 @media (prefers-reduced-motion: reduce) { .lang-applying { animation: none; opacity: 1; } }
 
 /* v0.72: "Toque para iniciar" pulsante, no fim do carregamento da abertura */
-.boot-tap { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #f2c14e; font-family: var(--f-title, sans-serif); font-size: clamp(12px, 4vw, 18px); text-shadow: 3px 3px #000; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.boot-tap { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #f2c14e; font-family: var(--f-title, sans-serif); font-size: clamp(12px, 4vw, 18px); font-weight: 800; text-shadow: 2px 2px #000; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
 .boot-tap.show { opacity: 1; animation: bootTapPulse 1.6s ease-in-out infinite; }
 @keyframes bootTapPulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
 

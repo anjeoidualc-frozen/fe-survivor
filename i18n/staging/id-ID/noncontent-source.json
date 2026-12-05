@@ -1,0 +1,4253 @@
+[
+  {
+    "key": "settings.tabs.language",
+    "source": "Idioma"
+  },
+  {
+    "key": "settings.tabs.audio",
+    "source": "Áudio"
+  },
+  {
+    "key": "settings.tabs.video",
+    "source": "Vídeo"
+  },
+  {
+    "key": "settings.tabs.controls",
+    "source": "Controles"
+  },
+  {
+    "key": "settings.tabs.access",
+    "source": "Acessibilidade"
+  },
+  {
+    "key": "settings.tabs.about",
+    "source": "Sobre"
+  },
+  {
+    "key": "settings.tabs.account",
+    "source": "Conta"
+  },
+  {
+    "key": "settings.language.title",
+    "source": "Idioma"
+  },
+  {
+    "key": "settings.language.desc",
+    "source": "Escolha o idioma do jogo"
+  },
+  {
+    "key": "settings.language.applied",
+    "source": "Idioma alterado"
+  },
+  {
+    "key": "settings.language.hint",
+    "source": "O jogo recarrega rapidamente para aplicar o idioma. Seu progresso é mantido."
+  },
+  {
+    "key": "settings.language.applying",
+    "source": "Aplicando idioma…"
+  },
+  {
+    "key": "settings.language.aiNote",
+    "source": "Tradução feita por um ser humano com o apoio de inteligência artificial generativa."
+  },
+  {
+    "key": "settings.language.reportButton",
+    "source": "Informar erro"
+  },
+  {
+    "key": "settings.language.reportSubject",
+    "source": "Fé Survivor · erro de tradução ({lang})"
+  },
+  {
+    "key": "settings.audio.music",
+    "source": "Música"
+  },
+  {
+    "key": "settings.video.quality.high.name",
+    "source": "ALTA"
+  },
+  {
+    "key": "settings.video.quality.high.desc",
+    "source": "Visual completo. Reduz sozinha se o aparelho engasgar."
+  },
+  {
+    "key": "settings.video.quality.medium.name",
+    "source": "MÉDIA"
+  },
+  {
+    "key": "settings.video.quality.medium.desc",
+    "source": "Menos partículas, sombras suaves e névoa mais leve."
+  },
+  {
+    "key": "settings.video.quality.saver.name",
+    "source": "ECONOMIA"
+  },
+  {
+    "key": "settings.video.quality.saver.desc",
+    "source": "Mais desempenho e bateria: sem brilhos aditivos e com contornos simples."
+  },
+  {
+    "key": "settings.video.quality.title",
+    "source": "Qualidade gráfica"
+  },
+  {
+    "key": "settings.video.readability.standard.name",
+    "source": "PADRÃO"
+  },
+  {
+    "key": "settings.video.readability.standard.desc",
+    "source": "Efeitos das suas armas com opacidade normal."
+  },
+  {
+    "key": "settings.video.readability.enhanced.name",
+    "source": "REFORÇADA"
+  },
+  {
+    "key": "settings.video.readability.enhanced.desc",
+    "source": "Com muitos inimigos, seus efeitos de área ficam mais transparentes e o contorno dos inimigos aparece por cima deles."
+  },
+  {
+    "key": "settings.video.readability.title",
+    "source": "Legibilidade do combate"
+  },
+  {
+    "key": "settings.video.hitbox.label",
+    "source": "Mostrar hitboxes"
+  },
+  {
+    "key": "settings.video.hitbox.desc",
+    "source": "Círculos de colisão: inimigos (branco), tiros inimigos (laranja) e herói (verde)"
+  },
+  {
+    "key": "settings.video.fx.label",
+    "source": "Efeitos visuais"
+  },
+  {
+    "key": "settings.video.fx.desc",
+    "source": "Tremor, neblina, flashes e partículas"
+  },
+  {
+    "key": "settings.video.fog.label",
+    "source": "Neblina"
+  },
+  {
+    "key": "settings.video.fog.descOn",
+    "source": "Mínimo 30% (chefe e Hora Final)"
+  },
+  {
+    "key": "settings.video.fog.descOff",
+    "source": "Ative Efeitos visuais para ajustar"
+  },
+  {
+    "key": "settings.video.fps.title",
+    "source": "Limite de FPS"
+  },
+  {
+    "key": "settings.video.fps.desc",
+    "source": "Ajuda em celulares e PCs fracos"
+  },
+  {
+    "key": "settings.video.fps.noLimit",
+    "source": "SEM LIMITE"
+  },
+  {
+    "key": "settings.video.showFps.label",
+    "source": "Mostrar FPS"
+  },
+  {
+    "key": "settings.video.showFps.desc",
+    "source": "Contador de quadros por segundo na tela de jogo"
+  },
+  {
+    "key": "settings.controls.touchOnly",
+    "source": " (vale para telas de toque)"
+  },
+  {
+    "key": "settings.controls.attack.title",
+    "source": "Ataque"
+  },
+  {
+    "key": "settings.controls.attack.descTouch",
+    "source": "Manual: um lado move, o outro mira e atira"
+  },
+  {
+    "key": "settings.controls.attack.descMouse",
+    "source": "Manual: mire com o mouse e clique (segure para repetir)"
+  },
+  {
+    "key": "settings.controls.attack.manual",
+    "source": "Ataque: Manual"
+  },
+  {
+    "key": "settings.controls.attack.auto",
+    "source": "Ataque: Automático"
+  },
+  {
+    "key": "settings.controls.joystick.title",
+    "source": "Joystick"
+  },
+  {
+    "key": "settings.controls.joystick.desc",
+    "source": "Flutuante aparece onde você toca. Fixo fica sempre no mesmo lugar."
+  },
+  {
+    "key": "settings.controls.joystick.fixed",
+    "source": "FIXO"
+  },
+  {
+    "key": "settings.controls.joystick.floating",
+    "source": "FLUTUANTE"
+  },
+  {
+    "key": "settings.controls.joystickSide.title",
+    "source": "Lado do joystick"
+  },
+  {
+    "key": "settings.controls.joystickSide.desc",
+    "source": "Esquerda: move na esquerda, mira na direita. Direita inverte os lados (e os botões de habilidade)."
+  },
+  {
+    "key": "settings.controls.joystickSide.right",
+    "source": "DIREITA"
+  },
+  {
+    "key": "settings.controls.joystickSide.left",
+    "source": "ESQUERDA"
+  },
+  {
+    "key": "settings.controls.vibration.label",
+    "source": "Vibração"
+  },
+  {
+    "key": "settings.controls.vibration.desc",
+    "source": "Dano, habilidades e avisos no celular"
+  },
+  {
+    "key": "settings.controls.vibrationLevel.low",
+    "source": "FRACA"
+  },
+  {
+    "key": "settings.controls.vibrationLevel.normal",
+    "source": "NORMAL"
+  },
+  {
+    "key": "settings.controls.vibrationLevel.strong",
+    "source": "FORTE"
+  },
+  {
+    "key": "settings.controls.vibrationStrength.title",
+    "source": "Intensidade da vibração"
+  },
+  {
+    "key": "settings.controls.vibrationStrength.desc",
+    "source": "Duração dos toques de vibração."
+  },
+  {
+    "key": "settings.access.autoPause.label",
+    "source": "Pausa automática"
+  },
+  {
+    "key": "settings.access.autoPause.desc",
+    "source": "Pausa a partida ao sair do jogo ou trocar de app"
+  },
+  {
+    "key": "settings.access.tutorial.title",
+    "source": "Tutorial"
+  },
+  {
+    "key": "settings.access.tutorial.desc",
+    "source": "Reveja a partida de introdução. Nada é salvo."
+  },
+  {
+    "key": "settings.access.howToPlay.title",
+    "source": "Como jogar"
+  },
+  {
+    "key": "settings.access.howToPlay.desc",
+    "source": "Controles e objetivo"
+  },
+  {
+    "key": "settings.access.sansFont.label",
+    "source": "Fonte sem serifa"
+  },
+  {
+    "key": "settings.access.sansFont.desc",
+    "source": "Troca a fonte do jogo pela Inter, sans-serif mais legível em textos pequenos"
+  },
+  {
+    "key": "settings.common.play",
+    "source": "JOGAR"
+  },
+  {
+    "key": "settings.common.open",
+    "source": "ABRIR"
+  },
+  {
+    "key": "settings.common.appOnly",
+    "source": "Disponível apenas no aplicativo instalado."
+  },
+  {
+    "key": "settings.common.restore",
+    "source": "RESTAURAR"
+  },
+  {
+    "key": "settings.about.documents",
+    "source": "Documentos"
+  },
+  {
+    "key": "settings.about.terms.title",
+    "source": "Termos de Serviço"
+  },
+  {
+    "key": "settings.about.terms.soon",
+    "source": "Termos de Serviço em breve."
+  },
+  {
+    "key": "settings.about.privacy",
+    "source": "Política de privacidade"
+  },
+  {
+    "key": "settings.about.helpHeading",
+    "source": "Ajuda e avaliação"
+  },
+  {
+    "key": "settings.about.rate.title",
+    "source": "Avaliar o jogo"
+  },
+  {
+    "key": "settings.about.rate.desc",
+    "source": "Sua avaliação na Play Store ajuda muito"
+  },
+  {
+    "key": "settings.about.rate.button",
+    "source": "AVALIAR"
+  },
+  {
+    "key": "settings.about.support.title",
+    "source": "Suporte ou feedback"
+  },
+  {
+    "key": "settings.about.support.desc",
+    "source": "Fale com a gente por e-mail"
+  },
+  {
+    "key": "settings.about.support.button",
+    "source": "ENVIAR"
+  },
+  {
+    "key": "settings.about.social",
+    "source": "Redes sociais"
+  },
+  {
+    "key": "settings.about.socialSoon",
+    "source": "{name}: link em breve."
+  },
+  {
+    "key": "settings.account.appVersion",
+    "source": "Versão do app"
+  },
+  {
+    "key": "settings.account.playerId.title",
+    "source": "ID do jogador"
+  },
+  {
+    "key": "settings.account.playerId.desc",
+    "source": "Informe este ID ao falar com o suporte. Toque para copiar."
+  },
+  {
+    "key": "settings.account.playerId.copied",
+    "source": "ID copiado!"
+  },
+  {
+    "key": "settings.account.cloud.heading",
+    "source": "Backup na nuvem"
+  },
+  {
+    "key": "settings.account.cloud.status",
+    "source": "Google Play Games: {state}. {backup}"
+  },
+  {
+    "key": "settings.account.cloud.connected",
+    "source": "conectado"
+  },
+  {
+    "key": "settings.account.cloud.disconnected",
+    "source": "não conectado"
+  },
+  {
+    "key": "settings.account.cloud.lastBackup",
+    "source": "Último backup: {date}."
+  },
+  {
+    "key": "settings.account.cloud.noBackup",
+    "source": "Nenhum backup feito neste aparelho."
+  },
+  {
+    "key": "settings.account.cloud.save.title",
+    "source": "Salvar na nuvem"
+  },
+  {
+    "key": "settings.account.cloud.save.button",
+    "source": "SALVAR"
+  },
+  {
+    "key": "settings.account.cloud.save.busy",
+    "source": "SALVANDO…"
+  },
+  {
+    "key": "settings.account.cloud.restore.title",
+    "source": "Restaurar da nuvem"
+  },
+  {
+    "key": "settings.account.cloud.restore.desc",
+    "source": "Substitui o progresso deste aparelho pelo backup. As compras são mantidas."
+  },
+  {
+    "key": "settings.account.cloud.restore.busy",
+    "source": "BUSCANDO…"
+  },
+  {
+    "key": "settings.account.cloud.auto.label",
+    "source": "Backup automático"
+  },
+  {
+    "key": "settings.account.cloud.auto.desc",
+    "source": "Salva sozinho ao fim de cada partida"
+  },
+  {
+    "key": "settings.account.purchases.heading",
+    "source": "Compras"
+  },
+  {
+    "key": "settings.account.purchases.restoreTitle",
+    "source": "Restaurar compras"
+  },
+  {
+    "key": "settings.account.purchases.restoreDesc",
+    "source": "Recupere \"Remover anúncios\" e pacotes comprados nesta conta Google."
+  },
+  {
+    "key": "settings.account.purchases.restoreBusy",
+    "source": "VERIFICANDO…"
+  },
+  {
+    "key": "settings.account.data.heading",
+    "source": "Dados"
+  },
+  {
+    "key": "settings.account.data.delete",
+    "source": "APAGAR"
+  },
+  {
+    "key": "settings.account.data.confirm",
+    "source": "TOQUE DE NOVO"
+  },
+  {
+    "key": "settings.account.data.deleteTitle",
+    "source": "Apagar progresso"
+  },
+  {
+    "key": "settings.account.data.deleteDesc",
+    "source": "Remove o progresso deste aparelho. As compras são mantidas."
+  },
+  {
+    "key": "settings.account.data.deleteFail",
+    "source": "Não foi possível apagar o progresso agora. Tente de novo."
+  },
+  {
+    "key": "ui.news.title",
+    "source": "Notas da Versão"
+  },
+  {
+    "key": "ui.news.empty",
+    "source": "Nenhuma nota nesta versão."
+  },
+  {
+    "key": "ui.boot.loading",
+    "source": "CARREGANDO"
+  },
+  {
+    "key": "ui.boot.preparing",
+    "source": "Preparando o jogo…"
+  },
+  {
+    "key": "ui.boot.signingIn",
+    "source": "Entrando no Google Play Games…"
+  },
+  {
+    "key": "ui.boot.tapToStart",
+    "source": "Toque para iniciar"
+  },
+  {
+    "key": "ui.skins.change",
+    "source": "Trocar"
+  },
+  {
+    "key": "ui.skins.equipped",
+    "source": "Equipada"
+  },
+  {
+    "key": "ui.skins.shop",
+    "source": "LOJA"
+  },
+  {
+    "key": "ui.skins.done",
+    "source": "Pronto"
+  },
+  {
+    "key": "ui.skins.needCoins",
+    "source": "Faltam {missing} moedas para a skin {name}."
+  },
+  {
+    "key": "ui.upgrade.needCoins",
+    "source": "Faltam {missing} moedas para esse aprimoramento."
+  },
+  {
+    "key": "ui.play.signIn",
+    "source": "Entrar no Google Play Games"
+  },
+  {
+    "key": "ui.play.signInSub",
+    "source": "Entre para competir e salvar suas conquistas"
+  },
+  {
+    "key": "ui.play.signInAch",
+    "source": "Entre no Google Play Games para ver as conquistas."
+  },
+  {
+    "key": "ui.run.coinsSaved",
+    "source": "+{amount} moedas guardadas"
+  },
+  {
+    "key": "ui.run.coinsGained",
+    "source": "+{amount} moedas!"
+  },
+  {
+    "key": "ui.daily.toast",
+    "source": "Desafio do Dia | {hero} | {world}"
+  },
+  {
+    "key": "ui.daily.points",
+    "source": "Pontos do dia"
+  },
+  {
+    "key": "ui.powers.stopped",
+    "source": "{name}: {seconds} s parado no tempo"
+  },
+  {
+    "key": "ui.powers.attackBuff",
+    "source": "{name}: +{pct}% de ataque por {seconds} s"
+  },
+  {
+    "key": "ui.powers.cooldown",
+    "source": "{name} em {seconds} s"
+  },
+  {
+    "key": "ui.powers.speedBuff",
+    "source": "+{pct}% de velocidade de ataque por {seconds} s."
+  },
+  {
+    "key": "ui.powers.royalShield",
+    "source": "Coragem da Rainha: Escudo Divino"
+  },
+  {
+    "key": "ui.powers.arrowLabel",
+    "source": "Flecha de Sinal"
+  },
+  {
+    "key": "ui.powers.stoneLabel",
+    "source": "Pedra Lisa"
+  },
+  {
+    "key": "ui.settings.eraseConfirm",
+    "source": "apagar TUDO? clique de novo"
+  },
+  {
+    "key": "ui.store.confirmBuy",
+    "source": "Confirmar compra? ({coins})"
+  },
+  {
+    "key": "ui.store.orUnlock",
+    "source": "Ou desbloqueie agora, de forma permanente:"
+  },
+  {
+    "key": "ui.store.waitPrev",
+    "source": "Aguarde a compra anterior terminar."
+  },
+  {
+    "key": "ui.profile.nameMin",
+    "source": "Use pelo menos {min} caracteres."
+  },
+  {
+    "key": "ui.weather.sandstorm",
+    "source": "Tempestade de Areia"
+  },
+  {
+    "key": "ui.weather.sandstormSub",
+    "source": "O vento empurra tudo"
+  },
+  {
+    "key": "ui.weather.sandstormNow",
+    "source": "Tempestade de Areia!"
+  },
+  {
+    "key": "ui.weather.snow",
+    "source": "Nevasca"
+  },
+  {
+    "key": "ui.weather.snowSub",
+    "source": "A neve cobre o caminho"
+  },
+  {
+    "key": "ui.backup.replaceTitle",
+    "source": "Substituir o backup?"
+  },
+  {
+    "key": "ui.backup.replaceBody",
+    "source": "O backup na nuvem ({date}) tem {runs} partidas e este aparelho tem {localRuns}. Salvar agora troca o backup por um progresso menor."
+  },
+  {
+    "key": "ui.backup.replaceBtn",
+    "source": "Substituir"
+  },
+  {
+    "key": "ui.enemy.frostDecree",
+    "source": "Geada do decreto"
+  },
+  {
+    "key": "ui.enemy.herodDecree",
+    "source": "Decreto de Herodes"
+  },
+  {
+    "key": "ui.toast.runToLight",
+    "source": "Corra para a luz dourada!"
+  },
+  {
+    "key": "ui.toast.hellFire",
+    "source": "Fogo Infernal! Saia das marcas"
+  },
+  {
+    "key": "ui.language.coverage",
+    "source": "{pct}% traduzido"
+  },
+  {
+    "key": "gameplay.toast.killMilestone",
+    "source": "{count} demônios derrotados!"
+  },
+  {
+    "key": "gameplay.toast.bossDefeatedVigil",
+    "source": "Chefe derrotado! A vigília continua."
+  },
+  {
+    "key": "gameplay.toast.dragonFell",
+    "source": "O Dragão caiu! Resista até o amanhecer"
+  },
+  {
+    "key": "gameplay.toast.bossDefeatedArk",
+    "source": "Chefe derrotado! A Arca da Aliança apareceu"
+  },
+  {
+    "key": "gameplay.toast.activeSlotsFull",
+    "source": "Você já possui 2 habilidades ativas neste modo."
+  },
+  {
+    "key": "gameplay.toast.masteryReached",
+    "source": "Maestria alcançada: {name}"
+  },
+  {
+    "key": "gameplay.toast.breadOfLife",
+    "source": "Pão da Vida +{amount} Salvação"
+  },
+  {
+    "key": "gameplay.toast.manna",
+    "source": "Maná do céu! Toda a fé vem até você"
+  },
+  {
+    "key": "gameplay.toast.divineShield",
+    "source": "Escudo Divino: {seconds}s invencível"
+  },
+  {
+    "key": "gameplay.toast.ark",
+    "source": "Arca da Aliança!"
+  },
+  {
+    "key": "gameplay.toast.fireFromHeaven",
+    "source": "Fogo do Céu!"
+  },
+  {
+    "key": "gameplay.toast.iceFromHeaven",
+    "source": "Gelo do Céu! Inimigos congelados por {seconds}s"
+  },
+  {
+    "key": "gameplay.toast.resurrectionMantle",
+    "source": "Manto da Ressurreição! Você foi restaurado."
+  },
+  {
+    "key": "gameplay.toast.batSwarm",
+    "source": "Uma revoada de morcegos demoníacos!"
+  },
+  {
+    "key": "gameplay.toast.demonsSurround",
+    "source": "Os demônios cercam você!"
+  },
+  {
+    "key": "gameplay.toast.eliteApproaches",
+    "source": "Um demônio poderoso se aproxima"
+  },
+  {
+    "key": "gameplay.toast.vigilStart",
+    "source": "Vigília Eterna: não há amanhecer. Sobreviva o quanto puder!"
+  },
+  {
+    "key": "gameplay.toast.nightStart",
+    "source": "Resista às trevas! Sua fé é sua força"
+  },
+  {
+    "key": "gameplay.toast.resistDarkness",
+    "source": "Resista às trevas!"
+  },
+  {
+    "key": "gameplay.toast.keepOneBlessing",
+    "source": "Mantenha ao menos uma bênção disponível para esta escolha."
+  },
+  {
+    "key": "gameplay.toast.blessingBanished",
+    "source": "Bênção banida desta partida."
+  },
+  {
+    "key": "gameplay.toast.demonsRetreat",
+    "source": "Os demônios recuam!"
+  },
+  {
+    "key": "gameplay.toast.demonsCalled",
+    "source": "Os demônios são chamados!"
+  },
+  {
+    "key": "gameplay.toast.lowSalvation",
+    "source": "Salvação baixa! Procure o Pão da Vida"
+  },
+  {
+    "key": "gameplay.toast.somethingTerrible",
+    "source": "Algo terrível se aproxima…"
+  },
+  {
+    "key": "gameplay.toast.bossWeakening",
+    "source": "O chefe está enfraquecendo!"
+  },
+  {
+    "key": "gameplay.toast.reborn",
+    "source": "Você renasceu! Escolha uma bênção"
+  },
+  {
+    "key": "gameplay.toast.supremeEvolution",
+    "source": "Evolução Suprema: {name}!"
+  },
+  {
+    "key": "gameplay.toast.deborahSong",
+    "source": "Canto de Débora: a Fé vem até você"
+  },
+  {
+    "key": "gameplay.toast.nazireeFury",
+    "source": "Fúria Nazireia!"
+  },
+  {
+    "key": "gameplay.toast.watersParted",
+    "source": "As águas se abrem!"
+  },
+  {
+    "key": "gameplay.toast.questComplete",
+    "source": "Missão cumprida: {name} (+{reward} ouro)"
+  },
+  {
+    "key": "gameplay.toast.winterSpirits",
+    "source": "Os espíritos do inverno são chamados!"
+  },
+  {
+    "key": "gameplay.toast.skyFallsSilent",
+    "source": "O céu se cala… algo se aproxima"
+  },
+  {
+    "key": "gameplay.toast.summonWraiths",
+    "source": "Espectros Demoníacos são invocados!"
+  },
+  {
+    "key": "gameplay.toast.summonAngels",
+    "source": "Anjos de Luz são invocados!"
+  },
+  {
+    "key": "gameplay.toast.supremeReady",
+    "source": "Evolução Suprema pronta: {name}! Ela aparece na próxima Arca"
+  },
+  {
+    "key": "gameplay.banner.finalHour.title",
+    "source": "HORA FINAL"
+  },
+  {
+    "key": "gameplay.banner.finalHour.sub",
+    "source": "Os demônios se enfurecem"
+  },
+  {
+    "key": "gameplay.banner.supremeEvolution",
+    "source": "Evolução Suprema"
+  },
+  {
+    "key": "gameplay.timeMsg.stillStanding",
+    "source": "Você ainda está de pé. Continue!"
+  },
+  {
+    "key": "gameplay.timeMsg.demonsStronger",
+    "source": "Os demônios estão ficando mais fortes…"
+  },
+  {
+    "key": "gameplay.timeMsg.halfNight",
+    "source": "Metade da noite! Resista!"
+  },
+  {
+    "key": "gameplay.timeMsg.darkness",
+    "source": "A escuridão se aprofunda…"
+  },
+  {
+    "key": "gameplay.timeMsg.oneMinute",
+    "source": "Falta 1 minuto para o amanhecer!"
+  },
+  {
+    "key": "gameplay.timeMsg.dawnComing",
+    "source": "O amanhecer está chegando!"
+  },
+  {
+    "key": "gameplay.timeMsg.littleMore",
+    "source": "Só mais um pouco…"
+  },
+  {
+    "key": "gameplay.hint.moveTouch",
+    "source": "Arraste no lado esquerdo para se mover"
+  },
+  {
+    "key": "gameplay.hint.moveKeys",
+    "source": "Mova-se com WASD ou as setas"
+  },
+  {
+    "key": "gameplay.hint.aimTouch",
+    "source": "Arraste no lado direito para mirar e atirar"
+  },
+  {
+    "key": "gameplay.hint.aimMouse",
+    "source": "Mire com o mouse e clique para atirar"
+  },
+  {
+    "key": "gameplay.hint.autoFire",
+    "source": "Suas armas atiram sozinhas"
+  },
+  {
+    "key": "gameplay.hint.crystals",
+    "source": "Colete os cristais azuis: eles dão Fé"
+  },
+  {
+    "key": "gameplay.hint.levelUp",
+    "source": "Ao subir de nível, escolha com cuidado!"
+  },
+  {
+    "key": "gameplay.hitBy.explosiveDemon",
+    "source": "Demônio Explosivo"
+  },
+  {
+    "key": "gameplay.hitBy.bossFlames",
+    "source": "Chamas do chefe"
+  },
+  {
+    "key": "gameplay.worldUnlocked",
+    "source": "Mundo liberado: {name}!"
+  },
+  {
+    "key": "menu.shop",
+    "source": "Tesouros do Reino"
+  },
+  {
+    "key": "menu.achievements",
+    "source": "Testemunhos"
+  },
+  {
+    "key": "menu.ranking",
+    "source": "Ranking"
+  },
+  {
+    "key": "menu.meta",
+    "source": "Moedas guardadas: {coins} | Melhor tempo: {best} | Partidas: {runs}"
+  },
+  {
+    "key": "menu.world",
+    "source": "Mundo: {name}"
+  },
+  {
+    "key": "menu.daily",
+    "source": "Desafio do Dia"
+  },
+  {
+    "key": "menu.dailyDone",
+    "source": "Desafio do Dia (feito)"
+  },
+  {
+    "key": "menu.news",
+    "source": "Notícias"
+  },
+  {
+    "key": "menu.chooseHero",
+    "source": "Escolha seu herói da fé"
+  },
+  {
+    "key": "levelUp.title.slingEvolved",
+    "source": "A Funda de Davi evoluiu!"
+  },
+  {
+    "key": "levelUp.title.evolved",
+    "source": "{name} evoluiu!"
+  },
+  {
+    "key": "levelUp.title.awakened",
+    "source": "{name} despertou!"
+  },
+  {
+    "key": "levelUp.title.ark",
+    "source": "Bênção da Arca"
+  },
+  {
+    "key": "levelUp.title.start",
+    "source": "Bênção inicial"
+  },
+  {
+    "key": "levelUp.title.reborn",
+    "source": "Renascido! Nível {level}"
+  },
+  {
+    "key": "levelUp.title.levelUp",
+    "source": "Fé aumentou! Nível {level}"
+  },
+  {
+    "key": "levelUp.sub.sling",
+    "source": "Escolha um caminho para a sua Funda. Você só poderá seguir um nesta partida."
+  },
+  {
+    "key": "levelUp.sub.route",
+    "source": "Escolha uma rota. A maestria do caminho aparecerá em uma próxima escolha."
+  },
+  {
+    "key": "levelUp.sub.slots",
+    "source": "Armas {weapons}/{weaponSlots} | Dons {gifts}/{giftSlots} | {actives} — as cartas que você ignorar demoram a voltar"
+  },
+  {
+    "key": "levelUp.sub.choose",
+    "source": "Escolha uma habilidade"
+  },
+  {
+    "key": "levelUp.tag.level",
+    "source": "Nível {from} → {to}"
+  },
+  {
+    "key": "levelUp.tag.newWeapon",
+    "source": "Nova arma | {n}/{max}"
+  },
+  {
+    "key": "levelUp.tag.levelOfMax",
+    "source": "Nível {from} → {to}/{max}"
+  },
+  {
+    "key": "levelUp.tag.newGift",
+    "source": "Novo dom | {n}/{max}"
+  },
+  {
+    "key": "levelUp.tag.activeLevel",
+    "source": "Ativa | Nível {from} → {to}"
+  },
+  {
+    "key": "levelUp.tag.newActive",
+    "source": "Habilidade ativa | {control} {n}"
+  },
+  {
+    "key": "levelUp.tag.evoPath",
+    "source": "Evolução | Caminho"
+  },
+  {
+    "key": "levelUp.tag.mastery",
+    "source": "✦ Maestria Lendária ✦"
+  },
+  {
+    "key": "levelUp.tag.evolution",
+    "source": "Evolução | {name}"
+  },
+  {
+    "key": "levelUp.tag.blessing",
+    "source": "Bênção"
+  },
+  {
+    "key": "levelUp.control.button",
+    "source": "botão"
+  },
+  {
+    "key": "levelUp.control.key",
+    "source": "tecla"
+  },
+  {
+    "key": "levelUp.desc.cooldown",
+    "source": "Recarga de {seconds} s."
+  },
+  {
+    "key": "levelUp.desc.cooldownCut",
+    "source": "Recarga −{pct}%."
+  },
+  {
+    "key": "levelUp.desc.power",
+    "source": "Potência ×{value}"
+  },
+  {
+    "key": "levelUp.heal.name",
+    "source": "Bênção do Pão"
+  },
+  {
+    "key": "levelUp.heal.desc",
+    "source": "Recupera {amount} de Salvação."
+  },
+  {
+    "key": "levelUp.heal.ref",
+    "source": "João 6:35"
+  },
+  {
+    "key": "levelUp.offer.name",
+    "source": "Oferta"
+  },
+  {
+    "key": "levelUp.offer.desc",
+    "source": "+{amount} moedas."
+  },
+  {
+    "key": "levelUp.offer.ref",
+    "source": "Lucas 21:1"
+  },
+  {
+    "key": "levelUp.actives.unlimited",
+    "source": "Ativas {count} (sem limite)"
+  },
+  {
+    "key": "levelUp.actives.limited",
+    "source": "Ativas {count}/{max}"
+  },
+  {
+    "key": "levelUp.stamp.supreme",
+    "source": "✦ EVOLUÇÃO SUPREMA ✦"
+  },
+  {
+    "key": "hud.level",
+    "source": "NÍVEL {level}"
+  },
+  {
+    "key": "hud.salvation",
+    "source": "SALVAÇÃO {hp}/{max}"
+  },
+  {
+    "key": "hud.objective.defeat",
+    "source": "Derrote {name}!"
+  },
+  {
+    "key": "hud.objective.surviveFirstBoss",
+    "source": "Sobreviva | primeiro chefe em {seconds}s"
+  },
+  {
+    "key": "hud.objective.surviveNextBoss",
+    "source": "Sobreviva | próximo chefe em {seconds}s"
+  },
+  {
+    "key": "hud.objective.dawn",
+    "source": "Resista até o amanhecer | faltam {seconds}s"
+  },
+  {
+    "key": "hud.objective.survive",
+    "source": "Sobreviva"
+  },
+  {
+    "key": "hud.slot.title",
+    "source": "{name} | Nv {level}"
+  },
+  {
+    "key": "hud.slot.pathMastered",
+    "source": "{path} | MAESTRIA: {mastery}"
+  },
+  {
+    "key": "hud.slot.pathEvolving",
+    "source": "{path} | caminho evolutivo"
+  },
+  {
+    "key": "hud.slot.supreme",
+    "source": "✦ Evolução Suprema: {name}"
+  },
+  {
+    "key": "hud.slot.supremeReady",
+    "source": "✦ Evolução Suprema pronta: aparece na próxima Arca"
+  },
+  {
+    "key": "hud.slot.emptyWeapon",
+    "source": "Espaço de arma livre"
+  },
+  {
+    "key": "hud.slot.emptyGift",
+    "source": "Espaço de dom livre"
+  },
+  {
+    "key": "hud.faith",
+    "source": "FÉ"
+  },
+  {
+    "key": "hud.pause",
+    "source": "Pausar"
+  },
+  {
+    "key": "hud.coinsLabel",
+    "source": "Moedas"
+  },
+  {
+    "key": "hud.supremeTag",
+    "source": "✦ Evolução Suprema"
+  },
+  {
+    "key": "hud.faithMult",
+    "source": "Fé ×{n}"
+  },
+  {
+    "key": "endScreen.weapons",
+    "source": "ARMAS"
+  },
+  {
+    "key": "endScreen.gifts",
+    "source": "DONS"
+  },
+  {
+    "key": "endScreen.title.interrupted",
+    "source": "Jornada interrompida"
+  },
+  {
+    "key": "endScreen.title.victory",
+    "source": "Vitória na fé!"
+  },
+  {
+    "key": "endScreen.title.vigilEnded",
+    "source": "Vigília encerrada"
+  },
+  {
+    "key": "endScreen.title.defeat",
+    "source": "A fé fraquejou"
+  },
+  {
+    "key": "endScreen.stat.time",
+    "source": "Tempo"
+  },
+  {
+    "key": "endScreen.stat.defeated",
+    "source": "Derrotados"
+  },
+  {
+    "key": "endScreen.stat.faithLevel",
+    "source": "Nível de fé"
+  },
+  {
+    "key": "endScreen.stat.coins",
+    "source": "Moedas"
+  },
+  {
+    "key": "endScreen.newRecord",
+    "source": "NOVO RECORDE"
+  },
+  {
+    "key": "endScreen.restart",
+    "source": "Reiniciar"
+  },
+  {
+    "key": "endScreen.note.won",
+    "source": "Você resistiu à noite inteira e derrotou {kills} demônios. Amanheceu!"
+  },
+  {
+    "key": "endScreen.note.interrupted",
+    "source": "Suas moedas foram guardadas. Você chegou a {time}."
+  },
+  {
+    "key": "endScreen.note.fellTo",
+    "source": "Você caiu para {enemy} aos {time}."
+  },
+  {
+    "key": "endScreen.note.vigilEnded",
+    "source": "Sua vigília chegou ao fim."
+  },
+  {
+    "key": "endScreen.note.shortOfDawn",
+    "source": "Faltaram {time} para o amanhecer."
+  },
+  {
+    "key": "endScreen.tipPrefix",
+    "source": "Dica:"
+  },
+  {
+    "key": "endScreen.revive",
+    "source": "Reviver"
+  },
+  {
+    "key": "endScreen.watchAd",
+    "source": "assistir anúncio"
+  },
+  {
+    "key": "endScreen.tryAgain",
+    "source": "Tentar de novo"
+  },
+  {
+    "key": "endScreen.menu",
+    "source": "Menu"
+  },
+  {
+    "key": "screen.shop",
+    "source": "Tesouros do Reino"
+  },
+  {
+    "key": "screen.achievements",
+    "source": "Testemunhos"
+  },
+  {
+    "key": "screen.ranking",
+    "source": "Ranking"
+  },
+  {
+    "key": "screen.settings",
+    "source": "Configurações"
+  },
+  {
+    "key": "screen.hero",
+    "source": "Escolha seu herói"
+  },
+  {
+    "key": "screen.evolutions",
+    "source": "Evoluções de Armas"
+  },
+  {
+    "key": "screen.worlds",
+    "source": "Selecione o Mundo"
+  },
+  {
+    "key": "screen.daily",
+    "source": "Desafio do Dia"
+  },
+  {
+    "key": "screen.library",
+    "source": "Biblioteca"
+  },
+  {
+    "key": "screen.store",
+    "source": "Loja"
+  },
+  {
+    "key": "screen.modes",
+    "source": "Escolha o modo"
+  },
+  {
+    "key": "screen.prep",
+    "source": "Preparar a jornada"
+  },
+  {
+    "key": "screen.rate",
+    "source": "Avaliar jogo"
+  },
+  {
+    "key": "screen.profile",
+    "source": "Perfil"
+  },
+  {
+    "key": "screen.xmas",
+    "source": "Evento de Natal"
+  },
+  {
+    "key": "common.back",
+    "source": "Voltar"
+  },
+  {
+    "key": "common.continue",
+    "source": "Continuar"
+  },
+  {
+    "key": "common.comingSoon",
+    "source": "Em breve"
+  },
+  {
+    "key": "common.close",
+    "source": "Fechar"
+  },
+  {
+    "key": "common.notNow",
+    "source": "Agora não"
+  },
+  {
+    "key": "common.save",
+    "source": "Salvar"
+  },
+  {
+    "key": "common.cancel",
+    "source": "Cancelar"
+  },
+  {
+    "key": "common.previous",
+    "source": "Anterior"
+  },
+  {
+    "key": "common.next",
+    "source": "Próximo"
+  },
+  {
+    "key": "common.linkError",
+    "source": "Não foi possível abrir o link."
+  },
+  {
+    "key": "common.max",
+    "source": "MÁX."
+  },
+  {
+    "key": "hero.locked",
+    "source": "Bloqueado"
+  },
+  {
+    "key": "hero.selected",
+    "source": "Escolhido"
+  },
+  {
+    "key": "hero.masteryLevel",
+    "source": "Maestria Nv {level}"
+  },
+  {
+    "key": "hero.section.attributes",
+    "source": "ATRIBUTOS"
+  },
+  {
+    "key": "hero.section.startWeapon",
+    "source": "ARMA INICIAL"
+  },
+  {
+    "key": "hero.section.grace",
+    "source": "GRAÇA"
+  },
+  {
+    "key": "hero.section.unlock",
+    "source": "COMO DESBLOQUEAR"
+  },
+  {
+    "key": "hero.section.heroGrace",
+    "source": "GRAÇA DO HERÓI"
+  },
+  {
+    "key": "hero.section.personalGrace",
+    "source": "GRAÇA PESSOAL"
+  },
+  {
+    "key": "hero.section.mastery",
+    "source": "MAESTRIA"
+  },
+  {
+    "key": "hero.section.heroicPower",
+    "source": "PODER HEROICO"
+  },
+  {
+    "key": "hero.attr.salvation",
+    "source": "Salvação"
+  },
+  {
+    "key": "hero.attr.power",
+    "source": "Poder"
+  },
+  {
+    "key": "hero.attr.steps",
+    "source": "Passos"
+  },
+  {
+    "key": "hero.attr.wisdom",
+    "source": "Sabedoria"
+  },
+  {
+    "key": "hero.attr.reach",
+    "source": "Alcance"
+  },
+  {
+    "key": "hero.unlock.lucifer",
+    "source": "Vença o confronto final da Vigília Eterna."
+  },
+  {
+    "key": "hero.unlock.store",
+    "source": "Desbloqueie na Loja."
+  },
+  {
+    "key": "hero.bonus",
+    "source": "Bônus: {bonus}"
+  },
+  {
+    "key": "hero.noGrace.name",
+    "source": "Nenhuma"
+  },
+  {
+    "key": "hero.noGrace.desc",
+    "source": "Este herói não tem graça especial."
+  },
+  {
+    "key": "hero.noGraceLib.name",
+    "source": "NENHUMA"
+  },
+  {
+    "key": "hero.noGraceLib.desc",
+    "source": "Sem passiva, escudo ou cura. Desafio para experientes."
+  },
+  {
+    "key": "hero.noMastery.name",
+    "source": "SEM MAESTRIA"
+  },
+  {
+    "key": "hero.noMastery.desc",
+    "source": "Sem bônus de classe."
+  },
+  {
+    "key": "hero.nextMastery",
+    "source": "PRÓXIMA M{n} · {name}"
+  },
+  {
+    "key": "hero.masteryReq",
+    "source": "{perk} — {quest} com {hero}"
+  },
+  {
+    "key": "hero.maxMastery",
+    "source": "MAESTRIA MÁXIMA"
+  },
+  {
+    "key": "hero.levelShort",
+    "source": "Nv {level}"
+  },
+  {
+    "key": "hero.unlocked.title",
+    "source": "{name} desbloqueado!"
+  },
+  {
+    "key": "hero.unlocked.sub",
+    "source": "Escolha-o na tela de Herói"
+  },
+  {
+    "key": "hero.unlocked.badge",
+    "source": "NOVO HERÓI"
+  },
+  {
+    "key": "hero.watchAd",
+    "source": "Assistir anúncio ({n}/{total})"
+  },
+  {
+    "key": "hero.wallet",
+    "source": "Você tem {coins} moedas"
+  },
+  {
+    "key": "hero.walletAvg",
+    "source": " | média de {avg} por partida ({runs} partidas)"
+  },
+  {
+    "key": "hero.questAds",
+    "source": "Assistir {total} anúncios ({n}/{total})"
+  },
+  {
+    "key": "hero.goToStore",
+    "source": "Ir à Loja"
+  },
+  {
+    "key": "hero.defaultName",
+    "source": "Herói"
+  },
+  {
+    "key": "hero.hud.zeal",
+    "source": "Zelo ×{n}"
+  },
+  {
+    "key": "hero.hud.furyActive",
+    "source": "FÚRIA!"
+  },
+  {
+    "key": "hero.hud.fury",
+    "source": "Fúria"
+  },
+  {
+    "key": "hero.hud.fireFromHeaven",
+    "source": "Fogo do Céu"
+  },
+  {
+    "key": "hero.hud.waters",
+    "source": "Águas"
+  },
+  {
+    "key": "hero.hud.freeSwaps",
+    "source": "Trocas grátis {n}"
+  },
+  {
+    "key": "hero.hud.fallenAngel",
+    "source": "Anjo Caído"
+  },
+  {
+    "key": "hero.hud.angelOfLight",
+    "source": "Anjo de Luz"
+  },
+  {
+    "key": "modes.dawn.name",
+    "source": "Amanhecer"
+  },
+  {
+    "key": "modes.dawn.desc",
+    "source": "Modo padrão. Sobreviva 10 minutos de noite, derrote os 5 chefes e vença ao amanhecer."
+  },
+  {
+    "key": "modes.vigil.name",
+    "source": "Vigília Eterna"
+  },
+  {
+    "key": "modes.vigil.desc",
+    "source": "Sem amanhecer: a partida só acaba com a morte. Os chefes voltam a cada 90 s, os inimigos ficam mais fortes sem parar e o limite sobe para 6 armas, 6 dons e 3 habilidades ativas. A Fé cresce mais devagar. Sobreviva o máximo que puder."
+  },
+  {
+    "key": "modes.vigil.unlockHint",
+    "source": "Vença o Amanhecer"
+  },
+  {
+    "key": "modes.vigil.locked",
+    "source": "Vença o Amanhecer uma vez para liberar a Vigília Eterna."
+  },
+  {
+    "key": "modes.upcoming.name",
+    "source": "Em breve"
+  },
+  {
+    "key": "modes.upcoming.desc",
+    "source": "Um novo modo está em preparação."
+  },
+  {
+    "key": "modes.play",
+    "source": "Jogar"
+  },
+  {
+    "key": "ads.testTitle",
+    "source": "Anúncio de teste"
+  },
+  {
+    "key": "ads.simRewarded",
+    "source": "Simulando anúncio recompensado…"
+  },
+  {
+    "key": "ads.simInterstitial",
+    "source": "Simulando anúncio intersticial…"
+  },
+  {
+    "key": "ads.unavailable",
+    "source": "Anúncio indisponível agora"
+  },
+  {
+    "key": "ads.loading",
+    "source": "Carregando anúncio…"
+  },
+  {
+    "key": "ads.unavailableRetry",
+    "source": "Anúncio indisponível agora. Tente de novo em instantes."
+  },
+  {
+    "key": "ads.rewardChoiceTools",
+    "source": "Anúncio recompensado: +1 uso de Banir e +1 uso de Pular nesta partida."
+  },
+  {
+    "key": "ads.dailyLimit",
+    "source": "Limite diário"
+  },
+  {
+    "key": "ads.coinAds",
+    "source": "anúncios de moedas"
+  },
+  {
+    "key": "ads.plusCoins",
+    "source": "+{amount} moedas"
+  },
+  {
+    "key": "ads.adLeft",
+    "source": "anúncio · restam {left} hoje"
+  },
+  {
+    "key": "ads.bonus",
+    "source": "BÔNUS DO ANÚNCIO"
+  },
+  {
+    "key": "ads.interstitialIncoming",
+    "source": "Um breve anúncio está vindo…"
+  },
+  {
+    "key": "ads.inSeconds",
+    "source": "em {n} s"
+  },
+  {
+    "key": "choiceTools.newBlessings",
+    "source": "Novas Bênçãos (ADS)"
+  },
+  {
+    "key": "choiceTools.plusOneEach",
+    "source": "+1 de cada | AD"
+  },
+  {
+    "key": "choiceTools.banish",
+    "source": "BANIR"
+  },
+  {
+    "key": "choiceTools.skip",
+    "source": "PULAR"
+  },
+  {
+    "key": "choiceTools.banishTitle",
+    "source": "Remova uma bênção das próximas escolhas desta partida."
+  },
+  {
+    "key": "choiceTools.skipTitle",
+    "source": "Encerre esta escolha sem selecionar uma bênção e ganhe um pouco de XP."
+  },
+  {
+    "key": "choiceTools.banishPrompt",
+    "source": "Toque em uma bênção para bani-la desta partida."
+  },
+  {
+    "key": "choiceTools.freeRerolls",
+    "source": "Novas Bênçãos ({n} grátis)"
+  },
+  {
+    "key": "store.product.starter",
+    "source": "Pacote inicial"
+  },
+  {
+    "key": "store.product.noads",
+    "source": "Remover anúncios"
+  },
+  {
+    "key": "store.product.coins1",
+    "source": "Bolsa de Moedas"
+  },
+  {
+    "key": "store.product.coins2",
+    "source": "Cofre de Moedas"
+  },
+  {
+    "key": "store.product.coins3",
+    "source": "Tesouro Real"
+  },
+  {
+    "key": "store.tag.mostPopular",
+    "source": "Mais popular"
+  },
+  {
+    "key": "store.tag.bestValue",
+    "source": "Melhor valor"
+  },
+  {
+    "key": "store.section.coins",
+    "source": "Moedas"
+  },
+  {
+    "key": "store.section.heroes",
+    "source": "Heróis"
+  },
+  {
+    "key": "store.section.skins",
+    "source": "Skins"
+  },
+  {
+    "key": "store.section.icons",
+    "source": "Ícones"
+  },
+  {
+    "key": "store.section.extras",
+    "source": "Anúncios e compras"
+  },
+  {
+    "key": "store.badge.oneTime",
+    "source": "Oferta única"
+  },
+  {
+    "key": "store.badge.single",
+    "source": "Única"
+  },
+  {
+    "key": "store.deny.hero",
+    "source": "Faltam {missing} moedas para desbloquear {name}."
+  },
+  {
+    "key": "store.deny.icon",
+    "source": "Faltam {missing} moedas para desbloquear o ícone {name}."
+  },
+  {
+    "key": "store.confirmPurchase",
+    "source": "Confirmar compra? ({cost})"
+  },
+  {
+    "key": "store.heroUnlocked.title",
+    "source": "Herói desbloqueado"
+  },
+  {
+    "key": "store.heroUnlocked.sub",
+    "source": "{name} já está disponível na tela de Herói."
+  },
+  {
+    "key": "store.iconUnlocked.title",
+    "source": "Ícone desbloqueado"
+  },
+  {
+    "key": "store.iconUnlocked.sub",
+    "source": "{name} já está disponível no seu Perfil."
+  },
+  {
+    "key": "store.offers.title",
+    "source": "Ofertas"
+  },
+  {
+    "key": "store.offers.hint",
+    "source": "Arraste para o lado para ver mais."
+  },
+  {
+    "key": "store.starter.subShort",
+    "source": "{coins} moedas | {hero} | {world}"
+  },
+  {
+    "key": "store.starter.unlocked",
+    "source": "Pacote inicial liberado!"
+  },
+  {
+    "key": "store.starter.hint",
+    "source": "Oferta única para começar a jornada."
+  },
+  {
+    "key": "store.starter.subLong",
+    "source": "{coins} moedas | herói {hero} | {world} | sem anúncios intersticiais"
+  },
+  {
+    "key": "store.coinsCount",
+    "source": "{count} moedas"
+  },
+  {
+    "key": "store.coinsAdded",
+    "source": "+{amount} moedas adicionadas à sua carteira."
+  },
+  {
+    "key": "store.coinPacks",
+    "source": "Pacotes de moedas"
+  },
+  {
+    "key": "store.bonus",
+    "source": "+{pct}% bônus"
+  },
+  {
+    "key": "store.owned",
+    "source": "Adquirido"
+  },
+  {
+    "key": "store.heroes.hint",
+    "source": "Desbloqueie com moedas. Depois, escolha o herói na tela de preparação."
+  },
+  {
+    "key": "store.heroes.earnInGame",
+    "source": "Conquiste em jogo"
+  },
+  {
+    "key": "store.unlocked",
+    "source": "Desbloqueado"
+  },
+  {
+    "key": "store.unlockCost",
+    "source": "Desbloquear | {cost} moedas"
+  },
+  {
+    "key": "store.skins.title",
+    "source": "Skins de heróis"
+  },
+  {
+    "key": "store.skins.hint",
+    "source": "Cada skin custa {price} moedas e traz um ícone de perfil exclusivo. Equipe aqui ou na tela de herói."
+  },
+  {
+    "key": "store.requires",
+    "source": "Requer {name}"
+  },
+  {
+    "key": "store.inUse",
+    "source": "Em uso"
+  },
+  {
+    "key": "store.equip",
+    "source": "Equipar"
+  },
+  {
+    "key": "store.skinEquipped",
+    "source": "Skin equipada: {name}"
+  },
+  {
+    "key": "store.buyCost",
+    "source": "Comprar | {cost} moedas"
+  },
+  {
+    "key": "store.free",
+    "source": "Grátis"
+  },
+  {
+    "key": "store.rarity.rare",
+    "source": "Rara"
+  },
+  {
+    "key": "store.rarity.epic",
+    "source": "Épica"
+  },
+  {
+    "key": "store.rarity.legendary",
+    "source": "Lendária"
+  },
+  {
+    "key": "store.useOnProfile",
+    "source": "Usar no perfil"
+  },
+  {
+    "key": "store.iconUpdated",
+    "source": "Ícone atualizado!"
+  },
+  {
+    "key": "store.demonIconDefault",
+    "source": "Ícone de demônio para seu perfil."
+  },
+  {
+    "key": "store.icons.title",
+    "source": "Ícones de perfil"
+  },
+  {
+    "key": "store.icons.hint",
+    "source": "Compre ícones de demônios e chefes para usar no seu Perfil. Os ícones dos heróis são liberados com cada herói e o ícone de cada skin vem junto com a skin (aba Skins)."
+  },
+  {
+    "key": "store.icons.demons",
+    "source": "Demônios"
+  },
+  {
+    "key": "store.icons.demonsHint",
+    "source": "Todos custam {cost} moedas."
+  },
+  {
+    "key": "store.icons.bosses",
+    "source": "Chefes"
+  },
+  {
+    "key": "store.icons.bossesHint",
+    "source": "Quanto mais forte o chefe, mais caro o ícone."
+  },
+  {
+    "key": "store.noads.sub",
+    "source": "Sem interrupções. Anúncios opcionais com recompensa continuam."
+  },
+  {
+    "key": "store.noads.removed",
+    "source": "Anúncios removidos"
+  },
+  {
+    "key": "store.noads.thanks",
+    "source": "Obrigado por apoiar o jogo!"
+  },
+  {
+    "key": "store.purchased",
+    "source": "Comprado"
+  },
+  {
+    "key": "store.buy",
+    "source": "Comprar"
+  },
+  {
+    "key": "store.starterModal.sub",
+    "source": "Primeira compra | oferta única"
+  },
+  {
+    "key": "store.starterModal.hero",
+    "source": "Sansão, o Juiz: herói desbloqueado"
+  },
+  {
+    "key": "store.starterModal.world",
+    "source": "{world}: mundo desbloqueado (+25% de moedas)"
+  },
+  {
+    "key": "store.starterModal.noAds",
+    "source": "Sem anúncios intersticiais para sempre"
+  },
+  {
+    "key": "store.starterModal.buyFor",
+    "source": "Comprar por {price}"
+  },
+  {
+    "key": "store.starterModal.note",
+    "source": "Oferta única. Não se repete."
+  },
+  {
+    "key": "store.legacyConverted",
+    "source": "Tesouros antigos convertidos: +{amount} moedas."
+  },
+  {
+    "key": "store.adCoin.free",
+    "source": "+{amount} grátis"
+  },
+  {
+    "key": "store.adCoin.tomorrow",
+    "source": "Grátis amanhã"
+  },
+  {
+    "key": "store.adCoin.limit",
+    "source": "Você já usou os {max} anúncios de hoje. Volte amanhã!"
+  },
+  {
+    "key": "store.adCoin.gained",
+    "source": "+{amount} moedas!"
+  },
+  {
+    "key": "store.skinUnlocked.title",
+    "source": "Skin desbloqueada"
+  },
+  {
+    "key": "store.skinUnlocked.sub",
+    "source": "{skin} já está equipada em {hero}. O ícone de perfil da skin também foi liberado."
+  },
+  {
+    "key": "profile.title.0",
+    "source": "Peregrino"
+  },
+  {
+    "key": "profile.title.1",
+    "source": "Discípulo"
+  },
+  {
+    "key": "profile.title.2",
+    "source": "Servo Fiel"
+  },
+  {
+    "key": "profile.title.3",
+    "source": "Vigia"
+  },
+  {
+    "key": "profile.title.4",
+    "source": "Guerreiro da Fé"
+  },
+  {
+    "key": "profile.title.5",
+    "source": "Intercessor"
+  },
+  {
+    "key": "profile.title.6",
+    "source": "Campeão da Fé"
+  },
+  {
+    "key": "profile.title.7",
+    "source": "Guardião do Reino"
+  },
+  {
+    "key": "profile.title.8",
+    "source": "Herdeiro da Glória"
+  },
+  {
+    "key": "profile.title.9",
+    "source": "Lenda do Reino"
+  },
+  {
+    "key": "profile.frame.0",
+    "source": "Oliveira"
+  },
+  {
+    "key": "profile.frame.1",
+    "source": "Bronze"
+  },
+  {
+    "key": "profile.frame.2",
+    "source": "Prata"
+  },
+  {
+    "key": "profile.frame.3",
+    "source": "Aço da Vigília"
+  },
+  {
+    "key": "profile.frame.4",
+    "source": "Ouro Santo"
+  },
+  {
+    "key": "profile.frame.5",
+    "source": "Esmeralda"
+  },
+  {
+    "key": "profile.frame.6",
+    "source": "Safira"
+  },
+  {
+    "key": "profile.frame.7",
+    "source": "Ametista"
+  },
+  {
+    "key": "profile.frame.8",
+    "source": "Rubi da Glória"
+  },
+  {
+    "key": "profile.frame.9",
+    "source": "Luz Eterna"
+  },
+  {
+    "key": "profile.changeIcon",
+    "source": "Trocar ícone"
+  },
+  {
+    "key": "profile.change",
+    "source": "TROCAR"
+  },
+  {
+    "key": "profile.editName",
+    "source": "Editar nome"
+  },
+  {
+    "key": "profile.nameUpdated",
+    "source": "Nome atualizado!"
+  },
+  {
+    "key": "profile.playerId",
+    "source": "ID do jogador"
+  },
+  {
+    "key": "profile.playingSince",
+    "source": "Jogando desde"
+  },
+  {
+    "key": "profile.titleOf",
+    "source": "Título {tier} de {total} | Moldura {frame}"
+  },
+  {
+    "key": "profile.achProgress",
+    "source": "Conquistas {n}/{total}"
+  },
+  {
+    "key": "profile.achNext",
+    "source": "faltam {missing} para {next}"
+  },
+  {
+    "key": "profile.achMax",
+    "source": "título máximo"
+  },
+  {
+    "key": "profile.mostPlayed",
+    "source": "HERÓI MAIS JOGADO"
+  },
+  {
+    "key": "profile.stat.runs",
+    "source": "partidas"
+  },
+  {
+    "key": "profile.stat.wins",
+    "source": "vitórias"
+  },
+  {
+    "key": "profile.stat.mastery",
+    "source": "maestria"
+  },
+  {
+    "key": "profile.playToRegister",
+    "source": "Jogue para registrar seu herói favorito"
+  },
+  {
+    "key": "profile.titlesFrames",
+    "source": "TÍTULOS E MOLDURAS"
+  },
+  {
+    "key": "profile.framesHint",
+    "source": "Toque numa moldura liberada para usá-la no seu ícone."
+  },
+  {
+    "key": "profile.needAch",
+    "source": "{count} conquistas"
+  },
+  {
+    "key": "profile.start",
+    "source": "Início"
+  },
+  {
+    "key": "profile.frameTitle",
+    "source": "{title} | moldura {frame}"
+  },
+  {
+    "key": "profile.unlockFrame",
+    "source": "Desbloqueie esta moldura com {count} conquistas."
+  },
+  {
+    "key": "profile.tile.journey",
+    "source": "JORNADA"
+  },
+  {
+    "key": "profile.tile.runs",
+    "source": "Partidas"
+  },
+  {
+    "key": "profile.tile.abandoned",
+    "source": "{count} abandonadas"
+  },
+  {
+    "key": "profile.tile.wins",
+    "source": "Vitórias"
+  },
+  {
+    "key": "profile.tile.losses",
+    "source": "Derrotas"
+  },
+  {
+    "key": "profile.tile.winRate",
+    "source": "Taxa de vitória"
+  },
+  {
+    "key": "profile.tile.longestTime",
+    "source": "Maior tempo sobrevivido"
+  },
+  {
+    "key": "profile.tile.dawnMode",
+    "source": "Modo Amanhecer"
+  },
+  {
+    "key": "profile.tile.bestTime",
+    "source": "Melhor tempo"
+  },
+  {
+    "key": "profile.tile.combat",
+    "source": "COMBATE"
+  },
+  {
+    "key": "profile.tile.demonsDefeated",
+    "source": "Demônios derrotados"
+  },
+  {
+    "key": "profile.tile.sinceVersion",
+    "source": "Desde esta versão"
+  },
+  {
+    "key": "profile.tile.killRecord",
+    "source": "Recorde de abates"
+  },
+  {
+    "key": "profile.tile.inOneRun",
+    "source": "Em uma partida"
+  },
+  {
+    "key": "profile.tile.bossesDefeated",
+    "source": "Chefes derrotados"
+  },
+  {
+    "key": "profile.tile.highestLevel",
+    "source": "Maior nível de fé"
+  },
+  {
+    "key": "profile.tile.timePlayed",
+    "source": "Tempo jogado"
+  },
+  {
+    "key": "profile.tile.coinsEarned",
+    "source": "Moedas ganhas"
+  },
+  {
+    "key": "profile.tile.inRuns",
+    "source": "Em partidas"
+  },
+  {
+    "key": "profile.tile.streakSection",
+    "source": "CONSTÂNCIA E COLEÇÃO"
+  },
+  {
+    "key": "profile.tile.streakDays",
+    "source": "Dias em sequência"
+  },
+  {
+    "key": "profile.tile.playingDaily",
+    "source": "jogando todo dia"
+  },
+  {
+    "key": "profile.tile.playToStart",
+    "source": "Jogue hoje para começar"
+  },
+  {
+    "key": "profile.tile.bestStreak",
+    "source": "Melhor sequência"
+  },
+  {
+    "key": "profile.tile.daysShort",
+    "source": "{count} d"
+  },
+  {
+    "key": "profile.tile.daysPlayed",
+    "source": "Dias jogados"
+  },
+  {
+    "key": "profile.tile.inTotal",
+    "source": "No total"
+  },
+  {
+    "key": "profile.tile.currentStreak",
+    "source": "Sequência atual"
+  },
+  {
+    "key": "profile.tile.achievements",
+    "source": "Conquistas"
+  },
+  {
+    "key": "profile.tile.heroesUnlocked",
+    "source": "Heróis liberados"
+  },
+  {
+    "key": "profile.err.max",
+    "source": "Use no máximo {max} caracteres."
+  },
+  {
+    "key": "profile.err.chars",
+    "source": "Use só letras, números e espaços."
+  },
+  {
+    "key": "profile.err.minLetters",
+    "source": "Inclua pelo menos 2 letras."
+  },
+  {
+    "key": "profile.err.repeat",
+    "source": "Evite repetir o mesmo caractere mais de 3 vezes."
+  },
+  {
+    "key": "profile.err.reserved",
+    "source": "Este nome é reservado."
+  },
+  {
+    "key": "profile.err.notAllowed",
+    "source": "Este nome não é permitido. Escolha outro."
+  },
+  {
+    "key": "profile.pick.title",
+    "source": "Escolha seu ícone"
+  },
+  {
+    "key": "profile.pick.sub",
+    "source": "Heróis, demônios e chefes"
+  },
+  {
+    "key": "profile.pick.buyInStore",
+    "source": "Comprar na Loja"
+  },
+  {
+    "key": "profile.pick.heroHint",
+    "source": "Os ícones dos heróis saem com o herói; o ícone de cada skin sai ao comprar a skin na Loja."
+  },
+  {
+    "key": "profile.pick.lockedHint",
+    "source": "Ícones bloqueados podem ser comprados na Loja."
+  },
+  {
+    "key": "profile.pick.needSkin",
+    "source": "Compre a skin {name} na Loja ({cost} moedas) para usar este ícone."
+  },
+  {
+    "key": "profile.pick.needHero",
+    "source": "Libere o herói {name} para usar este ícone."
+  },
+  {
+    "key": "profile.pick.needIcon",
+    "source": "Compre este ícone na Loja por {cost} moedas."
+  },
+  {
+    "key": "profile.nameField",
+    "source": "Nome do personagem"
+  },
+  {
+    "key": "profile.nameHint",
+    "source": "{min} a {max} caracteres. Só letras, números e espaços."
+  },
+  {
+    "key": "profile.welcome.title",
+    "source": "Bem-vindo, peregrino!"
+  },
+  {
+    "key": "profile.welcome.sub",
+    "source": "Como devemos te chamar na jornada?"
+  },
+  {
+    "key": "profile.welcome.note",
+    "source": "Você pode mudar o nome e o ícone quando quiser, no Perfil."
+  },
+  {
+    "key": "profile.welcome.placeholder",
+    "source": "Seu nome"
+  },
+  {
+    "key": "profile.welcome.start",
+    "source": "Começar"
+  },
+  {
+    "key": "lib.intro.trees.title",
+    "source": "Planeje sua build antes da partida."
+  },
+  {
+    "key": "lib.intro.trees.body",
+    "source": "Cada árvore oferece três caminhos exclusivos. Depois de escolher um caminho, a Maestria correspondente pode aparecer nas escolhas seguintes. Esta tela é apenas uma prévia: não altera sua partida."
+  },
+  {
+    "key": "lib.intro.evolutions.title",
+    "source": "Glossário de Evoluções de Armas."
+  },
+  {
+    "key": "lib.intro.evolutions.body",
+    "source": "Cada arma no nível 6 se une a um dom no nível 3 e revela sua Evolução Suprema na próxima Arca. Planeje sua build com antecedência. Esta tela é apenas consulta."
+  },
+  {
+    "key": "lib.intro.heroes.title",
+    "source": "Conheça os heróis da fé."
+  },
+  {
+    "key": "lib.intro.heroes.body",
+    "source": "Atributos, arma inicial, graça pessoal e maestrias. Esta tela é apenas consulta e não altera sua partida."
+  },
+  {
+    "key": "lib.intro.build.title",
+    "source": "Monte sua build."
+  },
+  {
+    "key": "lib.intro.build.live",
+    "source": "Veja o que falta para cada Evolução Suprema da sua partida: ✓ marca o requisito cumprido."
+  },
+  {
+    "key": "lib.intro.build.idle",
+    "source": "Dom no nível 3 + arma no nível 6 = Evolução Suprema, revelada na próxima Arca."
+  },
+  {
+    "key": "lib.tab.abilities",
+    "source": "Habilidades"
+  },
+  {
+    "key": "lib.tab.trees",
+    "source": "Árvores"
+  },
+  {
+    "key": "lib.tab.enemies",
+    "source": "Inimigos"
+  },
+  {
+    "key": "lib.tab.bosses",
+    "source": "Chefes"
+  },
+  {
+    "key": "lib.tab.heroes",
+    "source": "Heróis"
+  },
+  {
+    "key": "lib.tab.evolutions",
+    "source": "Evoluções"
+  },
+  {
+    "key": "lib.chip.all",
+    "source": "Todas"
+  },
+  {
+    "key": "lib.chip.w",
+    "source": "Armas"
+  },
+  {
+    "key": "lib.chip.p",
+    "source": "Dons"
+  },
+  {
+    "key": "lib.chip.a",
+    "source": "Ativas"
+  },
+  {
+    "key": "lib.hint.trees",
+    "source": "Toque em uma árvore para comparar os caminhos e as maestrias."
+  },
+  {
+    "key": "lib.hint.evolutions",
+    "source": "Dom Nv 3 + arma Nv 6 = Evolução Suprema."
+  },
+  {
+    "key": "lib.hint.heroes",
+    "source": "Toque em um herói para ver atributos, graça e maestrias."
+  },
+  {
+    "key": "lib.hint.cards",
+    "source": "Toque em uma carta para ver os detalhes"
+  },
+  {
+    "key": "lib.viewTree",
+    "source": "Ver árvore de {name}"
+  },
+  {
+    "key": "lib.viewHero",
+    "source": "Ver herói {name}"
+  },
+  {
+    "key": "lib.recommended",
+    "source": "Recomendado: completa a Evolução Suprema de {name}"
+  },
+  {
+    "key": "lib.tag.evolved",
+    "source": "EVOLUÍDA"
+  },
+  {
+    "key": "lib.tag.ready",
+    "source": "PRONTA | próxima Arca"
+  },
+  {
+    "key": "lib.tag.weapon",
+    "source": "Arma | {category}"
+  },
+  {
+    "key": "lib.tag.gift",
+    "source": "Dom | {category}"
+  },
+  {
+    "key": "lib.tag.active",
+    "source": "Ativa | {category}"
+  },
+  {
+    "key": "lib.tag.creatureFalseLight",
+    "source": "Criatura | Falsa luz"
+  },
+  {
+    "key": "lib.tag.demonSummoned",
+    "source": "Demônio | Invocado"
+  },
+  {
+    "key": "lib.tag.demon",
+    "source": "Demônio"
+  },
+  {
+    "key": "lib.tag.boss",
+    "source": "Chefe | {time}"
+  },
+  {
+    "key": "lib.tag.finalBoss",
+    "source": "Chefe final | {time}"
+  },
+  {
+    "key": "lib.tag.hero",
+    "source": "Herói | {role}"
+  },
+  {
+    "key": "lib.tag.mastery",
+    "source": "✦ MAESTRIA LENDÁRIA ✦"
+  },
+  {
+    "key": "lib.stat.maxLevel",
+    "source": "Nível máximo"
+  },
+  {
+    "key": "lib.stat.giftSlots",
+    "source": "Espaços de dom"
+  },
+  {
+    "key": "lib.stat.category",
+    "source": "Categoria"
+  },
+  {
+    "key": "lib.stat.eachLevel",
+    "source": "Cada nível"
+  },
+  {
+    "key": "lib.stat.cooldown",
+    "source": "Recarga"
+  },
+  {
+    "key": "lib.stat.health",
+    "source": "Vida"
+  },
+  {
+    "key": "lib.stat.damage",
+    "source": "Dano"
+  },
+  {
+    "key": "lib.stat.speed",
+    "source": "Velocidade"
+  },
+  {
+    "key": "lib.stat.size",
+    "source": "Tamanho"
+  },
+  {
+    "key": "lib.stat.appears",
+    "source": "Surge"
+  },
+  {
+    "key": "lib.stat.movement",
+    "source": "Movimento"
+  },
+  {
+    "key": "lib.stat.ability",
+    "source": "Habilidade"
+  },
+  {
+    "key": "lib.stat.flaskRange",
+    "source": "Alcance do frasco"
+  },
+  {
+    "key": "lib.stat.impactDamage",
+    "source": "Dano de impacto"
+  },
+  {
+    "key": "lib.stat.flaskInterval",
+    "source": "Intervalo do frasco"
+  },
+  {
+    "key": "lib.stat.poison",
+    "source": "Veneno"
+  },
+  {
+    "key": "lib.stat.faithGained",
+    "source": "Fé ganha"
+  },
+  {
+    "key": "lib.stat.pickup",
+    "source": "Coleta"
+  },
+  {
+    "key": "lib.stat.startWeapon",
+    "source": "Arma inicial"
+  },
+  {
+    "key": "lib.stat.bonus",
+    "source": "Bônus"
+  },
+  {
+    "key": "lib.stat.grace",
+    "source": "Graça"
+  },
+  {
+    "key": "lib.stat.masteryN",
+    "source": "Maestria M{n}"
+  },
+  {
+    "key": "lib.stat.mastery",
+    "source": "Maestria"
+  },
+  {
+    "key": "lib.stat.howToUnlock",
+    "source": "Como desbloquear"
+  },
+  {
+    "key": "lib.stat.arrivesAt",
+    "source": "Chega aos"
+  },
+  {
+    "key": "lib.stat.arena",
+    "source": "Arena"
+  },
+  {
+    "key": "lib.stat.summonedCreature",
+    "source": "Criatura invocada"
+  },
+  {
+    "key": "lib.stat.reward",
+    "source": "Recompensa"
+  },
+  {
+    "key": "lib.stat.count",
+    "source": "Qtde"
+  },
+  {
+    "key": "lib.stat.range",
+    "source": "Alcance"
+  },
+  {
+    "key": "lib.stat.radius",
+    "source": "Raio"
+  },
+  {
+    "key": "lib.stat.pierce",
+    "source": "Perfura"
+  },
+  {
+    "key": "lib.stat.speedShort",
+    "source": "Veloc."
+  },
+  {
+    "key": "lib.stat.maxRange",
+    "source": "Alcance máx."
+  },
+  {
+    "key": "lib.stat.knockback",
+    "source": "Empurrão"
+  },
+  {
+    "key": "lib.stat.pulse",
+    "source": "Pulso (s)"
+  },
+  {
+    "key": "lib.stat.slow",
+    "source": "Lentidão"
+  },
+  {
+    "key": "lib.stat.wall",
+    "source": "Largura"
+  },
+  {
+    "key": "lib.stat.distance",
+    "source": "Distância"
+  },
+  {
+    "key": "lib.stat.reach",
+    "source": "Alcance"
+  },
+  {
+    "key": "lib.stat.pull",
+    "source": "Puxão"
+  },
+  {
+    "key": "lib.stat.hold",
+    "source": "Prisão (s)"
+  },
+  {
+    "key": "lib.stat.durationSec",
+    "source": "Duração (s)"
+  },
+  {
+    "key": "lib.stat.lightOrbs",
+    "source": "Orbes de luz"
+  },
+  {
+    "key": "lib.stat.rings",
+    "source": "Anéis"
+  },
+  {
+    "key": "lib.stat.breadSalvation",
+    "source": "Pão (Salvação)"
+  },
+  {
+    "key": "lib.perRun",
+    "source": "{count} por partida"
+  },
+  {
+    "key": "lib.stacks",
+    "source": "Acumula: {desc}"
+  },
+  {
+    "key": "lib.summonedByLucifer",
+    "source": "Invocado por Lúcifer"
+  },
+  {
+    "key": "lib.every70",
+    "source": "a cada 70 s desde 1:40"
+  },
+  {
+    "key": "lib.atTime",
+    "source": "aos {time}"
+  },
+  {
+    "key": "lib.poisonDesc",
+    "source": "5 de dano a cada 0,9 s por 3 s"
+  },
+  {
+    "key": "lib.lifeGrowth",
+    "source": "Cresce com o tempo de partida (×(1 + tempo/200))."
+  },
+  {
+    "key": "lib.alreadyAtLevel",
+    "source": "já no nível {level}"
+  },
+  {
+    "key": "lib.noMasteryChallenge",
+    "source": "Sem maestria (herói de desafio)"
+  },
+  {
+    "key": "lib.arrivesVigil",
+    "source": "{time} (Vigília Eterna)"
+  },
+  {
+    "key": "lib.lucifer.health",
+    "source": "{hp} (+até 35% pela sua build); uma barra para as 2 formas"
+  },
+  {
+    "key": "lib.lucifer.reward",
+    "source": "Desbloqueia o herói Lúcifer e a conquista A Queda do Adversário"
+  },
+  {
+    "key": "lib.formN",
+    "source": "{n}ª forma: {name}"
+  },
+  {
+    "key": "lib.fromHalfLife",
+    "source": "(a partir de 50% da vida)"
+  },
+  {
+    "key": "lib.boss.health",
+    "source": "{hp} (+até 35% pela sua build)"
+  },
+  {
+    "key": "lib.boss.reward",
+    "source": "Arca da Aliança (cartas mais raras)"
+  },
+  {
+    "key": "lib.group.w",
+    "source": "ARMA"
+  },
+  {
+    "key": "lib.group.p",
+    "source": "DOM"
+  },
+  {
+    "key": "lib.group.a",
+    "source": "ATIVA"
+  },
+  {
+    "key": "lib.group.d",
+    "source": "DEMÔNIO"
+  },
+  {
+    "key": "lib.group.b",
+    "source": "CHEFE"
+  },
+  {
+    "key": "lib.group.h",
+    "source": "HERÓI"
+  },
+  {
+    "key": "lib.group.creature",
+    "source": "CRIATURA"
+  },
+  {
+    "key": "lib.badge.health",
+    "source": "Vida {hp}"
+  },
+  {
+    "key": "lib.badge.locked",
+    "source": "BLOQ"
+  },
+  {
+    "key": "lib.unlock.fromStart",
+    "source": "Disponível desde o início"
+  },
+  {
+    "key": "lib.unlock.ads",
+    "source": "{count} anúncios"
+  },
+  {
+    "key": "lib.unlock.or",
+    "source": " | ou "
+  },
+  {
+    "key": "lib.tree.label",
+    "source": "ÁRVORE"
+  },
+  {
+    "key": "lib.tree.paths",
+    "source": "3 caminhos"
+  },
+  {
+    "key": "lib.tree.kindWeapon",
+    "source": "Arma"
+  },
+  {
+    "key": "lib.tree.kindGift",
+    "source": "Dom"
+  },
+  {
+    "key": "lib.tree.kindActive",
+    "source": "Habilidade ativa"
+  },
+  {
+    "key": "lib.tree.pathIconAlt",
+    "source": "Ícone do caminho {name}"
+  },
+  {
+    "key": "lib.tree.pathKicker",
+    "source": "CAMINHO {n} | EVOLUÇÃO"
+  },
+  {
+    "key": "lib.tree.awakensMastery",
+    "source": "DESPERTA A MAESTRIA"
+  },
+  {
+    "key": "lib.tree.masteryIconAlt",
+    "source": "Ícone de Maestria {name}"
+  },
+  {
+    "key": "lib.tree.unlockText",
+    "source": "A árvore é desbloqueada ao atingir o nível máximo ({max}) de {name}. Escolha apenas um dos três caminhos nesta partida. Depois, a carta de Maestria desse caminho volta às escolhas seguintes até ser selecionada."
+  },
+  {
+    "key": "lib.tree.preview",
+    "source": "{category} | PRÉVIA DA ÁRVORE"
+  },
+  {
+    "key": "lib.tree.choosePath",
+    "source": "ESCOLHA SEU CAMINHO"
+  },
+  {
+    "key": "lib.tree.routesNote",
+    "source": "3 rotas | 1 escolha por partida"
+  },
+  {
+    "key": "lib.tree.footnote",
+    "source": "Esta é uma biblioteca de consulta. As melhorias são aplicadas durante a partida quando você escolhe as cartas correspondentes."
+  },
+  {
+    "key": "lib.and",
+    "source": " e "
+  },
+  {
+    "key": "lib.recommendedWith",
+    "source": "Recomendado: com {gift} na build, completa a Evolução Suprema"
+  },
+  {
+    "key": "lib.detail.attacks",
+    "source": "Ataques"
+  },
+  {
+    "key": "lib.detail.about",
+    "source": "Sobre"
+  },
+  {
+    "key": "lib.detail.profile",
+    "source": "Perfil"
+  },
+  {
+    "key": "lib.detail.evolution",
+    "source": "Evolução"
+  },
+  {
+    "key": "lib.detail.noMastery",
+    "source": "Sem maestria"
+  },
+  {
+    "key": "lib.detail.challengeHero",
+    "source": "Herói de desafio — sem bônus de classe."
+  },
+  {
+    "key": "lib.detail.story",
+    "source": "História"
+  },
+  {
+    "key": "lib.detail.skins",
+    "source": "Aparências"
+  },
+  {
+    "key": "lib.detail.tapOutsideCard",
+    "source": "Toque fora da carta para fechar"
+  },
+  {
+    "key": "lib.detail.tapOutside",
+    "source": "Toque fora para fechar"
+  },
+  {
+    "key": "lib.supreme.label",
+    "source": "Evolução Suprema"
+  },
+  {
+    "key": "lib.supreme.body",
+    "source": "{name} — {desc} Requer: {gift} Nv {giftLv}+ | {weapon} Nv {weaponLv}. A Arca revela a evolução."
+  },
+  {
+    "key": "rank.yourBestTime",
+    "source": "Seu melhor tempo"
+  },
+  {
+    "key": "rank.runsPlayed",
+    "source": "Partidas jogadas: {count}"
+  },
+  {
+    "key": "rank.vigilBest",
+    "source": "Vigília Eterna | melhor tempo"
+  },
+  {
+    "key": "rank.yourBestRuns",
+    "source": "SUAS MELHORES PARTIDAS"
+  },
+  {
+    "key": "rank.victory",
+    "source": "(vitória)"
+  },
+  {
+    "key": "rank.runLine",
+    "source": "{kills} abates | nível {level}"
+  },
+  {
+    "key": "rank.playToRecord",
+    "source": "Jogue uma partida para registrar seus recordes."
+  },
+  {
+    "key": "rank.androidOnly",
+    "source": "O ranking mundial e as conquistas do Google Play Games ficam disponíveis no aplicativo Android."
+  },
+  {
+    "key": "rank.signInFail",
+    "source": "Não foi possível entrar agora. Tente de novo mais tarde."
+  },
+  {
+    "key": "rank.openFail",
+    "source": "Não foi possível abrir o Google Play Games."
+  },
+  {
+    "key": "rank.gp.vigilTime",
+    "source": "Ranking: Vigília Eterna - melhor tempo"
+  },
+  {
+    "key": "rank.gp.kills",
+    "source": "Ranking: Amanhecer - mais abates"
+  },
+  {
+    "key": "rank.gp.level",
+    "source": "Ranking: Amanhecer - maior nível"
+  },
+  {
+    "key": "rank.gp.connected",
+    "source": "Google Play Games conectado"
+  },
+  {
+    "key": "rank.gp.unavailable",
+    "source": "Google Play Games indisponível. Você pode entrar depois, em Ranking."
+  },
+  {
+    "key": "rate.title",
+    "source": "Está gostando do jogo?"
+  },
+  {
+    "key": "rate.sub",
+    "source": "Avalie o Fé Survivor na Play Store"
+  },
+  {
+    "key": "rate.yes",
+    "source": "Avaliar"
+  },
+  {
+    "key": "rate.hint",
+    "source": "Toque em uma estrela para avaliar na Play Store"
+  },
+  {
+    "key": "rate.ariaGroup",
+    "source": "Avaliação"
+  },
+  {
+    "key": "stats.damage",
+    "source": "Dano"
+  },
+  {
+    "key": "stats.attackSpeed",
+    "source": "Vel. de ataque"
+  },
+  {
+    "key": "stats.moveSpeed",
+    "source": "Vel. de movimento"
+  },
+  {
+    "key": "stats.attackRange",
+    "source": "Alcance de ataque"
+  },
+  {
+    "key": "stats.pickupRange",
+    "source": "Alcance de coleta"
+  },
+  {
+    "key": "stats.maxSalvation",
+    "source": "Salvação máx."
+  },
+  {
+    "key": "stats.block",
+    "source": "Bloqueio"
+  },
+  {
+    "key": "stats.crit",
+    "source": "Crítico"
+  },
+  {
+    "key": "stats.faithGained",
+    "source": "Fé ganha"
+  },
+  {
+    "key": "stats.damageReduction",
+    "source": "Redução de dano"
+  },
+  {
+    "key": "stats.attackArea",
+    "source": "Área dos ataques"
+  },
+  {
+    "key": "stats.effectDuration",
+    "source": "Duração dos efeitos"
+  },
+  {
+    "key": "stats.extraUnits",
+    "source": "Unidades extras"
+  },
+  {
+    "key": "stats.luck",
+    "source": "Sorte"
+  },
+  {
+    "key": "stats.coinsAtEnd",
+    "source": "Moedas ao fim"
+  },
+  {
+    "key": "stats.demonHealth",
+    "source": "Vida/aparição demoníaca"
+  },
+  {
+    "key": "stats.demonSpeed",
+    "source": "Velocidade demoníaca"
+  },
+  {
+    "key": "stats.resurrection",
+    "source": "Ressurreição"
+  },
+  {
+    "key": "stats.short.damage",
+    "source": "Dano"
+  },
+  {
+    "key": "stats.short.attackSpeed",
+    "source": "Vel. ataque"
+  },
+  {
+    "key": "stats.short.moveSpeed",
+    "source": "Vel. movimento"
+  },
+  {
+    "key": "stats.short.attackRange",
+    "source": "Alcance de ataque"
+  },
+  {
+    "key": "stats.reviveUsed",
+    "source": "Usada"
+  },
+  {
+    "key": "stats.reviveAvailable",
+    "source": "Disponível"
+  },
+  {
+    "key": "stats.characterStatus",
+    "source": "Status do personagem"
+  },
+  {
+    "key": "stats.heading",
+    "source": "STATUS"
+  },
+  {
+    "key": "runes.sharpen.name",
+    "source": "Afiar a Espada"
+  },
+  {
+    "key": "runes.sharpen.desc",
+    "source": "+5% de dano"
+  },
+  {
+    "key": "runes.vigor.name",
+    "source": "Vigor da Fé"
+  },
+  {
+    "key": "runes.vigor.desc",
+    "source": "+1 de Salvação máxima"
+  },
+  {
+    "key": "runes.feet.name",
+    "source": "Pés Ligeiros"
+  },
+  {
+    "key": "runes.feet.desc",
+    "source": "+3% de velocidade"
+  },
+  {
+    "key": "runes.discern.name",
+    "source": "Discernimento"
+  },
+  {
+    "key": "runes.discern.desc",
+    "source": "+5% de Fé ganha"
+  },
+  {
+    "key": "runes.greed.name",
+    "source": "Generosidade"
+  },
+  {
+    "key": "runes.greed.desc",
+    "source": "+10% de moedas"
+  },
+  {
+    "key": "runes.area.name",
+    "source": "Alcance da Luz"
+  },
+  {
+    "key": "runes.area.desc",
+    "source": "+4% de área das armas"
+  },
+  {
+    "key": "runes.skin.name",
+    "source": "Pele de Ferro"
+  },
+  {
+    "key": "runes.skin.desc",
+    "source": "−1 de dano recebido (mín. 1)"
+  },
+  {
+    "key": "runes.crit.name",
+    "source": "Golpe Certeiro"
+  },
+  {
+    "key": "runes.crit.desc",
+    "source": "+2% de chance de crítico"
+  },
+  {
+    "key": "runes.magnet.name",
+    "source": "Ímã da Graça"
+  },
+  {
+    "key": "runes.magnet.desc",
+    "source": "+17% de alcance de coleta"
+  },
+  {
+    "key": "runes.k_blade.name",
+    "source": "Lâmina Ardente"
+  },
+  {
+    "key": "runes.k_blade.desc",
+    "source": "+10% de dano em todas as armas."
+  },
+  {
+    "key": "runes.k_crit.name",
+    "source": "Olho Sagrado"
+  },
+  {
+    "key": "runes.k_crit.desc",
+    "source": "+6% de chance de crítico. Críticos causam 2,5× de dano, em vez de 2×."
+  },
+  {
+    "key": "runes.k_wrath.name",
+    "source": "Fúria do Justo"
+  },
+  {
+    "key": "runes.k_wrath.desc",
+    "source": "Ao abater um inimigo, causa +15% de dano por 2 s."
+  },
+  {
+    "key": "runes.a1_exec.name",
+    "source": "Julgamento"
+  },
+  {
+    "key": "runes.a1_exec.desc",
+    "source": "+20% de dano contra inimigos com menos de 30% de vida."
+  },
+  {
+    "key": "runes.a1_tempo.name",
+    "source": "Cadência Sagrada"
+  },
+  {
+    "key": "runes.a1_tempo.desc",
+    "source": "Suas armas disparam 8% mais rápido."
+  },
+  {
+    "key": "runes.a2_area.name",
+    "source": "Alcance da Luz"
+  },
+  {
+    "key": "runes.a2_area.desc",
+    "source": "+10% de área e alcance das armas."
+  },
+  {
+    "key": "runes.a2_kb.name",
+    "source": "Impacto Divino"
+  },
+  {
+    "key": "runes.a2_kb.desc",
+    "source": "Golpes empurram os inimigos 40% mais longe."
+  },
+  {
+    "key": "runes.a3_sede.name",
+    "source": "Sede de Justiça"
+  },
+  {
+    "key": "runes.a3_sede.desc",
+    "source": "Cada abate restaura 1 de Salvação (máximo de 4 por segundo)."
+  },
+  {
+    "key": "runes.a3_guil.name",
+    "source": "Juízo Súbito"
+  },
+  {
+    "key": "runes.a3_guil.desc",
+    "source": "Inimigos com menos de 20% de vida têm 5% de chance de cair na hora. Não afeta chefes."
+  },
+  {
+    "key": "runes.k_fort.name",
+    "source": "Fortaleza da Fé"
+  },
+  {
+    "key": "runes.k_fort.desc",
+    "source": "+20% da Salvação base do herói."
+  },
+  {
+    "key": "runes.k_thorn.name",
+    "source": "Coroa de Espinhos"
+  },
+  {
+    "key": "runes.k_thorn.desc",
+    "source": "Ao ser atingido, reflete 4 de dano nos inimigos próximos."
+  },
+  {
+    "key": "runes.k_mercy.name",
+    "source": "Misericórdia"
+  },
+  {
+    "key": "runes.k_mercy.desc",
+    "source": "Recupera 10 de Salvação a cada 8 s."
+  },
+  {
+    "key": "runes.d1_block.name",
+    "source": "Couraça de Fé"
+  },
+  {
+    "key": "runes.d1_block.desc",
+    "source": "+7% de chance de bloquear golpes."
+  },
+  {
+    "key": "runes.d1_dr.name",
+    "source": "Pele de Ferro"
+  },
+  {
+    "key": "runes.d1_dr.desc",
+    "source": "−3 de dano recebido (mínimo 40% do golpe)."
+  },
+  {
+    "key": "runes.d2_refuge.name",
+    "source": "Refúgio"
+  },
+  {
+    "key": "runes.d2_refuge.desc",
+    "source": "Depois de ser atingido, fica invulnerável por 1,0 s (em vez de 0,8 s)."
+  },
+  {
+    "key": "runes.d2_vigor.name",
+    "source": "Vigor da Fé"
+  },
+  {
+    "key": "runes.d2_vigor.desc",
+    "source": "+15% da Salvação base do herói."
+  },
+  {
+    "key": "runes.d3_divine.name",
+    "source": "Escudo Divino"
+  },
+  {
+    "key": "runes.d3_divine.desc",
+    "source": "A cada 30 s, fica invulnerável por 2 s."
+  },
+  {
+    "key": "runes.d3_aura.name",
+    "source": "Aura Sagrada"
+  },
+  {
+    "key": "runes.d3_aura.desc",
+    "source": "Inimigos próximos perdem 2 de vida por segundo."
+  },
+  {
+    "key": "runes.k_ascend.name",
+    "source": "Ascensão"
+  },
+  {
+    "key": "runes.k_ascend.desc",
+    "source": "+8% de velocidade de movimento."
+  },
+  {
+    "key": "runes.k_grace.name",
+    "source": "Graça Abundante"
+  },
+  {
+    "key": "runes.k_grace.desc",
+    "source": "+10% de Fé ganha e +10% de moedas."
+  },
+  {
+    "key": "runes.k_pilgrim.name",
+    "source": "Peregrino"
+  },
+  {
+    "key": "runes.k_pilgrim.desc",
+    "source": "+3% de velocidade e +20% de alcance de coleta."
+  },
+  {
+    "key": "runes.u1_magnet.name",
+    "source": "Ímã da Graça"
+  },
+  {
+    "key": "runes.u1_magnet.desc",
+    "source": "+15% de alcance de coleta."
+  },
+  {
+    "key": "runes.u1_wisdom.name",
+    "source": "Sabedoria"
+  },
+  {
+    "key": "runes.u1_wisdom.desc",
+    "source": "+10% de Fé ganha."
+  },
+  {
+    "key": "runes.u2_tithe.name",
+    "source": "Dízimo"
+  },
+  {
+    "key": "runes.u2_tithe.desc",
+    "source": "+20% de moedas ao fim da partida."
+  },
+  {
+    "key": "runes.u2_swift.name",
+    "source": "Passos Leves"
+  },
+  {
+    "key": "runes.u2_swift.desc",
+    "source": "+6% de velocidade de movimento."
+  },
+  {
+    "key": "runes.u3_acc.name",
+    "source": "Juízo Acumulado"
+  },
+  {
+    "key": "runes.u3_acc.desc",
+    "source": "A cada 20 abates, o próximo golpe causa 50% a mais."
+  },
+  {
+    "key": "runes.u3_harvest.name",
+    "source": "Colheita"
+  },
+  {
+    "key": "runes.u3_harvest.desc",
+    "source": "3% de chance de cada abate render 1 moeda extra (limite de 30 moedas-base por partida)."
+  },
+  {
+    "key": "runes.branch.def",
+    "source": "Defesa"
+  },
+  {
+    "key": "runes.branch.util",
+    "source": "Utilidade"
+  },
+  {
+    "key": "runes.tier.key",
+    "source": "Pedra-chave"
+  },
+  {
+    "key": "runes.tier.t1",
+    "source": "Nível 1"
+  },
+  {
+    "key": "runes.tier.t2",
+    "source": "Nível 2"
+  },
+  {
+    "key": "runes.tier.t3",
+    "source": "Nível 3"
+  },
+  {
+    "key": "runes.choiceControl.title",
+    "source": "CONTROLE DAS BÊNÇÃOS"
+  },
+  {
+    "key": "runes.choiceControl.sub",
+    "source": "Aprimoramentos permanentes do ramo Utilidade | cada nível concede +1 uso por partida."
+  },
+  {
+    "key": "runes.choiceControl.skipDesc",
+    "source": "Encerra esta escolha sem selecionar uma bênção e concede um pouco de XP."
+  },
+  {
+    "key": "runes.choiceControl.uses",
+    "source": "{uses}/{max} usos"
+  },
+  {
+    "key": "runes.chosen",
+    "source": "Runas escolhidas"
+  },
+  {
+    "key": "runes.intro",
+    "source": "Cada ramo tem uma pedra-chave e três níveis. Você escolhe uma runa por degrau; cada nível só abre depois do anterior. Trocar uma runa custa de novo."
+  },
+  {
+    "key": "runes.chosenShort",
+    "source": "escolhidas"
+  },
+  {
+    "key": "runes.lockedLower",
+    "source": "bloqueado"
+  },
+  {
+    "key": "runes.respec",
+    "source": "Refazer ramo | {cost}"
+  },
+  {
+    "key": "runes.hint",
+    "source": "Toque em uma runa para ver o efeito, o custo e o que ela exige."
+  },
+  {
+    "key": "runes.status.equipped",
+    "source": "Equipada neste ramo."
+  },
+  {
+    "key": "runes.status.needsKeystone",
+    "source": "Exige a pedra-chave do ramo {branch}."
+  },
+  {
+    "key": "runes.status.needsPrevious",
+    "source": "Exige {count} escolhas anteriores do ramo {branch}."
+  },
+  {
+    "key": "runes.status.replaces",
+    "source": "Substitui a runa atual deste nível: {name}."
+  },
+  {
+    "key": "runes.status.available",
+    "source": "Disponível."
+  },
+  {
+    "key": "runes.button.equipped",
+    "source": "Equipada ✓"
+  },
+  {
+    "key": "runes.button.locked",
+    "source": "Bloqueada"
+  },
+  {
+    "key": "runes.button.swap",
+    "source": "Trocar | {cost}"
+  },
+  {
+    "key": "runes.button.pick",
+    "source": "Escolher | {cost}"
+  },
+  {
+    "key": "runes.err.tierLocked",
+    "source": "Esse nível ainda está bloqueado."
+  },
+  {
+    "key": "runes.err.needCoins",
+    "source": "Faltam {missing} moedas para essa runa."
+  },
+  {
+    "key": "runes.err.respecCost",
+    "source": "Refazer o ramo custa {cost} moedas."
+  },
+  {
+    "key": "runes.picked",
+    "source": "{name} escolhida!"
+  },
+  {
+    "key": "runes.respecConfirm",
+    "source": "Toque de novo em \"Refazer ramo\" para confirmar."
+  },
+  {
+    "key": "runes.respecDone",
+    "source": "Ramo {branch} refeito."
+  },
+  {
+    "key": "achievements.popup.default",
+    "source": "TESTEMUNHO ALCANÇADO"
+  },
+  {
+    "key": "quit.title",
+    "source": "Sair da partida?"
+  },
+  {
+    "key": "quit.body",
+    "source": "Você guarda as {coins} moedas ganhas, mas perde o progresso desta partida."
+  },
+  {
+    "key": "quit.yes",
+    "source": "Sim, sair"
+  },
+  {
+    "key": "quit.no",
+    "source": "Continuar jogando"
+  },
+  {
+    "key": "quit.loseCoins",
+    "source": "Perder as moedas?"
+  },
+  {
+    "key": "worlds.freeUnlock",
+    "source": "DESBLOQUEIO GRATUITO: Conquiste \"{achievement}\" derrotando {boss}."
+  },
+  {
+    "key": "worlds.orBuy",
+    "source": "Ou compre por {price}."
+  },
+  {
+    "key": "worlds.long.0",
+    "source": "O campo de batalha onde tudo começa. Chuva, trovoadas e as ruínas de um acampamento."
+  },
+  {
+    "key": "worlds.long.1",
+    "source": "Sol baixo, sombras longas e tempestades de areia que empurram tudo. Escorpiões de Sur atacam em investidas. Inimigos 12% mais rápidos e 10% mais frequentes. +25% de moedas."
+  },
+  {
+    "key": "worlds.long.2",
+    "source": "Escuridão: você só enxerga perto da sua luz, e as Sombras Rastejantes só sofrem dano pleno quando iluminadas. Menorá, Jarros e Fogo iluminam mais. Inimigos com 30% mais vida e 20% mais frequentes. +60% de moedas."
+  },
+  {
+    "key": "daily.today",
+    "source": "Hoje | {date}"
+  },
+  {
+    "key": "daily.hero",
+    "source": "Herói: {name}"
+  },
+  {
+    "key": "daily.world",
+    "source": "Mundo: {name}"
+  },
+  {
+    "key": "daily.bestToday",
+    "source": "Melhor pontuação de hoje"
+  },
+  {
+    "key": "daily.streakLine",
+    "source": "Sequência: {streak} dia(s) | Bônus: {bonus}"
+  },
+  {
+    "key": "daily.claimed",
+    "source": "já recebido hoje"
+  },
+  {
+    "key": "daily.bonusRule",
+    "source": "{base} moedas (+{win} na vitória) + {step} por dia de sequência"
+  },
+  {
+    "key": "daily.nextIn",
+    "source": "Próximo desafio em"
+  },
+  {
+    "key": "daily.playAgain",
+    "source": "Jogar de novo"
+  },
+  {
+    "key": "daily.start",
+    "source": "Começar desafio"
+  },
+  {
+    "key": "daily.bonusLine",
+    "source": "Bônus | sequência {streak}"
+  },
+  {
+    "key": "actives.invincible",
+    "source": "{name}: {seconds} s invencível"
+  },
+  {
+    "key": "actives.slotToast",
+    "source": "{name} | {control} {n}"
+  },
+  {
+    "key": "actives.stasis",
+    "source": "O tempo está parado: você não pode se mover nem usar habilidades."
+  },
+  {
+    "key": "actives.tip",
+    "source": "{name} | Nv {level} | ativa, {control} {n}"
+  },
+  {
+    "key": "actives.shepherdHeal",
+    "source": "Cura {pct}% da Salvação."
+  },
+  {
+    "key": "actives.refuge",
+    "source": "Invencível por {seconds} s."
+  },
+  {
+    "key": "actives.sunstop",
+    "source": "Invulnerável e imóvel por {seconds} s. Suas armas continuam atirando."
+  },
+  {
+    "key": "billing.appOnly",
+    "source": "As compras só funcionam no aplicativo instalado."
+  },
+  {
+    "key": "billing.notCompleted",
+    "source": "Compra não concluída [{error}]"
+  },
+  {
+    "key": "billing.cancelled",
+    "source": "Compra cancelada."
+  },
+  {
+    "key": "billing.failed",
+    "source": "Não foi possível concluir a compra. Tente de novo."
+  },
+  {
+    "key": "billing.busy",
+    "source": "Aguarde a operação anterior terminar."
+  },
+  {
+    "key": "billing.restored",
+    "source": "Compras restauradas!"
+  },
+  {
+    "key": "billing.queryFail",
+    "source": "Não foi possível consultar a Google Play agora. Verifique a conexão e tente de novo."
+  },
+  {
+    "key": "billing.alreadyActive",
+    "source": "Suas compras já estão ativas neste aparelho."
+  },
+  {
+    "key": "billing.none",
+    "source": "Nenhuma compra encontrada nesta conta."
+  },
+  {
+    "key": "billing.verifyFail",
+    "source": "Não foi possível verificar suas compras agora."
+  },
+  {
+    "key": "help.keys.move.title",
+    "source": "Mover"
+  },
+  {
+    "key": "help.keys.move.alt",
+    "source": "ou setas"
+  },
+  {
+    "key": "help.keys.aim.body",
+    "source": "Automático: as armas acertam o demônio mais próximo."
+  },
+  {
+    "key": "help.keys.aim.note",
+    "source": "Para mirar com o mouse, ative o modo Manual em Configurações e clique."
+  },
+  {
+    "key": "help.keys.active.title",
+    "source": "Habilidade ativa"
+  },
+  {
+    "key": "help.keys.active.note",
+    "source": "usa a habilidade selecionada | {keys} trocam"
+  },
+  {
+    "key": "help.keys.space",
+    "source": "Espaço"
+  },
+  {
+    "key": "help.keys.bless.title",
+    "source": "Escolher bênção"
+  },
+  {
+    "key": "help.keys.bless.note",
+    "source": "ou clique na carta | Banir remove uma opção desta partida e Pular continua sem escolher; ambos têm usos limitados."
+  },
+  {
+    "key": "help.aim.title",
+    "source": "Mirar e atacar"
+  },
+  {
+    "key": "help.pause",
+    "source": "Pausar"
+  },
+  {
+    "key": "help.touch.move.body",
+    "source": "Arraste o dedo no {side} da tela."
+  },
+  {
+    "key": "help.touch.aim.title",
+    "source": "Mirar e atirar"
+  },
+  {
+    "key": "help.touch.aim.body",
+    "source": "Arraste no {side}: a arma mira e atira para onde você arrasta. Um toque atira para a frente."
+  },
+  {
+    "key": "help.touch.aim.note",
+    "source": "Em Configurações, o Ataque pode ser Automático (toque em qualquer lugar para mover)."
+  },
+  {
+    "key": "help.touch.acts.title",
+    "source": "Habilidades ativas"
+  },
+  {
+    "key": "help.touch.acts.body",
+    "source": "Toque nos botões grandes {side} da tela, perto do polegar."
+  },
+  {
+    "key": "help.touch.bless.title",
+    "source": "Bênçãos"
+  },
+  {
+    "key": "help.touch.bless.body",
+    "source": "A cada nível, toque na carta que quiser. Use Banir para remover uma opção desta partida ou Pular para continuar sem escolher; ambos têm usos limitados."
+  },
+  {
+    "key": "help.touch.pause.body",
+    "source": "Botão {key} no canto superior ou o botão Voltar do Android."
+  },
+  {
+    "key": "help.objective.label",
+    "source": "Objetivo:"
+  },
+  {
+    "key": "help.objective.body",
+    "source": "resista até o amanhecer (ou, na Vigília Eterna, sobreviva o máximo que puder). Sobreviva 10 minutos de noite, derrote demônios para ganhar Fé, escolha uma bênção a cada nível e vença os chefes para ganhar a Arca da Aliança."
+  },
+  {
+    "key": "help.gotIt",
+    "source": "Entendi!"
+  },
+  {
+    "key": "help.side.right",
+    "source": "lado direito"
+  },
+  {
+    "key": "help.side.left",
+    "source": "lado esquerdo"
+  },
+  {
+    "key": "help.at.left",
+    "source": "à esquerda"
+  },
+  {
+    "key": "help.at.right",
+    "source": "à direita"
+  },
+  {
+    "key": "help.joystick.fixed",
+    "source": "O joystick fica sempre no mesmo lugar: comece o toque nele."
+  },
+  {
+    "key": "help.joystick.floating",
+    "source": "O joystick aparece onde você toca."
+  },
+  {
+    "key": "dawn.title",
+    "source": "AMANHECEU"
+  },
+  {
+    "key": "dawn.line1",
+    "source": "O choro pode durar uma noite,"
+  },
+  {
+    "key": "dawn.line2",
+    "source": "mas a alegria vem pela manhã. Salmos 30:5"
+  },
+  {
+    "key": "pause.title",
+    "source": "Em oração"
+  },
+  {
+    "key": "pause.sub",
+    "source": "Jogo pausado"
+  },
+  {
+    "key": "pause.menu",
+    "source": "Menu"
+  },
+  {
+    "key": "pause.soundOn",
+    "source": "Som: ligado"
+  },
+  {
+    "key": "pause.soundOff",
+    "source": "Som: desligado"
+  },
+  {
+    "key": "rarity.common",
+    "source": "Comum"
+  },
+  {
+    "key": "rarity.uncommon",
+    "source": "Incomum"
+  },
+  {
+    "key": "rarity.rare",
+    "source": "Rara"
+  },
+  {
+    "key": "rarity.legendary",
+    "source": "Lendária"
+  },
+  {
+    "key": "prep.world",
+    "source": "Mundo"
+  },
+  {
+    "key": "prep.buyWorld",
+    "source": "Comprar {name} | {price}"
+  },
+  {
+    "key": "prep.startsWith",
+    "source": "Inicia com:"
+  },
+  {
+    "key": "skins.appearanceLabel",
+    "source": "APARÊNCIA"
+  },
+  {
+    "key": "skins.storyOf",
+    "source": "HISTÓRIA DE {name}"
+  },
+  {
+    "key": "skins.storySoon",
+    "source": "A história deste herói chega em breve."
+  },
+  {
+    "key": "skins.reference",
+    "source": "Referência"
+  },
+  {
+    "key": "skins.titleLib",
+    "source": "Aparências de {name}"
+  },
+  {
+    "key": "skins.title",
+    "source": "Aparência de {name}"
+  },
+  {
+    "key": "tutorial.step",
+    "source": "Dica {step}/{total}"
+  },
+  {
+    "key": "tutorial.skip",
+    "source": "Pular tutorial"
+  },
+  {
+    "key": "tutorial.gotIt",
+    "source": "Entendi"
+  },
+  {
+    "key": "tutorial.welcome.title",
+    "source": "Bem-vindo, {name}!"
+  },
+  {
+    "key": "tutorial.welcome.text",
+    "source": "Você é um herói da fé e acabou de chegar ao campo de batalha. Sua arma ataca sozinha o demônio mais próximo: você só precisa se mover e sobreviver."
+  },
+  {
+    "key": "tutorial.moveTouch",
+    "source": "Arraste o dedo pela tela para andar"
+  },
+  {
+    "key": "tutorial.moveKeys",
+    "source": "Use W A S D ou as setas para andar"
+  },
+  {
+    "key": "tutorial.salvation.title",
+    "source": "Salvação (sua vida)"
+  },
+  {
+    "key": "tutorial.salvation.text",
+    "source": "Esta é a sua barra de Salvação. Cada golpe de um demônio a reduz. Se ela chegar a zero, a fé fraqueja e a partida termina."
+  },
+  {
+    "key": "tutorial.demons.title",
+    "source": "Demônios!"
+  },
+  {
+    "key": "tutorial.demons.text",
+    "source": "Eles vão perseguir você sem parar. Continue se movendo para não ser cercado: sua arma já atira neles automaticamente."
+  },
+  {
+    "key": "tutorial.crystal.title",
+    "source": "Cristal de Fé"
+  },
+  {
+    "key": "tutorial.crystal.text",
+    "source": "Todo demônio derrotado deixa um cristal de Fé. Chegue perto para coletar: ele enche a sua barra de Fé."
+  },
+  {
+    "key": "tutorial.levelUp.title",
+    "source": "Você subiu de nível!"
+  },
+  {
+    "key": "tutorial.levelUp.text",
+    "source": "A cada nível você escolhe 1 entre 3 bênçãos: armas, dons ou habilidades. Cartas mais raras são mais fortes. Escolha uma para continuar."
+  },
+  {
+    "key": "tutorial.boss.title",
+    "source": "Um chefe apareceu!"
+  },
+  {
+    "key": "tutorial.boss.text",
+    "source": "Chefes são demônios gigantes, muito mais fortes que os comuns. A vida dele aparece na barra lá em cima. Enquanto ele estiver vivo, você fica preso na arena: desvie dos ataques e continue atirando."
+  },
+  {
+    "key": "tutorial.dawn.title",
+    "source": "O amanhecer"
+  },
+  {
+    "key": "tutorial.dawn.button",
+    "source": "Ver o amanhecer"
+  },
+  {
+    "key": "tutorial.dawn.text",
+    "source": "Este é o relógio da noite. Se você resistir até 10:00, o sol nasce, a luz destrói todos os demônios e você vence a partida. Vamos ver como é!"
+  },
+  {
+    "key": "tutorial.hint.faithBar",
+    "source": "A barra de FÉ enche! Colete mais cristais para subir de nível."
+  },
+  {
+    "key": "tutorial.hint.rack",
+    "source": "Suas armas e dons ficam guardados aqui."
+  },
+  {
+    "key": "tutorial.done.title",
+    "source": "Tutorial concluído!"
+  },
+  {
+    "key": "tutorial.done.button",
+    "source": "Ir para o menu"
+  },
+  {
+    "key": "tutorial.done.text",
+    "source": "Agora você conhece o básico: sobreviva, colete Fé, escolha bênçãos, derrote os chefes e resista até o amanhecer. Nada desta partida foi salvo. Boa jornada!"
+  },
+  {
+    "key": "tutorial.paused.title",
+    "source": "Tutorial pausado"
+  },
+  {
+    "key": "tutorial.paused.text",
+    "source": "Respire fundo. Quando estiver pronto, continue de onde parou."
+  },
+  {
+    "key": "share.title.interrupted",
+    "source": "JORNADA INTERROMPIDA"
+  },
+  {
+    "key": "share.title.victory",
+    "source": "VITÓRIA NA FÉ!"
+  },
+  {
+    "key": "share.title.vigilEnded",
+    "source": "VIGÍLIA ENCERRADA"
+  },
+  {
+    "key": "share.title.defeat",
+    "source": "A FÉ FRAQUEJOU"
+  },
+  {
+    "key": "share.sub.interrupted",
+    "source": "Cheguei a {time} nesta jornada."
+  },
+  {
+    "key": "share.sub.victory",
+    "source": "Sobrevivi à noite inteira e derrotei {kills} demônios. Amanheceu!"
+  },
+  {
+    "key": "share.fellTo",
+    "source": "Caí para {enemy} aos {time}."
+  },
+  {
+    "key": "share.heldOutVigil",
+    "source": "Resisti por {time} na vigília."
+  },
+  {
+    "key": "share.shortOfDawn",
+    "source": "Faltaram {time} para o amanhecer."
+  },
+  {
+    "key": "share.against",
+    "source": " contra {enemy}"
+  },
+  {
+    "key": "share.text.win",
+    "source": "Sobrevivi até o amanhecer no Fé Survivor com {hero}! {kills} derrotados, nível de fé {level}."
+  },
+  {
+    "key": "share.text.interrupted",
+    "source": "Cheguei a {time} no Fé Survivor com {hero}, nível de fé {level}."
+  },
+  {
+    "key": "share.text.defeat",
+    "source": "Resisti {time}{who} no Fé Survivor com {hero} (nível de fé {level}). Você aguenta mais?"
+  },
+  {
+    "key": "share.text.cta",
+    "source": "Resista às trevas até o amanhecer! Baixe grátis na Play Store:"
+  },
+  {
+    "key": "share.card.subtitle",
+    "source": "ROGUELIKE BÍBLICO"
+  },
+  {
+    "key": "share.card.weapons",
+    "source": "ARMAS"
+  },
+  {
+    "key": "share.card.gifts",
+    "source": "DONS"
+  },
+  {
+    "key": "share.card.actives",
+    "source": "ATIVAS"
+  },
+  {
+    "key": "share.card.none",
+    "source": "Nenhum"
+  },
+  {
+    "key": "share.card.line1",
+    "source": "Resista às trevas até o amanhecer!"
+  },
+  {
+    "key": "share.card.line2",
+    "source": "Baixe grátis na Play Store e prove sua fé:"
+  },
+  {
+    "key": "share.copiedCaption",
+    "source": "Texto copiado! Cole na legenda da imagem."
+  },
+  {
+    "key": "share.copied",
+    "source": "Texto copiado!"
+  },
+  {
+    "key": "share.copyFail",
+    "source": "Não foi possível copiar."
+  },
+  {
+    "key": "share.imageAlt",
+    "source": "Imagem da run"
+  },
+  {
+    "key": "share.ready",
+    "source": "Sua imagem está pronta. Use os botões abaixo para enviá-la."
+  },
+  {
+    "key": "share.send",
+    "source": "Compartilhar"
+  },
+  {
+    "key": "share.saveImage",
+    "source": "Salvar imagem"
+  },
+  {
+    "key": "share.copyText",
+    "source": "Copiar texto"
+  },
+  {
+    "key": "share.unavailable",
+    "source": "Compartilhar não está disponível neste aparelho. Copie o texto."
+  },
+  {
+    "key": "share.imageFail",
+    "source": "Não foi possível gerar a imagem."
+  },
+  {
+    "key": "cloud.signIn",
+    "source": "Entre no Google Play Games e tente de novo."
+  },
+  {
+    "key": "cloud.checkConnection",
+    "source": "Verifique a conexão e tente de novo."
+  },
+  {
+    "key": "cloud.accessFail",
+    "source": "Não foi possível acessar o backup. {reason}"
+  },
+  {
+    "key": "cloud.moreProgress",
+    "source": "Há um backup na nuvem com mais progresso. Veja em Configurações > Conta."
+  },
+  {
+    "key": "cloud.label",
+    "source": "Fé Survivor | {runs} partidas"
+  },
+  {
+    "key": "cloud.saved",
+    "source": "Backup salvo na nuvem!"
+  },
+  {
+    "key": "cloud.saveFail",
+    "source": "Não foi possível salvar o backup. {reason}"
+  },
+  {
+    "key": "cloud.none",
+    "source": "Nenhum backup encontrado nesta conta do Google Play Games."
+  },
+  {
+    "key": "cloud.unreadable",
+    "source": "O backup da nuvem está ilegível. Salve um novo backup."
+  },
+  {
+    "key": "cloud.restoreTitle",
+    "source": "Restaurar o backup?"
+  },
+  {
+    "key": "cloud.restoreBody",
+    "source": "Backup de {date}: {runs} partidas, melhor tempo {best}, {coins} moedas.{br}Este aparelho: {localRuns} partidas, melhor tempo {localBest}.{br}O progresso deste aparelho será substituído."
+  },
+  {
+    "key": "cloud.restoreBtn",
+    "source": "Restaurar"
+  },
+  {
+    "key": "cloud.restoreFail",
+    "source": "Não foi possível restaurar o backup agora. Tente de novo."
+  },
+  {
+    "key": "cloud.found",
+    "source": "Backup na nuvem encontrado! Restaure em Configurações > Conta."
+  },
+  {
+    "key": "xmas.ended",
+    "source": "Encerrado"
+  },
+  {
+    "key": "xmas.endsInHours",
+    "source": "Termina em {hours} h"
+  },
+  {
+    "key": "xmas.endsIn",
+    "source": {
+      "one": "Termina em {days} dia e {hours} h",
+      "other": "Termina em {days} dias e {hours} h"
+    }
+  },
+  {
+    "key": "xmas.dateRange",
+    "source": "{start} a {end}"
+  },
+  {
+    "key": "xmas.play",
+    "source": "Jogar em Belém"
+  },
+  {
+    "key": "xmas.questClaimed",
+    "source": "Concluída{br}+{reward} ouro resgatado"
+  },
+  {
+    "key": "xmas.questProgress",
+    "source": "{p}/{goal}{br}+{reward} ouro"
+  },
+  {
+    "key": "xmas.note",
+    "source": "Total das missões: {total} moedas de ouro. As skins natalinas (200 ouro cada) ficam na aba Aparência de cada herói e são suas para sempre."
+  },
+  {
+    "key": "lucifer.bossName",
+    "source": "Lúcifer · {form}"
+  },
+  {
+    "key": "lucifer.banner.name",
+    "source": "LÚCIFER"
+  },
+  {
+    "key": "lucifer.banner.light",
+    "source": "O ANJO DE LUZ"
+  },
+  {
+    "key": "lucifer.banner.fallen",
+    "source": "O ANJO CAÍDO"
+  },
+  {
+    "key": "lucifer.end.title",
+    "source": "LÚCIFER DERROTADO!"
+  },
+  {
+    "key": "lucifer.end.body",
+    "source": "A Vigília Eterna chegou ao fim.{br}“Eu vi Satanás cair do céu como um relâmpago.” {ref}"
+  },
+  {
+    "key": "lucifer.end.ref",
+    "source": "Lucas 10:18"
+  },
+  {
+    "key": "lucifer.unlock.name",
+    "source": "Lúcifer"
+  },
+  {
+    "key": "lucifer.unlock.body",
+    "source": "Você venceu o confronto final da Vigília Eterna. Lúcifer agora está disponível como herói jogável!"
+  },
+  {
+    "key": "lucifer.unlock.hint",
+    "source": "Escolha-o na seleção de heróis."
+  },
+  {
+    "key": "lucifer.quest",
+    "source": "Derrote Lúcifer na Vigília Eterna (30:00)"
+  },
+  {
+    "key": "bridge.adBusy",
+    "source": "Aguarde o anúncio atual terminar."
+  },
+  {
+    "key": "bridge.adTimeout",
+    "source": "O anúncio demorou demais para carregar. Verifique a internet e tente de novo."
+  },
+  {
+    "key": "bridge.adWatchFull",
+    "source": "Assista o anúncio até o fim para receber a recompensa."
+  },
+  {
+    "key": "bridge.adNoFill",
+    "source": "Sem anúncio disponível agora{code}. Tente de novo em instantes."
+  },
+  {
+    "key": "bridge.adShowFail",
+    "source": "Não foi possível exibir o anúncio{code}."
+  },
+  {
+    "key": "bridge.adInitFail",
+    "source": "Falha ao iniciar anúncios{code}."
+  },
+  {
+    "key": "bridge.purchaseNoToken",
+    "source": "compra sem token"
+  },
+  {
+    "key": "toasts.getReady",
+    "source": "Prepare-se…"
+  },
+  {
+    "key": "toasts.blizzard",
+    "source": "Nevasca!"
+  },
+  {
+    "key": "toasts.royalDecree",
+    "source": "Decreto Real!"
+  },
+  {
+    "key": "toasts.lightCorrupts",
+    "source": "A luz se corrompe…"
+  },
+  {
+    "key": "toasts.newPath",
+    "source": "Novo caminho: {name}"
+  },
+  {
+    "key": "toasts.wallsFall",
+    "source": "As muralhas caem!"
+  },
+  {
+    "key": "toasts.starGift",
+    "source": "A estrela traz um presente!"
+  },
+  {
+    "key": "toasts.giftNamed",
+    "source": "{name}!"
+  },
+  {
+    "key": "toasts.fallen",
+    "source": "A luz se apaga: Anjo Caído!"
+  },
+  {
+    "key": "toasts.rise",
+    "source": "Redenção: Anjo de Luz!"
+  },
+  {
+    "key": "powerHud.canto",
+    "source": "Canto"
+  },
+  {
+    "key": "powerHud.decree",
+    "source": "Decreto"
+  },
+  {
+    "key": "powerHud.march",
+    "source": "Marcha"
+  },
+  {
+    "key": "powerHud.gift",
+    "source": "Presente: {name}"
+  },
+  {
+    "key": "gifts.gold",
+    "source": "Ouro"
+  },
+  {
+    "key": "gifts.incense",
+    "source": "Incenso"
+  },
+  {
+    "key": "gifts.myrrh",
+    "source": "Mirra"
+  }
+]

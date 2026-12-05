@@ -1,0 +1,16 @@
+{
+  "locale": "ko-KR",
+  "sourceLocale": "pt-BR",
+  "batch": "15-worlds",
+  "status": "complete",
+  "translations": {
+    "content.worlds.0.n": "엘라 골짜기",
+    "content.worlds.0.d": "모든 것이 시작되는 전장.",
+    "content.worlds.1.n": "수르 광야",
+    "content.worlds.1.d": "적의 이동 속도 +12%, 출현 빈도 +10%. 동전 +25%.",
+    "content.worlds.2.n": "그림자의 골짜기",
+    "content.worlds.2.d": "적의 생명력 +30%, 출현 빈도 +20%. 동전 +75%.",
+    "content.worlds.3.n": "별 아래의 베들레헴",
+    "content.worlds.3.d": "추운 밤이 베들레헴으로 가는 길을 비춥니다. 별을 따라 눈 덮인 언덕을 지나 어둠의 세력에 맞서세요."
+  }
+}

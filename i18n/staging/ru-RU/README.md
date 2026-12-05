@@ -6,7 +6,7 @@
 - Idioma-base de significado: `pt-BR`; os demais catálogos existentes foram usados apenas como apoio de contexto/terminologia.
 - `ro-RO` permanece oficialmente `complete`, conforme aprovação do responsável pelo projeto.
 - O russo está consolidado em `i18n/locales/ru-RU.js`, com `meta.status: "complete"`, e foi adicionado ao seletor de idiomas para permitir o teste do responsável pelo projeto.
-- O responsável pelo projeto testou e aprovou o russo. A próxima etapa `uk-UA` também foi concluída; a fila agora segue para `zh-CN`.
+- O responsável pelo projeto testou e aprovou o russo. As etapas `uk-UA` e `zh-CN` também foram concluídas; a fila agora segue para `zh-TW`.
 - Não foi realizado build Android; o projeto será compilado posteriormente pelo responsável no Android Studio.
 
 ## Escopo traduzido

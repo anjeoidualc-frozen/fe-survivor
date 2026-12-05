@@ -1,0 +1,16 @@
+{
+  "locale": "zh-TW",
+  "sourceLocale": "pt-BR",
+  "batch": "15-mundos",
+  "status": "draft",
+  "translations": {
+    "content.worlds.0.n": "以拉谷",
+    "content.worlds.0.d": "一切故事開始的戰場。",
+    "content.worlds.1.n": "書珥曠野",
+    "content.worlds.1.d": "敵人速度提高 12%，出現頻率提高 10%。金幣獎勵 +25%。",
+    "content.worlds.2.n": "暗影之谷",
+    "content.worlds.2.d": "敵人生命值提高 30%，出現頻率提高 20%。金幣獎勵 +75%。",
+    "content.worlds.3.n": "星光下的伯利恆",
+    "content.worlds.3.d": "寒冷的夜晚照亮通往伯利恆的道路。跟隨那顆星，穿越白雪覆蓋的山丘，抵擋黑暗勢力。"
+  }
+}

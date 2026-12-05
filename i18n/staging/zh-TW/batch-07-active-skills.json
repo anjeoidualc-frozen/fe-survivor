@@ -1,0 +1,32 @@
+{
+  "locale": "zh-TW",
+  "sourceLocale": "pt-BR",
+  "batch": "07-habilidades-ativas",
+  "status": "draft",
+  "translations": {
+    "content.actives.judgment.n": "神聖審判",
+    "content.actives.judgment.ref": "詩篇 96:13",
+    "content.actives.judgment.d": "神聖衝擊波會傷害並擊退惡魔。",
+    "content.actives.judgment.up": "傷害 +35%，範圍 +15，冷卻時間 −3 秒",
+    "content.actives.refuge.n": "至高者的避難所",
+    "content.actives.refuge.ref": "詩篇 91:1",
+    "content.actives.refuge.d": "無敵 5 秒。",
+    "content.actives.refuge.up": "+1 持續時間  秒，冷卻時間 −4 秒",
+    "content.actives.shepherd.n": "牧者的祝福",
+    "content.actives.shepherd.ref": "詩篇 23:1",
+    "content.actives.shepherd.d": "恢復 25% 的生命值。",
+    "content.actives.shepherd.up": "治療量 +5%，冷卻時間 −3 秒",
+    "content.actives.dash.n": "以利亞疾行",
+    "content.actives.dash.ref": "列王紀上 18:46",
+    "content.actives.dash.d": "朝移動方向迅速衝刺，並在短時間內免疫傷害。",
+    "content.actives.dash.up": "衝刺距離 +20，無敵時間 +0.1 秒，冷卻時間 −1 秒",
+    "content.actives.sunstop.n": "日頭停住",
+    "content.actives.sunstop.ref": "約書亞記 10:13",
+    "content.actives.sunstop.d": "時間停止：你會無敵 3 秒並無法移動，但武器仍會繼續攻擊。",
+    "content.actives.sunstop.up": "+0,25 持續時間 +0.25 秒，冷卻時間 −2 秒",
+    "content.actives.handsbattle.n": "受訓之手",
+    "content.actives.handsbattle.ref": "詩篇 144:1",
+    "content.actives.handsbattle.d": "+100% 攻擊速度提高 100%，持續 5 秒",
+    "content.actives.handsbattle.up": "+0,5 持續時間 +0.5 秒，冷卻時間 −2 秒"
+  }
+}

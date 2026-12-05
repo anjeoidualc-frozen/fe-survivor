@@ -1,0 +1,120 @@
+{
+  "locale": "zh-TW",
+  "sourceLocale": "pt-BR",
+  "referenceLocale": "zh-CN",
+  "status": "complete",
+  "runtimeRegistered": true,
+  "visibleInLanguageSelector": true,
+  "catalogEntries": 2963,
+  "translatedEntries": 2963,
+  "pendingEntries": 0,
+  "coveragePercent": 100.0,
+  "pluralCategories": [
+    "other"
+  ],
+  "fontFamily": "Noto Sans TC",
+  "batches": [
+    {
+      "file": "batch-01-interface.json",
+      "entries": 1062,
+      "sourceBatch": "batch-01-interface"
+    },
+    {
+      "file": "batch-02-heroes.json",
+      "entries": 202,
+      "sourceBatch": "batch-02-herois"
+    },
+    {
+      "file": "batch-03-stories.json",
+      "entries": 42,
+      "sourceBatch": "batch-03-historias"
+    },
+    {
+      "file": "batch-04-skins.json",
+      "entries": 107,
+      "sourceBatch": "batch-04-aparencias"
+    },
+    {
+      "file": "batch-05-weapons.json",
+      "entries": 160,
+      "sourceBatch": "batch-05-armas"
+    },
+    {
+      "file": "batch-06-passives.json",
+      "entries": 63,
+      "sourceBatch": "batch-06-passivas"
+    },
+    {
+      "file": "batch-07-active-skills.json",
+      "entries": 24,
+      "sourceBatch": "batch-07-habilidades-ativas"
+    },
+    {
+      "file": "batch-08-evolution-paths-partial.json",
+      "entries": 415,
+      "sourceBatch": "batch-08-evolucoes"
+    },
+    {
+      "file": "batch-09-enemies.json",
+      "entries": 90,
+      "sourceBatch": "batch-09-inimigos"
+    },
+    {
+      "file": "batch-10-bosses.json",
+      "entries": 67,
+      "sourceBatch": "batch-10-chefes"
+    },
+    {
+      "file": "batch-11-achievements.json",
+      "entries": 114,
+      "sourceBatch": "batch-11-conquistas"
+    },
+    {
+      "file": "batch-12-verses.json",
+      "entries": 114,
+      "sourceBatch": "batch-12-versiculos"
+    },
+    {
+      "file": "batch-13-library.json",
+      "entries": 106,
+      "sourceBatch": "batch-13-biblioteca"
+    },
+    {
+      "file": "batch-14-profile.json",
+      "entries": 19,
+      "sourceBatch": "batch-14-perfil"
+    },
+    {
+      "file": "batch-15-worlds.json",
+      "entries": 8,
+      "sourceBatch": "batch-15-mundos"
+    },
+    {
+      "file": "batch-16-events.json",
+      "entries": 12,
+      "sourceBatch": "batch-16-eventos"
+    },
+    {
+      "file": "batch-17-game-tips.json",
+      "entries": 10,
+      "sourceBatch": "batch-17-dicas-de-jogo"
+    },
+    {
+      "file": "batch-18-version-notes.json",
+      "entries": 52,
+      "sourceBatch": "batch-18-notas-da-versao"
+    },
+    {
+      "file": "batch-19-evolution-completion.json",
+      "entries": 296,
+      "sourceBatch": "remaining-evolution-paths"
+    }
+  ],
+  "regionalReview": [
+    "目錄使用台灣繁體中文慣用詞彙，包括設定、遊戲、帳號、滑鼠、螢幕、網路、軟體、影格率及爆擊。",
+    "zh-CN 僅作語意參考；zh-TW 有獨立執行期目錄，並針對進化技能名稱、究極進化描述及常見詞彙進行台灣用語編修。",
+    "所有 2,963 個鍵均已填寫；placeholder、數字、百分比、技能效果及遊戲規則通過結構比對。",
+    "技術驗證不等同於台灣母語譯者逐條簽核；仍建議持續收集在地玩家回饋。"
+  ],
+  "nextLocale": "ko-KR"
+}

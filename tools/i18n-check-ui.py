@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
-    pg.add_init_script("Object.defineProperty(window,'localStorage',{value:(()=>{const d={fe_i18n_locale:'%s'};return {getItem:k=>Object.prototype.hasOwnProperty.call(d,k)?d[k]:null,setItem:(k,v)=>{d[k]=String(v)},removeItem:k=>{delete d[k]},clear:()=>{}}})()})" % LOC)
+    pg.add_init_script("Object.defineProperty(window,'localStorage',{value:(()=>{const d={fe_i18n_locale:'%s','fe-survivor-v1':JSON.stringify({tut:true,prof:{name:'Peregrino',named:true},newsVer:'0.71',runs:1,pid:'123456789012'})};return {getItem:k=>Object.prototype.hasOwnProperty.call(d,k)?d[k]:null,setItem:(k,v)=>{d[k]=String(v)},removeItem:k=>{delete d[k]},clear:()=>{}}})()})" % LOC)
     pg.set_content(inline_html(), wait_until="domcontentloaded")
     pg.wait_for_timeout(250)
     result["splash"] = pg.evaluate("[(document.querySelector('#bootTxt')||{}).textContent||'', (document.querySelector('#bootSub')||{}).textContent||'']")
@@ -43,13 +43,13 @@ with sync_playwright() as p:
     pg.evaluate("window.FEI18N && (FEI18N.config.showDrafts=true, FEI18N.setLocale('%s'))" % LOC)
     pg.evaluate("document.querySelector('#tutSkip')?.click()")
     pg.wait_for_timeout(2000)
-    pg.evaluate("[...document.querySelectorAll('button')].find(e=>/not now|agora n|pas maintenant|nicht jetzt|non ora|ahora no|agora não|niet nu|не зараз/i.test(e.textContent))?.click()")
+    pg.evaluate("[...document.querySelectorAll('button')].find(e=>/not now|agora n|pas maintenant|nicht jetzt|non ora|ahora no|agora não|niet nu|не зараз|暂不|暫時不要|略過|稍后|跳过|건너뛰기|나중에|다음에|今はしない|nanti saja/i.test(e.textContent))?.click()")
     pg.wait_for_timeout(400)
     # configurações > idioma
     pg.evaluate("document.querySelector('#mSet') && document.querySelector('#mSet').click()")
     pg.wait_for_timeout(600)
     tabs = pg.evaluate("[...document.querySelectorAll('.set-tab')].map(e=>e.textContent.trim())")
-    idx = next((i for i, t in enumerate(tabs) if re.search(r"idioma|language|langue|sprache|lingua|Taal|Idioma|мова|мови", t, re.I)), None)
+    idx = next((i for i, t in enumerate(tabs) if re.search(r"idioma|language|langue|sprache|lingua|Taal|Idioma|мова|мови|语言|語言|言語|언어|bahasa", t, re.I)), None)
     if idx is not None:
         pg.evaluate("(i)=>document.querySelectorAll('.set-tab')[i].click()", idx)
         pg.wait_for_timeout(400)

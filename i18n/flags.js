@@ -16,6 +16,15 @@
     }
     return '<polygon points="' + pts.join(" ") + '"/>';
   }
+  function sun12(cx, cy, outerR, innerR, rotation) {
+    var pts = [];
+    for (var i = 0; i < 24; i++) {
+      var a = (((rotation || -90) + i * 15) * Math.PI) / 180;
+      var r = i % 2 === 0 ? outerR : innerR;
+      pts.push((cx + r * Math.cos(a)).toFixed(2) + "," + (cy + r * Math.sin(a)).toFixed(2));
+    }
+    return '<polygon points="' + pts.join(" ") + '"/>';
+  }
   function bands(dir, colors, weights) {
     var total = (weights || colors.map(function () { return 1; })).reduce(function (a, b) { return a + b; }, 0),
       pos = 0, out = "";
@@ -53,7 +62,10 @@
     UA: bands("h", ["#0057b7", "#ffd700"]),
     RU: bands("h", ["#fff", "#0039a6", "#d52b1e"]),
     JP: '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+    ID: bands("h", ["#ce1126", "#fff"]), /* Indonésia */
+    KR: '<rect width="30" height="20" fill="#fff"/><path d="M10.5 7.1a4.8 4.8 0 0 1 9 0 2.4 2.4 0 0 0-4.5 1.8 2.4 2.4 0 0 1-4.5-1.8Z" fill="#cd2e3a"/><path d="M19.5 12.9a4.8 4.8 0 0 1-9 0 2.4 2.4 0 0 0 4.5-1.8 2.4 2.4 0 0 1 4.5 1.8Z" fill="#0047a0"/><g stroke="#111" stroke-width="0.8"><path d="M3 4h5 M3 5.5h5 M3 7h5 M22 13h5 M22 14.5h5 M22 16h5 M22 4h5 M22 5.5h5 M3 13h5 M3 14.5h5"/></g>',
     CN: '<rect width="30" height="20" fill="#de2910"/><g fill="#ffde00">' + star(5, 5, 3) + star(10, 2, 1) + star(12, 4.5, 1) + star(12, 7.5, 1) + star(10, 10, 1) + "</g>",
+    TW: '<rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/><g fill="#fff">' + sun12(7.5, 5, 3.7, 3.05, -90) + '<circle cx="7.5" cy="5" r="1.55"/></g>',
   };
 
   function url(code) {

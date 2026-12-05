@@ -1,0 +1,20 @@
+{
+  "locale": "zh-TW",
+  "sourceLocale": "pt-BR",
+  "batch": "16-eventos",
+  "status": "draft",
+  "translations": {
+    "content.events.christmas2026.name": "伯利恆之星",
+    "content.events.christmas2026.subtitle": "一段充滿盼望的旅程",
+    "content.events.christmas2026.worldName": "星光下的伯利恆",
+    "content.events.christmas2026.quests.q1.name": "前往伯利恆",
+    "content.events.christmas2026.quests.q1.desc": "在“星光下的伯利恆”世界完成一場單場遊戲。",
+    "content.events.christmas2026.quests.q2.name": "牧羊人的守夜",
+    "content.events.christmas2026.quests.q2.desc": "在伯利恆世界中累計擊敗 3 個首領，可分多場單場遊戲完成。",
+    "content.events.christmas2026.quests.q3.name": "星辰引領我們",
+    "content.events.christmas2026.quests.q3.desc": "在伯利恆世界的黎明模式中贏得一場單場遊戲。",
+    "content.events.christmas2026.boss.name": "希律",
+    "content.events.christmas2026.boss.sub": "篡位之王 — 馬太福音 2:16",
+    "content.events.christmas2026.boss.ref": "馬太福音 2:3"
+  }
+}

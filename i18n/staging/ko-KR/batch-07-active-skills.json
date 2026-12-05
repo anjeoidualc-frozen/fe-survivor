@@ -1,0 +1,32 @@
+{
+  "locale": "ko-KR",
+  "sourceLocale": "pt-BR",
+  "batch": "07-active-skills",
+  "status": "complete",
+  "translations": {
+    "content.actives.judgment.n": "신성한 심판",
+    "content.actives.judgment.d": "주변 악마들에게 피해를 주고 밀쳐 내는 신성한 파동입니다.",
+    "content.actives.judgment.up": "피해량 +35%, 사거리 +15, 재사용 대기시간 −3초",
+    "content.actives.refuge.n": "지극히 높으신 이의 피난처",
+    "content.actives.refuge.d": "5초 동안 무적이 됩니다.",
+    "content.actives.refuge.up": "+1초 지속 시간 및 재사용 대기시간 −4초",
+    "content.actives.shepherd.n": "목자의 축복",
+    "content.actives.shepherd.d": "생명력의 25%를 회복합니다.",
+    "content.actives.shepherd.up": "회복량 +5% 및 재사용 대기시간 −3초",
+    "content.actives.dash.n": "엘리야의 질주",
+    "content.actives.dash.d": "이동하는 방향으로 빠르게 돌진하며 잠시 무적이 됩니다.",
+    "content.actives.dash.up": "이동 거리 +20, 무적 시간 +0.1초 및 재사용 대기시간 −1초",
+    "content.actives.sunstop.n": "멈춰 선 태양",
+    "content.actives.sunstop.d": "시간이 멈춥니다. 3초 동안 움직일 수 없지만 무적이 되며 무기는 계속 발사됩니다.",
+    "content.actives.sunstop.up": "+0.25초 지속 시간 및 재사용 대기시간 −2초",
+    "content.actives.handsbattle.n": "훈련된 손",
+    "content.actives.handsbattle.d": "+100% 5초 동안 공격 속도가 증가합니다.",
+    "content.actives.handsbattle.up": "+0.5초 지속 시간 및 재사용 대기시간 −2초",
+    "content.actives.judgment.ref": "시편 96:13",
+    "content.actives.refuge.ref": "시편 91:1",
+    "content.actives.shepherd.ref": "시편 23:1",
+    "content.actives.dash.ref": "열왕기상 18:46",
+    "content.actives.sunstop.ref": "여호수아 10:13",
+    "content.actives.handsbattle.ref": "시편 144:1"
+  }
+}

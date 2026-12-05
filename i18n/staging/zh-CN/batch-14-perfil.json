@@ -1,0 +1,27 @@
+{
+  "locale": "zh-CN",
+  "sourceLocale": "pt-BR",
+  "batch": "14-perfil",
+  "status": "complete",
+  "translations": {
+    "content.profile.enemies.imp": "小恶魔",
+    "content.profile.enemies.bat": "恶魔蝙蝠",
+    "content.profile.enemies.shade": "暗影",
+    "content.profile.enemies.brute": "蛮兵",
+    "content.profile.enemies.bomber": "爆炸恶魔",
+    "content.profile.enemies.wraith": "恶魔幽灵",
+    "content.profile.enemies.stalker": "暗影潜行者",
+    "content.profile.enemies.fangbat": "嗜血蝙蝠",
+    "content.profile.enemies.hexer": "黑暗术士",
+    "content.profile.enemies.elite": "强力恶魔",
+    "content.profile.enemies.scorp": "书珥蝎子",
+    "content.profile.enemies.umbra": "潜行暗影",
+    "content.profile.enemies.plague_rat": "瘟疫鼠",
+    "content.profile.enemies.gelido": "冰霜幽灵",
+    "content.profile.bosses.legiao": "军团",
+    "content.profile.bosses.belzebu": "别西卜",
+    "content.profile.bosses.abadom": "亚巴顿",
+    "content.profile.bosses.leviata": "利维坦",
+    "content.profile.bosses.dragao": "巨龙"
+  }
+}
