@@ -1,6 +1,6 @@
 # Fé Survivor — Internacionalização (i18n)
 
-Sistema de idiomas do jogo. Idioma padrão e *fallback*: **pt-BR**. Idiomas completos: **en-US**, **es-419**, **fr-FR**, **de-DE**, **it-IT** e **nl-NL** (100% das chaves). **ro-RO** está integrado com 100% do catálogo traduzido e auditado. O `es-419` usa espanhol neutro latino-americano; a bandeira é dividida em diagonal, com a Espanha acima e a Argentina abaixo (`flag: "ES-AR"`, em `flags.js`). O `fr-FR` usa francês da França (`flag: "FR"`). O `de-DE` usa alemão da Alemanha (`flag: "DE"`) e os versículos da Lutherbibel 1912 (L1912, domínio público). O `it-IT` usa italiano da Itália (`flag: "IT"`) e os versículos da Diodati 1885 (DB1885, domínio público). O `nl-NL` usa neerlandês dos Países Baixos (`flag: "NL"`) e os versículos da De Heilige Schrift 1917 (SV1917, domínio público).
+Sistema de idiomas do jogo. Idioma padrão e *fallback*: **pt-BR**. Idiomas completos: **en-US**, **es-419**, **fr-FR**, **de-DE**, **it-IT**, **nl-NL**, **ro-RO**, **ru-RU** e **uk-UA**. O `ro-RO` foi revisado e aprovado pelo responsável pelo projeto; `ru-RU` foi testado e aprovado; `uk-UA` está integralmente traduzido, integrado ao runtime e aprovado nas auditorias técnicas. O `es-419` usa espanhol neutro latino-americano; a bandeira é dividida em diagonal, com a Espanha acima e a Argentina abaixo (`flag: "ES-AR"`, em `flags.js`). O `fr-FR` usa francês da França (`flag: "FR"`). O `de-DE` usa alemão da Alemanha (`flag: "DE"`) e os versículos da Lutherbibel 1912 (L1912, domínio público). O `it-IT` usa italiano da Itália (`flag: "IT"`) e os versículos da Diodati 1885 (DB1885, domínio público). O `nl-NL` usa neerlandês dos Países Baixos (`flag: "NL"`) e os versículos da De Heilige Schrift 1917 (SV1917, domínio público).
 Funciona offline, sem módulos ES nem `fetch`: compatível com Capacitor / Android WebView.
 
 ## Estrutura
@@ -17,6 +17,10 @@ i18n/
   locales/it-IT.js     italiano da Itália (IT-IT)
   locales/nl-NL.js     neerlandês dos Países Baixos (NL-NL)
   locales/ro-RO.js     romeno da Romênia (RO-RO)
+  locales/ru-RU.js     russo da Rússia (RU-RU)
+  locales/uk-UA.js     ucraniano da Ucrânia (UK-UA)
+  staging/ru-RU/       lotes, glossário e manifesto da localização russa concluída
+  staging/uk-UA/       lotes, glossário e manifesto da localização ucraniana concluída
   GLOSSARY.md          termos oficiais e regras de tradução
 tools/                 auditoria, extração, testes e lotes de migração (não vão para o app)
 ```
@@ -38,13 +42,13 @@ Ordem de carregamento no `index.html`: `i18n.js` → `flags.js` → `locales/*.j
    meta: { name: "Spanish (Latin America)", nativeName: "Español (Latinoamérica)", direction: "ltr", intlLocale: "es-419", flag: "", status: "draft" }
    ```
    `status: "draft"` esconde o idioma do jogador até ele ficar completo. Para testar rascunhos, abra o jogo com `?i18nDrafts` na URL.
-2. Traduza todas as chaves, seguindo o `GLOSSARY.md`. Para `ro-RO`, o catálogo já está preenchido em 100%; mantenha `status: "draft"` até cumprir as pendências de fonte e Android descritas em `i18n/README.md` e no pacote de localização. Veja o que falta com `node tools/i18n-dump.js "" --missing es-419`.
+2. Traduza todas as chaves, seguindo o `GLOSSARY.md`. Os catálogos `ro-RO`, `ru-RU` e `uk-UA` estão com `status: "complete"`. O responsável pelo projeto confirmou a aprovação do romeno e do russo; o ucraniano foi concluído e aguarda o teste integrado do responsável pelo projeto. Veja o que falta nos idiomas em desenvolvimento com `node tools/i18n-dump.js "" --missing es-419`.
    Para gravar lotes planos: `node tools/i18n-merge-flat.js es-419 lote.json` (valida chave, parâmetros e a regra `+N`).
 3. Inclua `<script src="i18n/locales/<código>.js"></script>` no `index.html`, depois dos demais catálogos.
 4. Se a bandeira não existir em `flags.js`, adicione-a (SVG 30×20) ou deixe `flag` vazio.
 5. Rode `node tools/i18n-audit.js` até **APROVADA**, depois `python3 tools/i18n-leak-scan.py es-419`.
-6. Troque `status` para `"complete"`. O idioma aparece no seletor.
-- **Idiomas que exigem fonte própria** (ru, uk, ja, zh, ko, ar…): as fontes atuais do jogo são Latin. O núcleo marca `<html lang>` e `data-locale`; adicione `@font-face`/`font-family` por `html[data-locale="ru-RU"]` no CSS. **RTL** (ar, he): `meta.direction: "rtl"` define `dir`, mas o layout do jogo não foi espelhado.
+6. Após revisão integral e aprovação, troque `status` para `"complete"`. O idioma aparece no seletor. Os locales `ro-RO`, `ru-RU` e `uk-UA` estão publicados com `status: "complete"`.
+- **Idiomas com outros sistemas de escrita** (ru, uk, ja, zh, ko…): o pacote já inclui Inter com cirílico/Latin Extended e Noto Sans SC/TC/KR/JP, além de DotGothic16. `fonts/fonts.css`, `style.css` e as pilhas do canvas já selecionam as famílias regionais por caractere/locale. A auditoria `python3 tools/i18n-font-audit.py` verifica os arquivos e conjuntos de glifos. **RTL** (ar, he): `meta.direction: "rtl"` define `dir`, mas o layout do jogo não foi espelhado.
 - O validador de nome do jogador já aceita letras de qualquer alfabeto (`\p{L}`).
 
 ## Regras de tradução (resumo)
@@ -53,6 +57,8 @@ Parâmetros `{x}` intactos · sem HTML nas traduções · descrições que come�
 ## Ferramentas
 | Comando | O que faz |
 |---|---|
+| `node tools/i18n-staging-check.js ru-RU` | valida chaves, placeholders, regra `+N` e duplicatas dos lotes parciais sem carregá-los no jogo |
+| `python3 tools/i18n-font-audit.py` | verifica arquivos de fontes locais e cobertura dos conjuntos de glifos de teste |
 | `node tools/i18n-audit.js` | auditoria final: cobertura, parâmetros, plural, chaves usadas no código, regra `+N`, HTML nas traduções |
 | `python3 tools/i18n-leak-scan.py [idioma]` | percorre as telas no Chromium (inclui o modal de skin) e lista texto visível que ainda parece português. Falso positivo conhecido em en-US: `\bdo\b` dentro de frases em inglês |
 | `python3 tools/i18n-lint-game.py` | acha `i18t(` caído dentro de string (HTML quebrado por troca automática) |
@@ -78,11 +84,29 @@ Ao mudar o `registry.js`: rode `i18n-extract-registry.js --write`, depois `i18n-
 - Mensagens vindas de plugins nativos do Android (Google Play Games/Billing) aparecem no idioma do plugin.
 
 ## Estado específico de `ro-RO`
-- O locale foi adicionado ao `index.html`, depois de `nl-NL.js`, e está carregado no runtime. Como `meta.status` é `draft`, não aparece na seleção normal; `?i18nDrafts` libera o idioma para teste.
-- `node tools/i18n-audit.js` retorna cobertura de 100%, sem chaves ausentes/extras/vazias, parâmetros divergentes ou erros de plural.
-- A revisão visual ainda é obrigatória. As fontes incorporadas no pacote têm subconjuntos Latin sem todos os glifos romenos; testar `ă`, `â`, `î`, `ș`, `ț` e maiúsculas em Pixelify Sans, Inter e Press Start 2P. Adicionar fontes Latin Extended licenciadas ou configurar fallbacks antes de liberar.
+- O locale foi adicionado ao `index.html`, depois de `nl-NL.js`, está carregado no runtime e possui `meta.status: "complete"`; aparece normalmente no seletor de idiomas.
+- `node tools/i18n-audit.js` retorna cobertura estrutural de 100%, sem chaves ausentes/extras/vazias, parâmetros divergentes ou erros de plural. Essa métrica verifica integridade do catálogo; não substitui avaliação linguística.
+- O responsável pelo projeto informou que revisou e verificou o romeno e autorizou sua publicação oficial (`status: "complete"`). A auditoria de glifos confirma que Inter contém `ă`, `â`, `î`, `ș`, `ț` e as formas maiúsculas testadas. A verificação em Android/WebView poderá ser repetida com os arquivos de build do projeto.
 - Não usar uma edição bíblica romena publicada como fonte literal sem verificar a licença específica. O locale atual traduz os excertos ingleses existentes no projeto.
 
+## Estado específico de `ru-RU`
+- O catálogo russo contém **2.963/2.963 entradas (100%)** e está consolidado em `locales/ru-RU.js` com `meta.status: "complete"`.
+- O locale foi adicionado ao `index.html` após `ro-RO.js`, aparece no seletor e usa o código regional `ru-RU` para formatação e pilhas tipográficas.
+- Os 22 lotes e `merged-translations.json` estão em `staging/ru-RU/`; o manifesto registra 2.963 traduções e zero pendências.
+- `node tools/i18n-staging-check.js ru-RU`, `node tools/i18n-audit.js` e `node tools/i18n-ru-test.js` foram executados e aprovados após a integração.
+- A auditoria estrutural não substitui revisão linguística humana/nativa. O responsável pelo projeto testou e aprovou o pacote russo antes do início de `uk-UA`.
+
+## Próximas localizações
+Ordem definida: `ru-RU` → `uk-UA` → `zh-CN` → `zh-TW` → `ko-KR` → `ja-JP`. `ru-RU` foi testado e aprovado pelo responsável; `uk-UA` está completo (2.963/2.963) e aprovado nas auditorias técnicas. A próxima etapa é `zh-CN`; conclua cada idioma, incluindo placeholders, plurais, conteúdo e fontes, antes de avançar para o próximo.
+
 ## Limitações conhecidas
-- Testado no Chromium (desktop). A varredura visual percorre tutorial, menus, configurações, loja, perfil e Biblioteca; o início de uma partida com HUD/pausa não é automatizado neste ambiente de navegador em memória. Não houve teste em aparelho Android real.
+- Testado no Chromium (desktop). O smoke test ucraniano confirmou a tela principal, Configurações > Idioma, os dez idiomas (pt-BR + nove localizações) com cobertura exibida de 100%, modal de aparência com textos ucranianos e ausência de erros JavaScript de página. Uma partida completa com HUD/pausa não foi automatizada neste ambiente de navegador em memória. Não houve teste em aparelho Android real.
 - O idioma muda com recarga da tela; troca instantânea exigiria converter as tabelas de texto do motor em leituras sob demanda.
+
+
+## Estado específico de `uk-UA`
+- O catálogo ucraniano contém **2.963/2.963 entradas (100%)**, com `meta.status: "complete"`, e está integrado ao `index.html` após `ru-RU.js`.
+- Os 23 lotes de tradução estão preservados em `i18n/staging/uk-UA/`; o manifesto registra zero pendências.
+- O glossário e as convenções bíblicas estão em `i18n/staging/uk-UA/TERMS.md`.
+- Após a curadoria de 85,02%, as 444 entradas finais foram traduzidas e auditadas; o catálogo ucraniano foi integrado com 2.963/2.963 chaves e `status: "complete"`.
+- A auditoria estrutural e os testes de runtime não equivalem a revisão integral por um revisor nativo. O pacote fica disponível para o teste do responsável pelo projeto.

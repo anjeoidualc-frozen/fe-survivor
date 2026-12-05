@@ -1,0 +1,24 @@
+{
+  "locale": "uk-UA",
+  "sourceLocale": "pt-BR",
+  "status": "complete",
+  "runtimeRegistered": true,
+  "visibleInLanguageSelector": true,
+  "catalogEntries": 2963,
+  "translatedEntries": 2963,
+  "pendingEntries": 0,
+  "coveragePercent": 100.0,
+  "completedBatches": 23,
+  "finalBatch": {
+    "file": "batch-23-evolutions-final.json",
+    "translatedEntries": 444
+  },
+  "lastValidated": "2026-12-05",
+  "validation": "staging structural check, core tests, content round-trip test, full locale audit and font audit passed",
+  "nextLocale": "zh-CN",
+  "notes": [
+    "Ukrainian was translated independently; Russian was used only as a context reference.",
+    "Structural and runtime checks do not replace native-speaker editorial review.",
+    "Android build intentionally not performed; the owner will compile in Android Studio."
+  ]
+}

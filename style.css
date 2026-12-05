@@ -13,10 +13,10 @@
   --blood: #e0475a;
   --blood-d: #5c1626;
   --mute: #a79ec7;
-  /* v0.72: pilhas com fallback para latim estendido, cirílico (ru/uk) e CJK (ja/ko/zh-TW).
-     Ordem: fonte de pixel > Inter (acentos/cirílico que a pixel não tem) > pixel japonesa > Noto CJK. */
-  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", "Courier New", monospace;
-  --f-body: "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", "Courier New", monospace;
+  /* Pilhas por glifo: preservam as fontes pixel quando há cobertura e usam Inter/Noto
+     apenas para os caracteres que as famílias anteriores não contêm. */
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
   color-scheme: dark;
   /*margens seguras: o Capacitor injeta --safe-area-inset-*; em WebViews novos o env() também funciona*/
   --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
@@ -1034,7 +1034,7 @@ span b {
   z-index: 99999;
   background: #000;
   color: #e8eef7;
-  font-family: var(--f-title, monospace);
+  font-family: var(--f-title, sans-serif);
   transition: opacity 0.5s;
 }
 
@@ -3342,10 +3342,52 @@ span b {
   }
 }
 
-/* Opção "Fonte sem serifa" (Configurações): Inter embutida no jogo, igual em todos os aparelhos */
+/* Idiomas com alfabeto próprio. O fallback continua sendo por caractere:
+   o Noto especializado só fornece os glifos que as fontes anteriores não possuem. */
+html[data-locale="ru-RU"],
+html[data-locale="uk-UA"] {
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", sans-serif;
+}
+html[data-locale="zh-CN"] {
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "Noto Sans SC", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", "Noto Sans SC", sans-serif;
+}
+html[data-locale="zh-TW"] {
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "Noto Sans TC", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", "Noto Sans TC", sans-serif;
+}
+html[data-locale="ko-KR"] {
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "Noto Sans KR", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", "Noto Sans KR", sans-serif;
+}
+html[data-locale="ja-JP"] {
+  --f-title: "Press Start 2P", "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", sans-serif;
+  --f-body: "Pixelify Sans", "Inter", "DotGothic16", "Noto Sans JP", sans-serif;
+}
+
+
+/* Opção "Fonte sem serifa": quando ativada, substitui as fontes pixel em qualquer idioma. */
 html.sysfont {
-  --f-title: Inter, "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", Verdana, Tahoma, Arial, Helvetica, sans-serif;
-  --f-body: Inter, "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", Verdana, Tahoma, Arial, Helvetica, sans-serif;
+  --f-title: "Inter", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+  --f-body: "Inter", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+}
+/* A opção sem serifa respeita a variante regional de Han/Hangul. */
+html.sysfont[data-locale="zh-CN"] {
+  --f-title: "Inter", "Noto Sans SC", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", sans-serif;
+  --f-body: "Inter", "Noto Sans SC", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", sans-serif;
+}
+html.sysfont[data-locale="zh-TW"] {
+  --f-title: "Inter", "Noto Sans TC", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
+  --f-body: "Inter", "Noto Sans TC", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
+}
+html.sysfont[data-locale="ko-KR"] {
+  --f-title: "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
+  --f-body: "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
+}
+html.sysfont[data-locale="ja-JP"] {
+  --f-title: "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
+  --f-body: "Inter", "DotGothic16", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif;
 }
 
 html.sysfont .ov h1,
@@ -10878,7 +10920,7 @@ canvas.xm-art {
 @media (prefers-reduced-motion: reduce) { .lang-applying { animation: none; opacity: 1; } }
 
 /* v0.72: "Toque para iniciar" pulsante, no fim do carregamento da abertura */
-.boot-tap { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #f2c14e; font-family: var(--f-title, monospace); font-size: clamp(12px, 4vw, 18px); text-shadow: 3px 3px #000; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.boot-tap { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #f2c14e; font-family: var(--f-title, sans-serif); font-size: clamp(12px, 4vw, 18px); text-shadow: 3px 3px #000; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
 .boot-tap.show { opacity: 1; animation: bootTapPulse 1.6s ease-in-out infinite; }
 @keyframes bootTapPulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
 

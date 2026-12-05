@@ -1,7 +1,7 @@
 """Checagem dirigida no Chromium: splash, grade de idiomas com percentual e modal de skin. Uso: python3 -I tools/i18n-check-ui.py <raizDoJogo> <locale> <pastaDeSaida>"""
 """Checagem dirigida (fr-FR e pt-BR): splash, modal de skin, grade de idiomas com percentual.
 Uso: python3 -I check_ui.py <srcDir> <locale> <outDir>"""
-import sys, re, os, json
+import sys, re, os, json, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -24,7 +24,7 @@ def inline_html():
 
 result = {}
 with sync_playwright() as p:
-    exe = os.environ.get("CHROMIUM_PATH")
+    exe = os.environ.get("CHROMIUM_PATH") or shutil.which("chromium") or shutil.which("google-chrome")
     kw = {"args": ["--no-sandbox"]}
     if exe: kw["executable_path"] = exe
     b = p.chromium.launch(**kw)
@@ -37,17 +37,19 @@ with sync_playwright() as p:
     pg.wait_for_timeout(250)
     result["splash"] = pg.evaluate("[(document.querySelector('#bootTxt')||{}).textContent||'', (document.querySelector('#bootSub')||{}).textContent||'']")
     pg.screenshot(path=OUT + "/splash.png")
-    pg.wait_for_timeout(6500)
+    pg.wait_for_selector("#boot .boot-tap", timeout=18000)
+    pg.locator("#boot").dispatch_event("pointerdown")
+    pg.wait_for_timeout(1100)
     pg.evaluate("window.FEI18N && (FEI18N.config.showDrafts=true, FEI18N.setLocale('%s'))" % LOC)
-    pg.evaluate("[...document.querySelectorAll('a,button,span,div')].find(e=>e.children.length===0&&/Skip tutorial|Pular tutorial|Passer|Überspringen|Salta|Tutorial overslaan/i.test(e.textContent))?.click()")
+    pg.evaluate("document.querySelector('#tutSkip')?.click()")
     pg.wait_for_timeout(2000)
-    pg.evaluate("[...document.querySelectorAll('button')].find(e=>/not now|agora n|pas maintenant|nicht jetzt|non ora|ahora no|agora não|niet nu/i.test(e.textContent))?.click()")
+    pg.evaluate("[...document.querySelectorAll('button')].find(e=>/not now|agora n|pas maintenant|nicht jetzt|non ora|ahora no|agora não|niet nu|не зараз/i.test(e.textContent))?.click()")
     pg.wait_for_timeout(400)
     # configurações > idioma
     pg.evaluate("document.querySelector('#mSet') && document.querySelector('#mSet').click()")
     pg.wait_for_timeout(600)
     tabs = pg.evaluate("[...document.querySelectorAll('.set-tab')].map(e=>e.textContent.trim())")
-    idx = next((i for i, t in enumerate(tabs) if re.search(r"idioma|language|langue|sprache|lingua|Taal|Idioma", t, re.I)), None)
+    idx = next((i for i, t in enumerate(tabs) if re.search(r"idioma|language|langue|sprache|lingua|Taal|Idioma|мова|мови", t, re.I)), None)
     if idx is not None:
         pg.evaluate("(i)=>document.querySelectorAll('.set-tab')[i].click()", idx)
         pg.wait_for_timeout(400)

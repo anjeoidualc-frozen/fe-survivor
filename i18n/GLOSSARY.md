@@ -1,7 +1,7 @@
 # Fé Survivor — Glossário de tradução
 
 Termos oficiais usados no jogo. **Traduza sempre do mesmo jeito**: o mesmo termo aparece em menus, cartas, dicas, Biblioteca e notas de versão.
-Idioma-base: `pt-BR`. Idiomas localizados: `en-US`, `es-419`, `fr-FR`, `de-DE`, `it-IT` e `nl-NL`; `ro-RO` está traduzido e auditado, mas permanece em rascunho para revisão visual/Android. Para novos idiomas, preencha a coluna do idioma e siga as regras abaixo.
+Idioma-base: `pt-BR`. Idiomas localizados completos: `en-US`, `es-419`, `fr-FR`, `de-DE`, `it-IT`, `nl-NL`, `ro-RO`, `ru-RU` e `uk-UA`. O romeno foi revisado e aprovado pelo responsável pelo projeto; o russo foi testado e aprovado; o ucraniano está integralmente traduzido e aprovado na auditoria técnica. A próxima fila é `zh-CN`, `zh-TW`, `ko-KR` e `ja-JP`, sempre um idioma por vez. Os glossários específicos de russo e ucraniano estão em `staging/ru-RU/TERMS.md` e `staging/uk-UA/TERMS.md`.
 
 ## Regras gerais
 1. **Versículos bíblicos:** em `en-US`, use a King James Version (KJV, domínio público); em `es-419`, use a Reina-Valera 1909 (RV1909, domínio público); em `fr-FR`, use a Louis Segond 1910 (LS1910, domínio público); em `de-DE`, use a Lutherbibel 1912 (L1912, domínio público); em `it-IT`, use a Diodati 1885 (DB1885, domínio público); em `nl-NL`, use De Heilige Schrift 1917 (SV1917, domínio público). Preserve a mesma referência e o trecho exibido no jogo, usando `…` quando houver omissão. Para referências em espanhol, use os nomes dos livros localizados (`Salmos 91:1`, `1 Reyes 18:46`); em francês, use os nomes franceses (`Psaume 91:1`, `1 Rois 18:46`); em alemão, use os nomes alemães (`Psalm 91,1`, `1. Könige 18,46`); em italiano, use os nomes italianos (`Salmo 91:1`, `1 Re 18:46`); em neerlandês, use os nomes neerlandeses (`Psalm 91:1`, `1 Koningen 18:46`). A NVI não é de domínio público e não deve ser incorporada sem licença. Em `ro-RO`, os excertos atuais foram traduzidos a partir dos textos ingleses existentes no projeto; não são transcrições de uma edição romena publicada. Confirme a licença específica antes de adotar literalmente outra tradução bíblica.
@@ -118,3 +118,30 @@ O locale romeno deve manter estas formas de maneira consistente:
 Usar nomes romenos dos livros e preservar o padrão capítulo:versículo. Formas usadas no catálogo: Geneza, Exodul, Leviticul, Numeri, Deuteronomul, Iosua, Judecători, Rut, 1 Samuel, 2 Samuel, 1 Regi, 2 Regi, 1 Cronici, 2 Cronici, Ezra, Neemia, Estera, Iov, Psalmul/Psalmii, Proverbe, Eclesiastul, Isaia, Ieremia, Plângerile lui Ieremia, Ezechiel, Daniel, Osea, Ioel, Amos, Obadia, Iona, Mica, Naum, Habacuc, Țefania, Hagai, Zaharia, Maleahi, Matei, Marcu, Luca, Ioan, Faptele Apostolilor, Romani, 1 Corinteni, 2 Corinteni, Galateni, Efeseni, Filipeni, Coloseni, 1 Tesaloniceni, 2 Tesaloniceni, 1 Timotei, 2 Timotei, Tit, Filimon, Evrei, Iacov, 1 Petru, 2 Petru, 1 Ioan, 2 Ioan, 3 Ioan, Iuda e Apocalipsa.
 
 **Atenção tipográfica:** preservar os caracteres romenos `ă`, `â`, `î`, `ș`, `ț` e suas maiúsculas. Não substituir `ș` por `ş` nem `ț` por `ţ` (letras com cedilha), pois são caracteres Unicode distintos.
+
+
+## Termos russos (`ru-RU`)
+
+| Conceito | Русский (`ru-RU`) | Observação |
+|---|---|---|
+| Fé (experiência) | Вера | XP e barra de fé; distinguir de saúde. |
+| Salvação / HP | Здоровье | Barra de vida, não o conceito teológico de salvação. |
+| Moedas | Монеты | Moeda comum. |
+| Ouro (evento) | Золото | Recurso temático do evento. |
+| Bênção | Благословение | Carta escolhida ao subir de nível. |
+| Dom / passiva | Дар | Categoria de habilidade passiva. |
+| Habilidade ativa | Активная способность | Não confundir com `Дар`. |
+| Evolução Suprema | Высшая эволюция | Sistema de evolução. |
+| Maestria | Мастерство | Progressão de caminhos. |
+| Graça | Благодать | Conceito cristão. |
+| Chefe | Босс | Convenção de jogos em russo. |
+| Vigília Eterna | Вечное бдение | Modo de jogo. |
+| Amanhecer | Рассвет | Nome do modo. |
+| Arca da Aliança | Ковчег Завета | Forma bíblica. |
+| Tesouros do Reino | Сокровища Царства | Sistema de progressão. |
+| Testemunhos | Свидетельства | Seção de conquistas. |
+| Biblioteca | Библиотека | Área de consulta. |
+
+## Termos do ucraniano (`uk-UA`)
+
+O glossário detalhado do ucraniano está em `staging/uk-UA/TERMS.md`. Termos centrais: `Віра` (recurso Fé), `здоров’я` (vida/saúde do herói), `забіг` (partida), `Майстерність` (Maestria), `Вища еволюція` (Evolução Suprema), `Благословення` (Bênção), `Ковчег Завіту` (Arca da Aliança) e `Лук Заповіту` (Covenant Bow).

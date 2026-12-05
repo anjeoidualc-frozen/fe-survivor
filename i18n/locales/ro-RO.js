@@ -1,7 +1,6 @@
 /* Fé Survivor — i18n/locales/ro-RO.js
    Română (România). Localizare creată pentru v0.71.
-   Catalogul complet de 2.942 chei a fost tradus și validat structural; statusul rămâne draft
-   până la verificarea vizuală a fonturilor Latin Extended și testarea în joc/Android.
+   Catalogul românesc a fost verificat de responsabilul proiectului și este aprobat oficial.
    Fragmentele biblice au fost traduse direct din textele-sursă ale proiectului; nu sunt transcrieri
    ale unei ediții biblice moderne. */
 FEI18N.registerLocale("ro-RO", {

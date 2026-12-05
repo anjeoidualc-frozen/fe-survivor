@@ -26,18 +26,13 @@ function boot(search) {
   return { win, data, i18n: win.FEI18N };
 }
 
-// Em produção, draft deve continuar oculto e não pode ser selecionado.
+// ro-RO foi oficialmente aprovado pelo responsável pelo projeto e deve aparecer em produção.
 let app = boot("");
-ok(!app.i18n.getAvailableLocales().some((locale) => locale.code === "ro-RO"), "ro-RO draft fica oculto sem ?i18nDrafts");
-ok(app.i18n.setLocale("ro-RO") === false, "ro-RO draft não pode ser ativado sem a opção de teste");
-
-// O modo de teste revela o locale e permite a troca.
-app = boot("?i18nDrafts");
 const I = app.i18n;
 const ro = I.getAvailableLocales().find((locale) => locale.code === "ro-RO");
-ok(!!ro, "ro-RO aparece com ?i18nDrafts");
+ok(!!ro, "ro-RO complete aparece no seletor sem ?i18nDrafts");
+ok(I.setLocale("ro-RO") === true, "FEI18N ativa ro-RO em produção");
 ok(ro && ro.coverage === 100, "cobertura exibida de ro-RO é 100%");
-ok(I.setLocale("ro-RO") === true, "FEI18N ativa ro-RO em modo de teste");
 ok(I.getLocaleMeta().intlLocale === "ro-RO" && I.getLocaleMeta().direction === "ltr", "metadados regionais e direção LTR corretos");
 ok(I.t("settings.language.title") === "Limbă", "interface de idioma traduzida");
 ok(I.t("share.card.gifts") === "DARURI", "cartão de compartilhamento traduzido");

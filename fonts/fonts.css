@@ -3,7 +3,7 @@
  * Cada família é declarada uma vez por arquivo. As pilhas de fallback (--f-title / --f-body
  * em style.css e CF / SYS_STACK em game.js) dizem em que ordem o navegador procura cada
  * caractere; a unicode-range de cada rosto impede o download de arquivos grandes
- * (Noto CJK, ~10 MB cada) quando o texto é só latim.
+ * (Noto CJK, ~9–17 MB cada) quando o texto é só latim.
  *
  * Cobertura (medida nos arquivos incluídos):
  *   Pixelify Sans  : ASCII, Latin-1, Latin Extended-A, Cirílico parcial, grego parcial
@@ -13,7 +13,7 @@
  *   Noto Sans JP   : kana, Kanji japonês, Latin Extended
  *   Noto Sans TC   : Hanzi tradicional (chinês de Taiwan/Hong Kong)
  *   Noto Sans KR   : Hangul completo, Hanja comum
- *   Chinês simplificado (ex.: 简) NÃO está coberto por nenhum arquivo: ver README do i18n.
+ *   Noto Sans SC  : Hanzi simplificado (inclui caracteres comuns e de extensão).
  *
  * Licenças: SIL OFL 1.1 (ver OFL.txt em cada pasta).
  */
@@ -63,6 +63,15 @@
   font-display: swap;
   src: url("Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf") format("truetype");
   unicode-range: U+3000-303F, U+3040-30FF, U+31F0-31FF, U+FF00-FFEF, U+3400-4DBF, U+4E00-9FFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("Noto_Sans_SC/NotoSansSC-VariableFont_wght.ttf") format("truetype");
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 
 @font-face {

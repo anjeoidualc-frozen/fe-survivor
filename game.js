@@ -1889,25 +1889,37 @@
     ctx = cv.getContext("2d");
   /* v0.46: fontes do canvas e opção "Fonte sem serifa" (as fontes de HTML vêm de --f-title/--f-body no CSS).
      v0.53: a opção usa a Inter embutida em fonts/ (igual em todos os aparelhos); mesma pilha no CSS (html.sysfont). */
-  /* v0.72: pilhas com fallback (latim estendido, cirílico e CJK) — iguais às de style.css (--f-title / --f-body). */
-  const CJK_STACK = '"DotGothic16","Noto Sans JP","Noto Sans TC","Noto Sans KR"';
-  const PIXEL_BODY_STACK = '"Pixelify Sans","Inter",' + CJK_STACK + ',monospace';
-  const PIXEL_TITLE_STACK = '"Press Start 2P","Pixelify Sans","Inter",' + CJK_STACK + ',monospace';
-  const CF = {
-    body: PIXEL_BODY_STACK,
-    title: PIXEL_TITLE_STACK,
+  /* Pilhas de canvas: a fonte regional CJK vem primeiro para evitar glifos de outra variante Han. */
+  const CJK_STACKS = {
+    "zh-CN": '"Noto Sans SC","Noto Sans JP","Noto Sans TC","Noto Sans KR"',
+    "zh-TW": '"Noto Sans TC","Noto Sans JP","Noto Sans SC","Noto Sans KR"',
+    "ko-KR": '"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC"',
+    "ja-JP": '"DotGothic16","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans KR"',
+    "default": '"DotGothic16","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans KR"'
   };
-  const SYS_STACK = "Inter,\"Noto Sans JP\",\"Noto Sans TC\",\"Noto Sans KR\",Verdana,Tahoma,Arial,Helvetica,sans-serif";
+  const CF = { body: "sans-serif", title: "sans-serif" };
   function applyFont() {
     const sys = !!(save && save.set && save.set.sysfont);
+    const locale = window.FEI18N && typeof window.FEI18N.getLocale === "function"
+      ? window.FEI18N.getLocale()
+      : (document.documentElement.getAttribute("data-locale") || "pt-BR");
+    const cjk = CJK_STACKS[locale] || CJK_STACKS.default;
+    const pixelBody = '"Pixelify Sans","Inter",' + cjk + ',sans-serif';
+    const pixelTitle = '"Press Start 2P","Pixelify Sans","Inter",' + cjk + ',sans-serif';
+    const sysStack = '"Inter",' + cjk + ',sans-serif';
     document.documentElement.classList.toggle("sysfont", sys);
-    if (sys && document.fonts && document.fonts.load) {
+    if (document.fonts && document.fonts.load) {
       try {
-        document.fonts.load("16px Inter");
+        if (sys) document.fonts.load("16px Inter");
+        /* Carregamento sob demanda: somente a fonte CJK da região selecionada. */
+        if (locale === "zh-CN") document.fonts.load('16px "Noto Sans SC"');
+        else if (locale === "zh-TW") document.fonts.load('16px "Noto Sans TC"');
+        else if (locale === "ko-KR") document.fonts.load('16px "Noto Sans KR"');
+        else if (locale === "ja-JP") document.fonts.load('16px "Noto Sans JP"');
       } catch (e) { }
     }
-    CF.body = sys ? SYS_STACK : PIXEL_BODY_STACK;
-    CF.title = sys ? SYS_STACK : PIXEL_TITLE_STACK;
+    CF.body = sys ? sysStack : pixelBody;
+    CF.title = sys ? sysStack : pixelTitle;
   }
   let VW = 480,
     VH = 270,

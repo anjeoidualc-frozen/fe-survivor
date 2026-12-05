@@ -1,0 +1,32 @@
+{
+  "locale": "ru-RU",
+  "sourceLocale": "pt-BR",
+  "batch": "15-gameplay-items",
+  "status": "staging",
+  "translations": {
+    "content.actives.judgment.n": "Божественный суд",
+    "content.actives.judgment.ref": "Псалом 95:13",
+    "content.actives.judgment.d": "Священная волна наносит урон демонам и отбрасывает их.",
+    "content.actives.judgment.up": "Урон +35%, дальность +15 и перезарядка −3 с",
+    "content.actives.refuge.n": "Прибежище Всевышнего",
+    "content.actives.refuge.ref": "Псалом 90:1",
+    "content.actives.refuge.d": "Неуязвимость на 5 с.",
+    "content.actives.refuge.up": "+1 с к длительности и перезарядка −4 с",
+    "content.actives.shepherd.n": "Благословение пастыря",
+    "content.actives.shepherd.ref": "Псалом 22:1",
+    "content.actives.shepherd.d": "Восстанавливает 25% здоровья.",
+    "content.actives.shepherd.up": "Лечение +5% и перезарядка −3 с",
+    "content.actives.dash.n": "Бег Илии",
+    "content.actives.dash.ref": "3-я Царств 18:46",
+    "content.actives.dash.d": "Стремительно переносит вас в направлении движения и на мгновение делает неуязвимым.",
+    "content.actives.dash.up": "Дальность +20, неуязвимость +0,1 с и перезарядка −1 с",
+    "content.actives.sunstop.n": "Солнце остановилось",
+    "content.actives.sunstop.ref": "Иисуса Навина 10:13",
+    "content.actives.sunstop.d": "Время замирает: вы неуязвимы и неподвижны 3 с, но ваше оружие продолжает стрелять.",
+    "content.actives.sunstop.up": "+0,25 с к длительности и перезарядка −2 с",
+    "content.actives.handsbattle.n": "Обученные руки",
+    "content.actives.handsbattle.ref": "Псалом 143:1",
+    "content.actives.handsbattle.d": "+100% к скорости атаки на 5 с.",
+    "content.actives.handsbattle.up": "+0,5 с к длительности и перезарядка −2 с"
+  }
+}

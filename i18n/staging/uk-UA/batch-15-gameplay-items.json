@@ -1,0 +1,32 @@
+{
+  "locale": "uk-UA",
+  "sourceLocale": "pt-BR",
+  "batch": "Активні здібності",
+  "status": "staging",
+  "translations": {
+    "content.actives.judgment.n": "Божественний суд",
+    "content.actives.judgment.ref": "Псалми 96:13",
+    "content.actives.judgment.d": "Священна хвиля завдає шкоди демонам і відкидає їх.",
+    "content.actives.judgment.up": "Шкода +35%, радіус +15, перезаряджання −3 с",
+    "content.actives.refuge.n": "Прихисток Всевишнього",
+    "content.actives.refuge.ref": "Псалми 91:1",
+    "content.actives.refuge.d": "Невразливість протягом 5 с.",
+    "content.actives.refuge.up": "+1 с до тривалості та перезаряджання −4 с",
+    "content.actives.shepherd.n": "Благословення Пастиря",
+    "content.actives.shepherd.ref": "Псалми 23:1",
+    "content.actives.shepherd.d": "Відновлює 25% здоров’я.",
+    "content.actives.shepherd.up": "Зцілення +5%, перезаряджання −3 с",
+    "content.actives.dash.n": "Біг Іллі",
+    "content.actives.dash.ref": "1 Царів 18:46",
+    "content.actives.dash.d": "Швидко рветься вперед у напрямку руху та на мить стає невразливим.",
+    "content.actives.dash.up": "Дистанція +20, невразливість +0,1 с, перезаряджання −1 с",
+    "content.actives.sunstop.n": "Сонце зупинилося",
+    "content.actives.sunstop.ref": "Ісуса Навина 10:13",
+    "content.actives.sunstop.d": "Час зупиняється: ви невразливі й нерухомі протягом 3 с, але ваша зброя продовжує стріляти.",
+    "content.actives.sunstop.up": "+0,25 с до тривалості та перезаряджання −2 с",
+    "content.actives.handsbattle.n": "Навчені руки",
+    "content.actives.handsbattle.ref": "Псалми 144:1",
+    "content.actives.handsbattle.d": "+100% до швидкості атаки на 5 с.",
+    "content.actives.handsbattle.up": "+0,5 с до тривалості та перезаряджання −2 с"
+  }
+}

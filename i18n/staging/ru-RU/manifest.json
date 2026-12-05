@@ -1,0 +1,12 @@
+{
+  "locale": "ru-RU",
+  "sourceLocale": "pt-BR",
+  "status": "complete",
+  "catalogEntries": 2963,
+  "stagedTranslations": 2963,
+  "pendingTranslations": 0,
+  "stagedCoveragePercent": 100,
+  "currentBatch": "batch-22-final-evolutions.json",
+  "nextLocale": "zh-CN",
+  "note": "Catálogo russo completo (2.963/2.963), validado tecnicamente, integrado ao seletor e aprovado pelo responsável após teste no jogo. A etapa russa está encerrada."
+}

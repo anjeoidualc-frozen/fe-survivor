@@ -6,9 +6,11 @@
   it-IT: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
   nl-NL: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
   pt-BR: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
-  ro-RO: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status draft
+  ro-RO: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  ru-RU: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
+  uk-UA: cobertura 100% | faltando 0 | sobrando 0 | vazias 0 | params 0 | plural 0 | status complete
 2) Chaves usadas no código existem em todos os idiomas
-  chaves referenciadas: 1037 | inexistentes: 0
+  chaves referenciadas: 1058 | inexistentes: 0
 3) Regra +N (scaleDesc) e 4) marcação HTML nas traduções
 5) Chaves órfãs (informativo)
   não referenciadas literalmente (podem ser dinâmicas): 10
