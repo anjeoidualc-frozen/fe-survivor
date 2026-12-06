@@ -17392,33 +17392,59 @@
     );
     add(i18t("profile.tile.achievements"), () => FePGS.showAch().then(gpFail));
   }
-  /* ---- avaliação do jogo (a cada 3 partidas concluídas, ao voltar ao menu) ----
+  /* ---- avaliação do jogo (Google Play In-App Review) ----
+     Dispara na tela inicial, ao voltar ao menu depois da 2ª partida concluída — vitória, derrota ou abandono (todas contam
+     em save.runs, pois passam por endRun) — e uma segunda vez na 15ª. A Play limita a frequência e não informa se o jogador
+     avaliou; por isso a tentativa só é gasta quando a chamada nativa funciona (3 falhas seguidas também encerram a tentativa).
      'inapp' = chama direto o cartão de avaliação do Google Play (recomendado: a Play proíbe perguntas como "Está gostando?" antes dele e botões que o disparem).
      'modal' = mostra o convite com estrelas e abre a página do jogo na Play Store. */
   const RATE_MODE = "inapp",
-    RATE_AT = [3, 15];
+    RATE_AT = [2, 15];
+  let rateBusy = false;
   const rateDue = () =>
     (save.rate.n || 0) < RATE_AT.length &&
     (save.runs || 0) >= RATE_AT[save.rate.n || 0];
+  /* o jogador está parado na tela inicial, sem nada por cima (anúncio, outra tela, notícias, confirmação, tutorial)? */
+  const rateIdle = () =>
+    state === "menu" &&
+    !INT.busy &&
+    !ADS.busy &&
+    SCR.hidden &&
+    HLP.hidden &&
+    $("#newsModal").hidden &&
+    $("#confirm").hidden &&
+    !$("#rateBox") &&
+    !(typeof TUT !== "undefined" && TUT.on) &&
+    Date.now() - INT.last >= 60000;
+  /* true = nada mais a fazer (tentou, não é a hora ou não há avaliação pendente); false = ainda bloqueado, tentar de novo */
   function rateCheck() {
-    if (
-      state !== "menu" ||
-      !rateDue() ||
-      INT.busy ||
-      ADS.busy ||
-      !SCR.hidden ||
-      !HLP.hidden ||
-      Date.now() - INT.last < 60000
-    )
-      return;
+    if (!rateDue() || rateBusy) return true;
+    if (!rateIdle()) return false;
     if (RATE_MODE === "inapp") {
-      if (!window.FeReview) return;
-      save.rate.n++;
-      persist();
-      FeReview.inApp();
+      if (!window.FeReview) return true; /* navegador: sem avaliação nativa */
+      rateBusy = true;
+      Promise.resolve(FeReview.inApp()).then((ok) => {
+        rateBusy = false;
+        if (ok) save.rate.fail = 0;
+        else save.rate.fail = (save.rate.fail || 0) + 1;
+        if (ok || save.rate.fail >= 3) {
+          save.rate.n = (save.rate.n || 0) + 1;
+          save.rate.fail = 0;
+        }
+        persist();
+      });
     } else {
-      if (!$("#rateBox")) showRate();
+      showRate();
     }
+    return true;
+  }
+  /* depois de voltar ao menu: confere em 1,2 s e, se ainda houver algo por cima (ex.: o anúncio que atrasa a volta ao
+     menu), tenta de novo a cada 1,2 s por até ~10 s */
+  function rateSoon(left) {
+    setTimeout(() => {
+      if (!rateCheck() && (left == null ? 8 : left) > 0)
+        rateSoon((left == null ? 8 : left) - 1);
+    }, 1200);
   }
   function showRate() {
     const o = document.createElement("div");
@@ -17451,7 +17477,7 @@
   const _tm2 = toMenu;
   toMenu = function () {
     _tm2();
-    setTimeout(rateCheck, 900);
+    rateSoon();
   };
 
   /* ================= v0.25: Corrida de Elias (dash), Fervor, status do personagem e novo layout do HUD ================= */

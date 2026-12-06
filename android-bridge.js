@@ -591,11 +591,15 @@
 
   /* ---- Avaliação (Play In-App Review: @capacitor-community/in-app-review 7.x) ---- */
   window.FeReview = {
+    /* true = a API da Play respondeu (o cartão pode ou não ter aparecido: a cota é da Play e ela não informa se avaliou);
+       false = o plugin não existe/falhou (o jogo tenta de novo depois). Sem timeout: a Promise só termina quando o cartão fecha. */
     async inApp() {
       try {
         await P("InAppReview").requestReview();
+        return true;
       } catch (e) {
         console.warn("[review]", e);
+        return false;
       }
     },
     store() {
