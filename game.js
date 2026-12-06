@@ -239,7 +239,7 @@
      Altere APP_VER abaixo para atualizar a versão na tela inicial e nas Configurações.
      (Ponto único de verdade — não fica no HTML.) */
   const FROZEN_PX = 8; /* tamanho do pickup Gelo do Céu na tela (px) */
-  const APP_VER = "0.71"; // Lúcifer: chefe final da Vigília Eterna, herói jogável, ícone e conquista. Anterior 0.70: Evento de Natal 2026 (A Estrela de Belém). Anterior 0.69: Desempenho e estabilidade: sprites em 1 chamada, chão/sombras/chamas em cache, qualidade adaptativa, telemetria e áudio seguros (anterior: 0.68 Skins)
+  const APP_VER = "0.72"; // Internacionalização (15 idiomas), splash da marca em vídeo, barra de carregamento com "Toque para iniciar", altura da câmera, mapas mais limpos e retrato animado do herói. Anterior 0.71: Lúcifer: chefe final da Vigília Eterna, herói jogável, ícone e conquista. Anterior 0.70: Evento de Natal 2026 (A Estrela de Belém). Anterior 0.69: Desempenho e estabilidade: sprites em 1 chamada, chão/sombras/chamas em cache, qualidade adaptativa, telemetria e áudio seguros (anterior: 0.68 Skins)
   /* ===== NOTÍCIAS / NOTAS DA VERSÃO =====
      Como atualizar em cada release:
        1) Suba APP_VER (ex.: '0.48').
@@ -1921,7 +1921,7 @@
     CF.body = sys ? sysStack : pixelBody;
     CF.title = sys ? sysStack : pixelTitle;
   }
-  /* v0.73: distância máxima de um inimigo ao herói antes de ser reposicionado no anel de nascimento. Acompanha a
+  /* v0.72: distância máxima de um inimigo ao herói antes de ser reposicionado no anel de nascimento. Acompanha a
      visão (altura da câmera): antes era fixa em 460 e, com a câmera em 0×, o anel (~570) ficava além dela e os
      inimigos eram reposicionados todo quadro sem nunca chegar ao herói. */
   let LEASH = 460;
@@ -1948,7 +1948,7 @@
     return ev ? evolutionIconURL(id, ev.path, !!ev.tier) : iconURL(id);
   }
 
-  /* ---------- v0.73: ALTURA DA CÂMERA (Configurações > Controles, durante a pausa) ----------
+  /* ---------- v0.72: ALTURA DA CÂMERA (Configurações > Controles, durante a pausa) ----------
      v = 0..2 (padrão 1× = a visão de sempre). Zoom = 2^(v-1): 0× mostra o dobro do mapa em cada direção (o "limite
      mínimo seguro"), 2× chega o dobro de perto. Cada pixel do jogo continua valendo um número INTEIRO de pixels da tela
      (imagem nítida, sem tremida): o zoom escolhe o inteiro mais próximo. Ao afastar, a área visível é limitada ao que o
@@ -4868,7 +4868,7 @@
   }
   /* decoração do cenário: determinística por célula (usada no desenho e na colisão) */
   const DCS = 26;
-  /* v0.73: mapas mais "limpos" — só esta fração dos props (pedras, cercas, árvores, lápides...) é mantida, para não
+  /* v0.72: mapas mais "limpos" — só esta fração dos props (pedras, cercas, árvores, lápides...) é mantida, para não
      confundir com inimigos e dar mais espaço para andar. 1 = cenário antigo; 0.3 = ~70% dos props removidos.
      Vale para todos os mundos (decorAt base, mundos do nx e Natal); desenho, colisão e luzes usam a mesma função. */
   const DECOR_KEEP = 0.3;
@@ -5294,7 +5294,7 @@
       const blink = !frozen && p.inv > 0 && Math.floor(g.t * 20) % 2 === 0;
       drawFrenzy(g, p, bob);
       const hs = heroSpr(g, p) || S.hero[g.hk][frame];
-      hudAvLive(g); /* v0.73: retrato vivo da HUD (estilo Dota 2) */
+      hudAvLive(g); /* v0.72: retrato vivo da HUD (estilo Dota 2) */
       spr(
         frozen ? goldSprite(hs) : hs,
         p.x,
@@ -5629,7 +5629,7 @@
       if (++PERF.slow > 110 && PERF.lvl < 2) {
         PERF.lvl++;
         PERF.slow = 0;
-        /* v0.73: câmera aberta e o aparelho não acompanha nem com menos efeitos: sobe um degrau */
+        /* v0.72: câmera aberta e o aparelho não acompanha nem com menos efeitos: sobe um degrau */
         if (PERF.lvl >= 2 && CAM.out && !CAM.guard) {
           CAM.guard = 1;
           resize();
@@ -5750,7 +5750,7 @@
     state = "play";
     last = performance.now();
     CAM.guard = 0;
-    resize(); /* v0.73: aplica a altura da câmera escolhida */
+    resize(); /* v0.72: aplica a altura da câmera escolhida */
     $("#menu").hidden = true;
     $("#end").hidden = true;
     $("#pause").hidden = true;
@@ -5894,7 +5894,7 @@
     state = "menu";
     G = null;
     CAM.guard = 0;
-    resize(); /* v0.73: o menu usa sempre a visão padrão */
+    resize(); /* v0.72: o menu usa sempre a visão padrão */
     try {
       wxReset();
     } catch (e) { }
@@ -7511,7 +7511,7 @@
           i18t("settings.access.autoPause.label") + "<small>" + i18t("settings.access.autoPause.desc") + "</small>",
           "auto",
         );
-        /* v0.73: altura da câmera (vale durante a partida; no menu inicial o controle aparece desativado) */
+        /* v0.72: altura da câmera (vale durante a partida; no menu inicial o controle aparece desativado) */
         {
           const camLive = state === "paused",
             camRow = document.createElement("div"),
@@ -7534,7 +7534,7 @@
           camRg.className = "setting-range";
           camRg.setAttribute("aria-label", i18t("settings.controls.camera.title"));
           pxRange(camRg);
-          /* v0.73: enquanto arrasta o slider, o painel e a pausa ficam transparentes (html.cam-peek) para ver a altura
+          /* v0.72: enquanto arrasta o slider, o painel e a pausa ficam transparentes (html.cam-peek) para ver a altura
              da câmera ao vivo; ao soltar, tudo volta. Teclado: volta ~0,9 s depois do último ajuste. */
           const peekRoot = document.documentElement;
           let peekT = 0;
@@ -7723,7 +7723,7 @@
         Object.keys(SOCIAL_LINKS).forEach((k) => {
           const x = document.createElement("button");
           x.type = "button";
-          x.className = "mb soc-btn";
+          x.className = "set-tab";
           x.setAttribute("aria-label", SOCIAL_LABEL[k]);
           x.innerHTML =
             (UI_URL[k] ? '<span class="uic i-' + k + '"></span>' : "") +
@@ -7876,9 +7876,26 @@
      ASSET_MANIFEST abaixo é opcional: use para apontar um arquivo com outro nome (ex.: sprites: { imp: 'sprites/diabo.png', 'hero.davi.0': 'sprites/pastor.png' }).
      No console (modo debug), assetReport() mostra o que foi carregado e o que usou o desenho do código. */
   const ASSET_DIR = "assets/",
-    ASSET_AUTO = true;
+    ASSET_AUTO = true,
+    /* v0.72: sprites (inimigos, chefes, itens, projéteis, heróis, pomba) são DESENHADOS PELO CÓDIGO: o jogo não procura mais
+       assets/sprites/*.png (evita os erros 404 no console). Para voltar a usar PNG: true, ou aponte só os que quiser em
+       ASSET_MANIFEST.sprites (isso continua funcionando com a flag em false). */
+    ASSET_SPRITE_FILES = false;
   const ASSET_MANIFEST = {
-    sprites: {},
+    sprites: {ark: "sprites/ark.png",
+      bread: "sprites/bread.png",
+      coin: "sprites/coin.png",
+      cross: "sprites/cross.png",
+      eshot: "sprites/eshot.png",
+      eshotr: "sprites/eshotr.png",
+      f1: "sprites/f1.png",
+      f2: "sprites/f2.png",
+      f3: "sprites/f3.png",
+      fire: "sprites/fire.png",
+      mana: "sprites/mana.png",
+      shield: "sprites/shield.png",
+      shieldl: "sprites/shieldl.png",
+    },
     icons: {},
     ach: {} /* opcional: { k25: 'icons/ach/outro.png' } */,
     ui: {},
@@ -8019,13 +8036,15 @@
       ico = {},
       ui = {};
     if (ASSET_AUTO) {
-      SPR_IDS.forEach((n) => (spr[n] = "sprites/" + n + ".png"));
-      spr["dove.0"] = "sprites/dove_0.png";
-      spr["dove.1"] = "sprites/dove_1.png";
-      HERO_IDS.forEach((h) => {
-        spr["hero." + h + ".0"] = "sprites/" + h + "_0.png";
-        spr["hero." + h + ".1"] = "sprites/" + h + "_1.png";
-      });
+      if (ASSET_SPRITE_FILES) {
+        SPR_IDS.forEach((n) => (spr[n] = "sprites/" + n + ".png"));
+        spr["dove.0"] = "sprites/dove_0.png";
+        spr["dove.1"] = "sprites/dove_1.png";
+        HERO_IDS.forEach((h) => {
+          spr["hero." + h + ".0"] = "sprites/" + h + "_0.png";
+          spr["hero." + h + ".1"] = "sprites/" + h + "_1.png";
+        });
+      }
       Object.keys(ICON_DRAW).forEach((n) => (ico[n] = "icons/" + n + ".png"));
       for (const n of new Set(
         [].concat(
@@ -15573,6 +15592,9 @@
 
     LOCK_HERO_ICONS: true, // true: o ícone de um herói só pode ser usado se o herói já estiver liberado
     ICON_DIR: "icons/profile/",
+    /* v0.72: os ícones de perfil são desenhados a partir do sprite do personagem; o jogo não procura mais
+       assets/icons/profile/<id>.png (evita os erros 404 no console). true = volta a carregar os PNG, se existirem. */
+    ICON_FILES: false,
   };
   const PROF_FOES = FE_CONTENT.profileEnemyIds.map((x) => x.slice());
   const PROF_BOSSES = FE_CONTENT.profileBossIds.map((x) => x.slice());
@@ -16096,7 +16118,7 @@
     profPaintAvatar(el, G.hk, true);
     hudAvInit(el);
   }
-  /* v0.73: retrato vivo, estilo Dota 2 — o rosto fica sempre no MESMO enquadramento e tamanho (sem trocar para poses de
+  /* v0.72: retrato vivo, estilo Dota 2 — o rosto fica sempre no MESMO enquadramento e tamanho (sem trocar para poses de
      andar/atacar, que encolhiam e faziam o quadro pular). Movimento contínuo e discreto: o próprio ciclo de repouso do
      herói + um balanço de respiração/cabeça de 1 pixel a cada poucos segundos; ao levar dano o quadro treme e pisca
      em vermelho. Só repinta quando algo muda (poucas vezes por segundo): custo mínimo.
@@ -16474,18 +16496,19 @@
       btn.dataset.ready = 1;
       btn.onclick = () => scr("profile", renderProfile);
     }
-    profIconList().forEach((i) =>
-      loadImg(
-        PROF.ICON_DIR + i.id + ".png",
-        (im) => {
-          PROF_IMG[i.id] = im.src;
-          profBtnSync();
-          if (!SCR.hidden && SCR.dataset.screen === "profile")
-            renderProfile($("#sB"));
-        },
-        null,
-      ),
-    );
+    if (PROF.ICON_FILES)
+      profIconList().forEach((i) =>
+        loadImg(
+          PROF.ICON_DIR + i.id + ".png",
+          (im) => {
+            PROF_IMG[i.id] = im.src;
+            profBtnSync();
+            if (!SCR.hidden && SCR.dataset.screen === "profile")
+              renderProfile($("#sB"));
+          },
+          null,
+        ),
+      );
     profBtnSync();
   }
   /* ---------- seletor de ícone ---------- */
@@ -18217,13 +18240,61 @@
       shown = 0,
       fin = 0;
     requestAnimationFrame(() => st.classList.add("show"));
-    setTimeout(() => st.classList.remove("show"), 1900);
-    setTimeout(() => {
-      st.style.display = "none";
-      ld.classList.add("show");
-      tL = performance.now();
-      startBootVideo();
-    }, 2500);
+    /* v0.72: vídeo da marca (assets/loading/splash_snow_studio.mp4, ~5 s, mudo) antes da tela de carregamento.
+       Passa ao carregamento quando o vídeo termina. Se o vídeo não existir, der erro, o autoplay for bloqueado ou
+       não começar a tocar em 3 s, segue direto (sem tela preta). Trava de segurança: 8 s no máximo. */
+    const sv = $("#bootStudioVideo");
+    let studioOut = false,
+      studioStarted = false;
+    const studioTimers = [];
+    const studioNext = (quick) => {
+      if (studioOut) return;
+      studioOut = true;
+      studioTimers.forEach(clearTimeout);
+      st.classList.remove("show");
+      setTimeout(
+        () => {
+          st.style.display = "none";
+          if (sv) {
+            try {
+              sv.pause();
+            } catch (e) { }
+            sv.remove();
+          }
+          ld.classList.add("show");
+          tL = performance.now();
+          startBootVideo();
+        },
+        quick ? 0 : 600,
+      );
+    };
+    if (!sv) studioNext(true);
+    else {
+      sv.muted = true;
+      sv.defaultMuted = true;
+      sv.playsInline = true;
+      sv.controls = false;
+      sv.loop = false;
+      sv.addEventListener("ended", () => studioNext(false));
+      sv.addEventListener("error", () => studioNext(true));
+      const sSrc = sv.querySelector("source");
+      if (sSrc) sSrc.addEventListener("error", () => studioNext(true));
+      sv.addEventListener("playing", () => {
+        studioStarted = true;
+      });
+      try {
+        const pr = sv.play();
+        if (pr && pr.catch) pr.catch(() => studioNext(true)); /* autoplay bloqueado */
+      } catch (e) {
+        studioNext(true);
+      }
+      studioTimers.push(
+        setTimeout(() => {
+          if (!studioStarted) studioNext(true);
+        }, 3000),
+        setTimeout(() => studioNext(false), 8000),
+      );
+    }
     /* v0.72: barra com 5,305 s no total e "travadas" (como se ainda carregasse algo). Nunca passa do progresso real. */
     const BAR_MS = 5305,
       STALLS = [[0.19, 420], [0.43, 640], [0.68, 380], [0.9, 520]],
@@ -29049,7 +29120,8 @@
     }, ms);
   }
   function nxMusLoad(cat, base, loop) {
-    const exts = ["ogg", "mp3", "wav"];
+    /* v0.72: só .mp3 (o jogo não procura mais .ogg/.wav, que geravam erros 404 no console) */
+    const exts = ["mp3"];
     let i = 0;
     const next = () => {
       if (i >= exts.length) return;
@@ -31989,7 +32061,7 @@
     }
   }
 
-  /* ---------- música sazonal: christmas_menu / christmas_run / christmas_boss (+ _2, _3), .ogg/.mp3/.wav; falta de arquivo = música normal ---------- */
+  /* ---------- música sazonal: christmas_menu / christmas_run / christmas_boss (.mp3, sem variações); falta de arquivo = música normal ---------- */
   const XM_MUS = {
     christmasMenu: "christmas_menu",
     christmasRun: "christmas_run",
@@ -32145,8 +32217,7 @@
   if (xmOn()) {
     xmBgProbe();
     xmThumbArt();
-    for (const cat in XM_MUS)
-      for (const sfx of ["", "_2", "_3"]) nxMusLoad(cat, XM_MUS[cat] + sfx, false);
+    for (const cat in XM_MUS) nxMusLoad(cat, XM_MUS[cat], false); /* v0.72: sem variações _2/_3 */
   }
   xmSanitizeWorld();
   xmSync();
