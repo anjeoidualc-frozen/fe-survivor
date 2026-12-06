@@ -118,6 +118,10 @@ FEI18N.registerLocale("ko-KR", {
         "vibrationStrength": {
           "title": "진동 강도",
           "desc": "진동 피드백의 지속 시간입니다."
+        },
+        "camera": {
+          "title": "카메라 높이",
+          "desc": "일시정지 중에 줌을 조절합니다. 0×는 안전한 최소 한도를 사용합니다."
         }
       },
       "access": {

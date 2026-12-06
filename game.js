@@ -1921,6 +1921,10 @@
     CF.body = sys ? sysStack : pixelBody;
     CF.title = sys ? sysStack : pixelTitle;
   }
+  /* v0.73: distância máxima de um inimigo ao herói antes de ser reposicionado no anel de nascimento. Acompanha a
+     visão (altura da câmera): antes era fixa em 460 e, com a câmera em 0×, o anel (~570) ficava além dela e os
+     inimigos eram reposicionados todo quadro sem nunca chegar ao herói. */
+  let LEASH = 460;
   let VW = 480,
     VH = 270,
     camx = 0,
@@ -1944,6 +1948,42 @@
     return ev ? evolutionIconURL(id, ev.path, !!ev.tier) : iconURL(id);
   }
 
+  /* ---------- v0.73: ALTURA DA CÂMERA (Configurações > Controles, durante a pausa) ----------
+     v = 0..2 (padrão 1× = a visão de sempre). Zoom = 2^(v-1): 0× mostra o dobro do mapa em cada direção (o "limite
+     mínimo seguro"), 2× chega o dobro de perto. Cada pixel do jogo continua valendo um número INTEIRO de pixels da tela
+     (imagem nítida, sem tremida): o zoom escolhe o inteiro mais próximo. Ao afastar, a área visível é limitada ao que o
+     aparelho aguenta: no celular depende da Qualidade gráfica (Alta 2,4×, Média 1,9×, Economia 1,45× a área padrão);
+     no PC, 4,4×. Se o FPS cair no nível mínimo de efeitos com a câmera aberta, ela sobe um degrau (CAM.guard, 30% menos
+     área) até a próxima partida ou até o jogador mexer no controle. No menu inicial a visão é sempre a padrão. */
+  const CAM = { guard: 0, out: false };
+  const camVal = () => {
+    const v = save.set && save.set.cam;
+    return typeof v === "number" && isFinite(v) ? Math.min(2, Math.max(0, v)) : 1;
+  };
+  const camOn = () => state !== "menu" && !!G;
+  function camApply(w, h, a, zv) {
+    const dpr = Math.max(1, window.devicePixelRatio || 1),
+      base = a >= 1 ? (a > 2.4 ? 648 : 270) : 240,
+      ax = a >= 1 && a <= 2.4 ? h : w,
+      kdf = (ax * dpr) / base,
+      A0 = VW * VH,
+      size = (kk) => [
+        Math.max(160, Math.round((w * dpr) / kk)),
+        Math.max(120, Math.round((h * dpr) / kk)),
+      ];
+    let k = Math.max(1, Math.round(kdf * Math.pow(2, zv - 1))),
+      s = size(k);
+    if (zv < 1) {
+      const lim =
+        (TOUCH_UI ? [2.4, 1.9, 1.45][Math.min(2, Math.max(0, GFX | 0))] : 4.4) *
+        (CAM.guard ? 0.7 : 1),
+        kmax = Math.max(1, Math.round(kdf));
+      while (s[0] * s[1] > A0 * lim && k < kmax) s = size(++k);
+    }
+    VW = s[0];
+    VH = s[1];
+    CAM.out = VW * VH > A0 * 1.05;
+  }
   function resize() {
     const w = gameEl.clientWidth || innerWidth,
       h = gameEl.clientHeight || innerHeight,
@@ -1970,6 +2010,9 @@
       VW = Math.max(160, Math.round((w * dpr) / k));
       VH = Math.max(120, Math.round((h * dpr) / k));
     }
+    CAM.out = false;
+    if (camOn() && camVal() !== 1) camApply(w, h, a, camVal());
+    LEASH = Math.max(460, Math.round(Math.hypot(VW, VH) / 2 + 150));
     cv.width = VW;
     cv.height = VH;
     ctx.imageSmoothingEnabled = false;
@@ -4266,7 +4309,7 @@
       const dx = heroDx,
         dy = heroDy,
         d = Math.hypot(dx, dy) || 1;
-      if (!e.boss && d > 460) {
+      if (!e.boss && d > LEASH) {
         const a = rng() * 6.2832,
           rr = Math.hypot(VW, VH) / 2 + 20;
         e.x = p.x + Math.cos(a) * rr;
@@ -4600,7 +4643,7 @@
       }
       if (k.type !== "coin") {
         k.life -= dt;
-        if (k.life <= 0 && !k.mag && d > 400) {
+        if (k.life <= 0 && !k.mag && d > LEASH - 60) {
           k.dead = true;
         }
       }
@@ -4825,6 +4868,11 @@
   }
   /* decoração do cenário: determinística por célula (usada no desenho e na colisão) */
   const DCS = 26;
+  /* v0.73: mapas mais "limpos" — só esta fração dos props (pedras, cercas, árvores, lápides...) é mantida, para não
+     confundir com inimigos e dar mais espaço para andar. 1 = cenário antigo; 0.3 = ~70% dos props removidos.
+     Vale para todos os mundos (decorAt base, mundos do nx e Natal); desenho, colisão e luzes usam a mesma função. */
+  const DECOR_KEEP = 0.3;
+  const decorThin = (cx, cy) => hash(cx, cy, 23) > DECOR_KEEP;
   const OPEN_T = [
     [0.16, "tuftDead"],
     [0.27, "skull"],
@@ -4874,6 +4922,7 @@
   function decorAt(cx, cy) {
     const gz = graveZone(cx, cy);
     if (hash(cx, cy, 7) > (gz ? 0.5 : 0.2)) return null;
+    if (decorThin(cx, cy)) return null;
     const px = cx * DCS + hash(cx, cy, 8) * DCS,
       py = cy * DCS + hash(cx, cy, 10) * DCS;
     if (onPath(px / TS, py / TS)) return null;
@@ -5244,10 +5293,8 @@
       const frozen = p.stasisT > 0;
       const blink = !frozen && p.inv > 0 && Math.floor(g.t * 20) % 2 === 0;
       drawFrenzy(g, p, bob);
-      const hs0 = heroSpr(g, p),
-        hs = hs0 || S.hero[g.hk][frame];
-      /* v0.73: retrato da HUD acompanha o sprite; heróis sem quadros de repouso alternam os 2 quadros devagar */
-      hudAvLive(hs0 || S.hero[g.hk][Math.floor(g.t * 2) & 1] || hs);
+      const hs = heroSpr(g, p) || S.hero[g.hk][frame];
+      hudAvLive(g); /* v0.73: retrato vivo da HUD (estilo Dota 2) */
       spr(
         frozen ? goldSprite(hs) : hs,
         p.x,
@@ -5582,6 +5629,11 @@
       if (++PERF.slow > 110 && PERF.lvl < 2) {
         PERF.lvl++;
         PERF.slow = 0;
+        /* v0.73: câmera aberta e o aparelho não acompanha nem com menos efeitos: sobe um degrau */
+        if (PERF.lvl >= 2 && CAM.out && !CAM.guard) {
+          CAM.guard = 1;
+          resize();
+        }
       }
     } else if (r < 1.12) {
       PERF.slow = 0;
@@ -5697,6 +5749,8 @@
     SLOT_P = G.inf ? INF_SLOTS_P : 4;
     state = "play";
     last = performance.now();
+    CAM.guard = 0;
+    resize(); /* v0.73: aplica a altura da câmera escolhida */
     $("#menu").hidden = true;
     $("#end").hidden = true;
     $("#pause").hidden = true;
@@ -5839,6 +5893,8 @@
   function toMenu() {
     state = "menu";
     G = null;
+    CAM.guard = 0;
+    resize(); /* v0.73: o menu usa sempre a visão padrão */
     try {
       wxReset();
     } catch (e) { }
@@ -5887,6 +5943,7 @@
       cloudauto: 1 /* backup automático na nuvem (Google Play Games) */,
       leg: 1 /* legibilidade do combate: 0 padrão, 1 reforçada */,
       hitbox: 0 /* mostrar hitboxes */,
+      cam: 1 /* altura da câmera: 0..2× (1× = visão padrão) */,
     },
     save.set || {},
   );
@@ -7454,6 +7511,59 @@
           i18t("settings.access.autoPause.label") + "<small>" + i18t("settings.access.autoPause.desc") + "</small>",
           "auto",
         );
+        /* v0.73: altura da câmera (vale durante a partida; no menu inicial o controle aparece desativado) */
+        {
+          const camLive = state === "paused",
+            camRow = document.createElement("div"),
+            camCtl = document.createElement("div"),
+            camLb = document.createElement("b"),
+            camRg = document.createElement("input"),
+            camFmt = (v) => String(Math.round(v * 10) / 10) + "×";
+          camRow.className = "rw cam-row" + (camLive ? "" : " is-disabled");
+          camRow.innerHTML =
+            "<span>" + i18t("settings.controls.camera.title") + "<small>" +
+            i18t("settings.controls.camera.desc") + "</small></span>";
+          camCtl.className = "cam-ctl";
+          camLb.className = "cam-val";
+          camLb.textContent = camFmt(camVal());
+          camRg.type = "range";
+          camRg.min = "0";
+          camRg.max = "20";
+          camRg.step = "1";
+          camRg.value = String(Math.round(camVal() * 10));
+          camRg.className = "setting-range";
+          camRg.setAttribute("aria-label", i18t("settings.controls.camera.title"));
+          pxRange(camRg);
+          /* v0.73: enquanto arrasta o slider, o painel e a pausa ficam transparentes (html.cam-peek) para ver a altura
+             da câmera ao vivo; ao soltar, tudo volta. Teclado: volta ~0,9 s depois do último ajuste. */
+          const peekRoot = document.documentElement;
+          let peekT = 0;
+          const peekOff = () => {
+            clearTimeout(peekT);
+            peekRoot.classList.remove("cam-peek");
+          };
+          camRg.addEventListener("pointerdown", () => {
+            clearTimeout(peekT);
+            peekRoot.classList.add("cam-peek");
+            addEventListener("pointerup", peekOff, { once: true });
+            addEventListener("pointercancel", peekOff, { once: true });
+          });
+          camRg.addEventListener("blur", peekOff);
+          camRg.oninput = (e) => {
+            const v = e.target.value / 10;
+            save.set.cam = v;
+            CAM.guard = 0;
+            camLb.textContent = camFmt(v);
+            peekRoot.classList.add("cam-peek");
+            clearTimeout(peekT);
+            peekT = setTimeout(peekOff, 900);
+            resize();
+            persist();
+          };
+          camCtl.append(camLb, camRg);
+          camRow.appendChild(camCtl);
+          body.appendChild(camRow);
+        }
         if (menu)
           row(
             i18t("settings.access.tutorial.title"),
@@ -15986,13 +16096,18 @@
     profPaintAvatar(el, G.hk, true);
     hudAvInit(el);
   }
-  /* v0.73: retrato vivo — o quadro do herói na HUD repete a animação do sprite na partida (parado, andando,
-     atacando, ferido). Só repinta quando o quadro do sprite muda (poucas vezes por segundo), então o custo é mínimo.
+  /* v0.73: retrato vivo, estilo Dota 2 — o rosto fica sempre no MESMO enquadramento e tamanho (sem trocar para poses de
+     andar/atacar, que encolhiam e faziam o quadro pular). Movimento contínuo e discreto: o próprio ciclo de repouso do
+     herói + um balanço de respiração/cabeça de 1 pixel a cada poucos segundos; ao levar dano o quadro treme e pisca
+     em vermelho. Só repinta quando algo muda (poucas vezes por segundo): custo mínimo.
      Para voltar ao busto estático: HUD_AV_LIVE = false. */
   const HUD_AV_LIVE = true;
-  const HUD_AV = { cv: null, g: null, cw: 0, ch: 0, last: null };
+  const HUD_AV = { el: null, cv: null, g: null, cw: 0, ch: 0, last: null, dx: 0, dy: 0, hp: null, hitAt: 0 };
   function hudAvInit(el) {
+    HUD_AV.el = el;
     HUD_AV.cv = HUD_AV.g = HUD_AV.last = null;
+    HUD_AV.dx = HUD_AV.dy = 0;
+    HUD_AV.hp = null;
     if (!HUD_AV_LIVE) return;
     const sp = S.hero && G && S.hero[G.hk] && S.hero[G.hk][0];
     if (!sp || !sp.c || !sp.w || !sp.h) return; /* sem sprite: mantém o avatar estático */
@@ -16009,22 +16124,49 @@
     HUD_AV.g = g;
     HUD_AV.cw = F.cw;
     HUD_AV.ch = F.ch;
-    hudAvPaint(sp);
+    hudAvPaint(sp, 0, 0);
   }
-  function hudAvPaint(sp) {
+  /* desenha sem escalar: o quadro tem sempre o tamanho do enquadramento base; quadros de outro tamanho são centralizados */
+  function hudAvPaint(sp, dx, dy) {
     const A = HUD_AV;
     if (!A.cv || !sp || !sp.c) return;
     A.last = sp;
+    A.dx = dx | 0;
+    A.dy = dy | 0;
     const F = profFace(sp),
-      k = Math.min(A.cw / F.cw, A.ch / F.ch),
-      dw = Math.round(F.cw * k),
-      dh = Math.round(F.ch * k);
+      w = Math.min(F.cw, A.cw),
+      h = Math.min(F.ch, A.ch);
     A.g.clearRect(0, 0, A.cw, A.ch);
-    A.g.drawImage(sp.c, F.x0, 0, F.cw, F.ch, (A.cw - dw) >> 1, 0, dw, dh);
+    A.g.drawImage(sp.c, F.x0 + ((F.cw - w) >> 1), 0, w, h, ((A.cw - w) >> 1) + A.dx, A.dy, w, h);
   }
-  /* chamado todo quadro do desenho do herói; só repinta se o sprite mudou */
-  function hudAvLive(sp) {
-    if (HUD_AV.cv && sp && sp !== HUD_AV.last) hudAvPaint(sp);
+  /* chamado todo quadro do desenho do herói (g = partida atual) */
+  function hudAvLive(g) {
+    const A = HUD_AV;
+    if (!A.cv || !g || !g.p) return;
+    const H = HFR[g.hk],
+      base = S.hero[g.hk][0],
+      t = g.t;
+    /* só os quadros de repouso (nunca andar/atacar/ferido): mesmo ritmo do herói na partida */
+    let sp = base;
+    if (H && base === H.base0 && H.idle && H.idle.length)
+      sp = H.idle[Math.floor(t * (H.v2 && !(H.attack && H.attack.length) ? 5 : 2.2)) % H.idle.length] || base;
+    /* respiração (desce 1 px por ~1,3 s a cada ~3,7 s) e leve balanço lateral raro */
+    const sy = Math.sin(t * 1.7),
+      sx = Math.sin(t * 0.9 + 1.3),
+      dy = sy > 0.25 ? 1 : 0,
+      dx = sx > 0.62 ? 1 : sx < -0.62 ? -1 : 0;
+    if (sp !== A.last || dx !== A.dx || dy !== A.dy) hudAvPaint(sp, dx, dy);
+    /* levou dano: o quadro treme e pisca em vermelho (no máximo 1 vez a cada 0,25 s) */
+    const hp = g.p.hp;
+    if (A.hp != null && hp < A.hp - 0.01 && A.el && t - A.hitAt > 0.25) {
+      A.hitAt = t;
+      const el = A.el;
+      el.classList.remove("av-hit");
+      void el.offsetWidth;
+      el.classList.add("av-hit");
+      setTimeout(() => el.classList.remove("av-hit"), 320);
+    }
+    A.hp = hp;
   }
 
   function profAvatar(id, px) {
@@ -26992,6 +27134,7 @@
     const C = NXW[nxWi()],
       zi = C.zone(cx, cy);
     if (hash(cx, cy, 7) > C.den[zi]) return null;
+    if (decorThin(cx, cy)) return null;
     const px = cx * DCS + hash(cx, cy, 8) * DCS,
       py = cy * DCS + hash(cx, cy, 10) * DCS;
     if (onPath(px / TS, py / TS)) return null;

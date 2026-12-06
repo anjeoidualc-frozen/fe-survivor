@@ -118,6 +118,10 @@ FEI18N.registerLocale("id-ID", {
         "vibrationStrength": {
           "title": "Intensitas getaran",
           "desc": "Durasi getaran singkat."
+        },
+        "camera": {
+          "title": "Tinggi kamera",
+          "desc": "Atur zoom saat jeda; 0× memakai batas minimum yang aman."
         }
       },
       "access": {

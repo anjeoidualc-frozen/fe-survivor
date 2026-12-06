@@ -118,6 +118,10 @@ FEI18N.registerLocale("zh-CN", {
         "vibrationStrength": {
           "title": "振动强度",
           "desc": "振动反馈的持续时间。"
+        },
+        "camera": {
+          "title": "相机高度",
+          "desc": "暂停时调整缩放；0× 使用最低安全限度。"
         }
       },
       "access": {

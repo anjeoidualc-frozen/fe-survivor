@@ -10950,3 +10950,30 @@ canvas.xm-art {
 .rate-star.pop .rate-star-img {
   animation: starPop 0.38s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
 }
+
+/* v0.73: controle "Altura da câmera" (rótulo do valor à esquerda da barra, como no vídeo de referência) */
+.cam-ctl { display: flex; align-items: center; gap: 8px; width: 45%; flex: none; }
+.cam-ctl .setting-range { flex: 1; width: auto; min-width: 0; }
+.cam-val { min-width: 38px; text-align: right; color: var(--gold); font-size: 12px; white-space: nowrap; }
+
+/* v0.73: enquanto o slider "Altura da câmera" é arrastado, o painel e a pausa ficam transparentes para mostrar a
+   visão do jogo ao vivo (a linha do slider continua visível). Classe html.cam-peek ligada por game.js. */
+.subscreen .set-nav, .subscreen #sT, .subscreen #sBack, .subscreen .set-body > .rw, .subscreen .set-body > .hdg, #pause { transition: opacity 0.18s ease; }
+html.cam-peek .subscreen { background: transparent; }
+html.cam-peek .subscreen .set-nav,
+html.cam-peek .subscreen #sT,
+html.cam-peek .subscreen #sBack,
+html.cam-peek .subscreen .set-body > .rw:not(.cam-row),
+html.cam-peek .subscreen .set-body > .hdg { opacity: 0; pointer-events: none; }
+html.cam-peek #pause { opacity: 0; pointer-events: none; }
+html.cam-peek .subscreen .set-body > .cam-row { background: rgba(7, 5, 15, 0.62); box-shadow: 0 0 0 1px var(--gold-d); }
+
+/* v0.73: quadro do herói reage a dano (tremida curta + piscada vermelha) */
+#hudAv.av-hit { animation: avHit 0.32s ease-out; }
+@keyframes avHit {
+  0% { transform: translate(0, 0); filter: none; }
+  15% { transform: translate(-2px, 1px); filter: brightness(1.5) sepia(1) saturate(5) hue-rotate(-35deg); }
+  40% { transform: translate(2px, -1px); filter: brightness(1.35) sepia(1) saturate(4) hue-rotate(-35deg); }
+  70% { transform: translate(-1px, 0); filter: brightness(1.1); }
+  100% { transform: translate(0, 0); filter: none; }
+}

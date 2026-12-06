@@ -118,6 +118,10 @@ FEI18N.registerLocale("ja-JP", {
         "vibrationStrength": {
           "title": "振動の強さ",
           "desc": "振動フィードバックの長さです。"
+        },
+        "camera": {
+          "title": "カメラの高さ",
+          "desc": "ポーズ中にズームを調整します。0×は安全な最小限度を使用します。"
         }
       },
       "access": {

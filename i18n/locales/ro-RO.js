@@ -258,6 +258,10 @@ FEI18N.registerLocale("ro-RO", {
         "vibrationStrength": {
           "title": "Intensitatea vibrației",
           "desc": "Durata impulsurilor de vibrație."
+        },
+        "camera": {
+          "title": "Înălțimea camerei",
+          "desc": "Ajustează zoomul în timpul pauzei; 0× folosește limita minimă sigură."
         }
       },
       "access": {

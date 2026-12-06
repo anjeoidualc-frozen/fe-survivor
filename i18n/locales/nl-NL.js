@@ -117,6 +117,10 @@ FEI18N.registerLocale("nl-NL", {
         "vibrationStrength": {
           "title": "Trilsterkte",
           "desc": "Duur van de trilpulsen."
+        },
+        "camera": {
+          "title": "Camerahoogte",
+          "desc": "Pas de zoom aan tijdens de pauze; 0× gebruikt de veilige minimumlimiet."
         }
       },
       "access": {

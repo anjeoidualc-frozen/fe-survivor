@@ -115,6 +115,10 @@ FEI18N.registerLocale("es-419", {
         "vibrationStrength": {
           "title": "Intensidad de la vibración",
           "desc": "Duración de los pulsos de vibración."
+        },
+        "camera": {
+          "title": "Altura de la cámara",
+          "desc": "Ajusta el zoom durante la pausa; 0× usa el límite mínimo seguro."
         }
       },
       "access": {
