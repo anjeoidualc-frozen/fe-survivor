@@ -18265,62 +18265,25 @@
       tL = 0,
       shown = 0,
       fin = 0;
-    requestAnimationFrame(() => st.classList.add("show"));
-    /* v0.72: vídeo da marca (assets/loading/splash_snow_studio.mp4, ~5 s, mudo) antes da tela de carregamento.
-       Passa ao carregamento quando o vídeo termina. Se o vídeo não existir, der erro, o autoplay for bloqueado ou
-       não começar a tocar em 3 s, segue direto (sem tela preta). Trava de segurança: 8 s no máximo. */
-    const sv = $("#bootStudioVideo");
-    let studioOut = false,
-      studioStarted = false;
-    const studioTimers = [];
-    const studioNext = (quick) => {
+    /* v0.72: marca Snow Studio DESENHADA POR CÓDIGO (SVG #bootLogo no index.html + animação em style.css): sem vídeo e
+       sem arquivo em assets (o vídeo mostrava no Android uma caixa cinza com um "play" e quadros quebrados).
+       .show liga o fade e .play dispara a animação; em BRAND_MS começa o fade de saída (0,6 s) e depois entra a tela
+       de carregamento. */
+    const BRAND_MS = 4400;
+    let studioOut = false;
+    const studioNext = () => {
       if (studioOut) return;
       studioOut = true;
-      studioTimers.forEach(clearTimeout);
       st.classList.remove("show");
-      setTimeout(
-        () => {
-          st.style.display = "none";
-          if (sv) {
-            try {
-              sv.pause();
-            } catch (e) { }
-            sv.remove();
-          }
-          ld.classList.add("show");
-          tL = performance.now();
-          startBootVideo();
-        },
-        quick ? 0 : 600,
-      );
+      setTimeout(() => {
+        st.style.display = "none";
+        ld.classList.add("show");
+        tL = performance.now();
+        startBootVideo();
+      }, 600);
     };
-    if (!sv) studioNext(true);
-    else {
-      sv.muted = true;
-      sv.defaultMuted = true;
-      sv.playsInline = true;
-      sv.controls = false;
-      sv.loop = false;
-      sv.addEventListener("ended", () => studioNext(false));
-      sv.addEventListener("error", () => studioNext(true));
-      const sSrc = sv.querySelector("source");
-      if (sSrc) sSrc.addEventListener("error", () => studioNext(true));
-      sv.addEventListener("playing", () => {
-        studioStarted = true;
-      });
-      try {
-        const pr = sv.play();
-        if (pr && pr.catch) pr.catch(() => studioNext(true)); /* autoplay bloqueado */
-      } catch (e) {
-        studioNext(true);
-      }
-      studioTimers.push(
-        setTimeout(() => {
-          if (!studioStarted) studioNext(true);
-        }, 3000),
-        setTimeout(() => studioNext(false), 8000),
-      );
-    }
+    requestAnimationFrame(() => st.classList.add("show", "play"));
+    setTimeout(studioNext, BRAND_MS);
     /* v0.72: barra com 5,305 s no total e "travadas" (como se ainda carregasse algo). Nunca passa do progresso real. */
     const BAR_MS = 5305,
       STALLS = [[0.19, 420], [0.43, 640], [0.68, 380], [0.9, 520]],

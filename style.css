@@ -1055,23 +1055,93 @@ span b {
   opacity: 1;
 }
 
-/* v0.72: vídeo da marca (assets/loading/splash_snow_studio.mp4) — inteiro na tela, sobre fundo preto */
+/* v0.72: marca Snow Studio DESENHADA POR CÓDIGO (SVG inline #bootLogo no index.html), sem vídeo nem arquivo em assets.
+   Linha do tempo (o game.js põe .show + .play): braços do floco se desenham em 0,15–1,0 s, ramos em 0,8–1,6 s, o texto
+   aparece em 1,5–2,4 s e o conjunto "respira" até 4,4 s, quando o game.js tira o .show (fade de saída de 0,6 s).
+   Só opacity/transform/stroke-dashoffset: leve para qualquer aparelho. */
 #bootStudio {
   background: #000;
 }
 
-#bootStudio video {
-  /* absoluto + inset: o tamanho vem da tela (a grade do #bootStudio deixava o vídeo no tamanho original e estourava) */
+#bootStudio::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center;
-  background: #000;
+  left: 50%;
+  top: 46%;
+  width: 92vmin;
+  height: 92vmin;
+  margin: -46vmin 0 0 -46vmin;
+  background: radial-gradient(circle, rgba(150, 190, 255, 0.22) 0, rgba(150, 190, 255, 0) 62%);
+  opacity: 0;
   pointer-events: none;
+}
+
+#bootStudio.play::before {
+  animation: bsGlow 4.4s ease-in-out both;
+}
+
+#bootLogo {
+  display: block;
+  width: min(86vw, calc(62vh * 335 / 418));
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#bootLogo .arm,
+#bootLogo .br {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 27.33px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+#bootLogo .txt {
+  fill: #fff;
+  opacity: 0;
+}
+
+#bootStudio.play #bootLogo {
+  animation: bsBreath 4.4s ease-in-out both;
+}
+
+#bootStudio.play #bootLogo .arm {
+  animation: bsDraw 0.75s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.05s);
+}
+
+#bootStudio.play #bootLogo .br {
+  animation: bsDraw 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  animation-delay: calc(0.8s + var(--i) * 0.07s);
+}
+
+#bootStudio.play #bootLogo .txt {
+  animation: bsTxt 0.9s ease-out 1.5s both;
+}
+
+@keyframes bsDraw {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  1% { opacity: 1; stroke-dashoffset: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes bsTxt {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bsBreath {
+  from { transform: scale(0.96); }
+  to { transform: scale(1.02); }
+}
+
+@keyframes bsGlow {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0.7; }
 }
 
 #bootStudio span {
