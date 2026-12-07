@@ -224,7 +224,12 @@ FEI18N.registerLocale("ko-KR", {
         "loading": "로딩 중",
         "preparing": "게임 준비 중…",
         "signingIn": "Google Play 게임에 로그인 중…",
-        "tapToStart": "탭하여 시작"
+        "tapToStart": "탭하여 시작",
+        "lang": {
+          "title": "언어를 선택하세요",
+          "detected": "기기 언어",
+          "other": "다른 언어"
+        }
       },
       "skins": {
         "change": "변경",

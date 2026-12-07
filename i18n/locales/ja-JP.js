@@ -224,7 +224,12 @@ FEI18N.registerLocale("ja-JP", {
         "loading": "読み込み中",
         "preparing": "ゲームを準備中…",
         "signingIn": "Google Play Gamesにログイン中…",
-        "tapToStart": "タップして開始"
+        "tapToStart": "タップして開始",
+        "lang": {
+          "title": "言語を選択",
+          "detected": "端末の言語",
+          "other": "その他の言語"
+        }
       },
       "skins": {
         "change": "変更",

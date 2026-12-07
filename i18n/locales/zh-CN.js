@@ -3868,7 +3868,12 @@ FEI18N.registerLocale("zh-CN", {
         "loading": "正在加载",
         "preparing": "正在准备游戏…",
         "signingIn": "正在登录 Google Play 游戏…",
-        "tapToStart": "轻触开始"
+        "tapToStart": "轻触开始",
+        "lang": {
+          "title": "选择语言",
+          "detected": "设备语言",
+          "other": "其他语言"
+        }
       },
       "skins": {
         "change": "更换",

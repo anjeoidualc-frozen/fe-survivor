@@ -220,7 +220,12 @@ FEI18N.registerLocale("ru-RU", {
         "loading": "ЗАГРУЗКА",
         "preparing": "Подготовка игры…",
         "signingIn": "Вход в Google Play Games…",
-        "tapToStart": "Коснитесь экрана, чтобы начать"
+        "tapToStart": "Коснитесь экрана, чтобы начать",
+        "lang": {
+          "title": "Выберите язык",
+          "detected": "Язык вашего устройства",
+          "other": "Другие языки"
+        }
       },
       "skins": {
         "change": "Сменить",

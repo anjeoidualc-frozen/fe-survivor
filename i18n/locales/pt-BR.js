@@ -3867,7 +3867,12 @@ FEI18N.registerLocale("pt-BR", {
         "loading": "CARREGANDO",
         "preparing": "Preparando o jogo…",
         "signingIn": "Entrando no Google Play Games…",
-        "tapToStart": "Toque para iniciar"
+        "tapToStart": "Toque para iniciar",
+        "lang": {
+          "title": "Escolha seu idioma",
+          "detected": "Idioma do seu aparelho",
+          "other": "Outros idiomas"
+        }
       },
       "skins": {
         "change": "Trocar",

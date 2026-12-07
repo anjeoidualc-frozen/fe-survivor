@@ -225,7 +225,12 @@ FEI18N.registerLocale("zh-TW", {
         "loading": "載入中",
         "preparing": "正在準備遊戲…",
         "signingIn": "正在登入 Google Play 遊戲…",
-        "tapToStart": "點擊畫面開始"
+        "tapToStart": "點擊畫面開始",
+        "lang": {
+          "title": "選擇語言",
+          "detected": "裝置語言",
+          "other": "其他語言"
+        }
       },
       "skins": {
         "change": "更換",

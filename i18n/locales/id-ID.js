@@ -3868,7 +3868,12 @@ FEI18N.registerLocale("id-ID", {
         "loading": "MEMUAT",
         "preparing": "Menyiapkan game…",
         "signingIn": "Masuk ke Google Play Games…",
-        "tapToStart": "Ketuk untuk memulai"
+        "tapToStart": "Ketuk untuk memulai",
+        "lang": {
+          "title": "Pilih bahasamu",
+          "detected": "Bahasa perangkatmu",
+          "other": "Bahasa lain"
+        }
       },
       "skins": {
         "change": "Ganti",

@@ -27,7 +27,12 @@ FEI18N.registerLocale("ro-RO", {
         "loading": "SE ÎNCARCĂ",
         "preparing": "Se pregătește jocul…",
         "signingIn": "Se conectează la Google Play Games…",
-        "tapToStart": "Atinge pentru a începe"
+        "tapToStart": "Atinge pentru a începe",
+        "lang": {
+          "title": "Alege limba",
+          "detected": "Limba dispozitivului tău",
+          "other": "Alte limbi"
+        }
       },
       "daily": {
         "points": "Punctele zilei",

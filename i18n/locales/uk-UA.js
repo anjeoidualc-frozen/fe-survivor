@@ -3868,7 +3868,12 @@ FEI18N.registerLocale("uk-UA", {
         "loading": "ЗАВАНТАЖЕННЯ",
         "preparing": "Підготовка гри…",
         "signingIn": "Вхід у Google Play Games…",
-        "tapToStart": "Торкніться, щоб почати"
+        "tapToStart": "Торкніться, щоб почати",
+        "lang": {
+          "title": "Оберіть мову",
+          "detected": "Мова вашого пристрою",
+          "other": "Інші мови"
+        }
       },
       "skins": {
         "change": "Змінити",
