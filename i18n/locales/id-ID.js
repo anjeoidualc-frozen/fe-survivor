@@ -630,6 +630,37 @@ FEI18N.registerLocale("id-ID", {
             "n": "Kejatuhan dan Penebusan",
             "d": "Saat Nyawamu di bawah 50%, kamu jatuh dan menjadi Malaikat Jatuh, dengan +30% damage dan waktu jeda 15% lebih singkat, tetapi tanpa regenerasi. Setelah pulih hingga lebih dari 70%, kamu kembali menjadi Malaikat Cahaya yang memulihkan Nyawa secara bertahap."
           }
+        },
+        "felipe": {
+          "name": "Filipus",
+          "role": "Pemberita Injil di Jalan",
+          "bonus": "Mulai dengan Gulungan Yesaya · +8% kecepatan · Dibawa pergi oleh Roh setiap 30 detik",
+          "profile": {
+            "grace": {
+              "n": "Bangunlah dan Pergilah",
+              "d": "+8% kecepatan bergerak."
+            },
+            "perks": {
+              "0": {
+                "name": "Mengertikah Engkau akan Apa yang Engkau Baca?",
+                "desc": "+8% damage"
+              },
+              "1": {
+                "name": "Inilah Air",
+                "desc": "+10 Nyawa maksimum"
+              },
+              "2": {
+                "name": "Sukacita di Jalan",
+                "desc": "+10% perolehan Iman"
+              }
+            },
+            "role": "Pemberita Injil di Jalan",
+            "gr": "+8% kecepatan bergerak."
+          },
+          "power": {
+            "n": "Dibawa Pergi oleh Roh",
+            "d": "Setiap 30 detik, Roh Tuhan membawa Anda pergi, seperti Filipus, ke titik aman di peta, jauh dari iblis. Cahaya memberi peringatan 1,5 detik sebelumnya. Saat tiba, ledakan cahaya melukai dan mendorong iblis di dekat Anda, Anda terlindungi selama 1,5 detik, dan Gulungan Yesaya langsung ditembakkan."
+          }
         }
       },
       "weapons": {
@@ -1072,6 +1103,28 @@ FEI18N.registerLocale("id-ID", {
               "d": "+3 damage dan +18 jangkauan"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Gulungan Yesaya",
+          "desc": "Melempar gulungan ke iblis terdekat. Gulungan itu terbang sambil meninggalkan lembaran Firman di sepanjang jalurnya dan menembus musuh pertama.",
+          "up": {
+            "0": {
+              "d": "+2 damage"
+            },
+            "1": {
+              "d": "+1 gulungan"
+            },
+            "2": {
+              "d": "Waktu jeda 12% lebih singkat"
+            },
+            "3": {
+              "d": "Gulungan menembus +1 musuh"
+            },
+            "4": {
+              "d": "+1 gulungan dan +2 kerusakan"
+            }
+          },
+          "ref": "Kisah Para Rasul 8:30-35"
         }
       },
       "passives": {
@@ -1556,7 +1609,8 @@ FEI18N.registerLocale("id-ID", {
           "sunstop": "Pertahanan",
           "handsbattle": "Serangan",
           "whip": "Serangan",
-          "hellfire": "Kendali"
+          "hellfire": "Kendali",
+          "isaiah_scroll": "Serangan"
         },
         "tips": {
           "sling": "Efektif melawan kelompok kecil dari kejauhan. Pada level 6, pilih satu jalur: dampak area, tembus sasaran, atau bidikan yang mengejar; lalu buka satu penguasaan.",
@@ -1617,7 +1671,8 @@ FEI18N.registerLocale("id-ID", {
           "whip": "Mencambuk dalam garis panjang, lalu ke arah berlawanan: posisikan diri agar garisnya menembus gerombolan. Tiga cambukan pada iblis yang sama akan mengusirnya: ia terpental, terkena stun, dan menerima kerusakan dua kali lipat.",
           "hellfire": "Senjata awal Lusifer. Rantai-rantai mencari iblis terdekat, menarik mereka mendekat, lalu membakarnya. Pilih untuk menahan lebih lama, meledakkan musuh yang tertahan, atau melompat dari satu iblis ke iblis lainnya.",
           "angel_light": "Mereka menjaga jarak dan menembakkan rentetan bola emas. Habisi dengan senjata jarak jauh atau dekati mereka. Mereka hanya muncul pada wujud pertama Lusifer.",
-          "abyss_spectre": "Mereka cepat dan menjadi tak berwujud saat mendekat. Jangan biarkan jumlahnya menumpuk: gunakan serangan area sambil menghindari tanda Api Neraka."
+          "abyss_spectre": "Mereka cepat dan menjadi tak berwujud saat mendekat. Jangan biarkan jumlahnya menumpuk: gunakan serangan area sambil menghindari tanda Api Neraka.",
+          "isaiah_scroll": "Melempar gulungan ke iblis terdekat dan meninggalkan lembaran Firman di sepanjang jalan. Pada level 6, pilih satu pohon: pemahaman (menembus dan makin kuat), lembaran tertiup angin (jejak yang melukai) atau jalan ke Gaza (lebih banyak gulungan); lalu buka satu penguasaan."
         }
       },
       "evolutions": {
@@ -2299,6 +2354,40 @@ FEI18N.registerLocale("id-ID", {
                 "desc": "Rantai melompat ke iblis lain di dekatnya, dengan +1 rantai dan jangkauan lebih luas."
               }
             }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "Gulungan menembus 2 iblis lagi dan mendapat +25% kerusakan untuk setiap iblis yang ditembus.",
+                "node": {
+                  "name": "Jika Tidak Ada yang Membimbing Aku",
+                  "desc": "Menembus 4 iblis lagi dan mendapat +40% kerusakan untuk setiap iblis yang ditembus.",
+                  "ref": "Kisah Para Rasul 8:31"
+                },
+                "name": "Mengertikah Engkau akan Apa yang Engkau Baca?",
+                "ref": "Kisah Para Rasul 8:30"
+              },
+              "wind": {
+                "name": "Lembaran Tertiup Angin",
+                "desc": "Lembaran yang tertinggal di jalan melukai iblis yang menyentuhnya.",
+                "node": {
+                  "name": "Firman Tidak Kembali dengan Sia-sia",
+                  "desc": "Lembaran bertahan lebih lama, menjadi lebih besar, dan memberi lebih banyak kerusakan.",
+                  "ref": "Yesaya 55:11"
+                },
+                "ref": "Yesaya 55:10-11"
+              },
+              "road": {
+                "name": "Jalan ke Gaza",
+                "desc": "Menembakkan satu gulungan tambahan pada setiap rentetan, dengan sedikit penalti pengisian ulang.",
+                "node": {
+                  "name": "Kereta di Padang Gurun",
+                  "desc": "Menembakkan dua gulungan tambahan dan mempersingkat pengisian ulang rentetan.",
+                  "ref": "Kisah Para Rasul 8:28"
+                },
+                "ref": "Kisah Para Rasul 8:26"
+              }
+            }
           }
         },
         "passive": {
@@ -2956,6 +3045,11 @@ FEI18N.registerLocale("id-ID", {
             "n": "Penjara Jurang Maut",
             "ref": "Wahyu 20:1–3",
             "d": "Satu rantai tambahan, serta kerusakan dan jangkauan lebih besar. Rantai menarik lebih kuat, melompat sekali lagi, lalu meledak saat melepaskan iblis."
+          },
+          "isaiah_scroll": {
+            "n": "Gulungan Kabar Baik",
+            "d": "Gulungan Yesaya memberi lebih banyak kerusakan dan menembus lebih banyak musuh. Setiap gulungan kini meninggalkan lembaran emas yang melukai iblis di sepanjang jalan, dan sang pahlawan melanjutkan perjalanannya dengan penuh sukacita.",
+            "ref": "Kisah Para Rasul 8:35,39"
           }
         }
       },
@@ -3667,6 +3761,11 @@ FEI18N.registerLocale("id-ID", {
           "title": "Bintang Fajar yang Jatuh",
           "text": "Menurut Kitab Suci, Lusifer, sang bintang fajar, diciptakan Allah dalam keindahan, hikmat, dan kuasa. Namun kesombongan memenuhi hatinya: ia ingin naik mengatasi bintang-bintang Allah dan menyamai Yang Mahatinggi. Ia diusir dari surga, dan Yesus berkata bahwa Ia melihatnya jatuh seperti kilat. Sejak itu ia menyamar sebagai malaikat terang, menipu, menuduh orang-orang kudus, dan mencobai manusia, tetapi akhir hidupnya telah ditetapkan. Dalam Fé Survivor, ia menjadi lawan di Penjagaan Abadi sebagai tanda bahwa kegelapan tidak memegang kata terakhir: siapa meninggikan diri akan direndahkan, dan kemenangan adalah milik Anak Domba.",
           "ref": "Yesaya 14:12–15; Yehezkiel 28:12–17; Lukas 10:18; 2 Korintus 11:14; Wahyu 12:7–9; 20:10"
+        },
+        "felipe": {
+          "title": "Pemberita Injil di jalan padang gurun",
+          "text": "Filipus adalah satu dari tujuh pelayan yang dipilih jemaat di Yerusalem, dan ia memberitakan Injil di Samaria dengan tanda-tanda dan sukacita yang besar. Suatu hari, seorang malaikat Tuhan mengutusnya ke jalan padang gurun yang turun dari Yerusalem ke Gaza. Di sana ia bertemu seorang sida-sida Etiopia, pejabat Ratu Kandake, yang sedang membaca nabi Yesaya di keretanya. Filipus bertanya: “Mengertikah engkau apa yang engkau baca?” dan, mulai dari nas itu, ia memberitakan Yesus kepadanya. Orang itu percaya dan dibaptis di tempat itu juga, di tepi air. Lalu Roh Tuhan membawa Filipus pergi, dan sida-sida itu melanjutkan perjalanannya dengan sukacita. Filipus muncul kembali di Asdod dan memberitakan Injil di semua kota sampai tiba di Kaisarea.",
+          "ref": "Kisah Para Rasul 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -5217,13 +5316,15 @@ FEI18N.registerLocale("id-ID", {
       "starGift": "Bintang membawa hadiah!",
       "giftNamed": "{name}!",
       "fallen": "Cahaya padam: Malaikat Jatuh!",
-      "rise": "Penebusan: Malaikat Cahaya!"
+      "rise": "Penebusan: Malaikat Cahaya!",
+      "rapture": "Roh Tuhan membawa Anda pergi!"
     },
     "powerHud": {
       "canto": "Nyanyian",
       "decree": "Titah",
       "march": "Barisan",
-      "gift": "Hadiah: {name}"
+      "gift": "Hadiah: {name}",
+      "rapture": "Dibawa Pergi"
     },
     "gifts": {
       "gold": "Emas",

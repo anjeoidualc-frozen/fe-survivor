@@ -2364,6 +2364,28 @@ FEI18N.registerLocale("fr-FR", {
               "d": "+3 dégâts et +18 de portée"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Rouleau d’Ésaïe",
+          "desc": "Lance un rouleau sur le démon le plus proche. Il vole en laissant des feuilles de la Parole sur son chemin et transperce le premier ennemi.",
+          "up": {
+            "0": {
+              "d": "+2 dégâts"
+            },
+            "1": {
+              "d": "+1 rouleau"
+            },
+            "2": {
+              "d": "Temps de recharge réduit de 12 %"
+            },
+            "3": {
+              "d": "Les rouleaux transpercent +1 ennemi"
+            },
+            "4": {
+              "d": "+1 rouleau et +2 de dégâts"
+            }
+          },
+          "ref": "Actes 8:30-35"
         }
       },
       "achievements": {
@@ -3002,6 +3024,37 @@ FEI18N.registerLocale("fr-FR", {
             "n": "Chute et rédemption",
             "d": "Sous 50 % de Salut, vous chutez : vous devenez l'Ange déchu, avec +30 % de dégâts et un temps de recharge réduit de 15 %, mais sans régénération. Lorsque vous remontez au-dessus de 70 %, vous redevenez l'Ange de lumière, qui régénère progressivement son Salut."
           }
+        },
+        "felipe": {
+          "name": "Philippe",
+          "role": "Évangéliste du chemin",
+          "bonus": "Commence avec le Rouleau d’Ésaïe · +8 % de vitesse · Enlevé par l’Esprit toutes les 30 s",
+          "profile": {
+            "grace": {
+              "n": "Lève-toi et Va",
+              "d": "+8 % de vitesse de déplacement."
+            },
+            "perks": {
+              "0": {
+                "name": "Comprends-tu ce que tu lis ?",
+                "desc": "+8 % de dégâts"
+              },
+              "1": {
+                "name": "Voici de l’Eau",
+                "desc": "+10 au Salut max."
+              },
+              "2": {
+                "name": "Joie sur le Chemin",
+                "desc": "+10 % de Foi obtenue"
+              }
+            },
+            "role": "Évangéliste du chemin",
+            "gr": "+8 % de vitesse de déplacement."
+          },
+          "power": {
+            "n": "Enlevé par l’Esprit",
+            "d": "Toutes les 30 s, l’Esprit du Seigneur vous enlève, comme Philippe, vers un endroit sûr de la carte, loin des démons. Une lumière vous prévient 1,5 s avant. À l’arrivée, une rafale de lumière blesse et repousse les démons proches, vous êtes protégé pendant 1,5 s et le Rouleau d’Ésaïe part aussitôt."
+          }
         }
       },
       "library": {
@@ -3052,7 +3105,8 @@ FEI18N.registerLocale("fr-FR", {
           "sunstop": "Défense",
           "handsbattle": "Attaque",
           "whip": "Attaque",
-          "hellfire": "Contrôle"
+          "hellfire": "Contrôle",
+          "isaiah_scroll": "Attaque"
         },
         "tips": {
           "sling": "Efficace contre les petits groupes à distance. Au niveau 6, choisissez un arbre : impact de zone, transpercement ou visée à tête chercheuse ; débloquez ensuite une maîtrise.",
@@ -3113,7 +3167,8 @@ FEI18N.registerLocale("fr-FR", {
           "whip": "Frappe en longue ligne puis dans la direction opposée : placez-vous de façon à traverser la horde. Trois coups sur le même démon le mettent hors de combat : il est repoussé, étourdi et subit le double de dégâts.",
           "hellfire": "Arme de départ de Lucifer. Les chaînes recherchent les démons les plus proches, les attirent et les brûlent. Choisissez entre les immobiliser plus longtemps, faire exploser ceux qui sont liés ou passer d'un démon à l'autre.",
           "angel_light": "Ils gardent leurs distances et tirent des éventails d'orbes dorés. Éliminez-les avec des armes à distance ou foncez sur eux ; ils n'apparaissent que sous la première forme de Lucifer.",
-          "abyss_spectre": "Ils sont rapides et deviennent éthérés en s'approchant. Ne les laissez pas s'accumuler : utilisez des attaques de zone tout en esquivant les marques de Feu infernal."
+          "abyss_spectre": "Ils sont rapides et deviennent éthérés en s'approchant. Ne les laissez pas s'accumuler : utilisez des attaques de zone tout en esquivant les marques de Feu infernal.",
+          "isaiah_scroll": "Lance des rouleaux sur le démon le plus proche et laisse des feuilles de la Parole sur le chemin. Au niveau 6, choisissez un arbre : compréhension (transperce et gagne en force), feuilles au vent (une traînée qui blesse) ou route de Gaza (plus de rouleaux) ; puis débloquez une maîtrise."
         }
       },
       "versionNotes": {
@@ -3281,6 +3336,11 @@ FEI18N.registerLocale("fr-FR", {
           "title": "L'astre du matin qui est tombé",
           "text": "Selon les Écritures, Lucifer, l'astre du matin, fut créé par Dieu beau, sage et puissant, mais l'orgueil s'empara de son cœur : il voulut s'élever au-dessus des étoiles de Dieu et devenir semblable au Très-Haut. Il fut chassé du ciel, et Jésus dit l'avoir vu tomber comme un éclair. Depuis lors, il se déguise en ange de lumière, trompe, accuse les saints et tente l'humanité, mais sa fin a déjà été décrétée. Dans Fé Survivor, vaincu au cours de la Veillée éternelle, il combat comme un signe que les ténèbres n'auront pas le dernier mot : celui qui s'élève sera abaissé, et la victoire appartient à l'Agneau.",
           "ref": "Ésaïe 14:12-15 ; Ézékiel 28:12-17 ; Luc 10:18 ; 2 Corinthiens 11:14 ; Apocalypse 12:7-9 ; 20:10"
+        },
+        "felipe": {
+          "title": "L’évangéliste de la route du désert",
+          "text": "Philippe fut l’un des sept serviteurs choisis par l’Église de Jérusalem et il prêcha l’Évangile en Samarie, avec des signes et une grande joie. Un jour, un ange du Seigneur l’envoya sur la route déserte qui descend de Jérusalem à Gaza. Il y rencontra un eunuque éthiopien, officier de la reine Candace, qui lisait le prophète Ésaïe dans son char. Philippe demanda : « Comprends-tu ce que tu lis ? » et, partant de cette Écriture, lui annonça Jésus. L’homme crut et fut baptisé sur-le-champ, près de l’eau. Alors l’Esprit du Seigneur enleva Philippe, et l’eunuque poursuivit sa route plein de joie. Philippe reparut à Azot et prêcha dans toutes les villes jusqu’à Césarée.",
+          "ref": "Actes 6:5 ; 8:5-8, 26-40 ; 21:8"
         }
       },
       "skins": {
@@ -3850,6 +3910,11 @@ FEI18N.registerLocale("fr-FR", {
             "n": "Prison de l’abîme",
             "ref": "Apocalypse 20:1–3",
             "d": "Une chaîne supplémentaire, plus de dégâts et de portée. Les chaînes attirent plus fortement, rebondissent une fois de plus et explosent lorsqu’elles libèrent le démon."
+          },
+          "isaiah_scroll": {
+            "n": "Rouleau de la Bonne Nouvelle",
+            "d": "Le Rouleau d’Ésaïe inflige plus de dégâts et transperce plus d’ennemis. Chaque rouleau laisse désormais des feuilles dorées qui blessent les démons sur le chemin, et le héros poursuit sa route plein de joie.",
+            "ref": "Actes 8:35,39"
           }
         },
         "weapon": {
@@ -4496,6 +4561,40 @@ FEI18N.registerLocale("fr-FR", {
                   "ref": "Marc 5:9"
                 },
                 "ref": "Marc 5:3–4"
+              }
+            }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "Le rouleau transperce 2 démons de plus et gagne +25 % de dégâts par démon transpercé.",
+                "node": {
+                  "name": "Si Quelqu’un ne me Guide",
+                  "desc": "Transperce 4 démons de plus et gagne +40 % de dégâts par démon transpercé.",
+                  "ref": "Actes 8:31"
+                },
+                "name": "Comprends-tu ce que tu lis ?",
+                "ref": "Actes 8:30"
+              },
+              "wind": {
+                "name": "Feuilles au Vent",
+                "desc": "Les feuilles laissées sur le chemin blessent les démons qui les touchent.",
+                "node": {
+                  "name": "La Parole ne Retourne pas à Vide",
+                  "desc": "Les feuilles durent plus longtemps, grossissent et infligent plus de dégâts.",
+                  "ref": "Ésaïe 55:11"
+                },
+                "ref": "Ésaïe 55:10-11"
+              },
+              "road": {
+                "name": "Route de Gaza",
+                "desc": "Tire un rouleau supplémentaire à chaque salve, avec une légère pénalité de recharge.",
+                "node": {
+                  "name": "Char dans le Désert",
+                  "desc": "Tire deux rouleaux supplémentaires et réduit la recharge de la salve.",
+                  "ref": "Actes 8:28"
+                },
+                "ref": "Actes 8:26"
               }
             }
           }
@@ -5215,13 +5314,15 @@ FEI18N.registerLocale("fr-FR", {
       "starGift": "L'étoile apporte un présent !",
       "giftNamed": "{name} !",
       "fallen": "La lumière s'éteint : Ange déchu !",
-      "rise": "Rédemption : Ange de lumière !"
+      "rise": "Rédemption : Ange de lumière !",
+      "rapture": "L’Esprit du Seigneur vous enlève !"
     },
     "powerHud": {
       "canto": "Chant",
       "decree": "Décret",
       "march": "Marche",
-      "gift": "Présent : {name}"
+      "gift": "Présent : {name}",
+      "rapture": "Enlèvement"
     },
     "gifts": {
       "gold": "Or",

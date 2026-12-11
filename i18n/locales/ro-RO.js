@@ -2524,6 +2524,28 @@ FEI18N.registerLocale("ro-RO", {
               "d": "+3 daune și +18 rază"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Sulul lui Isaia",
+          "desc": "Aruncă un sul în cel mai apropiat demon. Zboară lăsând frunze ale Cuvântului pe traseu și străpunge primul dușman.",
+          "up": {
+            "0": {
+              "d": "+2 daune"
+            },
+            "1": {
+              "d": "+1 sul"
+            },
+            "2": {
+              "d": "Timp de reîncărcare cu 12% mai scurt"
+            },
+            "3": {
+              "d": "Sulurile străpung +1 dușman"
+            },
+            "4": {
+              "d": "+1 sul și +2 daune"
+            }
+          },
+          "ref": "Faptele apostolilor 8:30-35"
         }
       },
       "achievements": {
@@ -3162,6 +3184,37 @@ FEI18N.registerLocale("ro-RO", {
             "n": "Cădere și răscumpărare",
             "d": "Când ai mai puțin de 50% din viață, cazi și devii Îngerul căzut: primești +30% daune și un timp de reîncărcare cu 15% mai scurt, dar nu te mai regenerezi. Când îți refaci viața peste 70%, revii la forma Îngerului luminii, care își regenerează treptat viața."
           }
+        },
+        "felipe": {
+          "name": "Filip",
+          "role": "Evanghelistul Drumului",
+          "bonus": "Începe cu Sulul lui Isaia · +8% viteză · Răpit de Duh la fiecare 30 s",
+          "profile": {
+            "grace": {
+              "n": "Ridică-te și Mergi",
+              "d": "+8% viteză de mișcare."
+            },
+            "perks": {
+              "0": {
+                "name": "Înțelegi ce citești?",
+                "desc": "+8% daune"
+              },
+              "1": {
+                "name": "Iată Apă",
+                "desc": "+10 viață maximă"
+              },
+              "2": {
+                "name": "Bucurie pe Drum",
+                "desc": "+10% Credință obținută"
+              }
+            },
+            "role": "Evanghelistul Drumului",
+            "gr": "+8% viteză de mișcare."
+          },
+          "power": {
+            "n": "Răpit de Duh",
+            "d": "La fiecare 30 s, Duhul Domnului te răpește, ca pe Filip, într-un loc sigur al hărții, departe de demoni. O lumină te avertizează cu 1,5 s înainte. La sosire, o rafală de lumină rănește și împinge demonii din apropiere, ești protejat 1,5 s, iar Sulul lui Isaia se lansează pe loc."
+          }
         }
       },
       "library": {
@@ -3212,7 +3265,8 @@ FEI18N.registerLocale("ro-RO", {
           "sunstop": "Apărare",
           "handsbattle": "Atac",
           "whip": "Atac",
-          "hellfire": "Control"
+          "hellfire": "Control",
+          "isaiah_scroll": "Atac"
         },
         "tips": {
           "sling": "Eficientă împotriva grupurilor mici, de la distanță. La nivelul 6, alege o cale: impact de zonă, străpungere sau țintire automată; apoi deblochează o măiestrie.",
@@ -3273,7 +3327,8 @@ FEI18N.registerLocale("ro-RO", {
           "whip": "Lovește cu un pocnet pe o linie lungă, apoi în direcția opusă: poziționează-te astfel încât linia să străbată hoarda. Trei lovituri de bici asupra aceluiași demon îl alungă: este aruncat înapoi, amețit și primește daune duble.",
           "hellfire": "Arma de început a lui Lucifer. Lanțurile îi caută pe cei mai apropiați demoni, îi trag spre tine și îi ard. Alege între imobilizare mai lungă, explodarea celor prinși sau saltul de la un demon la altul.",
           "angel_light": "Păstrează distanța și lansează evantaie de sfere aurii. Învinge-i cu arme cu rază lungă sau apropie-te rapid; apar numai în prima formă a lui Lucifer.",
-          "abyss_spectre": "Sunt rapizi și devin eterici când se apropie. Nu-i lăsa să se adune: folosește atacuri de zonă în timp ce eviți marcajele Focului infernal."
+          "abyss_spectre": "Sunt rapizi și devin eterici când se apropie. Nu-i lăsa să se adune: folosește atacuri de zonă în timp ce eviți marcajele Focului infernal.",
+          "isaiah_scroll": "Aruncă suluri în cel mai apropiat demon și lasă frunze ale Cuvântului pe drum. La nivelul 6, alege un arbore: înțelegere (străpunge și devine mai puternic), frunze în vânt (o dâră care rănește) sau drumul spre Gaza (mai multe suluri); apoi deblochează o măiestrie."
         }
       },
       "versionNotes": {
@@ -3441,6 +3496,11 @@ FEI18N.registerLocale("ro-RO", {
           "title": "Luceafărul de dimineață care a căzut",
           "text": "Potrivit Scripturii, Lucifer, luceafărul de dimineață, a fost creat de Dumnezeu frumos, înțelept și puternic, însă mândria i-a cuprins inima: a vrut să se ridice deasupra stelelor lui Dumnezeu și să fie asemenea Celui Preaînalt. A fost izgonit din cer, iar Isus a spus că l-a văzut căzând ca un fulger. De atunci, se deghizează într-un înger de lumină, îi înșală pe oameni, îi acuză pe sfinți și ispitește omenirea, dar sfârșitul lui a fost deja hotărât. În Fé Survivor, înfrânt în Veghea veșnică, el luptă ca semn că întunericul nu are ultimul cuvânt: cine se înalță pe sine va cădea, iar biruința aparține Mielului.",
           "ref": "Isaia 14:12–15; Ezechiel 28:12–17; Luca 10:18; 2 Corinteni 11:14; Apocalipsa 12:7–9; 20:10"
+        },
+        "felipe": {
+          "title": "Evanghelistul drumului prin deșert",
+          "text": "Filip a fost unul dintre cei șapte slujitori aleși de biserica din Ierusalim și a predicat Evanghelia în Samaria, cu semne și mare bucurie. Într-o zi, un înger al Domnului l-a trimis pe drumul pustiu care coboară de la Ierusalim la Gaza. Acolo a întâlnit un famen etiopian, dregător al reginei Candace, care citea din profetul Isaia în carul lui. Filip l-a întrebat: „Înțelegi ce citești?” și, pornind de la acea Scriptură, i-a vestit pe Isus. Omul a crezut și a fost botezat chiar acolo, lângă apă. Atunci Duhul Domnului l-a răpit pe Filip, iar famenul și-a urmat drumul plin de bucurie. Filip a apărut din nou la Azot și a predicat în toate cetățile până a ajuns la Cezareea.",
+          "ref": "Faptele apostolilor 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -4010,6 +4070,11 @@ FEI18N.registerLocale("ro-RO", {
             "n": "Temnița abisului",
             "ref": "Apocalipsa 20:1-3",
             "d": "Încă un lanț, mai multe daune și rază mai mare. Lanțurile trag mai puternic, sar încă o dată și explodează când eliberează demonul."
+          },
+          "isaiah_scroll": {
+            "n": "Sulul Veștii Bune",
+            "d": "Sulul lui Isaia provoacă mai multe daune și străpunge mai mulți dușmani. Fiecare sul lasă acum frunze aurii care rănesc demonii de pe drum, iar eroul își urmează calea plin de bucurie.",
+            "ref": "Faptele apostolilor 8:35,39"
           }
         },
         "weapon": {
@@ -4658,6 +4723,40 @@ FEI18N.registerLocale("ro-RO", {
                 "ref": "Marcu 5:3-4"
               }
             }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "Sulul străpunge încă 2 demoni și primește +25% daune pentru fiecare demon străpuns.",
+                "node": {
+                  "name": "Dacă Nu Mă Îndrumă Cineva",
+                  "desc": "Străpunge încă 4 demoni și primește +40% daune pentru fiecare demon străpuns.",
+                  "ref": "Faptele apostolilor 8:31"
+                },
+                "name": "Înțelegi ce citești?",
+                "ref": "Faptele apostolilor 8:30"
+              },
+              "wind": {
+                "name": "Frunze în Vânt",
+                "desc": "Frunzele lăsate pe drum rănesc demonii care le ating.",
+                "node": {
+                  "name": "Cuvântul Nu Se Întoarce Gol",
+                  "desc": "Frunzele durează mai mult, cresc și provoacă mai multe daune.",
+                  "ref": "Isaia 55:11"
+                },
+                "ref": "Isaia 55:10-11"
+              },
+              "road": {
+                "name": "Drumul spre Gaza",
+                "desc": "Lansează un sul suplimentar la fiecare salvă, cu o mică penalizare la reîncărcare.",
+                "node": {
+                  "name": "Carul în Deșert",
+                  "desc": "Lansează două suluri suplimentare și scurtează reîncărcarea salvei.",
+                  "ref": "Faptele apostolilor 8:28"
+                },
+                "ref": "Faptele apostolilor 8:26"
+              }
+            }
           }
         },
         "passive": {
@@ -5220,13 +5319,15 @@ FEI18N.registerLocale("ro-RO", {
       "starGift": "Steaua aduce un dar!",
       "giftNamed": "{name}!",
       "fallen": "Lumina se stinge: Înger căzut!",
-      "rise": "Răscumpărare: Înger de Lumină!"
+      "rise": "Răscumpărare: Înger de Lumină!",
+      "rapture": "Duhul Domnului te răpește!"
     },
     "powerHud": {
       "canto": "Cânt",
       "decree": "Decret",
       "march": "Marș",
-      "gift": "Dar: {name}"
+      "gift": "Dar: {name}",
+      "rapture": "Răpire"
     },
     "gifts": {
       "gold": "Aur",

@@ -2364,6 +2364,28 @@ FEI18N.registerLocale("es-419", {
               "d": "+3 de daño y +18 de alcance"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Pergamino de Isaías",
+          "desc": "Lanza un pergamino contra el demonio más cercano. Vuela dejando hojas de la Palabra en su camino y atraviesa al primer enemigo.",
+          "up": {
+            "0": {
+              "d": "+2 de daño"
+            },
+            "1": {
+              "d": "+1 pergamino"
+            },
+            "2": {
+              "d": "Tiempo de recarga un 12% menor"
+            },
+            "3": {
+              "d": "Los pergaminos atraviesan +1 enemigo"
+            },
+            "4": {
+              "d": "+1 pergamino y +2 de daño"
+            }
+          },
+          "ref": "Hechos 8:30-35"
         }
       },
       "achievements": {
@@ -3002,6 +3024,37 @@ FEI18N.registerLocale("es-419", {
             "n": "Caída y redención",
             "d": "Por debajo del 50% de Salvación, caes y te conviertes en el Ángel caído: obtienes +30% de daño y un tiempo de recarga un 15% menor, pero pierdes la regeneración. Cuando recuperas más del 70%, vuelves como el Ángel de luz, que regenera Salvación gradualmente."
           }
+        },
+        "felipe": {
+          "name": "Felipe",
+          "role": "Evangelista del Camino",
+          "bonus": "Comienza con el Pergamino de Isaías · +8% de velocidad · Arrebatado por el Espíritu cada 30 s",
+          "profile": {
+            "grace": {
+              "n": "Levántate y Ve",
+              "d": "+8% de velocidad de movimiento."
+            },
+            "perks": {
+              "0": {
+                "name": "¿Entiendes lo que lees?",
+                "desc": "+8% de daño"
+              },
+              "1": {
+                "name": "Aquí Hay Agua",
+                "desc": "+10 de Salvación máxima"
+              },
+              "2": {
+                "name": "Alegría en el Camino",
+                "desc": "+10% de Fe obtenida"
+              }
+            },
+            "role": "Evangelista del Camino",
+            "gr": "+8% de velocidad de movimiento."
+          },
+          "power": {
+            "n": "Arrebatado por el Espíritu",
+            "d": "Cada 30 s el Espíritu del Señor te arrebata, como a Felipe, a un punto seguro del mapa, lejos de los demonios. Una luz avisa 1,5 s antes. Al llegar, una ráfaga de luz hiere y empuja a los demonios cercanos, quedas protegido durante 1,5 s y el Pergamino de Isaías se dispara al instante."
+          }
         }
       },
       "library": {
@@ -3052,7 +3105,8 @@ FEI18N.registerLocale("es-419", {
           "sunstop": "Defensa",
           "handsbattle": "Ataque",
           "whip": "Ataque",
-          "hellfire": "Control"
+          "hellfire": "Control",
+          "isaiah_scroll": "Ataque"
         },
         "tips": {
           "sling": "Eficaz contra grupos pequeños a distancia. En el nivel 6, elige una ruta: impacto de área, perforación o puntería teledirigida; después, desbloquea una maestría.",
@@ -3113,7 +3167,8 @@ FEI18N.registerLocale("es-419", {
           "whip": "Azota en una línea larga y luego hacia el lado opuesto: posiciónate para que el látigo atraviese la horda. Tres latigazos al mismo demonio lo expulsan: sale despedido, queda aturdido y recibe el doble de daño.",
           "hellfire": "El arma inicial de Lucifer. Las cadenas buscan a los demonios más cercanos, los atraen y los queman. Elige entre inmovilizarlos durante más tiempo, hacerlos explotar mientras están atados o encadenar ataques de un demonio a otro.",
           "angel_light": "Mantienen la distancia y disparan abanicos de orbes dorados. Elimínalos con armas de largo alcance o lánzate contra ellos; solo aparecen en la primera forma de Lucifer.",
-          "abyss_spectre": "Son rápidos y se vuelven incorpóreos al acercarse. No dejes que se acumulen: usa ataques de área mientras esquivas las marcas de fuego infernal."
+          "abyss_spectre": "Son rápidos y se vuelven incorpóreos al acercarse. No dejes que se acumulen: usa ataques de área mientras esquivas las marcas de fuego infernal.",
+          "isaiah_scroll": "Lanza pergaminos contra el demonio más cercano y deja hojas de la Palabra en el camino. En el nivel 6, elige un árbol: comprensión (atraviesa y gana fuerza), hojas al viento (un rastro que hiere) o camino de Gaza (más pergaminos); luego desbloquea una maestría."
         }
       },
       "versionNotes": {
@@ -3281,6 +3336,11 @@ FEI18N.registerLocale("es-419", {
           "title": "La estrella de la mañana que cayó",
           "text": "Según las Escrituras, Lucifer, la estrella de la mañana, fue creado por Dios hermoso, sabio y poderoso, pero el orgullo se apoderó de su corazón: quiso elevarse por encima de las estrellas de Dios y ser como el Altísimo. Fue expulsado del cielo, y Jesús dijo que lo vio caer como un rayo. Desde entonces se disfraza de ángel de luz, engaña, acusa a los santos y tienta a la humanidad, pero su final ya ha sido decretado. En Fé Survivor, derrotarlo en la Vigilia eterna representa que la oscuridad no tiene la última palabra: quien se exalta será humillado, y la victoria pertenece al Cordero.",
           "ref": "Isaías 14:12-15; Ezequiel 28:12-17; Lucas 10:18; 2 Corintios 11:14; Apocalipsis 12:7-9; 20:10"
+        },
+        "felipe": {
+          "title": "El evangelista del camino del desierto",
+          "text": "Felipe fue uno de los siete siervos elegidos por la iglesia de Jerusalén y predicó el evangelio en Samaria, con señales y gran gozo. Un día, un ángel del Señor lo envió al camino desierto que baja de Jerusalén a Gaza. Allí encontró a un eunuco etíope, oficial de la reina Candace, que leía al profeta Isaías en su carro. Felipe le preguntó: «¿Entiendes lo que lees?» y, comenzando por aquella Escritura, le anunció a Jesús. El hombre creyó y fue bautizado allí mismo, junto al agua. Entonces el Espíritu del Señor arrebató a Felipe, y el eunuco siguió su camino lleno de alegría. Felipe reapareció en Azoto y predicó en todas las ciudades hasta llegar a Cesarea.",
+          "ref": "Hechos 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -3850,6 +3910,11 @@ FEI18N.registerLocale("es-419", {
             "n": "Prisión del abismo",
             "ref": "Apocalipsis 20:1-3",
             "d": "Una cadena adicional, más daño y alcance. Las cadenas atraen con más fuerza, saltan una vez más y explotan al soltar al demonio."
+          },
+          "isaiah_scroll": {
+            "n": "Pergamino de la Buena Nueva",
+            "d": "El Pergamino de Isaías causa más daño y atraviesa a más enemigos. Cada pergamino pasa a dejar hojas doradas que hieren a los demonios en el camino, y el héroe sigue su camino lleno de alegría.",
+            "ref": "Hechos 8:35,39"
           }
         },
         "weapon": {
@@ -4496,6 +4561,40 @@ FEI18N.registerLocale("es-419", {
                   "ref": "Marcos 5:9"
                 },
                 "ref": "Marcos 5:3-4"
+              }
+            }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "El pergamino atraviesa 2 demonios más y gana +25% de daño por cada demonio atravesado.",
+                "node": {
+                  "name": "Si Alguien no me Enseñare",
+                  "desc": "Atraviesa 4 demonios más y gana +40% de daño por cada demonio atravesado.",
+                  "ref": "Hechos 8:31"
+                },
+                "name": "¿Entiendes lo que lees?",
+                "ref": "Hechos 8:30"
+              },
+              "wind": {
+                "name": "Hojas al Viento",
+                "desc": "Las hojas que quedan en el camino hieren a los demonios que las toquen.",
+                "node": {
+                  "name": "La Palabra No Vuelve Vacía",
+                  "desc": "Las hojas duran más, crecen y causan más daño.",
+                  "ref": "Isaías 55:11"
+                },
+                "ref": "Isaías 55:10-11"
+              },
+              "road": {
+                "name": "Camino de Gaza",
+                "desc": "Dispara un pergamino adicional en cada salva, con una pequeña penalización en la recarga.",
+                "node": {
+                  "name": "Carro en el Desierto",
+                  "desc": "Dispara dos pergaminos adicionales y reduce la recarga de la salva.",
+                  "ref": "Hechos 8:28"
+                },
+                "ref": "Hechos 8:26"
               }
             }
           }
@@ -5215,13 +5314,15 @@ FEI18N.registerLocale("es-419", {
       "starGift": "¡La estrella trae un regalo!",
       "giftNamed": "¡{name}!",
       "fallen": "La luz se apaga: ¡Ángel Caído!",
-      "rise": "Redención: ¡Ángel de Luz!"
+      "rise": "Redención: ¡Ángel de Luz!",
+      "rapture": "¡El Espíritu del Señor te arrebata!"
     },
     "powerHud": {
       "canto": "Canto",
       "decree": "Decreto",
       "march": "Marcha",
-      "gift": "Regalo: {name}"
+      "gift": "Regalo: {name}",
+      "rapture": "Arrebatamiento"
     },
     "gifts": {
       "gold": "Oro",

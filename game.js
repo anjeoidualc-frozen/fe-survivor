@@ -58,13 +58,7 @@
   function paintHomeVerse() {
     const textNode = document.getElementById("homeVerseText");
     const refNode = document.getElementById("homeVerseRef");
-    if (
-      !textNode ||
-      !refNode ||
-      homeVerseIndex < 0 ||
-      !HOME_VERSES[homeVerseIndex]
-    )
-      return;
+    if (!textNode || !refNode || homeVerseIndex < 0 || !HOME_VERSES[homeVerseIndex]) return;
     const L = window.FEContentL10n;
     const v = L ? L.homeVerse(homeVerseIndex) : HOME_VERSES[homeVerseIndex];
     textNode.textContent = v.text;
@@ -104,7 +98,7 @@
           refreshHomeVerseOnReturn();
         });
         if (listener && typeof listener.catch === "function")
-          listener.catch(() => {});
+          listener.catch(() => { });
       }
     }
   } catch (e) {
@@ -159,7 +153,7 @@
     if (newsBtn) newsBtn.focus({ preventScroll: true });
     try {
       profWelcomeMaybe();
-    } catch (e) {}
+    } catch (e) { }
   }
   if (newsBtn) newsBtn.addEventListener("click", openNewsModal);
   const newsBackBtn = document.getElementById("newsBack");
@@ -302,13 +296,13 @@
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
     if (s) save = Object.assign(save, s);
-  } catch (e) {}
+  } catch (e) { }
   function persist() {
     if (window.__wiping || TUT.on) return;
     if (save.paid > save.coins) save.paid = save.coins;
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(save));
-    } catch (e) {}
+    } catch (e) { }
   }
   /* ID numérico único por dispositivo (12 dígitos), gerado na 1ª abertura e persistido em save.pid */
   function ensurePlayerId() {
@@ -335,8 +329,7 @@
     const idEl = document.getElementById("buildId");
     /* Texto da versão no idioma-base do jogo. */
     if (ver) ver.textContent = "versão: " + APP_VER;
-    const pid =
-      ensurePlayerId(); /* o ID é criado aqui; agora é exibido em Configurações > Conta */
+    const pid = ensurePlayerId(); /* o ID é criado aqui; agora é exibido em Configurações > Conta */
     if (idEl) idEl.textContent = "id: " + pid;
   }
 
@@ -372,7 +365,7 @@
         try {
           const A = window.AudioContext || window.webkitAudioContext;
           this.ctx = new A();
-        } catch (e) {}
+        } catch (e) { }
       }
       if (this.ctx && this.ctx.state !== "running") this.wake();
       if (this.ctx && !this._sc) {
@@ -394,8 +387,8 @@
       this._wk = n;
       try {
         const p = c.resume();
-        if (p && p.catch) p.catch(() => {});
-      } catch (e) {}
+        if (p && p.catch) p.catch(() => { });
+      } catch (e) { }
     },
     live() {
       const c = this.ctx;
@@ -1344,6 +1337,24 @@
         R(g, "#c4c9d4", 14, 4, 3, 3);
         R(g, "#5b606c", 13, 10, 8, 1);
       },
+      isaiah_scroll(g) {
+        /* Pergaminho de Isaías: rolo aberto com hastes douradas e duas folhas caindo */
+        R(g, "#f4ead0", 3, 18, 3, 3);
+        R(g, "#cdb98a", 3, 20, 3, 1);
+        R(g, "#f4ead0", 9, 20, 2, 3);
+        R(g, "#cdb98a", 9, 22, 2, 1);
+        R(g, "#3a2a12", 4, 5, 17, 12);
+        R(g, "#f4ead0", 6, 6, 13, 10);
+        R(g, "#cdb98a", 6, 15, 13, 1);
+        R(g, "#8a7040", 8, 8, 8, 1);
+        R(g, "#8a7040", 8, 10, 9, 1);
+        R(g, "#8a7040", 8, 12, 6, 1);
+        R(g, "#b8453a", 15, 12, 3, 3);
+        R(g, "#e6b84a", 3, 4, 3, 14);
+        R(g, "#e6b84a", 19, 4, 3, 14);
+        R(g, "#fff3b0", 3, 4, 1, 14);
+        R(g, "#fff3b0", 19, 4, 1, 14);
+      },
       covenant_bow(g) {
         g.strokeStyle = "#9b6336";
         g.lineWidth = 2;
@@ -1745,10 +1756,10 @@
     const badge = mastery
       ? '<path d="M25 21L27 24L30 24L28 27L29 30L25 28L22 30L23 27L21 24L24 24Z" fill="#fff0a3" stroke="#f2c14e" stroke-width=".7"/>'
       : '<rect x="22" y="22" width="7" height="7" fill="#171027" stroke="' +
-        accent +
-        '" stroke-width="1"/><path d="M23 25.5H28M25.5 23V28" stroke="' +
-        accent +
-        '" stroke-width="1"/>';
+      accent +
+      '" stroke-width="1"/><path d="M23 25.5H28M25.5 23V28" stroke="' +
+      accent +
+      '" stroke-width="1"/>';
     const border = mastery ? "#ffe08a" : accent;
     const svg =
       '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><rect width="32" height="32" fill="#05030b"/><rect x="2" y="2" width="28" height="28" fill="' +
@@ -1901,23 +1912,19 @@
     "zh-CN": '"Noto Sans SC","Noto Sans JP","Noto Sans TC","Noto Sans KR"',
     "zh-TW": '"Noto Sans TC","Noto Sans JP","Noto Sans SC","Noto Sans KR"',
     "ko-KR": '"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC"',
-    "ja-JP":
-      '"Noto Sans JP","DotGothic16","Noto Sans SC","Noto Sans TC","Noto Sans KR"',
-    default:
-      '"Noto Sans JP","DotGothic16","Noto Sans SC","Noto Sans TC","Noto Sans KR"',
+    "ja-JP": '"Noto Sans JP","DotGothic16","Noto Sans SC","Noto Sans TC","Noto Sans KR"',
+    "default": '"Noto Sans JP","DotGothic16","Noto Sans SC","Noto Sans TC","Noto Sans KR"'
   };
   const CF = { body: "sans-serif", title: "sans-serif" };
   function applyFont() {
     const sys = !!(save && save.set && save.set.sysfont);
-    const locale =
-      window.FEI18N && typeof window.FEI18N.getLocale === "function"
-        ? window.FEI18N.getLocale()
-        : document.documentElement.getAttribute("data-locale") || "pt-BR";
+    const locale = window.FEI18N && typeof window.FEI18N.getLocale === "function"
+      ? window.FEI18N.getLocale()
+      : (document.documentElement.getAttribute("data-locale") || "pt-BR");
     const cjk = CJK_STACKS[locale] || CJK_STACKS.default;
-    const pixelBody = '"Pixelify Sans","Inter",' + cjk + ",sans-serif";
-    const pixelTitle =
-      '"Press Start 2P","Pixelify Sans","Inter",' + cjk + ",sans-serif";
-    const sysStack = '"Inter",' + cjk + ",sans-serif";
+    const pixelBody = '"Pixelify Sans","Inter",' + cjk + ',sans-serif';
+    const pixelTitle = '"Press Start 2P","Pixelify Sans","Inter",' + cjk + ',sans-serif';
+    const sysStack = '"Inter",' + cjk + ',sans-serif';
     document.documentElement.classList.toggle("sysfont", sys);
     if (document.fonts && document.fonts.load) {
       try {
@@ -1927,7 +1934,7 @@
         else if (locale === "zh-TW") document.fonts.load('16px "Noto Sans TC"');
         else if (locale === "ko-KR") document.fonts.load('16px "Noto Sans KR"');
         else if (locale === "ja-JP") document.fonts.load('16px "Noto Sans JP"');
-      } catch (e) {}
+      } catch (e) { }
     }
     CF.body = sys ? sysStack : pixelBody;
     CF.title = sys ? sysStack : pixelTitle;
@@ -1969,9 +1976,7 @@
   const CAM = { guard: 0, out: false };
   const camVal = () => {
     const v = save.set && save.set.cam;
-    return typeof v === "number" && isFinite(v)
-      ? Math.min(2, Math.max(0, v))
-      : 1;
+    return typeof v === "number" && isFinite(v) ? Math.min(2, Math.max(0, v)) : 1;
   };
   const camOn = () => state !== "menu" && !!G;
   function camApply(w, h, a, zv) {
@@ -1988,9 +1993,8 @@
       s = size(k);
     if (zv < 1) {
       const lim =
-          (TOUCH_UI
-            ? [2.4, 1.9, 1.45][Math.min(2, Math.max(0, GFX | 0))]
-            : 4.4) * (CAM.guard ? 0.7 : 1),
+        (TOUCH_UI ? [2.4, 1.9, 1.45][Math.min(2, Math.max(0, GFX | 0))] : 4.4) *
+        (CAM.guard ? 0.7 : 1),
         kmax = Math.max(1, Math.round(kdf));
       while (s[0] * s[1] > A0 * lim && k < kmax) s = size(++k);
     }
@@ -2432,9 +2436,9 @@
     const worldSpd = world && Number.isFinite(world.spd) ? world.spd : 1;
     const bhp = Math.round(
       B.hp *
-        (1 + cyc * 0.5) *
-        (1 + Math.min(0.35, 0.02 * Math.max(0, pw - 3))) *
-        worldHp,
+      (1 + cyc * 0.5) *
+      (1 + Math.min(0.35, 0.02 * Math.max(0, pw - 3))) *
+      worldHp,
     ); // +3,5% de vida por melhoria acima de 3, além do mundo
     const e = {
       t: "boss",
@@ -2653,8 +2657,7 @@
           hurtBy("kill_blast", near, blast, dx / d, dy / d, 18);
       }
     }
-    if (KILL_MS.indexOf(G.kills) >= 0)
-      toast(i18t("gameplay.toast.killMilestone", { count: G.kills }));
+    if (KILL_MS.indexOf(G.kills) >= 0) toast(i18t("gameplay.toast.killMilestone", { count: G.kills }));
     if (e.ab === "fuse") explode(e);
     if (e.boss) {
       burst(e.x, e.y, 40, e.col, 120);
@@ -2663,8 +2666,7 @@
     SFX.play("kill");
     if (e.boss) {
       G.boss = null;
-      if (!e.xmBoss)
-        G.bossIdx++; /* Herodes não avança o cronograma dos 5 chefes */
+      if (!e.xmBoss) G.bossIdx++; /* Herodes não avança o cronograma dos 5 chefes */
       try {
         xmBossKilled(); /* evento de Natal: missão dos chefes */
       } catch (e) {}
@@ -2912,22 +2914,19 @@
                 ? i18t("levelUp.title.ark")
                 : pd.kind === "start"
                   ? i18t("levelUp.title.start")
-                  : i18t(
-                      pd.rev ? "levelUp.title.reborn" : "levelUp.title.levelUp",
-                      { level: pd.n },
-                    );
+                  : i18t(pd.rev ? "levelUp.title.reborn" : "levelUp.title.levelUp", { level: pd.n });
     $("#lvSub").textContent =
       pd.kind === "slingTree"
         ? i18t("levelUp.sub.sling")
         : ["weaponTree", "passiveTree", "activeTree"].includes(pd.kind)
           ? i18t("levelUp.sub.route")
           : i18t("levelUp.sub.slots", {
-              weapons: wcN,
-              weaponSlots: SLOT_W,
-              gifts: pcN,
-              giftSlots: SLOT_P,
-              actives: activeSkillCountLabel(G),
-            });
+            weapons: wcN,
+            weaponSlots: SLOT_W,
+            gifts: pcN,
+            giftSlots: SLOT_P,
+            actives: activeSkillCountLabel(G),
+          });
     curChoices = rollChoices();
     LV_LOCK = performance.now() + 450;
     const box = $("#cards");
@@ -2978,9 +2977,7 @@
           desc = A.up + ".";
         } else {
           tag = i18t("levelUp.tag.newActive", {
-            control: TOUCH_UI
-              ? i18t("levelUp.control.button")
-              : i18t("levelUp.control.key"),
+            control: TOUCH_UI ? i18t("levelUp.control.button") : i18t("levelUp.control.key"),
             n: (G.A ? G.A.length : 0) + 1,
           });
           desc = A.d + " " + i18t("levelUp.desc.cooldown", { seconds: A.cd });
@@ -3016,9 +3013,7 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, isMastery);
         name = isMastery ? E.node.name : E.name;
         ref = isMastery ? E.node.ref : E.ref;
-        tag = isMastery
-          ? i18t("levelUp.tag.mastery")
-          : i18t("levelUp.tag.evolution", { name: W.name });
+        tag = isMastery ? i18t("levelUp.tag.mastery") : i18t("levelUp.tag.evolution", { name: W.name });
         desc = isMastery ? E.node.desc : E.desc;
       } else if (c.kind === "passiveBranch" || c.kind === "passiveNode") {
         const E = EVOLUTION_TREES.passive[c.ownerId].paths[c.id],
@@ -3030,9 +3025,7 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, isMastery);
         name = isMastery ? E.node.name : E.name;
         ref = isMastery ? E.node.ref : E.ref;
-        tag = isMastery
-          ? i18t("levelUp.tag.mastery")
-          : i18t("levelUp.tag.evolution", { name: P.name });
+        tag = isMastery ? i18t("levelUp.tag.mastery") : i18t("levelUp.tag.evolution", { name: P.name });
         desc = isMastery ? E.node.desc : E.desc;
       } else if (c.kind === "activeBranch" || c.kind === "activeNode") {
         const E = EVOLUTION_TREES.active[c.ownerId].paths[c.id],
@@ -3044,9 +3037,7 @@
         iconSrc = evolutionIconURL(treeOwner, treePath, isMastery);
         name = isMastery ? E.node.name : E.name;
         ref = isMastery ? E.node.ref : E.ref;
-        tag = isMastery
-          ? i18t("levelUp.tag.mastery")
-          : i18t("levelUp.tag.evolution", { name: A.n });
+        tag = isMastery ? i18t("levelUp.tag.mastery") : i18t("levelUp.tag.evolution", { name: A.n });
         desc = isMastery ? E.node.desc : E.desc;
       } else if (c.kind === "heal") {
         name = i18t("levelUp.heal.name");
@@ -3069,16 +3060,10 @@
         else if (c.kind === "a") {
           if (R.m > 1)
             desc +=
-              " " +
-              i18t("levelUp.desc.cooldownCut", {
-                pct: Math.round((1 - 1 / (1 + (R.m - 1) * 0.5)) * 100),
-              });
+              " " + i18t("levelUp.desc.cooldownCut", { pct: Math.round((1 - 1 / (1 + (R.m - 1) * 0.5)) * 100) });
         } else if (c.kind === "heal")
-          desc = i18t("levelUp.heal.desc", {
-            amount: Math.round(4 * HPS * R.m),
-          });
-        else
-          desc = i18t("levelUp.offer.desc", { amount: offerShown(c.r || 0) });
+          desc = i18t("levelUp.heal.desc", { amount: Math.round(4 * HPS * R.m) });
+        else desc = i18t("levelUp.offer.desc", { amount: offerShown(c.r || 0) });
       }
       const isNew =
         !!c.id &&
@@ -3179,11 +3164,7 @@
     } else if (c.kind === "slingNode") {
       if (G.slingTree && G.slingTree.path === c.id) {
         G.slingTree.tier = 1;
-        toast(
-          i18t("gameplay.toast.masteryReached", {
-            name: SLING_TREE[c.id].node.name,
-          }),
-        );
+        toast(i18t("gameplay.toast.masteryReached", { name: SLING_TREE[c.id].node.name }));
       }
     } else if (c.kind === "weaponBranch") {
       G.weaponTrees[c.ownerId] = { path: c.id, tier: 0 };
@@ -3195,7 +3176,7 @@
         G.weaponTrees[c.ownerId].tier = 1;
         toast(
           "Maestria: " +
-            EVOLUTION_TREES.weapon[c.ownerId].paths[c.id].node.name,
+          EVOLUTION_TREES.weapon[c.ownerId].paths[c.id].node.name,
         );
       }
     } else if (c.kind === "passiveBranch") {
@@ -3213,7 +3194,7 @@
         recalc();
         toast(
           "Maestria: " +
-            EVOLUTION_TREES.passive[c.ownerId].paths[c.id].node.name,
+          EVOLUTION_TREES.passive[c.ownerId].paths[c.id].node.name,
         );
       }
     } else if (c.kind === "activeBranch") {
@@ -3226,7 +3207,7 @@
         G.activeTrees[c.ownerId].tier = 1;
         toast(
           "Maestria: " +
-            EVOLUTION_TREES.active[c.ownerId].paths[c.id].node.name,
+          EVOLUTION_TREES.active[c.ownerId].paths[c.id].node.name,
         );
       }
     } else if (c.kind === "p") {
@@ -3618,9 +3599,11 @@
           const tree = G.weaponTrees && G.weaponTrees[id],
             path = tree && tree.path,
             tier = tree && tree.tier ? 1 : 0;
+          const SC = id === "isaiah_scroll" ? FE_CONTENT.weaponTuning.isaiah_scroll : null;
           let count = Math.min(8, s.count + amountBonus(m));
           if (id === "covenant_bow" && path === "volley")
             count = Math.min(8, count + (tier ? 2 : 1));
+          if (SC && path === "road") count = Math.min(8, count + SC.road.extra[tier]);
           const list = nearestList(p.x, p.y, m.rng, count);
           if (!list.length) {
             w.cd = 0.1;
@@ -3633,7 +3616,8 @@
               ? tier
                 ? 0.88
                 : 1.08
-              : 1);
+              : 1) *
+            (SC && path === "road" ? SC.road.cdMul[tier] : 1);
           SFX.play("sling");
           if (FXQ())
             G.fx.push({
@@ -3652,6 +3636,54 @@
               s.speed *
               (m.pspd || 1) *
               (path === "aim" ? (tier ? 1.42 : 1.2) : 1);
+            if (SC) {
+              /* Pergaminho de Isaías: voa em linha reta deixando folhas; caminhos em registry.js → evolutionTrees */
+              const ev = !!G.evo.isaiah_scroll,
+                maxDistance = Math.max(110, m.rng * 1.15),
+                dmgNow = s.dmg * m.dmg;
+              let pageDmg = 0,
+                pageLife = 0,
+                pageR = 0,
+                pageEvery = 0;
+              if (path === "wind") {
+                pageDmg = dmgNow * SC.wind.dmgMul[tier];
+                pageLife = SC.wind.life[tier];
+                pageR = SC.wind.r[tier];
+                pageEvery = SC.wind.every;
+              }
+              if (ev) {
+                const gd = dmgNow * SC.supreme.dmgMul;
+                if (!pageDmg) {
+                  pageDmg = gd;
+                  pageLife = SC.supreme.life;
+                  pageR = SC.supreme.r;
+                  pageEvery = SC.supreme.every;
+                } else pageDmg = Math.max(pageDmg, gd);
+              }
+              G.shots.push({
+                wid: id,
+                k: "scroll",
+                x: p.x,
+                y: p.y,
+                vx: Math.cos(a) * speed,
+                vy: Math.sin(a) * speed,
+                dmg: dmgNow,
+                pierce: s.pierce + (path === "understand" ? SC.understand.pierce[tier] : 0),
+                hit: [],
+                r: 4,
+                life: maxDistance / speed + 0.1,
+                chain: path === "understand" ? SC.understand.chain[tier] : 0,
+                pageDmg,
+                pageLife,
+                pageR,
+                pageEvery,
+                gold: ev,
+                spin: rngFx() * TAU,
+                acc: 0,
+                accD: 0,
+              });
+              continue;
+            }
             if (id === "covenant_bow") {
               G.hm.arrowCount = (G.hm.arrowCount || 0) + 1;
               const signal = G.hk === "jonathan" && G.hm.arrowCount % 5 === 0;
@@ -3661,8 +3693,8 @@
               const pierce = signal
                 ? Infinity
                 : s.pierce +
-                  (path === "pierce" ? (tier ? 5 : 3) : 0) +
-                  (evolved ? 2 : 0);
+                (path === "pierce" ? (tier ? 5 : 3) : 0) +
+                (evolved ? 2 : 0);
               G.shots.push({
                 wid: id,
                 k: "covenant_arrow",
@@ -3766,9 +3798,9 @@
             path = tree && tree.path,
             tier = tree && tree.tier ? 1 : 0;
           const radius =
-              s.radius *
-              (path === "sanctuary" ? (tier ? 1.55 : 1.3) : 1) *
-              (m.area || 1),
+            s.radius *
+            (path === "sanctuary" ? (tier ? 1.55 : 1.3) : 1) *
+            (m.area || 1),
             slow = path === "stillness" ? (tier ? 0.66 : 0.5) : s.slow;
           for (const e of G.enemies) {
             if (e.dead) continue;
@@ -3789,8 +3821,8 @@
                 hurt(
                   e,
                   s.dmg *
-                    m.dmg *
-                    (path === "stillness" ? (tier ? 1.35 : 1.2) : 1),
+                  m.dmg *
+                  (path === "stillness" ? (tier ? 1.35 : 1.2) : 1),
                   dx / d,
                   dy / d,
                   8,
@@ -3825,11 +3857,11 @@
             path = tree && tree.path,
             tier = tree && tree.tier ? 1 : 0;
           const count = Math.min(
-              8,
-              s.count +
-                (path === "bastion" ? (tier ? 2 : 1) : 0) +
-                amountBonus(m),
-            ),
+            8,
+            s.count +
+            (path === "bastion" ? (tier ? 2 : 1) : 0) +
+            amountBonus(m),
+          ),
             radius = s.radius + (path === "orbit" ? (tier ? 10 : 5) : 0),
             speed = s.speed * (path === "orbit" ? (tier ? 1.8 : 1.45) : 1),
             hitRadius = 7 * (m.area || 1);
@@ -3849,8 +3881,8 @@
                 hurt(
                   e,
                   s.dmg *
-                    m.dmg *
-                    (path === "retribution" ? (tier ? 1.6 : 1.35) : 1),
+                  m.dmg *
+                  (path === "retribution" ? (tier ? 1.6 : 1.35) : 1),
                   dx / d,
                   dy / d,
                   path === "retribution" ? 55 : 40,
@@ -3877,9 +3909,9 @@
             s.count + (path === "host" ? (tier ? 2 : 1) : 0) + amountBonus(m),
           );
           const radius =
-              s.radius +
-              (path === "war" ? 0 : 0) +
-              (path === "guard" ? (tier ? 4 : 2) : 0),
+            s.radius +
+            (path === "war" ? 0 : 0) +
+            (path === "guard" ? (tier ? 4 : 2) : 0),
             hitRadius = 8 * (m.area || 1);
           const speed = s.speed * (path === "war" ? (tier ? 1.55 : 1.3) : 1);
           const dmgMul = path === "war" ? (tier ? 1.45 : 1.25) : 1;
@@ -3929,11 +3961,11 @@
           w.cd -= dt;
           if (w.cd > 0) break;
           const count = Math.min(
-              8,
-              s.count +
-                (path === "flock" ? (tier ? 2 : 1) : 0) +
-                amountBonus(m),
-            ),
+            8,
+            s.count +
+            (path === "flock" ? (tier ? 2 : 1) : 0) +
+            amountBonus(m),
+          ),
             list = nearestList(p.x, p.y, m.rng, count);
           if (!list.length) {
             w.cd = 0.2;
@@ -4015,9 +4047,9 @@
           w.cd -= dt;
           if (w.cd > 0) break;
           const maxr =
-              s.maxr *
-              (path === "rampart" ? (tier ? 1.55 : 1.35) : 1) *
-              (m.area || 1),
+            s.maxr *
+            (path === "rampart" ? (tier ? 1.55 : 1.35) : 1) *
+            (m.area || 1),
             knock = s.knock + (path === "rampart" ? (tier ? 35 : 20) : 0);
           if (!nearestList(p.x, p.y, maxr * 0.9, 1).length) {
             w.cd = 0.2;
@@ -4063,11 +4095,11 @@
           w.cd -= dt;
           if (w.cd > 0) break;
           const count = Math.min(
-              8,
-              s.count +
-                (path === "pentecost" ? (tier ? 2 : 1) : 0) +
-                amountBonus(m),
-            ),
+            8,
+            s.count +
+            (path === "pentecost" ? (tier ? 2 : 1) : 0) +
+            amountBonus(m),
+          ),
             radius =
               s.r *
               (path === "pentecost" ? (tier ? 1.5 : 1.25) : 1) *
@@ -4198,8 +4230,7 @@
             ? 1.55
             : 1.35
           : 1;
-      const ice =
-        G.iceT > 0 ? 0.62 : 1; /* gelo do evento de Natal reduz a velocidade */
+      const ice = G.iceT > 0 ? 0.62 : 1; /* gelo do evento de Natal reduz a velocidade */
       p.x += ix * m.spd * sprint * ice * dt;
       p.y += iy * m.spd * sprint * ice * dt;
       p.walk += dt;
@@ -4494,12 +4525,13 @@
           continue;
         }
       }
+      if (s.k === "scroll") scrollTrail(s, g, dt);
       if (FXQ()) {
         const tr = s.tr || (s.tr = []);
         tr.push({ x: s.x, y: s.y });
         if (tr.length > (s.k === "dove" ? 9 : 6)) tr.shift();
         if (s.k === "stone") s.spin = (s.spin || 0) + dt * 22;
-        else if (rngFx() < dt * 18)
+        else if (s.k !== "scroll" && rngFx() < dt * 18)
           g.parts.push({
             x: s.x,
             y: s.y,
@@ -4520,7 +4552,9 @@
           const chainBonus =
             s.k === "stone" && s.treePath === "pierce"
               ? 1 + s.hit.length * (s.treeTier ? 0.5 : 0.35)
-              : 1;
+              : s.k === "scroll" && s.chain
+                ? 1 + s.hit.length * s.chain
+                : 1;
           hurtBy(
             s.wid || s.k || "shot",
             e,
@@ -4533,11 +4567,12 @@
           fxSpark(
             s.x,
             s.y,
-            s.k === "dove" || s.k === "covenant_arrow" || s.k === "sword"
+            s.k === "dove" || s.k === "covenant_arrow" || s.k === "sword" || s.k === "scroll"
               ? "#fff6c8"
               : "#e8ecf8",
             s.signal ? 11 : 7,
           );
+          if (s.k === "scroll") scrollHitFx(s);
           if (s.k === "sword" && s.echo && !s.ghost) {
             s.echo = false;
             const o = nearestList(e.x, e.y, 150, 4).filter(
@@ -4612,6 +4647,7 @@
       });
     }
     g.shots = keepIf(g.shots, IS_ALIVE);
+    if (g.pages && g.pages.length) updPages(g, dt); /* folhas do Pergaminho de Isaías */
     // tiros inimigos
     updatePoison(g, dt);
     for (const q of g.eshots) {
@@ -4944,16 +4980,16 @@
     [1, "blood"],
   ];
   const SOLID = {
-      deadTree: 6,
-      bush: 5,
-      rock: 5,
-      tombA: 5,
-      tombB: 5,
-      cross: 4,
-      angel: 6,
-      gargoyle: 6,
-      coffin: 7,
-    },
+    deadTree: 6,
+    bush: 5,
+    rock: 5,
+    tombA: 5,
+    tombB: 5,
+    cross: 4,
+    angel: 6,
+    gargoyle: 6,
+    coffin: 7,
+  },
     FLAT = { blood: 1, pent: 1 };
   const graveZone = (cx, cy) =>
     vnoise(cx * 0.09 + 40, cy * 0.09 + 17) > 0.64; /* manchas de cemitério */
@@ -5126,17 +5162,11 @@
       }
     });
   }
-  let XM_NOW =
-    ""; /* evento de Natal: id do inimigo em Belém (variante sazonal em cache) */
+  let XM_NOW = ""; /* evento de Natal: id do inimigo em Belém (variante sazonal em cache) */
   let FRZ_NOW = false; /* ligado por frzDraw() enquanto os inimigos estão congelados */
   function sprVar(s, flash, flip, rim) {
     const key =
-      (flash ? 1 : 0) +
-      (flip ? 2 : 0) +
-      (FRZ_NOW ? 4 : 0) +
-      "|" +
-      (rim || "") +
-      (XM_NOW ? "|x" + XM_NOW : "");
+      (flash ? 1 : 0) + (flip ? 2 : 0) + (FRZ_NOW ? 4 : 0) + "|" + (rim || "") + (XM_NOW ? "|x" + XM_NOW : "");
     let m = SPRV.get(s.c);
     if (!m) SPRV.set(s.c, (m = {}));
     let v = m[key];
@@ -5316,7 +5346,8 @@
           g.W[weaponId] &&
           WEAPONS[weaponId] &&
           WEAPONS[weaponId].behavior === "aura_pulse"
-        ) {
+        )
+        {
           legDim(LEG.mul);
           LEG.cover = 1;
           drawAura(g, p, weaponId);
@@ -5403,9 +5434,7 @@
         ctx.fillRect(sx(q.x), sy(q.y), q.sz, q.sz);
       }
     }
-    legPass(
-      g,
-    ); /* contorno dos inimigos, tiros inimigos e hitboxes: por cima de todos os efeitos */
+    legPass(g); /* contorno dos inimigos, tiros inimigos e hitboxes: por cima de todos os efeitos */
     // atmosfera: anoitece com o tempo
     const night = NIGHT_A * (1 - dawnK());
     if (night > 0.01 && save.set.fx) {
@@ -5514,23 +5543,13 @@
       H$.coins.innerHTML = '<span class="uic i-coin"></span> ' + cv;
     }
     let o;
-    if (g.boss)
-      o = i18t("hud.objective.defeat", {
-        name: g.boss.xmName || BOSSES[g.boss.idx].name,
-      });
+    if (g.boss) o = i18t("hud.objective.defeat", { name: g.boss.xmName || BOSSES[g.boss.idx].name });
     else if (g.inf || g.bossIdx < BOSS_T.length)
-      o = i18t(
-        g.bossIdx === 0
-          ? "hud.objective.surviveFirstBoss"
-          : "hud.objective.surviveNextBoss",
-        {
-          seconds: Math.max(0, Math.ceil(bossTime(g.bossIdx) - g.t)),
-        },
-      );
-    else
-      o = i18t("hud.objective.dawn", {
-        seconds: Math.max(0, Math.ceil(WIN_T - g.t)),
+      o = i18t(g.bossIdx === 0 ? "hud.objective.surviveFirstBoss" : "hud.objective.surviveNextBoss", {
+        seconds: Math.max(0, Math.ceil(bossTime(g.bossIdx) - g.t)),
       });
+    else
+      o = i18t("hud.objective.dawn", { seconds: Math.max(0, Math.ceil(WIN_T - g.t)) });
     setT(H$.obj, "o", o);
     {
       const ohv = !!g.boss;
@@ -5547,11 +5566,9 @@
       setT(
         H$.bosstxt,
         "bt",
-        Math.max(0, Math.ceil(g.boss.hp)).toLocaleString(
-          window.FEI18N.intlLocale(),
-        ) +
-          " / " +
-          Math.ceil(g.boss.mhp).toLocaleString(window.FEI18N.intlLocale()),
+        Math.max(0, Math.ceil(g.boss.hp)).toLocaleString(window.FEI18N.intlLocale()) +
+        " / " +
+        Math.ceil(g.boss.mhp).toLocaleString(window.FEI18N.intlLocale()),
       );
     } else H$.bossbar.hidden = true;
   }
@@ -5563,8 +5580,8 @@
         (id === "sling"
           ? SLING_TREE[ev.path]
           : EVOLUTION_TREES[group] &&
-            EVOLUTION_TREES[group][id] &&
-            EVOLUTION_TREES[group][id].paths[ev.path]);
+          EVOLUTION_TREES[group][id] &&
+          EVOLUTION_TREES[group][id].paths[ev.path]);
     const evolved = !!ev,
       mastered = evolved && !!ev.tier,
       sup = !!(isW && G && G.evo && G.evo[id]),
@@ -5582,12 +5599,9 @@
       // (def.desc ? "&#10;" + def.desc : "") +
       (path
         ? "&#10;" +
-          (mastered
-            ? i18t("hud.slot.pathMastered", {
-                path: path.name,
-                mastery: path.node.name,
-              })
-            : i18t("hud.slot.pathEvolving", { path: path.name }))
+        (mastered
+          ? i18t("hud.slot.pathMastered", { path: path.name, mastery: path.node.name })
+          : i18t("hud.slot.pathEvolving", { path: path.name }))
         : "") +
       (sup
         ? "&#10;" + i18t("hud.slot.supreme", { name: NX_EVO[id].n })
@@ -5600,10 +5614,10 @@
       '"' +
       (evolved
         ? ' style="--evo-color:' +
-          evoAccent(id, ev.path, mastered) +
-          '" data-evo-path="' +
-          ev.path +
-          '"'
+        evoAccent(id, ev.path, mastered) +
+        '" data-evo-path="' +
+        ev.path +
+        '"'
         : "") +
       ' data-tip="' +
       title +
@@ -5620,17 +5634,11 @@
     for (const id in G.W) h += slotHTML(id, G.W[id].lvl, true);
     if (ph)
       for (let i = Object.keys(G.W).length; i < SLOT_W; i++)
-        h +=
-          '<div class="slot empty" data-tip="' +
-          i18t("hud.slot.emptyWeapon") +
-          '"></div>';
+        h += '<div class="slot empty" data-tip="' + i18t("hud.slot.emptyWeapon") + '"></div>';
     for (const id in G.P) h += slotHTML(id, G.P[id], false);
     if (ph)
       for (let i = Object.keys(G.P).length; i < SLOT_P; i++)
-        h +=
-          '<div class="slot empty" data-tip="' +
-          i18t("hud.slot.emptyGift") +
-          '"></div>';
+        h += '<div class="slot empty" data-tip="' + i18t("hud.slot.emptyGift") + '"></div>';
     return h;
   }
   /* tela final: armas e dons em grupos rotulados (a pausa e a HUD continuam com buildHTML) */
@@ -5756,7 +5764,7 @@
     else if (G && (state === "paused" || state === "levelup")) {
       try {
         wxUpdate(dt);
-      } catch (e) {}
+      } catch (e) { }
     }
     if (
       G &&
@@ -5805,10 +5813,10 @@
     persist();
     try {
       profTouchDay();
-    } catch (e) {}
+    } catch (e) { }
     try {
       wxReset();
-    } catch (e) {}
+    } catch (e) { }
     newRun(selHero);
     G.inf = RUN.mode === "inf";
     SLOT_W = G.inf ? INF_SLOTS_W : 4;
@@ -5908,19 +5916,11 @@
         "i-hourglass",
         fmt(G.t),
         i18t("endScreen.stat.time"),
-        newBest && !won
-          ? '<span class="newrec">' + i18t("endScreen.newRecord") + "</span>"
-          : "",
+        newBest && !won ? '<span class="newrec">' + i18t("endScreen.newRecord") + "</span>" : "",
       ) +
       endTile("i-kills", G.kills, i18t("endScreen.stat.defeated")) +
       endTile("i-star", G.lvl, i18t("endScreen.stat.faithLevel")) +
-      endTile(
-        "i-coin",
-        runCoins(),
-        i18t("endScreen.stat.coins"),
-        "",
-        "sumCoins",
-      );
+      endTile("i-coin", runCoins(), i18t("endScreen.stat.coins"), "", "sumCoins");
     $("#endBuild").innerHTML = endBuildHTML();
     $("#againBtn").textContent = i18t("endScreen.restart");
     endNote(won, ret);
@@ -5940,7 +5940,7 @@
     }
     try {
       Cloud.auto();
-    } catch (e) {}
+    } catch (e) { }
   }
   function pauseGame() {
     if (state !== "play") return;
@@ -5951,7 +5951,7 @@
       ps.innerHTML = "";
       try {
         ps.appendChild(statBox());
-      } catch (e) {}
+      } catch (e) { }
     }
     $("#pause").hidden = false;
     resetScrollTree($("#pause"));
@@ -5971,7 +5971,7 @@
     resize(); /* v0.72: o menu usa sempre a visão padrão */
     try {
       wxReset();
-    } catch (e) {}
+    } catch (e) { }
     $("#hud").hidden = true;
     $("#pause").hidden = true;
     $("#end").hidden = true;
@@ -5984,17 +5984,14 @@
   function refreshMeta() {
     /* tela de menu (home) recebe um fundo próprio */
     $("#menu").style.setProperty("--menu-bg", screenBgUrl("Menu"));
-    $("#meta").textContent = i18t("menu.meta", {
-      coins: save.coins,
-      best: save.best ? fmt(save.best) : "—",
-      runs: save.runs,
-    });
+    $("#meta").textContent =
+      i18t("menu.meta", { coins: save.coins, best: save.best ? fmt(save.best) : "—", runs: save.runs });
     refreshBuildInfo();
     starterCardSync();
     homeWalletSync();
     try {
       profBtnSync();
-    } catch (e) {}
+    } catch (e) { }
   }
 
   /* ================= v0.2: loja, testemunhos, configuracoes ================= */
@@ -6116,8 +6113,16 @@
       i18t("runes.choiceControl.sub") +
       "</small>";
     for (const [id, label, description] of [
-      ["banish", i18t("choiceTools.banish"), i18t("choiceTools.banishTitle")],
-      ["skip", i18t("choiceTools.skip"), i18t("runes.choiceControl.skipDesc")],
+      [
+        "banish",
+        i18t("choiceTools.banish"),
+        i18t("choiceTools.banishTitle"),
+      ],
+      [
+        "skip",
+        i18t("choiceTools.skip"),
+        i18t("runes.choiceControl.skipDesc"),
+      ],
     ]) {
       const level = save.choiceToolUpgrades[id],
         uses = choiceToolMaxUses(id, false),
@@ -6130,10 +6135,7 @@
         "<span><b>" +
         label +
         " | " +
-        i18t("runes.choiceControl.uses", {
-          uses: uses,
-          max: CHOICE_TOOL_MAX_USES,
-        }) +
+        i18t("runes.choiceControl.uses", { uses: uses, max: CHOICE_TOOL_MAX_USES }) +
         "</b><small>" +
         description +
         "</small></span><strong>" +
@@ -6156,7 +6158,12 @@
           i18t("runes.k_blade.desc"),
           "sword",
         ],
-        ["k_crit", i18t("runes.k_crit.name"), i18t("runes.k_crit.desc"), "eye"],
+        [
+          "k_crit",
+          i18t("runes.k_crit.name"),
+          i18t("runes.k_crit.desc"),
+          "eye",
+        ],
         [
           "k_wrath",
           i18t("runes.k_wrath.name"),
@@ -6185,7 +6192,12 @@
           i18t("runes.a2_area.desc"),
           "sun",
         ],
-        ["a2_kb", i18t("runes.a2_kb.name"), i18t("runes.a2_kb.desc"), "wind"],
+        [
+          "a2_kb",
+          i18t("runes.a2_kb.name"),
+          i18t("runes.a2_kb.desc"),
+          "wind",
+        ],
       ],
       t3: [
         [
@@ -6233,7 +6245,12 @@
           i18t("runes.d1_block.desc"),
           "shield",
         ],
-        ["d1_dr", i18t("runes.d1_dr.name"), i18t("runes.d1_dr.desc"), "armor"],
+        [
+          "d1_dr",
+          i18t("runes.d1_dr.name"),
+          i18t("runes.d1_dr.desc"),
+          "armor",
+        ],
       ],
       t2: [
         [
@@ -6242,12 +6259,7 @@
           i18t("runes.d2_refuge.desc"),
           "dove",
         ],
-        [
-          "d2_vigor",
-          i18t("runes.d2_vigor.name"),
-          i18t("runes.d2_vigor.desc"),
-          "cross",
-        ],
+        ["d2_vigor", i18t("runes.d2_vigor.name"), i18t("runes.d2_vigor.desc"), "cross"],
       ],
       t3: [
         [
@@ -6269,12 +6281,7 @@
       color: "#8bd16b",
       icon: "staff",
       key: [
-        [
-          "k_ascend",
-          i18t("runes.k_ascend.name"),
-          i18t("runes.k_ascend.desc"),
-          "boot",
-        ],
+        ["k_ascend", i18t("runes.k_ascend.name"), i18t("runes.k_ascend.desc"), "boot"],
         [
           "k_grace",
           i18t("runes.k_grace.name"),
@@ -6289,32 +6296,12 @@
         ],
       ],
       t1: [
-        [
-          "u1_magnet",
-          i18t("runes.u1_magnet.name"),
-          i18t("runes.u1_magnet.desc"),
-          "magnet",
-        ],
-        [
-          "u1_wisdom",
-          i18t("runes.u1_wisdom.name"),
-          i18t("runes.u1_wisdom.desc"),
-          "scroll",
-        ],
+        ["u1_magnet", i18t("runes.u1_magnet.name"), i18t("runes.u1_magnet.desc"), "magnet"],
+        ["u1_wisdom", i18t("runes.u1_wisdom.name"), i18t("runes.u1_wisdom.desc"), "scroll"],
       ],
       t2: [
-        [
-          "u2_tithe",
-          i18t("runes.u2_tithe.name"),
-          i18t("runes.u2_tithe.desc"),
-          "coin",
-        ],
-        [
-          "u2_swift",
-          i18t("runes.u2_swift.name"),
-          i18t("runes.u2_swift.desc"),
-          "wing",
-        ],
+        ["u2_tithe", i18t("runes.u2_tithe.name"), i18t("runes.u2_tithe.desc"), "coin"],
+        ["u2_swift", i18t("runes.u2_swift.name"), i18t("runes.u2_swift.desc"), "wing"],
       ],
       t3: [
         [
@@ -6441,8 +6428,8 @@
   const coinBonus = () =>
     clampN(
       (rtHas("u2_tithe") ? 0.2 : 0) +
-        (rtHas("k_grace") ? 0.1 : 0) +
-        clampN(G && G.mods ? G.mods.greed : 0, 0, ECO.BOLSA_MAX),
+      (rtHas("k_grace") ? 0.1 : 0) +
+      clampN(G && G.mods ? G.mods.greed : 0, 0, ECO.BOLSA_MAX),
       0,
       ECO.COIN_BONUS_MAX,
     );
@@ -6606,7 +6593,7 @@
     }
     try {
       persist();
-    } catch (e) {}
+    } catch (e) { }
   }
   const _sf = statsFor;
   statsFor = function (id, l) {
@@ -6626,10 +6613,10 @@
   /* Conquistas: nome, descrição e recompensa ficam em registry.js → achievements. Aqui só as regras (funções). */
   /* Helpers dos Testemunhos (leem o save; Runas do Reino ficam em save.rt = {ramo:{slot:id}}, 4 slots por ramo) */
   const rtCount = (s) =>
-      Object.values(s.rt || {}).reduce(
-        (n, c) => n + Object.keys(c || {}).length,
-        0,
-      ),
+    Object.values(s.rt || {}).reduce(
+      (n, c) => n + Object.keys(c || {}).length,
+      0,
+    ),
     rtFull = (s) =>
       Object.values(s.rt || {}).filter((c) => Object.keys(c || {}).length >= 4)
         .length,
@@ -6657,8 +6644,7 @@
     t10: (g) => (g.t || 0) >= 600,
     vig15: (g) => !!g.inf && (g.t || 0) >= 900,
     vig20: (g) => !!g.inf && (g.t || 0) >= 1200,
-    lucifer: (g) =>
-      !!g.lxWin /* vitória real contra as duas formas (G.lxWin só é marcado ao derrotar a 2ª forma) */,
+    lucifer: (g) => !!g.lxWin /* vitória real contra as duas formas (G.lxWin só é marcado ao derrotar a 2ª forma) */,
     b1: (g) => (g.bossIdx || 0) >= 1,
     b2: (g) => (g.bossIdx || 0) >= 2,
     b3: (g) => (g.bossIdx || 0) >= 3,
@@ -6725,7 +6711,7 @@
         let ok = false;
         try {
           ok = a[3](g, save);
-        } catch (e) {}
+        } catch (e) { }
         if (ok) {
           save.ach[a[0]] = 1;
           persist();
@@ -6738,13 +6724,10 @@
                 const wi = WORLDS.findIndex((w) => w.key === k);
                 if (wi > 0) {
                   wLbl();
-                  notify(
-                    i18t("gameplay.worldUnlocked", { name: WORLDS[wi].n }),
-                    "ok",
-                  );
+                  notify(i18t("gameplay.worldUnlocked", { name: WORLDS[wi].n }), "ok");
                 }
               }
-          } catch (e) {}
+          } catch (e) { }
         }
       }
   }
@@ -6806,9 +6789,7 @@
   SCR.className = "ov subscreen";
   SCR.hidden = true;
   SCR.innerHTML =
-    '<div class="ov-in subscreen-panel"><h2 id="sT"></h2><div id="sB"></div><button class="mb back-btn" id="sBack" type="button" aria-label="' +
-    i18t("common.back") +
-    '"><span class="pxchev" aria-hidden="true"></span></button></div>';
+    '<div class="ov-in subscreen-panel"><h2 id="sT"></h2><div id="sB"></div><button class="mb back-btn" id="sBack" type="button" aria-label="' + i18t("common.back") + '"><span class="pxchev" aria-hidden="true"></span></button></div>';
   gameEl.appendChild(SCR);
   /* ===== Fundos das telas: imagens de assets/loading ===== */
   const SCREEN_BG_FILES = Array.from(
@@ -6848,8 +6829,7 @@
     return h;
   }
   function screenBgUrl(key) {
-    const xb =
-      xmBgFor(key); /* evento de Natal: fundo sazonal (se o arquivo existir) */
+    const xb = xmBgFor(key); /* evento de Natal: fundo sazonal (se o arquivo existir) */
     if (xb) return xb;
     const base = typeof ASSET_DIR !== "undefined" ? ASSET_DIR : "assets/";
     const file =
@@ -6907,18 +6887,19 @@
       bt.className = "mb adcoin";
       bt.innerHTML =
         left > 0
-          ? '<span class="uic i-play"></span> ' +
-            i18t("store.adCoin.free", { amount: AD_COIN }) +
-            " <em>" +
-            left +
-            "/" +
-            AD_COIN_MAX +
-            "</em>"
+          ? '<span class="uic i-play"></span> ' + i18t("store.adCoin.free", { amount: AD_COIN }) + " <em>" +
+          left +
+          "/" +
+          AD_COIN_MAX +
+          "</em>"
           : i18t("store.adCoin.tomorrow");
       if (left <= 0) bt.style.opacity = 0.55;
       bt.onclick = () => {
         if (adGoldUsed() >= AD_COIN_MAX)
-          return deny(bt, i18t("store.adCoin.limit", { max: AD_COIN_MAX }));
+          return deny(
+            bt,
+            i18t("store.adCoin.limit", { max: AD_COIN_MAX }),
+          );
         ADS.rewarded((ok) => {
           if (!ok) return;
           adGoldUsed();
@@ -6936,13 +6917,9 @@
     info.className = "rw rt-info";
     const total = Object.keys(RT_CAT).reduce((a, c) => a + rtPicks(c), 0);
     info.innerHTML =
-      "<span>" +
-      i18t("runes.chosen") +
-      " <b>" +
+      "<span>" + i18t("runes.chosen") + " <b>" +
       total +
-      "/12</b><small>" +
-      i18t("runes.intro") +
-      "</small></span>";
+      "/12</b><small>" + i18t("runes.intro") + "</small></span>";
     b.appendChild(info);
     const grid = document.createElement("div");
     grid.className = "rt-grid";
@@ -6962,17 +6939,14 @@
       C.title +
       "</b><small>" +
       rtPicks(cat) +
-      "/4 " +
-      i18t("runes.chosenShort") +
-      "</small></div>";
+      "/4 " + i18t("runes.chosenShort") + "</small></div>";
     for (const slot of ["key", "t1", "t2", "t3"]) {
       const unl = rtUnlocked(cat, slot),
         row = document.createElement("div");
       row.className = "rt-row" + (unl ? "" : " lk");
       const lbl = document.createElement("div");
       lbl.className = "rt-lbl";
-      lbl.textContent =
-        RT_LBL[slot] + (unl ? "" : " | " + i18t("runes.lockedLower"));
+      lbl.textContent = RT_LBL[slot] + (unl ? "" : " | " + i18t("runes.lockedLower"));
       row.appendChild(lbl);
       const nodes = document.createElement("div");
       nodes.className = "rt-nodes";
@@ -7009,7 +6983,8 @@
     const box = document.createElement("div");
     box.className = "rt-detail";
     if (!runeSel) {
-      box.innerHTML = '<span class="rt-hint">' + i18t("runes.hint") + "</span>";
+      box.innerHTML =
+        '<span class="rt-hint">' + i18t("runes.hint") + '</span>';
       return box;
     }
     const C = RT_CAT[runeSel.cat],
@@ -7023,16 +6998,9 @@
     let status = on
       ? i18t("runes.status.equipped")
       : !unl
-        ? i18t(
-            need === 1
-              ? "runes.status.needsKeystone"
-              : "runes.status.needsPrevious",
-            { count: need, branch: C.title },
-          )
+        ? i18t(need === 1 ? "runes.status.needsKeystone" : "runes.status.needsPrevious", { count: need, branch: C.title })
         : cur
-          ? i18t("runes.status.replaces", {
-              name: (rtFind(runeSel.cat, runeSel.slot, cur) || [0, "?"])[1],
-            })
+          ? i18t("runes.status.replaces", { name: (rtFind(runeSel.cat, runeSel.slot, cur) || [0, "?"])[1] })
           : i18t("runes.status.available");
     box.style.setProperty("--rc", C.color);
     box.innerHTML =
@@ -7059,9 +7027,7 @@
       bt.textContent = i18t("runes.button.locked");
       bt.disabled = true;
     } else {
-      bt.textContent = i18t(cur ? "runes.button.swap" : "runes.button.pick", {
-        cost: cost,
-      });
+      bt.textContent = i18t(cur ? "runes.button.swap" : "runes.button.pick", { cost: cost });
       bt.onclick = () => rtPick(runeSel.cat, runeSel.slot, o[0], b);
     }
     box.appendChild(bt);
@@ -7264,10 +7230,10 @@
     b.insertAdjacentHTML(
       "afterbegin",
       '<div class="rw"><span>Testemunhos <b>' +
-        n +
-        "/" +
-        ACH.length +
-        '</b></span><span id="achGp"></span></div>',
+      n +
+      "/" +
+      ACH.length +
+      '</b></span><span id="achGp"></span></div>',
     );
     if (window.FePGS) {
       const gb = document.createElement("button");
@@ -7276,7 +7242,11 @@
       gb.textContent = "Google Play Games";
       gb.onclick = () =>
         FePGS.showAch().then((ok) => {
-          if (!ok) notify(i18t("ui.play.signInAch"), "warn");
+          if (!ok)
+            notify(
+              i18t("ui.play.signInAch"),
+              "warn",
+            );
         });
       b.querySelector("#achGp").appendChild(gb);
     }
@@ -7310,12 +7280,7 @@
   /* ================= Configurações em seções (menu inicial e pausa) =================
      Links: preencha SOCIAL_LINKS e TERMS_URL. Link vazio = o botão avisa "em breve".
      Ícones das redes: assets/ui/instagram.png, youtube.png, tiktok.png e discord.png (opcionais). */
-  const SOCIAL_LINKS = {
-    instagram: "https://www.instagram.com/fe_survivor_roguelike",
-    youtube: "https://www.youtube.com/@fe_survivor_roguelike",
-    tiktok: "https://www.tiktok.com/@fe_survivor_roguelike",
-    discord: "",
-  };
+  const SOCIAL_LINKS = { instagram: "https://www.instagram.com/fe_survivor_roguelike", youtube: "https://www.youtube.com/@fe_survivor_roguelike", tiktok: "https://www.tiktok.com/@fe_survivor_roguelike", discord: "" };
   const SOCIAL_LABEL = {
     instagram: "Instagram",
     youtube: "YouTube",
@@ -7332,11 +7297,7 @@
     ["about", i18t("settings.tabs.about")],
     ["account", i18t("settings.tabs.account")],
   ];
-  const SET_TABS_RUN = [
-    "audio",
-    "video",
-    "controls",
-  ]; /* na pausa: só o que vale durante a partida */
+  const SET_TABS_RUN = ["audio", "video", "controls"]; /* na pausa: só o que vale durante a partida */
   let setTab = "audio",
     setTabPrev = "";
   let langBusy = false; /* evita duplo toque durante a transição de idioma */
@@ -7378,10 +7339,7 @@
       const d = document.createElement("div");
       d.className = "rw" + (cls ? " " + cls : "");
       d.innerHTML =
-        "<span>" +
-        title +
-        (desc ? "<small>" + desc + "</small>" : "") +
-        "</span>";
+        "<span>" + title + (desc ? "<small>" + desc + "</small>" : "") + "</span>";
       if (ctl) d.appendChild(ctl);
       body.appendChild(d);
       return d;
@@ -7412,7 +7370,7 @@
           if (!SFX.on) {
             try {
               wxStopRain();
-            } catch (e) {}
+            } catch (e) { }
           }
         }
         if (k === "music") musApply();
@@ -7421,7 +7379,7 @@
         if (k === "fx" && !save.set.fx) {
           try {
             wxReset();
-          } catch (e) {}
+          } catch (e) { }
         }
         persist();
         if (k === "vib" && save.set.vib) vib(40); /* teste ao ligar */
@@ -7470,7 +7428,7 @@
           if (SFX._m) SFX._m.gain.value = SFX.vol;
           try {
             wxSyncRainVol();
-          } catch (e) {}
+          } catch (e) { }
           v.querySelector("b").textContent = e.target.value + "%";
           persist();
         };
@@ -7480,14 +7438,8 @@
       /* ---------- Vídeo ---------- */
       video() {
         const GL = [
-          [
-            i18t("settings.video.quality.high.name"),
-            i18t("settings.video.quality.high.desc"),
-          ],
-          [
-            i18t("settings.video.quality.medium.name"),
-            i18t("settings.video.quality.medium.desc"),
-          ],
+          [i18t("settings.video.quality.high.name"), i18t("settings.video.quality.high.desc")],
+          [i18t("settings.video.quality.medium.name"), i18t("settings.video.quality.medium.desc")],
           [
             i18t("settings.video.quality.saver.name"),
             i18t("settings.video.quality.saver.desc"),
@@ -7505,10 +7457,7 @@
           }),
         );
         const LG = [
-          [
-            i18t("settings.video.readability.standard.name"),
-            i18t("settings.video.readability.standard.desc"),
-          ],
+          [i18t("settings.video.readability.standard.name"), i18t("settings.video.readability.standard.desc")],
           [
             i18t("settings.video.readability.enhanced.name"),
             i18t("settings.video.readability.enhanced.desc"),
@@ -7525,17 +7474,11 @@
           }),
         );
         T(
-          i18t("settings.video.hitbox.label") +
-            "<small>" +
-            i18t("settings.video.hitbox.desc") +
-            "</small>",
+          i18t("settings.video.hitbox.label") + "<small>" + i18t("settings.video.hitbox.desc") + "</small>",
           "hitbox",
         );
         T(
-          i18t("settings.video.fx.label") +
-            "<small>" +
-            i18t("settings.video.fx.desc") +
-            "</small>",
+          i18t("settings.video.fx.label") + "<small>" + i18t("settings.video.fx.desc") + "</small>",
           "fx",
         );
         /* Neblina: só na pausa; mínimo 30%; desabilitada se Efeitos visuais OFF (fogPass já depende de fx) */
@@ -7545,9 +7488,7 @@
             fogRow = document.createElement("div");
           fogRow.className = "rw" + (fogOn ? "" : " is-disabled");
           fogRow.innerHTML =
-            "<span>" +
-            i18t("settings.video.fog.label") +
-            "<small>" +
+            "<span>" + i18t("settings.video.fog.label") + "<small>" +
             (fogOn
               ? i18t("settings.video.fog.descOn")
               : i18t("settings.video.fog.descOff")) +
@@ -7572,23 +7513,14 @@
         row(
           i18t("settings.video.fps.title"),
           i18t("settings.video.fps.desc"),
-          btn(
-            save.set.fps
-              ? save.set.fps + " FPS"
-              : i18t("settings.video.fps.noLimit"),
-            () => {
-              save.set.fps =
-                FP[(FP.indexOf(save.set.fps || 0) + 1) % FP.length];
-              persist();
-              again();
-            },
-          ),
+          btn(save.set.fps ? save.set.fps + " FPS" : i18t("settings.video.fps.noLimit"), () => {
+            save.set.fps = FP[(FP.indexOf(save.set.fps || 0) + 1) % FP.length];
+            persist();
+            again();
+          }),
         );
         T(
-          i18t("settings.video.showFps.label") +
-            "<small>" +
-            i18t("settings.video.showFps.desc") +
-            "</small>",
+          i18t("settings.video.showFps.label") + "<small>" + i18t("settings.video.showFps.desc") + "</small>",
           "showfps",
         );
       },
@@ -7612,47 +7544,31 @@
         row(
           i18t("settings.controls.joystick.title"),
           i18t("settings.controls.joystick.desc") + only,
-          btn(
-            joyFixed()
-              ? i18t("settings.controls.joystick.fixed")
-              : i18t("settings.controls.joystick.floating"),
-            () => {
-              save.set.joyfix = joyFixed() ? 0 : 1;
-              persist();
-              joySync();
-              again();
-            },
-          ),
+          btn(joyFixed() ? i18t("settings.controls.joystick.fixed") : i18t("settings.controls.joystick.floating"), () => {
+            save.set.joyfix = joyFixed() ? 0 : 1;
+            persist();
+            joySync();
+            again();
+          }),
           tch,
         );
         row(
           i18t("settings.controls.joystickSide.title"),
-          i18t("settings.controls.joystickSide.desc") + only,
-          btn(
-            joyRight()
-              ? i18t("settings.controls.joystickSide.right")
-              : i18t("settings.controls.joystickSide.left"),
-            () => {
-              save.set.joyside = joyRight() ? 0 : 1;
-              persist();
-              joySync();
-              again();
-            },
-          ),
+          i18t("settings.controls.joystickSide.desc") +
+          only,
+          btn(joyRight() ? i18t("settings.controls.joystickSide.right") : i18t("settings.controls.joystickSide.left"), () => {
+            save.set.joyside = joyRight() ? 0 : 1;
+            persist();
+            joySync();
+            again();
+          }),
           tch,
         );
         T(
-          i18t("settings.controls.vibration.label") +
-            "<small>" +
-            i18t("settings.controls.vibration.desc") +
-            "</small>",
+          i18t("settings.controls.vibration.label") + "<small>" + i18t("settings.controls.vibration.desc") + "</small>",
           "vib",
         );
-        const VL = [
-            i18t("settings.controls.vibrationLevel.low"),
-            i18t("settings.controls.vibrationLevel.normal"),
-            i18t("settings.controls.vibrationLevel.strong"),
-          ],
+        const VL = [i18t("settings.controls.vibrationLevel.low"), i18t("settings.controls.vibrationLevel.normal"), i18t("settings.controls.vibrationLevel.strong")],
           vi = clamp(save.set.vibi == null ? 1 : save.set.vibi, 0, 2);
         row(
           i18t("settings.controls.vibrationStrength.title"),
@@ -7666,10 +7582,7 @@
           save.set.vib ? "" : "is-disabled",
         );
         T(
-          i18t("settings.access.autoPause.label") +
-            "<small>" +
-            i18t("settings.access.autoPause.desc") +
-            "</small>",
+          i18t("settings.access.autoPause.label") + "<small>" + i18t("settings.access.autoPause.desc") + "</small>",
           "auto",
         );
         /* v0.72: altura da câmera (vale durante a partida; no menu inicial o controle aparece desativado) */
@@ -7682,11 +7595,8 @@
             camFmt = (v) => String(Math.round(v * 10) / 10) + "×";
           camRow.className = "rw cam-row" + (camLive ? "" : " is-disabled");
           camRow.innerHTML =
-            "<span>" +
-            i18t("settings.controls.camera.title") +
-            "<small>" +
-            i18t("settings.controls.camera.desc") +
-            "</small></span>";
+            "<span>" + i18t("settings.controls.camera.title") + "<small>" +
+            i18t("settings.controls.camera.desc") + "</small></span>";
           camCtl.className = "cam-ctl";
           camLb.className = "cam-val";
           camLb.textContent = camFmt(camVal());
@@ -7696,10 +7606,7 @@
           camRg.step = "1";
           camRg.value = String(Math.round(camVal() * 10));
           camRg.className = "setting-range";
-          camRg.setAttribute(
-            "aria-label",
-            i18t("settings.controls.camera.title"),
-          );
+          camRg.setAttribute("aria-label", i18t("settings.controls.camera.title"));
           pxRange(camRg);
           /* v0.72: enquanto arrasta o slider, o painel e a pausa ficam transparentes (html.cam-peek) para ver a altura
              da câmera ao vivo; ao soltar, tudo volta. Teclado: volta ~0,9 s depois do último ajuste. */
@@ -7737,19 +7644,12 @@
             i18t("settings.access.tutorial.desc"),
             btn(i18t("settings.common.play"), () => TUT.start(false)),
           );
-        row(
-          i18t("settings.access.howToPlay.title"),
-          i18t("settings.access.howToPlay.desc"),
-          btn(i18t("settings.common.open"), () => showHelp()),
-        );
+        row(i18t("settings.access.howToPlay.title"), i18t("settings.access.howToPlay.desc"), btn(i18t("settings.common.open"), () => showHelp()));
       },
       /* ---------- Acessibilidade ---------- */
       access() {
         T(
-          i18t("settings.access.sansFont.label") +
-            "<small>" +
-            i18t("settings.access.sansFont.desc") +
-            "</small>",
+          i18t("settings.access.sansFont.label") + "<small>" + i18t("settings.access.sansFont.desc") + "</small>",
           "sysfont",
         );
       },
@@ -7761,12 +7661,7 @@
         const I = window.FEI18N;
         const list = I ? I.getAvailableLocales() : [];
         if (!list.length) {
-          row(
-            i18t("settings.tabs.language"),
-            "",
-            btn("PORTUGUÊS (BR)", () => {}),
-            "is-disabled",
-          );
+          row(i18t("settings.tabs.language"), "", btn("PORTUGUÊS (BR)", () => { }), "is-disabled");
           return;
         }
         hdg(I.t("settings.language.title"));
@@ -7785,8 +7680,7 @@
           bt.setAttribute("role", "radio");
           bt.setAttribute("aria-checked", L.current ? "true" : "false");
           bt.setAttribute("lang", L.code);
-          const url =
-            window.FEFlags && L.flag ? window.FEFlags.url(L.flag) : "";
+          const url = window.FEFlags && L.flag ? window.FEFlags.url(L.flag) : "";
           if (url) {
             const fl = document.createElement("img");
             fl.className = "lang-flag";
@@ -7811,9 +7705,7 @@
             if (!I.setLocale(L.code)) return; /* grava a preferência */
             langBusy = true;
             persist();
-            try {
-              sessionStorage.setItem("fe_reopen_lang", "1");
-            } catch (e) {}
+            try { sessionStorage.setItem("fe_reopen_lang", "1"); } catch (e) { }
             const ov = document.createElement("div");
             ov.className = "lang-applying";
             ov.setAttribute("role", "status");
@@ -7825,9 +7717,7 @@
               ov.appendChild(f2);
             }
             const tt = document.createElement("div");
-            tt.textContent = I.t(
-              "settings.language.applying",
-            ); /* já no idioma escolhido */
+            tt.textContent = I.t("settings.language.applying"); /* já no idioma escolhido */
             ov.appendChild(tt);
             document.body.appendChild(ov);
             setTimeout(() => window.location.reload(), 500);
@@ -7848,11 +7738,7 @@
               "mailto:" +
                 SUPPORT_EMAIL +
                 "?subject=" +
-                encodeURIComponent(
-                  I.t("settings.language.reportSubject", {
-                    lang: I.getLocale(),
-                  }),
-                ),
+                encodeURIComponent(I.t("settings.language.reportSubject", { lang: I.getLocale() })),
             ),
           ),
         );
@@ -7883,17 +7769,14 @@
             openExt(
               IS_NATIVE
                 ? "market://details?id=" + PLAY_APP_ID
-                : "https://play.google.com/store/apps/details?id=" +
-                    PLAY_APP_ID,
+                : "https://play.google.com/store/apps/details?id=" + PLAY_APP_ID,
             ),
           ),
         );
         row(
           i18t("settings.about.support.title"),
           i18t("settings.about.support.desc"),
-          btn(i18t("settings.about.support.button"), () =>
-            openExt("mailto:" + SUPPORT_EMAIL),
-          ),
+          btn(i18t("settings.about.support.button"), () => openExt("mailto:" + SUPPORT_EMAIL)),
         );
         hdg(i18t("settings.about.desktopDemoHeading"));
         const demo = document.createElement("iframe");
@@ -7904,10 +7787,8 @@
         demo.height = "173";
         demo.title = "Fé Survivor: Roguelike Bíblico no itch.io";
         const demoLink = document.createElement("a");
-        demoLink.href =
-          "https://anjeoidualc-frozen.itch.io/fe-survivor-roguelike-biblico";
-        demoLink.textContent =
-          "Fé Survivor: Roguelike Bíblico by anjeoidualc-frozen";
+        demoLink.href = "https://anjeoidualc-frozen.itch.io/fe-survivor-roguelike-biblico";
+        demoLink.textContent = "Fé Survivor: Roguelike Bíblico by anjeoidualc-frozen";
         demo.appendChild(demoLink);
         body.appendChild(demo);
         hdg(i18t("settings.about.social"));
@@ -7926,10 +7807,7 @@
           x.onclick = () =>
             SOCIAL_LINKS[k]
               ? openExt(SOCIAL_LINKS[k])
-              : notify(
-                  i18t("settings.about.socialSoon", { name: SOCIAL_LABEL[k] }),
-                  "warn",
-                );
+              : notify(i18t("settings.about.socialSoon", { name: SOCIAL_LABEL[k] }), "warn");
           soc.appendChild(x);
         });
         body.appendChild(soc);
@@ -7957,9 +7835,7 @@
         row(
           i18t("settings.account.playerId.title"),
           i18t("settings.account.playerId.desc"),
-          btn(id, () =>
-            shareCopy(id, i18t("settings.account.playerId.copied")),
-          ),
+          btn(id, () => shareCopy(id, i18t("settings.account.playerId.copied"))),
         );
         hdg(i18t("settings.account.cloud.heading"));
         const cOk = Cloud.can(),
@@ -7967,42 +7843,26 @@
           st = !cOk
             ? i18t("settings.common.appOnly")
             : i18t("settings.account.cloud.status", {
-                state:
-                  window.FePGS && FePGS.signed
-                    ? i18t("settings.account.cloud.connected")
-                    : i18t("settings.account.cloud.disconnected"),
-                backup: save.set.cloudAt
-                  ? i18t("settings.account.cloud.lastBackup", {
-                      date: cloudDate(save.set.cloudAt),
-                    })
-                  : i18t("settings.account.cloud.noBackup"),
-              });
+              state: window.FePGS && FePGS.signed ? i18t("settings.account.cloud.connected") : i18t("settings.account.cloud.disconnected"),
+              backup: save.set.cloudAt
+                ? i18t("settings.account.cloud.lastBackup", { date: cloudDate(save.set.cloudAt) })
+                : i18t("settings.account.cloud.noBackup"),
+            });
         row(
           i18t("settings.account.cloud.save.title"),
           st,
-          run(
-            btn(i18t("settings.account.cloud.save.button")),
-            i18t("settings.account.cloud.save.busy"),
-            () => Cloud.save(true),
-          ),
+          run(btn(i18t("settings.account.cloud.save.button")), i18t("settings.account.cloud.save.busy"), () => Cloud.save(true)),
           off,
         );
         row(
           i18t("settings.account.cloud.restore.title"),
           i18t("settings.account.cloud.restore.desc"),
-          run(
-            btn(i18t("settings.common.restore")),
-            i18t("settings.account.cloud.restore.busy"),
-            () => Cloud.restore(),
-          ),
+          run(btn(i18t("settings.common.restore")), i18t("settings.account.cloud.restore.busy"), () => Cloud.restore()),
           off,
         );
         {
           const tr = T(
-            i18t("settings.account.cloud.auto.label") +
-              "<small>" +
-              i18t("settings.account.cloud.auto.desc") +
-              "</small>",
+            i18t("settings.account.cloud.auto.label") + "<small>" + i18t("settings.account.cloud.auto.desc") + "</small>",
             "cloudauto",
           );
           if (!cOk) tr.classList.add("is-disabled");
@@ -8011,11 +7871,7 @@
         row(
           i18t("settings.account.purchases.restoreTitle"),
           i18t("settings.account.purchases.restoreDesc"),
-          run(
-            btn(i18t("settings.common.restore")),
-            i18t("settings.account.purchases.restoreBusy"),
-            () => Billing.restore(),
-          ),
+          run(btn(i18t("settings.common.restore")), i18t("settings.account.purchases.restoreBusy"), () => Billing.restore()),
         );
         hdg(i18t("settings.account.data.heading"));
         let t = 0;
@@ -8047,15 +7903,7 @@
   }
   $("#playBtn").insertAdjacentHTML(
     "afterend",
-    '<div class="menu-actions"><button class="mb" id="mHero"></button><button class="mb" id="mShop">' +
-      i18t("menu.shop") +
-      '</button><button class="mb" id="mAch">' +
-      i18t("menu.achievements") +
-      '</button><button class="mb" id="mRank">' +
-      i18t("menu.ranking") +
-      '</button><button class="mb" id="mSet">' +
-      i18t("screen.settings") +
-      "</button></div>",
+    '<div class="menu-actions"><button class="mb" id="mHero"></button><button class="mb" id="mShop">' + i18t("menu.shop") + '</button><button class="mb" id="mAch">' + i18t("menu.achievements") + '</button><button class="mb" id="mRank">' + i18t("menu.ranking") + '</button><button class="mb" id="mSet">' + i18t("screen.settings") + '</button></div>',
   );
   $("#mShop").onclick = () => scr("shop", renderShop);
   $("#mAch").onclick = () => scr("achievements", renderAch);
@@ -8068,7 +7916,7 @@
       setTab = "lang";
       setTimeout(() => $("#mSet") && $("#mSet").click(), 0);
     }
-  } catch (e) {}
+  } catch (e) { }
 
   const RUN = { spawn: 1, coin: 1 };
   function goRun() {
@@ -8108,8 +7956,7 @@
        ASSET_MANIFEST.sprites (isso continua funcionando com a flag em false). */
     ASSET_SPRITE_FILES = false;
   const ASSET_MANIFEST = {
-    sprites: {
-      ark: "sprites/ark.png",
+    sprites: {ark: "sprites/ark.png",
       bread: "sprites/bread.png",
       coin: "sprites/coin.png",
       cross: "sprites/cross.png",
@@ -8128,37 +7975,14 @@
     ui: {},
     /* Cena oficial da abertura (antes da splash Snow Studio): assets/loading/video_oficial.mp4 e assets/loading/imagem_oficial.png.
        Para voltar às 21 cenas aleatórias, remova o bloco 'scenes' abaixo. */
-    loading: {
-      scenes: [
-        {
-          video: "loading/video_oficial.mp4",
-          image: "loading/imagem_oficial.png",
-        },
-      ],
-    },
+    loading: { scenes: [{ video: "loading/video_oficial.mp4", image: "loading/imagem_oficial.png" }] },
     modes:
       {} /* opcional: { dawn: 'modes/amanhecer.jpg', vigil: '...', upcoming: '...' } */,
     sfx: {},
     music: {
-      menu: [
-        "music/music_menus.mp3",
-        "music/music_menus_2.mp3",
-        "music/music_menus_3.mp3",
-        "music/music_menus_4.mp3",
-      ],
-      run: [
-        "music/run.mp3",
-        "music/run_2.mp3",
-        "music/run_3.mp3",
-        "music/run_4.mp3",
-      ],
-      boss: [
-        "music/boss.mp3",
-        "music/boss_2.mp3",
-        "music/boss_3.mp3",
-        "music/boss_4.mp3",
-        "music/boss_5.mp3",
-      ],
+      menu: ["music/music_menus.mp3", "music/music_menus_2.mp3", "music/music_menus_3.mp3", "music/music_menus_4.mp3"],
+      run: ["music/run.mp3", "music/run_2.mp3", "music/run_3.mp3", "music/run_4.mp3"],
+      boss: ["music/boss.mp3", "music/boss_2.mp3", "music/boss_3.mp3", "music/boss_4.mp3", "music/boss_5.mp3"],
     },
   };
   const ASSET_LOG = { ok: [], miss: [] },
@@ -8357,8 +8181,8 @@
     );
     console.log(
       "Não encontrados, usando o desenho do código (" +
-        ASSET_LOG.miss.length +
-        "):",
+      ASSET_LOG.miss.length +
+      "):",
       ASSET_LOG.miss.join(", "),
     );
   };
@@ -8378,9 +8202,9 @@
             c.preservesPitch =
               c.mozPreservesPitch =
               c.webkitPreservesPitch =
-                false;
+              false;
           }
-          c.play().catch(() => {});
+          c.play().catch(() => { });
         };
       },
       { once: true },
@@ -8397,7 +8221,7 @@
     a._f = 0;
     try {
       a.volume = 0;
-    } catch (e) {}
+    } catch (e) { }
     nxFade(a, 1, 900);
   }
   function nxMusOut(a) {
@@ -8405,7 +8229,7 @@
     nxFade(a, 0, 600, () => {
       try {
         a.pause();
-      } catch (e) {}
+      } catch (e) { }
       a._f = 1;
     });
   }
@@ -8428,7 +8252,7 @@
     a.volume = clamp(save.set.mvol * nxMusMul(a), 0, 1);
     if (save.set.music && !ADS.busy && !document.hidden) {
       const p = a.play();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) p.catch(() => { });
     } else a.pause();
   }
   /* sorteia uma das faixas da categoria (nunca repete a anterior, se houver 2+) e toca até acabar; ao fim sorteia outra */
@@ -8445,7 +8269,7 @@
     musLast[musCur] = musTrk;
     try {
       musTrk.currentTime = 0;
-    } catch (e) {}
+    } catch (e) { }
     musApply();
     nxMusIn(musTrk);
   }
@@ -8508,9 +8332,7 @@
   }
   let viewHero = null;
   function updHeroBtn() {
-    $("#mHero").textContent = i18t("daily.hero", {
-      name: HEROES[selHero].name,
-    });
+    $("#mHero").textContent = i18t("daily.hero", { name: HEROES[selHero].name });
   }
   /* Retrato: colorido se liberado; silhueta preta fixa se bloqueado (sem data-hero → animação do menu não sobrescreve) */
   /* reveal: herói bloqueado mostrado com o sprite original e animado (usado na Loja); sem reveal vira silhueta preta */
@@ -8564,14 +8386,14 @@
       d.insertAdjacentHTML(
         "beforeend",
         "<h3>" +
-          x.name +
-          '</h3><div class="role">' +
-          (x.locked
-            ? i18t("hero.locked")
-            : k === selHero
-              ? '<span class="uic i-check"></span> ' + i18t("hero.selected")
-              : "&nbsp;") +
-          "</div>",
+        x.name +
+        '</h3><div class="role">' +
+        (x.locked
+          ? i18t("hero.locked")
+          : k === selHero
+            ? '<span class="uic i-check"></span> ' + i18t("hero.selected")
+            : "&nbsp;") +
+        "</div>",
       );
       d.onclick = () => {
         viewHero = k;
@@ -8616,8 +8438,7 @@
       '</b><span class="hero-detail-role">' +
       (X.locked
         ? '<span class="uic i-lock"></span> ' + H.role
-        : H.role +
-          (X.ch ? "" : " | " + i18t("hero.masteryLevel", { level: mlv(v) }))) +
+        : H.role + (X.ch ? "" : " | " + i18t("hero.masteryLevel", { level: mlv(v) }))) +
       "</span></div>" +
       h(i18t("hero.section.attributes")) +
       attr(
@@ -8626,18 +8447,8 @@
         String(H.hp),
         cl(3 + Math.round(dh / (1.5 * HPS))),
       ) +
-      attr(
-        "sword",
-        i18t("hero.attr.power"),
-        sgz(dd, "%"),
-        cl(3 + Math.round(dd / 10)),
-      ) +
-      attr(
-        "boots",
-        i18t("hero.attr.steps"),
-        String(H.spd),
-        cl(3 + Math.round(dp / 6)),
-      ) +
+      attr("sword", i18t("hero.attr.power"), sgz(dd, "%"), cl(3 + Math.round(dd / 10))) +
+      attr("boots", i18t("hero.attr.steps"), String(H.spd), cl(3 + Math.round(dp / 6))) +
       attr(
         "wisdom",
         i18t("hero.attr.wisdom"),
@@ -8712,35 +8523,20 @@
           h(i18t("hero.section.personalGrace")) +
           (X.grace
             ? "<b>" +
-              X.grace.n +
-              '</b><div class="hero-muted">' +
-              X.grace.d +
-              "</div>"
-            : "<b>" +
-              i18t("hero.noGraceLib.name") +
-              '</b><div class="hero-muted">' +
-              i18t("hero.noGraceLib.desc") +
-              "</div>") +
+            X.grace.n +
+            '</b><div class="hero-muted">' +
+            X.grace.d +
+            "</div>"
+            : '<b>' + i18t("hero.noGraceLib.name") + '</b><div class="hero-muted">' + i18t("hero.noGraceLib.desc") + '</div>') +
           h(i18t("hero.section.mastery")) +
           (X.ch
-            ? '<b class="hero-blood">' +
-              i18t("hero.noMastery.name") +
-              '</b><div class="hero-muted">' +
-              i18t("hero.noMastery.desc") +
-              "</div>"
+            ? '<b class="hero-blood">' + i18t("hero.noMastery.name") + '</b><div class="hero-muted">' + i18t("hero.noMastery.desc") + '</div>'
             : nx
               ? '<b class="hero-gold">' +
-                i18t("hero.nextMastery", {
-                  n: l + 1,
-                  name: nx[0].toUpperCase(),
-                }) +
-                '</b><div class="hero-muted">' +
-                i18t("hero.masteryReq", {
-                  perk: nx[1],
-                  quest: MQ[l - 1],
-                  hero: X.name,
-                }) +
-                "</div>"
+              i18t("hero.nextMastery", { n: l + 1, name: nx[0].toUpperCase() }) +
+              '</b><div class="hero-muted">' +
+              i18t("hero.masteryReq", { perk: nx[1], quest: MQ[l - 1], hero: X.name }) +
+              "</div>"
               : '<b class="hero-gold">' + i18t("hero.maxMastery") + "</b>");
       }
     }
@@ -8763,11 +8559,7 @@
   $("#mHero").onclick = () => scr("hero", renderHeroes);
   $("#menuBtn").insertAdjacentHTML(
     "afterend",
-    '<button id="setBtn" class="mb" type="button">' +
-      i18t("screen.settings") +
-      '</button><button id="evoBtn" class="mb" type="button">' +
-      i18t("screen.evolutions") +
-      "</button>",
+    '<button id="setBtn" class="mb" type="button">' + i18t("screen.settings") + '</button><button id="evoBtn" class="mb" type="button">' + i18t("screen.evolutions") + '</button>',
   );
   $("#setBtn").onclick = () => scr("settings", renderSet);
   $("#evoBtn").onclick = () => scr("evolutions", renderEvoGlossary);
@@ -8870,10 +8662,7 @@
      Deserto de Sur ← "Leviatã Vencido" (b4, derrote o 4º chefe) | Vale da Sombra ← "Dragão Vencido" (b5, derrote o chefe final).
      Na bateria de 60 partidas (Davi no Vale de Elá): Leviatã caiu em 38% das partidas e o Dragão em 25% (Legião 94%, Belzebu 81%).
      Para ajustar a dificuldade basta trocar o id da conquista aqui. A compra (save.iap) continua liberando o mundo. Elá é sempre aberto. */
-  const WORLD_ACH = {
-    world1: ["b4", BOSSES[3].name],
-    world2: ["b5", BOSSES[4].name],
-  };
+  const WORLD_ACH = { world1: ["b4", BOSSES[3].name], world2: ["b5", BOSSES[4].name] };
   const achDone = (id) => !!(save.ach && save.ach[id]);
   const worldOwned = (i) =>
     !!(WORLDS[i] && WORLDS[i].key && save.iap[WORLDS[i].key]);
@@ -8887,10 +8676,9 @@
       a = w && w.key && WORLD_ACH[w.key];
     if (!a) return "";
     const row = ACH.find((x) => x[0] === a[0]);
-    return i18t("worlds.freeUnlock", {
-      achievement: row ? row[1] : a[0],
-      boss: a[1],
-    });
+    return (
+      i18t("worlds.freeUnlock", { achievement: row ? row[1] : a[0], boss: a[1] })
+    );
   }
   /* ---- Evento sazonal: janela de datas (config em registry.js → events). Relógio local, UTC-3 como o dayKey(). ---- */
   const EVENTS = FE_CONTENT.events || {};
@@ -8901,10 +8689,10 @@
     return k >= c.start && k <= c.end;
   }
   const wOpen = (i) =>
-      !!WORLDS[i] &&
-      (WORLDS[i].event
-        ? evActive(WORLDS[i].event)
-        : !WORLDS[i].key || worldOwned(i) || worldByAch(i)),
+    !!WORLDS[i] &&
+    (WORLDS[i].event
+      ? evActive(WORLDS[i].event)
+      : !WORLDS[i].key || worldOwned(i) || worldByAch(i)),
     curW = () => WORLDS[wOpen(save.world) ? save.world : 0],
     _mr0 = Math.random;
   const mul = (a) => () => {
@@ -8921,9 +8709,9 @@
     "-" +
     String(d.getDate()).padStart(2, "0");
   const spDate = () =>
-      new Date(
-        Date.now() - 10800000,
-      ) /* America/Sao_Paulo = UTC-3 (sem horário de verão desde 2019) */,
+    new Date(
+      Date.now() - 10800000,
+    ) /* America/Sao_Paulo = UTC-3 (sem horário de verão desde 2019) */,
     dayKey = () => {
       const d = spDate();
       return (
@@ -9032,18 +8820,13 @@
     $("#endSum").insertAdjacentHTML(
       "beforeend",
       "<div><b>" +
-        sc +
-        "</b>" +
-        i18t("ui.daily.points") +
-        (nb ? '<br><span class="newrec">MELHOR DO DIA</span>' : "") +
-        "</div>" +
-        (bonus
-          ? "<div><b>+" +
-            bonus +
-            "</b>" +
-            i18t("daily.bonusLine", { streak: D.streak }) +
-            "</div>"
-          : ""),
+      sc +
+      "</b>" + i18t("ui.daily.points") +
+      (nb ? '<br><span class="newrec">MELHOR DO DIA</span>' : "") +
+      "</div>" +
+      (bonus
+        ? "<div><b>+" + bonus + "</b>" + i18t("daily.bonusLine", { streak: D.streak }) + "</div>"
+        : ""),
     );
   };
   ["#againBtn"].forEach((s) =>
@@ -9090,9 +8873,7 @@
         "</b><small>" +
         (ok
           ? w.d
-          : worldHint(i) +
-            " " +
-            i18t("worlds.orBuy", { price: Billing.priceOf(w.key) })) +
+          : worldHint(i) + " " + i18t("worlds.orBuy", { price: Billing.priceOf(w.key) })) +
         "</small></span>";
       d.onclick = () => {
         if (!ok) {
@@ -9120,24 +8901,16 @@
       i18t("daily.hero", { name: HEROES[c.hero].name }) +
       "<br>" +
       i18t("daily.world", { name: w.n }) +
-      '</small></span></div><div class="rw"><span>' +
-      i18t("daily.bestToday") +
-      " <b>" +
+      '</small></span></div><div class="rw"><span>' + i18t("daily.bestToday") + ' <b>' +
       (D.date === c.k ? D.best : "—") +
       "</b><small>" +
       i18t("daily.streakLine", {
         streak: str,
         bonus: done
           ? i18t("daily.claimed")
-          : i18t("daily.bonusRule", {
-              base: ECO.DAILY_BASE,
-              win: ECO.DAILY_WIN,
-              step: ECO.DAILY_STREAK_STEP,
-            }),
+          : i18t("daily.bonusRule", { base: ECO.DAILY_BASE, win: ECO.DAILY_WIN, step: ECO.DAILY_STREAK_STEP }),
       }) +
-      '</small></span></div><div class="rw"><span>' +
-      i18t("daily.nextIn") +
-      ' <b id="dCount">--:--:--</b></span></div>';
+      '</small></span></div><div class="rw"><span>' + i18t("daily.nextIn") + ' <b id="dCount">--:--:--</b></span></div>';
     const g = document.createElement("button");
     g.className = "mb daily-action";
     g.textContent = i18t(done ? "daily.playAgain" : "daily.start");
@@ -9248,9 +9021,7 @@
     }
     ctx.drawImage(FOGC.c, 0, 0);
     ctx.save();
-    const lxLite =
-      lxEnvKey() === "L" ||
-      lxEnvKey() === "S"; /* Lúcifer: o Reino de Luz não escurece com o chefe */
+    const lxLite = lxEnvKey() === "L" || lxEnvKey() === "S"; /* Lúcifer: o Reino de Luz não escurece com o chefe */
     if (xt > 0.01 && !lxLite) {
       ctx.fillStyle = "rgba(25,0,12," + xt * 0.4 * dk + ")";
       ctx.fillRect(0, 0, VW, VH);
@@ -9360,14 +9131,14 @@
         setTimeout(() => {
           try {
             src.stop();
-          } catch (e) {}
+          } catch (e) { }
         }, 500);
       } else {
         try {
           src.stop();
-        } catch (e) {}
+        } catch (e) { }
       }
-    } catch (e) {}
+    } catch (e) { }
     WX.rainOn = false;
     WX.rainNodes = null;
   }
@@ -9379,7 +9150,7 @@
           SFX.ctx.currentTime,
           0.05,
         );
-      } catch (e) {}
+      } catch (e) { }
     }
   }
   function wxReset() {
@@ -9582,10 +9353,7 @@
   const activeSkillCountLabel = (g) =>
     activeSkillLimit(g) === Infinity
       ? i18t("levelUp.actives.unlimited", { count: g.A ? g.A.length : 0 })
-      : i18t("levelUp.actives.limited", {
-          count: g.A ? g.A.length : 0,
-          max: activeSkillLimit(g),
-        });
+      : i18t("levelUp.actives.limited", { count: g.A ? g.A.length : 0, max: activeSkillLimit(g) });
   const ACTIVE_BEHAVIOR_HANDLERS = {
     judgment_wave(g, l, id) {
       const ev = g.activeTrees && g.activeTrees[id],
@@ -9784,10 +9552,7 @@
           gold: true,
         });
       toast(
-        i18t("ui.powers.stopped", {
-          name: ACT[id].n,
-          seconds: Math.round(seconds * 10) / 10,
-        }),
+        i18t("ui.powers.stopped", { name: ACT[id].n, seconds: Math.round(seconds * 10) / 10 }),
       );
     },
     attack_speed_buff(g, l, id) {
@@ -9809,11 +9574,7 @@
       SFX.play("dash");
       burst(p.x, p.y, 12, "#ffe08a", 80);
       toast(
-        i18t("ui.powers.attackBuff", {
-          name: ACT[id].n,
-          pct: Math.round(bonus * 100),
-          seconds: Math.round(seconds * 10) / 10,
-        }),
+        i18t("ui.powers.attackBuff", { name: ACT[id].n, pct: Math.round(bonus * 100), seconds: Math.round(seconds * 10) / 10 }),
       );
     },
   };
@@ -9823,10 +9584,10 @@
       if (typeof handler !== "function")
         throw new Error(
           "[Content] Active " +
-            id +
-            " has no engine handler for " +
-            definition.behavior +
-            ".",
+          id +
+          " has no engine handler for " +
+          definition.behavior +
+          ".",
         );
       return [id, { ...definition, go: (g, level) => handler(g, level, id) }];
     }),
@@ -9896,15 +9657,7 @@
     g.A.push(id);
     g.acd[id] = 6;
     g.sel = g.A.length - 1;
-    toast(
-      i18t("actives.slotToast", {
-        name: ACT[id].n,
-        control: i18t(
-          TOUCH_UI ? "levelUp.control.button" : "levelUp.control.key",
-        ),
-        n: g.A.length,
-      }),
-    );
+    toast(i18t("actives.slotToast", { name: ACT[id].n, control: i18t(TOUCH_UI ? "levelUp.control.button" : "levelUp.control.key"), n: g.A.length }));
     return true;
   }
   function useAct(i) {
@@ -9914,17 +9667,14 @@
     const id = g.A[i];
     if (!id) return;
     if (g.p && g.p.stasisT > 0) {
-      toast(i18t("actives.stasis"));
+      toast(
+        i18t("actives.stasis"),
+      );
       return;
     }
     g.sel = i;
     if (g.acd[id] > 0) {
-      toast(
-        i18t("ui.powers.cooldown", {
-          name: ACT[id].n,
-          seconds: Math.ceil(g.acd[id]),
-        }),
-      );
+      toast(i18t("ui.powers.cooldown", { name: ACT[id].n, seconds: Math.ceil(g.acd[id]) }));
       deny(AC.children[i], null);
       return;
     }
@@ -9948,14 +9698,14 @@
       b.setAttribute(
         "data-tip",
         actTip(id, g) +
-          (ev
-            ? " | " +
-              EVOLUTION_TREES.active[id].paths[ev.path].name +
-              (ev.tier
-                ? " | MAESTRIA " +
-                  EVOLUTION_TREES.active[id].paths[ev.path].node.name
-                : "")
-            : ""),
+        (ev
+          ? " | " +
+          EVOLUTION_TREES.active[id].paths[ev.path].name +
+          (ev.tier
+            ? " | MAESTRIA " +
+            EVOLUTION_TREES.active[id].paths[ev.path].node.name
+            : "")
+          : ""),
       );
       if (ev)
         b.style.setProperty("--evo-color", evoAccent(id, ev.path, !!ev.tier));
@@ -9995,18 +9745,11 @@
             ? ' style="--evo-color:' + evoAccent(id, ev.path, !!ev.tier) + '"'
             : "") +
           ' data-tip="' +
-          i18t("actives.tip", {
-            name: ACT[id].n,
-            level: g.al[id],
-            control: i18t(
-              TOUCH_UI ? "levelUp.control.button" : "levelUp.control.key",
-            ),
-            n: g.A.indexOf(id) + 1,
-          }) +
+          i18t("actives.tip", { name: ACT[id].n, level: g.al[id], control: i18t(TOUCH_UI ? "levelUp.control.button" : "levelUp.control.key"), n: g.A.indexOf(id) + 1 }) +
           (label
             ? " | " +
-              label.name +
-              (ev.tier ? " | Maestria: " + label.node.name : "")
+            label.name +
+            (ev.tier ? " | Maestria: " + label.node.name : "")
             : "") +
           '"><img alt="" src="' +
           gameIconURL(id, "active") +
@@ -10075,10 +9818,7 @@
       g.fin = 1;
       g.tFin = g.t + 10;
       g.tFr = g.t + 30;
-      banner(
-        i18t("gameplay.banner.finalHour.title"),
-        i18t("gameplay.banner.finalHour.sub"),
-      );
+      banner(i18t("gameplay.banner.finalHour.title"), i18t("gameplay.banner.finalHour.sub"));
       SFX.play("boss");
       g.shake = 0.5;
       $("#timer").style.color = "#ff6b5e";
@@ -10165,7 +9905,7 @@
       if (r.dataset.c) {
         try {
           localStorage.removeItem(SAVE_KEY);
-        } catch (e) {}
+        } catch (e) { }
         location.reload();
       } else {
         r.dataset.c = 1;
@@ -10265,14 +10005,10 @@
       l = g.al[id];
     let d = A.d;
     if (id === "shepherd")
-      d = i18t("actives.shepherdHeal", {
-        pct: Math.round((0.2 + 0.05 * l) * 100),
-      });
+      d = i18t("actives.shepherdHeal", { pct: Math.round((0.2 + 0.05 * l) * 100) });
     else if (id === "refuge") d = i18t("actives.refuge", { seconds: 4 + l });
     else if (id === "sunstop")
-      d = i18t("actives.sunstop", {
-        seconds: window.FEI18N.formatNumber(2.75 + 0.25 * l),
-      });
+      d = i18t("actives.sunstop", { seconds: window.FEI18N.formatNumber(2.75 + 0.25 * l) });
     else if (id === "handsbattle")
       d = i18t("ui.powers.speedBuff", { pct: 100, seconds: 4.5 + 0.5 * l });
     return (
@@ -10374,12 +10110,12 @@
       }, 35000);
       if (IS_NATIVE) notify(i18t("ads.loading"), "info");
       const start = () => {
-          clearTimeout(ldT);
-          ADS.loading = false;
-          ADS.busy = true;
-          SFX.on = false;
-          if (musTrk) musTrk.pause();
-        },
+        clearTimeout(ldT);
+        ADS.loading = false;
+        ADS.busy = true;
+        SFX.on = false;
+        if (musTrk) musTrk.pause();
+      },
         done = (ok) => {
           clearTimeout(ldT);
           ADS.loading = false;
@@ -10395,7 +10131,9 @@
           adFinished: () => done(true),
           adError: (m) => {
             adMsg(
-              typeof m === "string" && m ? m : i18t("ads.unavailableRetry"),
+              typeof m === "string" && m
+                ? m
+                : i18t("ads.unavailableRetry"),
             );
             done(false);
           },
@@ -10411,9 +10149,10 @@
           hs.forEach((h) => {
             try {
               h.remove();
-            } catch (e) {}
+            } catch (e) { }
           });
-          if (!ok) adMsg(i18t("ads.unavailableRetry"));
+          if (!ok)
+            adMsg(i18t("ads.unavailableRetry"));
           done(ok);
         };
         const on = (ev, fn) =>
@@ -10457,11 +10196,7 @@
         const o = document.createElement("div");
         o.className = "ov ad-test-overlay";
         o.innerHTML =
-          '<div class="ov-in"><h2>' +
-          i18t("ads.testTitle") +
-          '</h2><p class="sub">' +
-          i18t("ads.simRewarded") +
-          "</p></div>";
+          '<div class="ov-in"><h2>' + i18t("ads.testTitle") + '</h2><p class="sub">' + i18t("ads.simRewarded") + '</p></div>';
         gameEl.appendChild(o);
         setTimeout(() => {
           o.remove();
@@ -10479,8 +10214,7 @@
   rrb.type = "button";
   rrb.className = "mb alt";
   rrb.hidden = true;
-  rrb.innerHTML =
-    '<span class="uic i-play"></span> ' + i18t("choiceTools.newBlessings");
+  rrb.innerHTML = '<span class="uic i-play"></span> ' + i18t("choiceTools.newBlessings");
   $("#cards").insertAdjacentElement("afterend", rrb);
   const choiceToolsUI = document.createElement("div");
   choiceToolsUI.id = "choiceTools";
@@ -10508,25 +10242,20 @@
     const banishMax = tools.max.banish + (tools.adBonus ? 1 : 0),
       skipMax = tools.max.skip + (tools.adBonus ? 1 : 0);
     banishBtn.textContent =
-      i18t("choiceTools.banish") +
-      " | " +
-      choiceToolUsesLeft("banish") +
-      "/" +
-      banishMax;
+      i18t("choiceTools.banish") + " | " + choiceToolUsesLeft("banish") + "/" + banishMax;
     skipChoiceBtn.innerHTML =
-      i18t("choiceTools.skip") +
-      " | " +
-      choiceToolUsesLeft("skip") +
-      "/" +
-      skipMax;
+      i18t("choiceTools.skip") + " | " + choiceToolUsesLeft("skip") + "/" + skipMax;
     banishBtn.title = i18t("choiceTools.banishTitle");
-    skipChoiceBtn.title = i18t("choiceTools.skipTitle");
+    skipChoiceBtn.title =
+      i18t("choiceTools.skipTitle");
     banishBtn.disabled = choiceToolUsesLeft("banish") <= 0;
     skipChoiceBtn.disabled = choiceToolUsesLeft("skip") <= 0;
     choiceToolsAdBtn.hidden = tools.adBonus;
     choiceToolsHint.hidden = tools.action !== "banish";
     choiceToolsHint.textContent =
-      tools.action === "banish" ? i18t("choiceTools.banishPrompt") : "";
+      tools.action === "banish"
+        ? i18t("choiceTools.banishPrompt")
+        : "";
     choiceToolsUI.classList.toggle("banish-mode", tools.action === "banish");
     const box = $("#cards");
     if (box) {
@@ -10635,7 +10364,9 @@
         return;
       run.choiceTools.adBonus = true;
       refreshChoiceToolUI();
-      toast(i18t("ads.rewardChoiceTools"));
+      toast(
+        i18t("ads.rewardChoiceTools"),
+      );
     });
   };
   const _chooseWithBanish = chooseIdx;
@@ -10674,11 +10405,7 @@
     dbl.classList.toggle("is-limit", left <= 0);
     dbl.innerHTML =
       left <= 0
-        ? '<span class="ab-tx"><b>' +
-          i18t("ads.dailyLimit") +
-          "</b><small>" +
-          i18t("ads.coinAds") +
-          "</small></span>"
+        ? '<span class="ab-tx"><b>' + i18t("ads.dailyLimit") + '</b><small>' + i18t("ads.coinAds") + '</small></span>'
         : '<span class="uic i-play"></span><span class="ab-tx"><b>' +
           i18t("ads.plusCoins", { amount: u }) +
           "</b><small>" +
@@ -10713,11 +10440,9 @@
     box.classList.add("boost");
     box.insertAdjacentHTML(
       "beforeend",
-      '<span class="newrec coin-doubled">' +
-        i18t("ads.bonus") +
-        '</span><span class="coinpop">' +
-        i18t("ads.plusCoins", { amount: n }) +
-        "</span>",
+      '<span class="newrec coin-doubled">' + i18t("ads.bonus") + '</span><span class="coinpop">' +
+      i18t("ads.plusCoins", { amount: n }) +
+      "</span>",
     );
     const step = () => {
       const k = Math.min(1, (performance.now() - t0) / 750);
@@ -10894,11 +10619,7 @@
         ref: d[1],
         desc: d[2],
         tag:
-          T.faction === "angelic"
-            ? i18t("lib.tag.creatureFalseLight")
-            : T.summoned
-              ? i18t("lib.tag.demonSummoned")
-              : i18t("lib.tag.demon"),
+          T.faction === "angelic" ? i18t("lib.tag.creatureFalseLight") : T.summoned ? i18t("lib.tag.demonSummoned") : i18t("lib.tag.demon"),
         lbl: T.faction === "angelic" ? i18t("lib.group.creature") : undefined,
         badge: i18t("lib.badge.health", { hp: T.hp }),
         img: () => sprURL(S[T.spr]),
@@ -10954,14 +10675,10 @@
         const parts = [];
         if (X.quest) parts.push(X.quest);
         if (typeof HU !== "undefined" && HU[id]) {
-          if (HU[id].coins)
-            parts.push(i18t("store.coinsCount", { count: HU[id].coins }));
-          else if (HU[id].ads)
-            parts.push(i18t("lib.unlock.ads", { count: HU[id].ads }));
+          if (HU[id].coins) parts.push(i18t("store.coinsCount", { count: HU[id].coins }));
+          else if (HU[id].ads) parts.push(i18t("lib.unlock.ads", { count: HU[id].ads }));
         }
-        unlock = parts.length
-          ? parts.join(i18t("lib.unlock.or"))
-          : i18t("hero.locked");
+        unlock = parts.length ? parts.join(i18t("lib.unlock.or")) : i18t("hero.locked");
       }
       L.push({
         g: "h",
@@ -11032,24 +10749,14 @@
     return L;
   }
   const libTreeCard = (e) =>
-    '<span class="lc-top"><i>' +
-    i18t("lib.tree.label") +
-    "</i><em>" +
-    i18t("lib.tree.paths") +
-    '</em></span><span class="lc-art evolution-art"><img alt="" src="' +
+    '<span class="lc-top"><i>' + i18t("lib.tree.label") + '</i><em>' + i18t("lib.tree.paths") + '</em></span><span class="lc-art evolution-art"><img alt="" src="' +
     iconURL(e.id) +
     '"></span><span class="lc-name">' +
     e.name +
     '</span><span class="lc-sep"></span><span class="lc-desc">' +
     e.desc +
     '</span><span class="lc-foot">' +
-    i18t(
-      e.g === "w"
-        ? "lib.tree.kindWeapon"
-        : e.g === "p"
-          ? "lib.tree.kindGift"
-          : "lib.tree.kindActive",
-    ) +
+    i18t(e.g === "w" ? "lib.tree.kindWeapon" : e.g === "p" ? "lib.tree.kindGift" : "lib.tree.kindActive") +
     " | " +
     i18t("hero.levelShort", { level: e.max }) +
     "</span>";
@@ -11146,16 +10853,12 @@
         (rec ? " is-rec" : "") +
         '">' +
         (rec
-          ? recFlagHTML(i18t("lib.recommended", { name: WEAPONS[id].name }))
+          ? recFlagHTML(
+            i18t("lib.recommended", { name: WEAPONS[id].name }),
+          )
           : "") +
         '<div class="evo-eq">' +
-        piece(
-          E.dom,
-          "p",
-          i18t("hero.levelShort", { level: domLv }) + "+",
-          dl,
-          domLv,
-        ) +
+        piece(E.dom, "p", i18t("hero.levelShort", { level: domLv }) + "+", dl, domLv) +
         '<span class="evo-op">+</span>' +
         piece(id, "w", i18t("hero.levelShort", { level: MAXW }), wl, MAXW) +
         '<span class="evo-op">=</span>' +
@@ -11170,9 +10873,9 @@
         E.ref +
         "</small>" +
         (done
-          ? '<u class="evo-tag">' + i18t("lib.tag.evolved") + "</u>"
+          ? '<u class="evo-tag">' + i18t("lib.tag.evolved") + '</u>'
           : ready
-            ? '<u class="evo-tag">' + i18t("lib.tag.ready") + "</u>"
+            ? '<u class="evo-tag">' + i18t("lib.tag.ready") + '</u>'
             : "") +
         "</b><span>" +
         E.d +
@@ -11183,10 +10886,10 @@
   function renderEvoGlossary(b) {
     const live = state === "paused" && !!G;
     b.innerHTML =
-      '<div class="lib-tree-intro"><b>' +
-      i18t("lib.intro.build.title") +
-      "</b><span>" +
-      (live ? i18t("lib.intro.build.live") : i18t("lib.intro.build.idle")) +
+      '<div class="lib-tree-intro"><b>' + i18t("lib.intro.build.title") + '</b><span>' +
+      (live
+        ? i18t("lib.intro.build.live")
+        : i18t("lib.intro.build.idle")) +
       "</span></div>" +
       evoGlossaryHTML(live);
   }
@@ -11229,32 +10932,20 @@
       "</div>" +
       (isSkills || isTrees
         ? '<div class="lib-chips">' +
-          chip("all", i18t("lib.chip.all")) +
-          chip("w", i18t("lib.chip.w")) +
-          chip("p", i18t("lib.chip.p")) +
-          chip("a", i18t("lib.chip.a")) +
-          "</div>"
+        chip("all", i18t("lib.chip.all")) +
+        chip("w", i18t("lib.chip.w")) +
+        chip("p", i18t("lib.chip.p")) +
+        chip("a", i18t("lib.chip.a")) +
+        "</div>"
         : "") +
       (isTrees
-        ? '<div class="lib-tree-intro"><b>' +
-          i18t("lib.intro.trees.title") +
-          "</b><span>" +
-          i18t("lib.intro.trees.body") +
-          "</span></div>"
+        ? '<div class="lib-tree-intro"><b>' + i18t("lib.intro.trees.title") + '</b><span>' + i18t("lib.intro.trees.body") + '</span></div>'
         : "") +
       (isEvo
-        ? '<div class="lib-tree-intro"><b>' +
-          i18t("lib.intro.evolutions.title") +
-          "</b><span>" +
-          i18t("lib.intro.evolutions.body") +
-          "</span></div>"
+        ? '<div class="lib-tree-intro"><b>' + i18t("lib.intro.evolutions.title") + '</b><span>' + i18t("lib.intro.evolutions.body") + '</span></div>'
         : "") +
       (isHeroes
-        ? '<div class="lib-tree-intro"><b>' +
-          i18t("lib.intro.heroes.title") +
-          "</b><span>" +
-          i18t("lib.intro.heroes.body") +
-          "</span></div>"
+        ? '<div class="lib-tree-intro"><b>' + i18t("lib.intro.heroes.title") + '</b><span>' + i18t("lib.intro.heroes.body") + '</span></div>'
         : "") +
       '<div id="libB" class="lib-grid' +
       (isHeroes ? " lib-grid-heroes" : "") +
@@ -11270,17 +10961,17 @@
       "</div>";
     b.querySelectorAll("[data-t]").forEach(
       (x) =>
-        (x.onclick = () => {
-          libTab = +x.dataset.t;
-          renderLib(b);
-        }),
+      (x.onclick = () => {
+        libTab = +x.dataset.t;
+        renderLib(b);
+      }),
     );
     b.querySelectorAll("[data-f]").forEach(
       (x) =>
-        (x.onclick = () => {
-          libFilter = x.dataset.f;
-          renderLib(b);
-        }),
+      (x.onclick = () => {
+        libFilter = x.dataset.f;
+        renderLib(b);
+      }),
     );
     const grid = $("#libB");
     if (isEvo) {
@@ -11317,7 +11008,7 @@
       libList = libEntries().filter((e) =>
         isSkills
           ? (e.g === "w" || e.g === "p" || e.g === "a") &&
-            (libFilter === "all" || e.g === libFilter)
+          (libFilter === "all" || e.g === libFilter)
           : libTab === 2
             ? e.g === "d"
             : e.g === "b",
@@ -11342,9 +11033,7 @@
       st.push([i18t("lib.stat.maxLevel"), MAXW]);
       for (const [k, v] of Object.entries(W.base))
         if (typeof v === "number") st.push([LBL2[k] || k, +v.toFixed(2)]);
-      W.up.forEach((u, j) =>
-        evo.push([i18t("hero.levelShort", { level: j + 2 }), u.d]),
-      );
+      W.up.forEach((u, j) => evo.push([i18t("hero.levelShort", { level: j + 2 }), u.d]));
       tip = LIB_TIP[e.id];
     } else if (e.g === "p") {
       st.push(
@@ -11352,10 +11041,7 @@
         [i18t("lib.stat.giftSlots"), i18t("lib.perRun", { count: SLOT_P })],
         [i18t("lib.stat.category"), CAT[e.id]],
       );
-      evo.push([
-        i18t("lib.stat.eachLevel"),
-        i18t("lib.stacks", { desc: PASSIVES[e.id].desc }),
-      ]);
+      evo.push([i18t("lib.stat.eachLevel"), i18t("lib.stacks", { desc: PASSIVES[e.id].desc })]);
       tip = LIB_TIP[e.id];
     } else if (e.g === "a") {
       const A = ACT[e.id];
@@ -11391,10 +11077,7 @@
             T.rangedAttack.minRange + "–" + T.rangedAttack.maxRange,
           ],
           [i18t("lib.stat.impactDamage"), T.rangedAttack.damage],
-          [
-            i18t("lib.stat.flaskInterval"),
-            T.rangedAttack.interval.join("–") + " s",
-          ],
+          [i18t("lib.stat.flaskInterval"), T.rangedAttack.interval.join("–") + " s"],
           [i18t("lib.stat.poison"), i18t("lib.poisonDesc")],
         );
       }
@@ -11413,16 +11096,10 @@
       );
       evo.push([
         i18t("lib.stat.startWeapon"),
-        e.startName +
-          (H.startLvl
-            ? " | " + i18t("lib.alreadyAtLevel", { level: H.startLvl })
-            : ""),
+        e.startName + (H.startLvl ? " | " + i18t("lib.alreadyAtLevel", { level: H.startLvl }) : ""),
       ]);
       evo.push([i18t("lib.stat.bonus"), H.bonus || "—"]);
-      evo.push([
-        i18t("lib.stat.grace"),
-        e.graceN + (e.graceD ? " — " + e.graceD : ""),
-      ]);
+      evo.push([i18t("lib.stat.grace"), e.graceN + (e.graceD ? " — " + e.graceD : "")]);
       if (X.perks && X.perks.length)
         X.perks.forEach((p, i) =>
           evo.push([
@@ -11430,32 +11107,23 @@
             p[0] + " | " + p[1] + (MQ[i] ? " | " + MQ[i] : ""),
           ]),
         );
-      else if (X.ch)
-        evo.push([i18t("lib.stat.mastery"), i18t("lib.noMasteryChallenge")]);
+      else if (X.ch) evo.push([i18t("lib.stat.mastery"), i18t("lib.noMasteryChallenge")]);
       evo.push([i18t("lib.stat.howToUnlock"), e.unlock]);
     } else if (e.lx) {
       const PN = FE_CONTENT.finalBossPatterns;
       st.push(
-        [
-          i18t("lib.stat.arrivesAt"),
-          i18t("lib.arrivesVigil", { time: fmt(LX.trigger) }),
-        ],
+        [i18t("lib.stat.arrivesAt"), i18t("lib.arrivesVigil", { time: fmt(LX.trigger) })],
         [i18t("lib.stat.health"), i18t("lib.lucifer.health", { hp: LX.hp })],
         [i18t("lib.stat.damage"), LX.dmg],
         [i18t("lib.stat.speed"), LX.spd],
         [i18t("lib.stat.arena"), ARENA(LX_ARENA) * 2 + " px"],
       );
       LX.forms.forEach((F, i) => {
-        evo.push([
-          i18t("lib.formN", { n: i + 1, name: F.name }),
-          F.sub + (i ? " " + i18t("lib.fromHalfLife") : ""),
-        ]);
+        evo.push([i18t("lib.formN", { n: i + 1, name: F.name }), F.sub + (i ? " " + i18t("lib.fromHalfLife") : "")]);
         F.patterns.forEach((k) => evo.push([PN[k][0], PN[k][1]]));
         evo.push([
           i18t("lib.stat.summonedCreature"),
-          ET[F.summon] && DI[F.summon]
-            ? DI[F.summon][0] + ": " + DI[F.summon][2]
-            : F.summon,
+          (ET[F.summon] && DI[F.summon] ? DI[F.summon][0] + ": " + DI[F.summon][2] : F.summon),
         ]);
       });
       evo.push([i18t("lib.stat.reward"), i18t("lib.lucifer.reward")]);
@@ -11483,12 +11151,12 @@
   function bindLibDetailNavigation() {
     LIBD.querySelectorAll(".ld-nav").forEach(
       (x) =>
-        (x.onclick = (ev) => {
-          ev.stopPropagation();
-          const d = +x.dataset.d;
-          if (libDetailMode === "tree") openTreeDet(libTreeIdx + d);
-          else openLibDet(libIdx + d);
-        }),
+      (x.onclick = (ev) => {
+        ev.stopPropagation();
+        const d = +x.dataset.d;
+        if (libDetailMode === "tree") openTreeDet(libTreeIdx + d);
+        else openLibDet(libIdx + d);
+      }),
     );
     const close = LIBD.querySelector(".ld-x");
     if (close) close.onclick = closeLibDet;
@@ -11500,102 +11168,74 @@
     libIdx = (i + libList.length) % libList.length;
     const e = libList[libIdx],
       D = libDetail(e);
-    const lab = i18t(
-      e.g === "b"
-        ? "lib.detail.attacks"
-        : e.g === "d"
-          ? "lib.detail.about"
-          : e.g === "h"
-            ? "lib.detail.profile"
-            : "lib.detail.evolution",
-    );
+    const lab =
+      i18t(e.g === "b" ? "lib.detail.attacks" : e.g === "d" ? "lib.detail.about" : e.g === "h" ? "lib.detail.profile" : "lib.detail.evolution");
     const sub =
       e.g === "h"
         ? e.locked
-          ? '<span class="uic i-lock"></span> ' +
-            i18t("hero.locked") +
-            " | " +
-            e.tag
+          ? '<span class="uic i-lock"></span> ' + i18t("hero.locked") + " | " + e.tag
           : e.tag + " | " + i18t("hero.masteryLevel", { level: mlv(e.id) })
         : e.tag;
     const bodyExtra =
       e.g === "h"
         ? '<div class="ld-hero-grid">' +
-          '<div class="ld-hero-block"><h4>' +
-          i18t("hero.section.startWeapon") +
-          '</h4><div class="ld-hero-weapon">' +
-          (e.startId && WEAPONS[e.startId]
-            ? '<img alt="" src="' + iconURL(e.startId) + '"> '
-            : "") +
-          e.startName +
-          (e.H.startLvl
-            ? " <em>" +
-              i18t("hero.levelShort", { level: e.H.startLvl }) +
-              "</em>"
-            : "") +
-          '</div><div class="ld-hero-muted">' +
-          (e.H.bonus || "") +
-          "</div></div>" +
-          '<div class="ld-hero-block"><h4>' +
-          i18t("hero.section.personalGrace") +
-          "</h4><b>" +
-          e.graceN +
-          '</b><div class="ld-hero-muted">' +
-          e.graceD +
-          "</div></div>" +
-          '<div class="ld-hero-block"><h4>' +
-          i18t("hero.section.mastery") +
-          "</h4>" +
-          (e.X.ch
-            ? "<b>" +
-              i18t("lib.detail.noMastery") +
-              '</b><div class="ld-hero-muted">' +
-              i18t("lib.detail.challengeHero") +
-              "</div>"
-            : e.X.perks && e.X.perks.length
-              ? '<ol class="ld-hero-perks">' +
-                e.X.perks
-                  .map(
-                    (p, j) =>
-                      "<li><b>M" +
-                      (j + 2) +
-                      " | " +
-                      p[0] +
-                      "</b> " +
-                      p[1] +
-                      (MQ[j] ? "<small>" + MQ[j] + "</small>" : "") +
-                      "</li>",
-                  )
-                  .join("") +
-                "</ol>"
-              : '<div class="ld-hero-muted">—</div>') +
-          "</div>" +
-          '<div class="ld-hero-block"><h4>COMO DESBLOQUEAR</h4><b class="ld-hero-gold">' +
-          e.unlock +
-          "</b></div>" +
-          "</div>"
+        '<div class="ld-hero-block"><h4>' + i18t("hero.section.startWeapon") + '</h4><div class="ld-hero-weapon">' +
+        (e.startId && WEAPONS[e.startId]
+          ? '<img alt="" src="' + iconURL(e.startId) + '"> '
+          : "") +
+        e.startName +
+        (e.H.startLvl ? " <em>" + i18t("hero.levelShort", { level: e.H.startLvl }) + "</em>" : "") +
+        '</div><div class="ld-hero-muted">' +
+        (e.H.bonus || "") +
+        "</div></div>" +
+        '<div class="ld-hero-block"><h4>' + i18t("hero.section.personalGrace") + '</h4><b>' +
+        e.graceN +
+        '</b><div class="ld-hero-muted">' +
+        e.graceD +
+        "</div></div>" +
+        '<div class="ld-hero-block"><h4>' + i18t("hero.section.mastery") + '</h4>' +
+        (e.X.ch
+          ? '<b>' + i18t("lib.detail.noMastery") + '</b><div class="ld-hero-muted">' + i18t("lib.detail.challengeHero") + '</div>'
+          : e.X.perks && e.X.perks.length
+            ? '<ol class="ld-hero-perks">' +
+            e.X.perks
+              .map(
+                (p, j) =>
+                  "<li><b>M" +
+                  (j + 2) +
+                  " | " +
+                  p[0] +
+                  "</b> " +
+                  p[1] +
+                  (MQ[j] ? "<small>" + MQ[j] + "</small>" : "") +
+                  "</li>",
+              )
+              .join("") +
+            "</ol>"
+            : '<div class="ld-hero-muted">—</div>') +
+        "</div>" +
+        '<div class="ld-hero-block"><h4>COMO DESBLOQUEAR</h4><b class="ld-hero-gold">' +
+        e.unlock +
+        "</b></div>" +
+        "</div>"
         : (e.lx
-            ? '<div class="ld-forms">' +
-              LX.forms
-                .map(
-                  (F, i) =>
-                    '<figure><img alt="" src="' +
-                    sprURL(S[LX.sprites[i]]) +
-                    '"><figcaption>' +
-                    F.name +
-                    "</figcaption></figure>",
-                )
-                .join("") +
-              "</div>"
-            : "") +
-          "<h4>" +
-          lab.toUpperCase() +
-          "</h4><ol>" +
-          D.evo
-            .map((r) => "<li><b>" + r[0] + "</b> " + r[1] + "</li>")
+          ? '<div class="ld-forms">' +
+          LX.forms
+            .map(
+              (F, i) =>
+                '<figure><img alt="" src="' + sprURL(S[LX.sprites[i]]) + '"><figcaption>' + F.name + "</figcaption></figure>",
+            )
             .join("") +
-          "</ol>" +
-          (D.tip ? '<div class="ld-tip"><b>Dica:</b> ' + D.tip + "</div>" : "");
+          "</div>"
+          : "") +
+        "<h4>" +
+        lab.toUpperCase() +
+        "</h4><ol>" +
+        D.evo
+          .map((r) => "<li><b>" + r[0] + "</b> " + r[1] + "</li>")
+          .join("") +
+        "</ol>" +
+        (D.tip ? '<div class="ld-tip"><b>Dica:</b> ' + D.tip + "</div>" : "");
     LIBD.innerHTML =
       '<div class="ld-wrap' +
       (e.g === "h" ? " ld-wrap-hero" : "") +
@@ -11608,11 +11248,7 @@
       libCard(e) +
       "</button>" +
       (e.g === "h"
-        ? '<div class="ld-acts"><button type="button" class="mb ld-act" data-act="story">' +
-          i18t("lib.detail.story") +
-          '</button><button type="button" class="mb ld-act" data-act="skins">' +
-          i18t("lib.detail.skins") +
-          "</button></div></div>"
+        ? '<div class="ld-acts"><button type="button" class="mb ld-act" data-act="story">' + i18t("lib.detail.story") + '</button><button type="button" class="mb ld-act" data-act="skins">' + i18t("lib.detail.skins") + '</button></div></div>'
         : "") +
       '<div class="ld-info"><h3>' +
       e.name +
@@ -11622,24 +11258,14 @@
       "</div><p>" +
       e.desc +
       "</p>" +
-      "<h4>" +
-      i18t("hero.section.attributes") +
-      '</h4><div class="ld-stats">' +
+      '<h4>' + i18t("hero.section.attributes") + '</h4><div class="ld-stats">' +
       D.st
         .map((r) => "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>")
         .join("") +
       "</div>" +
       bodyExtra +
       "</div></div>" +
-      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="' +
-      i18t("common.previous") +
-      '"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="' +
-      i18t("common.next") +
-      '"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="' +
-      i18t("common.close") +
-      '"><span class="uic i-close"></span></button><div class="ld-close">' +
-      i18t("lib.detail.tapOutsideCard") +
-      "</div>";
+      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="' + i18t("common.previous") + '"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="' + i18t("common.next") + '"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="' + i18t("common.close") + '"><span class="uic i-close"></span></button><div class="ld-close">' + i18t("lib.detail.tapOutsideCard") + '</div>';
     bindLibDetailNavigation();
     mountLibArt(e);
     /* v0.70: botões "História" e "Aparências" embaixo da carta do herói */
@@ -11657,13 +11283,7 @@
     libTreeIdx = (i + libTreeList.length) % libTreeList.length;
     const e = libTreeList[libTreeIdx],
       paths = Object.entries(e.paths || {}),
-      category = i18t(
-        e.g === "w"
-          ? "lib.tree.kindWeapon"
-          : e.g === "p"
-            ? "lib.tree.kindGift"
-            : "lib.tree.kindActive",
-      );
+      category = i18t(e.g === "w" ? "lib.tree.kindWeapon" : e.g === "p" ? "lib.tree.kindGift" : "lib.tree.kindActive");
     const branches = paths
       .map(
         ([key, path], n) =>
@@ -11672,13 +11292,9 @@
           '" style="--evo-color:' +
           evoAccent(e.id, key, false) +
           '">' +
-          '<div class="lt-path-head"><div class="lt-path-icon"><img alt="' +
-          i18t("lib.tree.pathIconAlt", { name: path.name }) +
-          '" src="' +
+          '<div class="lt-path-head"><div class="lt-path-icon"><img alt="' + i18t("lib.tree.pathIconAlt", { name: path.name }) + '" src="' +
           iconURL(e.id) +
-          '"></div><div class="lt-path-copy"><div class="lt-branch-kicker">' +
-          i18t("lib.tree.pathKicker", { n: n + 1 }) +
-          "</div>" +
+          '"></div><div class="lt-path-copy"><div class="lt-branch-kicker">' + i18t("lib.tree.pathKicker", { n: n + 1 }) + "</div>" +
           "<h4>" +
           path.name +
           "</h4>" +
@@ -11687,16 +11303,10 @@
           "<p>" +
           path.desc +
           "</p>" +
-          '<div class="lt-link"><span aria-hidden="true">↓</span> ' +
-          i18t("lib.tree.awakensMastery") +
-          "</div>" +
-          '<div class="lt-mastery is-mastered"><div class="lt-master-icon"><img alt="' +
-          i18t("lib.tree.masteryIconAlt", { name: path.node.name }) +
-          '" src="' +
+          '<div class="lt-link"><span aria-hidden="true">↓</span> ' + i18t("lib.tree.awakensMastery") + '</div>' +
+          '<div class="lt-mastery is-mastered"><div class="lt-master-icon"><img alt="' + i18t("lib.tree.masteryIconAlt", { name: path.node.name }) + '" src="' +
           iconURL(e.id) +
-          '"></div><div class="lt-master-copy"><span class="lt-master-ribbon">' +
-          i18t("lib.tag.mastery") +
-          "</span><b>" +
+          '"></div><div class="lt-master-copy"><span class="lt-master-ribbon">' + i18t("lib.tag.mastery") + '</span><b>' +
           path.node.name +
           "</b>" +
           (path.node.ref ? "<small>" + path.node.ref + "</small>" : "") +
@@ -11706,7 +11316,8 @@
           "</article>",
       )
       .join("");
-    const unlock = i18t("lib.tree.unlockText", { max: e.max, name: e.name });
+    const unlock =
+      i18t("lib.tree.unlockText", { max: e.max, name: e.name });
     LIBD.innerHTML =
       '<div class="ld-tree-wrap"><div class="ld-tree-head"><div class="lt-title-art"><img alt="" src="' +
       e.img() +
@@ -11717,28 +11328,12 @@
       (e.ref ? "<small>" + e.ref + "</small>" : "") +
       "</h3><p>" +
       e.desc +
-      '</p><div class="lt-unlock"><b>' +
-      i18t("lib.stat.howToUnlock") +
-      "</b><span>" +
+      '</p><div class="lt-unlock"><b>' + i18t("lib.stat.howToUnlock") + '</b><span>' +
       unlock +
-      '</span></div></div></div><div class="lt-branches-title"><h4>' +
-      i18t("lib.tree.choosePath") +
-      "</h4><span>" +
-      i18t("lib.tree.routesNote") +
-      '</span></div><div class="lt-branches">' +
+      '</span></div></div></div><div class="lt-branches-title"><h4>' + i18t("lib.tree.choosePath") + '</h4><span>' + i18t("lib.tree.routesNote") + '</span></div><div class="lt-branches">' +
       branches +
-      '</div><div class="lt-footnote">' +
-      i18t("lib.tree.footnote") +
-      "</div></div>" +
-      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="' +
-      i18t("common.previous") +
-      '"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="' +
-      i18t("common.next") +
-      '"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="' +
-      i18t("common.close") +
-      '"><span class="uic i-close"></span></button><div class="ld-close">' +
-      i18t("lib.detail.tapOutside") +
-      "</div>";
+      '</div><div class="lt-footnote">' + i18t("lib.tree.footnote") + '</div></div>' +
+      '<button type="button" class="mb ld-nav ld-prev" data-d="-1" aria-label="' + i18t("common.previous") + '"><span class="uic i-left"></span></button><button type="button" class="mb ld-nav ld-next" data-d="1" aria-label="' + i18t("common.next") + '"><span class="uic i-right"></span></button><button type="button" class="mb ld-x ld-closed" aria-label="' + i18t("common.close") + '"><span class="uic i-close"></span></button><div class="ld-close">' + i18t("lib.detail.tapOutside") + '</div>';
     bindLibDetailNavigation();
   }
   /* v0.53: a carta ampliada anima o sprite (herói, demônio ou chefe). Heróis e demônios são ampliados
@@ -11757,11 +11352,7 @@
     if (e.g === "b" && e.lx) {
       /* Lúcifer: a carta alterna as duas formas (Anjo de Luz → Anjo Caído) */
       const fr = (sp) => (EA[sp] && EA[sp].loop) || [S[sp]];
-      return {
-        frames: fr(LX.sprites[0]).concat(fr(LX.sprites[1])),
-        fps: 9,
-        fit: false,
-      };
+      return { frames: fr(LX.sprites[0]).concat(fr(LX.sprites[1])), fps: 9, fit: false };
     }
     if (e.g === "b") {
       const sp = BOSSES[e.id].spr;
@@ -11847,7 +11438,7 @@
   );
   $("#mRank").insertAdjacentHTML(
     "afterend",
-    '<button class="mb" id="mLib">' + i18t("screen.library") + "</button>",
+    '<button class="mb" id="mLib">' + i18t("screen.library") + '</button>',
   );
   $("#mLib").onclick = () => scr("library", renderLib);
 
@@ -11865,12 +11456,7 @@
     persist();
   } // padrão manual no celular
   const manualOn = () => save.set.atk === 1;
-  const atkLbl = () =>
-    i18t(
-      save.set.atk
-        ? "settings.controls.attack.manual"
-        : "settings.controls.attack.auto",
-    );
+  const atkLbl = () => i18t(save.set.atk ? "settings.controls.attack.manual" : "settings.controls.attack.auto");
   function toggleAtk() {
     save.set.atk = save.set.atk ? 0 : 1;
     persist();
@@ -12267,9 +11853,9 @@
       const blink =
         0.55 +
         0.45 *
-          Math.sin(
-            f.t * (14 + 30 * p),
-          ); /* pisca mais rápido perto do impacto */
+        Math.sin(
+          f.t * (14 + 30 * p),
+        ); /* pisca mais rápido perto do impacto */
       qRing(
         cx,
         cy,
@@ -12815,9 +12401,9 @@
     off.sort((a, b) => a.d - b.d);
     for (const o of off.slice(0, 8)) {
       const tx =
-          Math.abs(o.dx) > 0.001
-            ? (cx - MARK_MARGIN) / Math.abs(o.dx)
-            : Infinity,
+        Math.abs(o.dx) > 0.001
+          ? (cx - MARK_MARGIN) / Math.abs(o.dx)
+          : Infinity,
         ty =
           Math.abs(o.dy) > 0.001
             ? (cy - MARK_MARGIN) / Math.abs(o.dy)
@@ -13263,7 +12849,7 @@
           });
         }
       D.sw = S.hero[g.hk];
-      const bl = { c: mk(w, h, () => {}), f: mk(w, h, () => {}), w, h };
+      const bl = { c: mk(w, h, () => { }), f: mk(w, h, () => { }), w, h };
       S.hero[g.hk] = [bl, bl];
     }
     for (const q of D.dust) {
@@ -13315,11 +12901,7 @@
     checkAch();
     achPop(
       Object.assign(
-        [
-          "u" + k,
-          i18t("hero.unlocked.title", { name: HX[k].name }),
-          i18t("hero.unlocked.sub"),
-        ],
+        ["u" + k, i18t("hero.unlocked.title", { name: HX[k].name }), i18t("hero.unlocked.sub")],
         { h: i18t("hero.unlocked.badge") },
       ),
     );
@@ -13340,16 +12922,14 @@
     bt.className = "btn";
     bt.type = "button";
     if (b.id === "prepH") {
-      bt.innerHTML =
-        '<span class="uic i-store"></span> ' + i18t("hero.goToStore");
+      bt.innerHTML = '<span class="uic i-store"></span> ' + i18t("hero.goToStore");
       bt.onclick = () => {
         shopSec = "heroes";
         scr("store", renderStore);
       };
     } else if (U.ads) {
       bt.innerHTML =
-        '<span class="uic i-play"></span> ' +
-        i18t("hero.watchAd", { n: save.adw[v] || 0, total: U.ads });
+        '<span class="uic i-play"></span> ' + i18t("hero.watchAd", { n: save.adw[v] || 0, total: U.ads });
       bt.onclick = () =>
         ADS.rewarded((ok) => {
           if (!ok) return;
@@ -13366,10 +12946,7 @@
         if (save.coins < U.coins)
           return deny(
             bt,
-            i18t("store.deny.hero", {
-              missing: U.coins - save.coins,
-              name: X.name,
-            }),
+            i18t("store.deny.hero", { missing: U.coins - save.coins, name: X.name }),
           );
         if (!bt.dataset.c) {
           bt.dataset.c = 1;
@@ -13400,9 +12977,9 @@
       row.insertAdjacentHTML(
         "beforeend",
         '<small class="hero-wallet">' +
-          i18t("hero.wallet", { coins: save.coins }) +
-          (avg ? i18t("hero.walletAvg", { avg: avg, runs: c.n }) : "") +
-          "</small>",
+        i18t("hero.wallet", { coins: save.coins }) +
+        (avg ? i18t("hero.walletAvg", { avg: avg, runs: c.n }) : "") +
+        "</small>",
       );
     b.appendChild(row);
   };
@@ -13414,82 +12991,32 @@
   HLP.hidden = true;
   const K = (...a) => a.map((x) => '<i class="kc">' + x + "</i>").join("");
   const HLP_KEYS =
-    '<div class="hr"><b>' +
-    i18t("help.keys.move.title") +
-    "</b><span>" +
+    '<div class="hr"><b>' + i18t("help.keys.move.title") + "</b><span>" +
     K("W", "A", "S", "D") +
-    "<small>" +
-    i18t("help.keys.move.alt") +
-    "</small></span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.aim.title") +
-    "</b><span>" +
-    i18t("help.keys.aim.body") +
-    "<small>" +
-    i18t("help.keys.aim.note") +
-    "</small></span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.keys.active.title") +
-    "</b><span>" +
+    "<small>" + i18t("help.keys.move.alt") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.aim.title") + "</b><span>" + i18t("help.keys.aim.body") + "<small>" + i18t("help.keys.aim.note") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.keys.active.title") + "</b><span>" +
     K(i18t("help.keys.space")) +
-    "<small>" +
-    i18t("help.keys.active.note", { keys: K("Q", "E") }) +
-    "</small></span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.keys.bless.title") +
-    "</b><span>" +
+    "<small>" + i18t("help.keys.active.note", { keys: K("Q", "E") }) + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.keys.bless.title") + "</b><span>" +
     K("1", "2", "3") +
     "<small>" +
     i18t("help.keys.bless.note") +
     "</small></span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.pause") +
-    "</b><span>" +
+    '<div class="hr"><b>' + i18t("help.pause") + "</b><span>" +
     K("P") +
     K("Esc") +
     "</span></div>";
   const HLP_TOUCH =
-    '<div class="hr"><b>' +
-    i18t("help.keys.move.title") +
-    "</b><span>" +
-    i18t("help.touch.move.body", {
-      side: '<b class="jl-move">' + i18t("help.side.left") + "</b>",
-    }) +
-    '<small class="jl-note">' +
-    i18t("help.joystick.floating") +
-    "</small></span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.touch.aim.title") +
-    "</b><span>" +
-    i18t("help.touch.aim.body", {
-      side: '<b class="jl-aim">' + i18t("help.side.right") + "</b>",
-    }) +
-    "<small>" +
-    i18t("help.touch.aim.note") +
-    "</small></span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.touch.acts.title") +
-    "</b><span>" +
-    i18t("help.touch.acts.body", {
-      side: '<b class="jl-acts">' + i18t("help.at.right") + "</b>",
-    }) +
-    "</span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.touch.bless.title") +
-    "</b><span>" +
+    '<div class="hr"><b>' + i18t("help.keys.move.title") + "</b><span>" + i18t("help.touch.move.body", { side: '<b class="jl-move">' + i18t("help.side.left") + "</b>" }) + '<small class="jl-note">' + i18t("help.joystick.floating") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.touch.aim.title") + "</b><span>" + i18t("help.touch.aim.body", { side: '<b class="jl-aim">' + i18t("help.side.right") + "</b>" }) + "<small>" + i18t("help.touch.aim.note") + "</small></span></div>" +
+    '<div class="hr"><b>' + i18t("help.touch.acts.title") + "</b><span>" + i18t("help.touch.acts.body", { side: '<b class="jl-acts">' + i18t("help.at.right") + "</b>" }) + "</span></div>" +
+    '<div class="hr"><b>' + i18t("help.touch.bless.title") + "</b><span>" +
     i18t("help.touch.bless.body") +
     "</span></div>" +
-    '<div class="hr"><b>' +
-    i18t("help.pause") +
-    "</b><span>" +
-    i18t("help.touch.pause.body", { key: '<i class="kc">II</i>' }) +
-    "</span></div>";
+    '<div class="hr"><b>' + i18t("help.pause") + "</b><span>" + i18t("help.touch.pause.body", { key: '<i class="kc">II</i>' }) + "</span></div>";
   const HLP_OBJ =
-    '<div class="hg"><b>' +
-    i18t("help.objective.label") +
-    "</b> " +
-    i18t("help.objective.body") +
-    "</div>";
+    '<div class="hg"><b>' + i18t("help.objective.label") + "</b> " + i18t("help.objective.body") + "</div>";
   const IS_PHONE =
     isTouch ||
     !!(
@@ -13498,14 +13025,10 @@
       Capacitor.isNativePlatform()
     );
   HLP.innerHTML =
-    '<div class="ov-in hlp"><h2>' +
-    i18t("settings.access.howToPlay.title") +
-    "</h2>" +
+    '<div class="ov-in hlp"><h2>' + i18t("settings.access.howToPlay.title") + '</h2>' +
     (IS_PHONE ? HLP_TOUCH : HLP_KEYS) +
     HLP_OBJ +
-    '<div class="hbtn centered-content"><button id="hOk" class="btn" type="button">' +
-    i18t("help.gotIt") +
-    "</button></div></div>";
+    '<div class="hbtn centered-content"><button id="hOk" class="btn" type="button">' + i18t("help.gotIt") + '</button></div></div>';
   gameEl.appendChild(HLP);
   let hCb = null;
 
@@ -13593,11 +13116,7 @@
   const scaleDesc = (d, m) =>
     /^\+\d+/.test(d)
       ? d.replace(/\d+/, (n) => Math.round(n * m))
-      : d +
-        " | " +
-        i18t("levelUp.desc.power", {
-          value: window.FEI18N.formatNumber(+m.toFixed(2)),
-        });
+      : d + " | " + i18t("levelUp.desc.power", { value: window.FEI18N.formatNumber(+m.toFixed(2)) });
   function effP() {
     const P = {};
     for (const k in G.P) P[k] = G.Pw && G.Pw[k] != null ? G.Pw[k] : G.P[k];
@@ -14194,230 +13713,230 @@
      Inclui: play help gear trophy book globe bag star calendar door redo flag check lock store coin rate
      + pause left right close (navegação da biblioteca e botão de pausa) */
   const UI_M = {
-      store: [
-        "gGgGgGgG",
-        "GgGgGgGg",
-        "gggggggg",
-        ".g....g.",
-        ".g.WW.g.",
-        ".g.WW.g.",
-        ".g.WW.g.",
-        ".gggggg.",
-      ],
-      rate: [
-        "...GG...",
-        "..GGGG..",
-        "GGGGGGGG",
-        ".GGGGGG.",
-        "..GGGG..",
-        ".GGGGGG.",
-        "GGG..GGG",
-        "GG....GG",
-      ],
-      coin: [
-        ".GGGGGG.",
-        "GGggggGG",
-        "GgGGGGgG",
-        "GgGggGgG",
-        "GgGggGgG",
-        "GgGGGGgG",
-        "GGggggGG",
-        ".GGGGGG.",
-      ],
-      play: [
-        "..G.....",
-        "..GG....",
-        "..GGG...",
-        "..GGGG..",
-        "..GGGG..",
-        "..GGG...",
-        "..GG....",
-        "..G.....",
-      ],
-      help: [
-        ".WWWWW..",
-        "WW...WW.",
-        ".....WW.",
-        "....WW..",
-        "...WW...",
-        "...WW...",
-        "........",
-        "...WW...",
-      ],
-      gear: [
-        "...GG...",
-        ".G.GG.G.",
-        "..GGGG..",
-        "GGG..GGG",
-        "GGG..GGG",
-        "..GGGG..",
-        ".G.GG.G.",
-        "...GG...",
-      ],
-      trophy: [
-        "GGGGGGGG",
-        "G.GGGG.G",
-        "G.GGGG.G",
-        ".GGGGGG.",
-        "..GGGG..",
-        "...GG...",
-        "...GG...",
-        "..gggg..",
-      ],
-      book: [
-        ".BBBBBB.",
-        "BWWBWWWB",
-        "BWWBWWWB",
-        "BWWBWWWB",
-        "BWWBWWWB",
-        "BWWBWWWB",
-        ".BBBBBB.",
-        "........",
-      ],
-      globe: [
-        "..BBBB..",
-        ".BNNBBB.",
-        "BNNNBBNB",
-        "BBNBBNNB",
-        "BBBBNNNB",
-        ".BBBNNB.",
-        "..BBBB..",
-        "........",
-      ],
-      bag: [
-        "..GGGG..",
-        "...gg...",
-        "..gggg..",
-        ".gggggg.",
-        "gggGGggg",
-        "gggGGggg",
-        ".gggggg.",
-        "..gggg..",
-      ],
-      star: [
-        "...GG...",
-        "...GG...",
-        "GGGGGGGG",
-        ".GGGGGG.",
-        "..GGGG..",
-        "..GGGG..",
-        ".GG..GG.",
-        ".G....G.",
-      ],
-      calendar: [
-        "RRRRRRRR",
-        "RWWWWWWR",
-        "WWWWWWWW",
-        "WGWGWGWW",
-        "WWWWWWWW",
-        "WGWGWGWW",
-        "WWWWWWWW",
-        "WWWWWWWW",
-      ],
-      door: [
-        ".gggggg.",
-        ".gGGGGg.",
-        ".gGGGGg.",
-        ".gGGGGg.",
-        ".gGGGWg.",
-        ".gGGGGg.",
-        ".gGGGGg.",
-        ".gggggg.",
-      ],
-      redo: [
-        "..WWWW..",
-        ".W....W.",
-        "W.....WW",
-        "W....WWW",
-        "W.....WW",
-        ".W......",
-        "..WWWW..",
-        "........",
-      ],
-      flag: [
-        "GG......",
-        "GRRRRR..",
-        "GRRRRRR.",
-        "GRRRRR..",
-        "G.......",
-        "G.......",
-        "G.......",
-        "GG......",
-      ],
-      check: [
-        "........",
-        ".......N",
-        "......NN",
-        "N....NN.",
-        "NN..NN..",
-        ".NNNN...",
-        "..NN....",
-        "........",
-      ],
-      noads: [
-        "..RRRR..",
-        ".RR..RR.",
-        "RR...RRR",
-        "R...R..R",
-        "R..R...R",
-        "RRR...RR",
-        ".RR..RR.",
-        "..RRRR..",
-      ],
-      lock: [
-        "..gggg..",
-        ".g....g.",
-        ".g....g.",
-        "GGGGGGGG",
-        "GGGDDGGG",
-        "GGGDDGGG",
-        "GGGGGGGG",
-        "GGGGGGGG",
-      ],
-      /* pause: duas barras verticais (substitui "II") */
-      pause: [
-        "........",
-        ".GG..GG.",
-        ".GG..GG.",
-        ".GG..GG.",
-        ".GG..GG.",
-        ".GG..GG.",
-        ".GG..GG.",
-        "........",
-      ],
-      /* left / right: setas de navegação da biblioteca (substitui ‹ ›) */
-      left: [
-        "........",
-        "...G....",
-        "..GG....",
-        ".GGGGGG.",
-        ".GGGGGG.",
-        "..GG....",
-        "...G....",
-        "........",
-      ],
-      right: [
-        "........",
-        "....G...",
-        "....GG..",
-        ".GGGGGG.",
-        ".GGGGGG.",
-        "....GG..",
-        "....G...",
-        "........",
-      ],
-      /* close: X de fechar modal (substitui "X") */
-      close: [
-        "........",
-        ".GG..GG.",
-        "..GGGG..",
-        "...GG...",
-        "...GG...",
-        "..GGGG..",
-        ".GG..GG.",
-        "........",
-      ],
-    },
+    store: [
+      "gGgGgGgG",
+      "GgGgGgGg",
+      "gggggggg",
+      ".g....g.",
+      ".g.WW.g.",
+      ".g.WW.g.",
+      ".g.WW.g.",
+      ".gggggg.",
+    ],
+    rate: [
+      "...GG...",
+      "..GGGG..",
+      "GGGGGGGG",
+      ".GGGGGG.",
+      "..GGGG..",
+      ".GGGGGG.",
+      "GGG..GGG",
+      "GG....GG",
+    ],
+    coin: [
+      ".GGGGGG.",
+      "GGggggGG",
+      "GgGGGGgG",
+      "GgGggGgG",
+      "GgGggGgG",
+      "GgGGGGgG",
+      "GGggggGG",
+      ".GGGGGG.",
+    ],
+    play: [
+      "..G.....",
+      "..GG....",
+      "..GGG...",
+      "..GGGG..",
+      "..GGGG..",
+      "..GGG...",
+      "..GG....",
+      "..G.....",
+    ],
+    help: [
+      ".WWWWW..",
+      "WW...WW.",
+      ".....WW.",
+      "....WW..",
+      "...WW...",
+      "...WW...",
+      "........",
+      "...WW...",
+    ],
+    gear: [
+      "...GG...",
+      ".G.GG.G.",
+      "..GGGG..",
+      "GGG..GGG",
+      "GGG..GGG",
+      "..GGGG..",
+      ".G.GG.G.",
+      "...GG...",
+    ],
+    trophy: [
+      "GGGGGGGG",
+      "G.GGGG.G",
+      "G.GGGG.G",
+      ".GGGGGG.",
+      "..GGGG..",
+      "...GG...",
+      "...GG...",
+      "..gggg..",
+    ],
+    book: [
+      ".BBBBBB.",
+      "BWWBWWWB",
+      "BWWBWWWB",
+      "BWWBWWWB",
+      "BWWBWWWB",
+      "BWWBWWWB",
+      ".BBBBBB.",
+      "........",
+    ],
+    globe: [
+      "..BBBB..",
+      ".BNNBBB.",
+      "BNNNBBNB",
+      "BBNBBNNB",
+      "BBBBNNNB",
+      ".BBBNNB.",
+      "..BBBB..",
+      "........",
+    ],
+    bag: [
+      "..GGGG..",
+      "...gg...",
+      "..gggg..",
+      ".gggggg.",
+      "gggGGggg",
+      "gggGGggg",
+      ".gggggg.",
+      "..gggg..",
+    ],
+    star: [
+      "...GG...",
+      "...GG...",
+      "GGGGGGGG",
+      ".GGGGGG.",
+      "..GGGG..",
+      "..GGGG..",
+      ".GG..GG.",
+      ".G....G.",
+    ],
+    calendar: [
+      "RRRRRRRR",
+      "RWWWWWWR",
+      "WWWWWWWW",
+      "WGWGWGWW",
+      "WWWWWWWW",
+      "WGWGWGWW",
+      "WWWWWWWW",
+      "WWWWWWWW",
+    ],
+    door: [
+      ".gggggg.",
+      ".gGGGGg.",
+      ".gGGGGg.",
+      ".gGGGGg.",
+      ".gGGGWg.",
+      ".gGGGGg.",
+      ".gGGGGg.",
+      ".gggggg.",
+    ],
+    redo: [
+      "..WWWW..",
+      ".W....W.",
+      "W.....WW",
+      "W....WWW",
+      "W.....WW",
+      ".W......",
+      "..WWWW..",
+      "........",
+    ],
+    flag: [
+      "GG......",
+      "GRRRRR..",
+      "GRRRRRR.",
+      "GRRRRR..",
+      "G.......",
+      "G.......",
+      "G.......",
+      "GG......",
+    ],
+    check: [
+      "........",
+      ".......N",
+      "......NN",
+      "N....NN.",
+      "NN..NN..",
+      ".NNNN...",
+      "..NN....",
+      "........",
+    ],
+    noads: [
+      "..RRRR..",
+      ".RR..RR.",
+      "RR...RRR",
+      "R...R..R",
+      "R..R...R",
+      "RRR...RR",
+      ".RR..RR.",
+      "..RRRR..",
+    ],
+    lock: [
+      "..gggg..",
+      ".g....g.",
+      ".g....g.",
+      "GGGGGGGG",
+      "GGGDDGGG",
+      "GGGDDGGG",
+      "GGGGGGGG",
+      "GGGGGGGG",
+    ],
+    /* pause: duas barras verticais (substitui "II") */
+    pause: [
+      "........",
+      ".GG..GG.",
+      ".GG..GG.",
+      ".GG..GG.",
+      ".GG..GG.",
+      ".GG..GG.",
+      ".GG..GG.",
+      "........",
+    ],
+    /* left / right: setas de navegação da biblioteca (substitui ‹ ›) */
+    left: [
+      "........",
+      "...G....",
+      "..GG....",
+      ".GGGGGG.",
+      ".GGGGGG.",
+      "..GG....",
+      "...G....",
+      "........",
+    ],
+    right: [
+      "........",
+      "....G...",
+      "....GG..",
+      ".GGGGGG.",
+      ".GGGGGG.",
+      "....GG..",
+      "....G...",
+      "........",
+    ],
+    /* close: X de fechar modal (substitui "X") */
+    close: [
+      "........",
+      ".GG..GG.",
+      "..GGGG..",
+      "...GG...",
+      "...GG...",
+      "..GGGG..",
+      ".GG..GG.",
+      "........",
+    ],
+  },
     UI_C = {
       G: "#f2c14e",
       g: "#a8741f",
@@ -14505,11 +14024,7 @@
   }; /* largura controlada por classe */
   function renderPrep(b) {
     b.innerHTML =
-      '<div class="prep-top"><button class="mb back-btn prep-back" id="prepBack" type="button" aria-label="' +
-      i18t("common.back") +
-      '"><span class="pxchev" aria-hidden="true"></span></button><button class="btn" id="prepGo" type="button"><span class="uic i-play"></span> ' +
-      i18t("common.continue") +
-      '</button></div><div id="prepH"></div>';
+      '<div class="prep-top"><button class="mb back-btn prep-back" id="prepBack" type="button" aria-label="' + i18t("common.back") + '"><span class="pxchev" aria-hidden="true"></span></button><button class="btn" id="prepGo" type="button"><span class="uic i-play"></span> ' + i18t("common.continue") + '</button></div><div id="prepH"></div>';
     viewHero = selHero;
     renderHeroes($("#prepH"));
     $("#prepBack").onclick = () => $("#sBack").click();
@@ -14525,9 +14040,7 @@
   /* Mundo: fica na tela "Escolha o modo". host recebe o bloco (#prepW, #prepD, #prepBuy). */
   function renderWorldPick(host) {
     host.innerHTML =
-      '<div class="hdg"><span class="uic i-globe"></span> ' +
-      i18t("prep.world") +
-      '</div><div id="prepW" class="prep-worlds"></div><small id="prepD" class="prep-description"></small><div id="prepBuy" class="prep-buy"></div>';
+      '<div class="hdg"><span class="uic i-globe"></span> ' + i18t("prep.world") + '</div><div id="prepW" class="prep-worlds"></div><small id="prepD" class="prep-description"></small><div id="prepBuy" class="prep-buy"></div>';
     WORLDS.forEach((w, i) => {
       if (w.event && !wOpen(i)) return;
       const ok = wOpen(i),
@@ -14556,7 +14069,7 @@
         c.className = "wthumb";
         c.getContext("2d").drawImage(nxWorldThumb(i), 0, 0);
         x.insertBefore(c, x.firstChild);
-      } catch (e) {}
+      } catch (e) { }
     });
     host.querySelector("#prepD").textContent = curW().d;
   }
@@ -14579,8 +14092,7 @@
     bt.type = "button";
     bt.className = "btn";
     bt.innerHTML =
-      '<span class="uic i-lock"></span> ' +
-      i18t("prep.buyWorld", { name: w.n, price: Billing.priceOf(w.key) });
+      '<span class="uic i-lock"></span> ' + i18t("prep.buyWorld", { name: w.n, price: Billing.priceOf(w.key) });
     bt.onclick = () => buyWorld(i, () => renderWorldPick(host));
     box.appendChild(bt);
   }
@@ -14696,7 +14208,7 @@
       const f = document.createElement("div");
       f.className = "mc-foot";
       if (state === "ok") {
-        f.innerHTML = '<span class="mc-play">' + i18t("modes.play") + "</span>";
+        f.innerHTML = '<span class="mc-play">' + i18t("modes.play") + '</span>';
       } else if (state !== "soon") {
         f.innerHTML = '<span class="mc-st">' + foot + "</span>";
       }
@@ -14708,8 +14220,13 @@
       RUN.mode = m;
       goRun();
     };
-    mk("dawn", i18t("modes.dawn.name"), i18t("modes.dawn.desc"), "ok", "", () =>
-      go("std"),
+    mk(
+      "dawn",
+      i18t("modes.dawn.name"),
+      i18t("modes.dawn.desc"),
+      "ok",
+      "",
+      () => go("std"),
     );
     mk(
       "vigil",
@@ -14719,7 +14236,10 @@
       i18t("modes.vigil.unlockHint"),
       () => {
         if (!unl) {
-          notify(i18t("modes.vigil.locked"), "warn");
+          notify(
+            i18t("modes.vigil.locked"),
+            "warn",
+          );
           return;
         }
         go("inf");
@@ -14774,17 +14294,11 @@
         H.name +
         '</h3><div class="role">' +
         H.role +
-        '</div><div class="st">' +
-        i18t("hero.attr.salvation") +
-        " <b>" +
+        '</div><div class="st">' + i18t("hero.attr.salvation") + ' <b>' +
         H.hp +
-        "</b> | " +
-        i18t("lib.stat.speed") +
-        " <b>" +
+        "</b> | " + i18t("lib.stat.speed") + " <b>" +
         H.spd +
-        "</b><br>" +
-        i18t("prep.startsWith") +
-        " <b>" +
+        "</b><br>" + i18t("prep.startsWith") + " <b>" +
         WEAPONS[H.start].name +
         '</b><br><span class="hero-menu-bonus">' +
         H.bonus +
@@ -14826,7 +14340,7 @@
     const browserFallback = () => {
       try {
         if (navigator.vibrate) navigator.vibrate(ms);
-      } catch (e) {}
+      } catch (e) { }
     };
     // Native Capacitor must use the Haptics plugin; navigator.vibrate alone is unreliable in Android WebView.
     if (window.FeHaptics && typeof window.FeHaptics.vibrate === "function") {
@@ -14841,7 +14355,7 @@
           return;
         }
         if (result) return;
-      } catch (e) {}
+      } catch (e) { }
     }
     browserFallback();
   }
@@ -14930,29 +14444,17 @@
     if (won)
       h = i18t("endScreen.note.won", { kills: "<b>" + G.kills + "</b>" });
     else if (ret)
-      h = i18t("endScreen.note.interrupted", {
-        time: "<b>" + fmt(G.t) + "</b>",
-      });
+      h = i18t("endScreen.note.interrupted", { time: "<b>" + fmt(G.t) + "</b>" });
     else
       h =
         (G.hitBy
-          ? i18t("endScreen.note.fellTo", {
-              enemy: "<b>" + G.hitBy + "</b>",
-              time: fmt(G.t),
-            }) + " "
+          ? i18t("endScreen.note.fellTo", { enemy: "<b>" + G.hitBy + "</b>", time: fmt(G.t) }) + " "
           : "") +
         (G.inf
           ? i18t("endScreen.note.vigilEnded")
-          : i18t("endScreen.note.shortOfDawn", {
-              time: "<b>" + fmt(Math.max(0, WIN_T - G.t)) + "</b>",
-            }));
+          : i18t("endScreen.note.shortOfDawn", { time: "<b>" + fmt(Math.max(0, WIN_T - G.t)) + "</b>" }));
     if (!won && !ret)
-      h +=
-        '<span class="end-tip">' +
-        i18t("endScreen.tipPrefix") +
-        " " +
-        pick(END_TIPS) +
-        "</span>";
+      h += '<span class="end-tip">' + i18t("endScreen.tipPrefix") + " " + pick(END_TIPS) + "</span>";
     el.innerHTML = h;
   }
   /* ---- clima da partida: vida baixa, marcos, avisos e dicas iniciais ---- */
@@ -15015,9 +14517,7 @@
         [
           6,
           manualOn()
-            ? i18t(
-                IS_PHONE ? "gameplay.hint.aimTouch" : "gameplay.hint.aimMouse",
-              )
+            ? i18t(IS_PHONE ? "gameplay.hint.aimTouch" : "gameplay.hint.aimMouse")
             : i18t("gameplay.hint.autoFire"),
         ],
         [12, i18t("gameplay.hint.crystals")],
@@ -15048,10 +14548,10 @@
     const sdk = window.CrazyGames && window.CrazyGames.SDK;
     let fin = false;
     const start = () => {
-        ADS.busy = true;
-        SFX.on = false;
-        if (musTrk) musTrk.pause();
-      },
+      ADS.busy = true;
+      SFX.on = false;
+      if (musTrk) musTrk.pause();
+    },
       done = () => {
         if (fin) return;
         fin = true;
@@ -15074,11 +14574,7 @@
       const o = document.createElement("div");
       o.className = "ov ad-test-overlay";
       o.innerHTML =
-        '<div class="ov-in"><h2>' +
-        i18t("ads.testTitle") +
-        '</h2><p class="sub">' +
-        i18t("ads.simInterstitial") +
-        "</p></div>";
+        '<div class="ov-in"><h2>' + i18t("ads.testTitle") + '</h2><p class="sub">' + i18t("ads.simInterstitial") + '</p></div>';
       gameEl.appendChild(o);
       setTimeout(() => {
         o.remove();
@@ -15099,12 +14595,8 @@
     let n = secs;
     const set = () => {
       d.innerHTML =
-        "<b>" +
-        i18t("ads.interstitialIncoming") +
-        "</b><small>" +
-        (kind === "idle"
-          ? i18t("ads.inSeconds", { n: n })
-          : i18t("store.noads.thanks")) +
+        "<b>" + i18t("ads.interstitialIncoming") + "</b><small>" +
+        (kind === "idle" ? i18t("ads.inSeconds", { n: n }) : i18t("store.noads.thanks")) +
         "</small>";
     };
     set();
@@ -15162,12 +14654,7 @@
      Os SKUs coins_3500/coins_9000 foram mantidos; as quantidades entregues vêm apenas de PRODUCTS.coins. O preço real vem do Play Console;
      "fb" e "brl" abaixo servem só de reserva (navegador/offline) e para calcular o selo de bônus. */
   const PRODUCTS = Object.freeze({
-    noads: {
-      sku: null,
-      kind: "once",
-      name: i18t("store.product.noads"),
-      fb: "",
-    },
+    noads: { sku: null, kind: "once", name: i18t("store.product.noads"), fb: "" },
     world1: {
       sku: "world_sur",
       kind: "once",
@@ -15286,9 +14773,7 @@
     ui.card.hidden = !show;
     if (show)
       ui.card.innerHTML =
-        '<span class="sc-badge">' +
-        i18t("store.badge.single") +
-        "</span><b>" +
+        '<span class="sc-badge">' + i18t("store.badge.single") + '</span><b>' +
         i18t("store.product.starter") +
         "</b><small>" +
         starterPrice() +
@@ -15312,9 +14797,7 @@
       '<button type="button" class="starter-x" aria-label="' +
       i18t("common.close") +
       '">×</button>' +
-      '<span class="starter-badge">' +
-      i18t("store.badge.oneTime") +
-      "</span>" +
+      '<span class="starter-badge">' + i18t("store.badge.oneTime") + '</span>' +
       '<h2 class="starter-title">' +
       i18t("store.product.starter") +
       "</h2>" +
@@ -15328,9 +14811,7 @@
       i18t("store.starterModal.world", { world: PRODUCTS.world1.name }) +
       "</li>" +
       "<li>" +
-      i18t("store.coinsCount", {
-        count: STARTER.coins.toLocaleString(window.FEI18N.intlLocale()),
-      }) +
+      i18t("store.coinsCount", { count: STARTER.coins.toLocaleString(window.FEI18N.intlLocale()) }) +
       "</li><li>" +
       i18t("store.starterModal.noAds") +
       "</li></ul>" +
@@ -15416,7 +14897,7 @@
           try {
             const r = await FeIAP.info(PRODUCTS[key].sku || undefined);
             if (r && r.priceString) Billing.price[key] = r.priceString;
-          } catch (e) {}
+          } catch (e) { }
         }),
       );
     },
@@ -15496,7 +14977,7 @@
           Billing.grant(key, it.token);
           try {
             await FeIAP.consume(it.sku);
-          } catch (e) {}
+          } catch (e) { }
         }
       } catch (e) {
         res.fail = true;
@@ -15504,8 +14985,10 @@
       return res;
     },
     async restore() {
-      if (Billing.busy) return notify(i18t("billing.busy"), "info");
-      if (!window.FeIAP) return notify(i18t("settings.common.appOnly"), "warn");
+      if (Billing.busy)
+        return notify(i18t("billing.busy"), "info");
+      if (!window.FeIAP)
+        return notify(i18t("settings.common.appOnly"), "warn");
       Billing.busy = true;
       try {
         const snap = () => JSON.stringify([save.noAds, save.iap, save.coins]);
@@ -15517,8 +15000,13 @@
           !!save.noAds ||
           Object.keys(save.iap || {}).some((k) => !!save.iap[k]);
         if (changed) notify(i18t("billing.restored"), "ok");
-        else if (res && res.fail) notify(i18t("billing.queryFail"), "warn");
-        else if (hasRights) notify(i18t("billing.alreadyActive"), "ok");
+        else if (res && res.fail)
+          notify(
+            i18t("billing.queryFail"),
+            "warn",
+          );
+        else if (hasRights)
+          notify(i18t("billing.alreadyActive"), "ok");
         else notify(i18t("billing.none"), "info");
       } catch (e) {
         notify(i18t("billing.verifyFail"), "warn");
@@ -15540,9 +15028,7 @@
     ov.innerHTML =
       '<div class="buy-card"><span class="buy-ico uic i-' +
       (ico || "coin") +
-      '"></span><h2></h2><p></p><button type="button" class="btn buy-ok">' +
-      i18t("common.continue") +
-      "</button></div>";
+      '"></span><h2></h2><p></p><button type="button" class="btn buy-ok">' + i18t("common.continue") + '</button></div>';
     ov.querySelector("h2").textContent = title;
     ov.querySelector("p").textContent = sub;
     const close = () => ov.remove();
@@ -15564,18 +15050,12 @@
     if (save.coins < cost)
       return deny(
         bt,
-        i18t("store.deny.hero", {
-          missing: (cost - save.coins).toLocaleString(
-            window.FEI18N.intlLocale(),
-          ),
-          name: HX[k].name,
-        }),
+        i18t("store.deny.hero", { missing: (cost - save.coins).toLocaleString(window.FEI18N.intlLocale()), name: HX[k].name }),
       );
     if (!bt.dataset.c) {
       bt.dataset.c = 1;
-      bt.textContent = i18t("store.confirmPurchase", {
-        cost: cost.toLocaleString(window.FEI18N.intlLocale()),
-      });
+      bt.textContent =
+        i18t("store.confirmPurchase", { cost: cost.toLocaleString(window.FEI18N.intlLocale()) });
       setTimeout(() => {
         if (bt.isConnected) {
           delete bt.dataset.c;
@@ -15601,18 +15081,12 @@
     if (save.coins < cost)
       return deny(
         bt,
-        i18t("store.deny.icon", {
-          missing: (cost - save.coins).toLocaleString(
-            window.FEI18N.intlLocale(),
-          ),
-          name: it.name,
-        }),
+        i18t("store.deny.icon", { missing: (cost - save.coins).toLocaleString(window.FEI18N.intlLocale()), name: it.name }),
       );
     if (!bt.dataset.c) {
       bt.dataset.c = 1;
-      bt.textContent = i18t("store.confirmPurchase", {
-        cost: cost.toLocaleString(window.FEI18N.intlLocale()),
-      });
+      bt.textContent =
+        i18t("store.confirmPurchase", { cost: cost.toLocaleString(window.FEI18N.intlLocale()) });
       setTimeout(() => {
         if (bt.isConnected) {
           delete bt.dataset.c;
@@ -15626,7 +15100,7 @@
     persist();
     refreshMeta();
     try {
-    } catch (e) {}
+    } catch (e) { }
     SFX.play("coin");
     buyPop(
       i18t("store.iconUnlocked.title"),
@@ -15680,9 +15154,9 @@
       main.insertAdjacentHTML(
         "beforeend",
         '<h3 class="shop-h">' +
-          title +
-          "</h3>" +
-          (note ? '<p class="shop-note">' + note + "</p>" : ""),
+        title +
+        "</h3>" +
+        (note ? '<p class="shop-note">' + note + "</p>" : ""),
       );
     const rail = () => {
       const r = document.createElement("div");
@@ -15742,20 +15216,13 @@
             badge: i18t("store.badge.oneTime"),
             hot: true,
             title: i18t("store.product.starter"),
-            sub: i18t("store.starter.subShort", {
-              coins: n(STARTER.coins),
-              hero: HX.sansao.name,
-              world: PRODUCTS.world1.name,
-            }),
+            sub: i18t("store.starter.subShort", { coins: n(STARTER.coins), hero: HX.sansao.name, world: PRODUCTS.world1.name }),
             cta: cta(
               Billing.priceOf("starter") || PRODUCTS.starter.fb,
               false,
               async () => {
                 if (await Billing.buy("starter"))
-                  buyPop(
-                    i18t("store.product.starter"),
-                    i18t("store.starter.unlocked"),
-                  );
+                  buyPop(i18t("store.product.starter"), i18t("store.starter.unlocked"));
                 refresh();
               },
             ),
@@ -15796,9 +15263,7 @@
             sub:
               i18t("store.coinsCount", { count: n(P.coins) }) +
               (bonus > 0
-                ? ' | <span class="pk-bonus">' +
-                  i18t("store.bonus", { pct: bonus }) +
-                  "</span>"
+                ? ' | <span class="pk-bonus">' + i18t("store.bonus", { pct: bonus }) + "</span>"
                 : ""),
             cta: cta(Billing.priceOf(key), false, async () => {
               if (await Billing.buy(key))
@@ -15824,31 +15289,28 @@
           badge: i18t("store.badge.oneTime"),
           hot: true,
           title: i18t("store.product.starter"),
-          sub: i18t("store.starter.subLong", {
-            coins: n(STARTER.coins),
-            hero: HX.sansao.name,
-            world: PRODUCTS.world1.name,
-          }),
+          sub:
+            i18t("store.starter.subLong", { coins: n(STARTER.coins), hero: HX.sansao.name, world: PRODUCTS.world1.name }),
           cta: owned
-            ? cta(i18t("store.owned"), true, () => {})
+            ? cta(i18t("store.owned"), true, () => { })
             : cta(
-                Billing.priceOf("starter") || PRODUCTS.starter.fb,
-                false,
-                async () => {
-                  if (await Billing.buy("starter"))
-                    buyPop(
-                      i18t("store.product.starter"),
-                      i18t("store.starter.unlocked"),
-                    );
-                  refresh();
-                },
-              ),
+              Billing.priceOf("starter") || PRODUCTS.starter.fb,
+              false,
+              async () => {
+                if (await Billing.buy("starter"))
+                  buyPop(i18t("store.product.starter"), i18t("store.starter.unlocked"));
+                refresh();
+              },
+            ),
         }),
       );
     }
 
     if (shopSec === "heroes") {
-      head(i18t("store.section.heroes"), i18t("store.heroes.hint"));
+      head(
+        i18t("store.section.heroes"),
+        i18t("store.heroes.hint"),
+      );
       const r = rail();
       Object.keys(HX).forEach((k) => {
         const X = HX[k],
@@ -15862,7 +15324,7 @@
               artCls: "hero-art",
               title: X.name,
               sub: X.role || "",
-              cta: cta(i18t("store.unlocked"), true, () => {}),
+              cta: cta(i18t("store.unlocked"), true, () => { }),
             }),
           );
           return;
@@ -15874,7 +15336,7 @@
               artCls: "hero-art",
               title: X.name,
               sub: i18t("store.heroes.earnInGame"),
-              cta: cta(i18t("common.comingSoon"), true, () => {}),
+              cta: cta(i18t("common.comingSoon"), true, () => { }),
             }),
           );
           return;
@@ -15913,12 +15375,11 @@
           let bt;
           if (X.locked)
             bt = cta(
-              '<span class="uic i-lock"></span> ' +
-                i18t("store.requires", { name: X.name }),
+              '<span class="uic i-lock"></span> ' + i18t("store.requires", { name: X.name }),
               true,
-              () => {},
+              () => { },
             );
-          else if (eq) bt = cta(i18t("store.inUse"), true, () => {});
+          else if (eq) bt = cta(i18t("store.inUse"), true, () => { });
           else if (own)
             bt = cta(i18t("store.equip"), false, () => {
               skEquip(k, d.id);
@@ -15928,8 +15389,7 @@
             });
           else {
             const lbl =
-              '<span class="uic i-lock"></span> ' +
-              i18t("store.buyCost", { cost: n(price) });
+              '<span class="uic i-lock"></span> ' + i18t("store.buyCost", { cost: n(price) });
             bt = cta(lbl, save.coins < price ? "dim" : false, () =>
               skBuy(k, d.id, bt, lbl, refresh),
             );
@@ -15942,8 +15402,7 @@
               cls: "skinx " + (d.rarity || "") + (own ? " owned" : ""),
               art,
               artCls: "skin-art",
-              badge:
-                price === 0 ? i18t("store.free") : SK_RARITY[d.rarity] || "",
+              badge: price === 0 ? i18t("store.free") : SK_RARITY[d.rarity] || "",
               hot: price === 0,
               title: d.name,
               sub: X.name + " | " + (d.tag || ""),
@@ -15965,13 +15424,11 @@
           let bt;
           if (!own) {
             const html =
-              '<span class="uic i-lock"></span> ' +
-              i18t("store.buyCost", { cost: n(cost) });
+              '<span class="uic i-lock"></span> ' + i18t("store.buyCost", { cost: n(cost) });
             bt = cta(html, save.coins < cost ? "dim" : false, () =>
               buyIconShop(it, bt, html, cost, refresh),
             );
-          } else if (P.icon === it.id)
-            bt = cta(i18t("store.inUse"), true, () => {});
+          } else if (P.icon === it.id) bt = cta(i18t("store.inUse"), true, () => { });
           else
             bt = cta(i18t("store.useOnProfile"), false, () => {
               P.icon = it.id;
@@ -15990,17 +15447,17 @@
                 ? i18t("store.unlocked")
                 : it.cat === "demon"
                   ? FE_CONTENT.libraryTips[it.id] ||
-                    i18t("store.demonIconDefault")
+                  i18t("store.demonIconDefault")
                   : "",
               cta: bt,
             }),
           );
         });
-      head(i18t("store.icons.title"), i18t("store.icons.hint"));
       head(
-        i18t("store.icons.demons"),
-        i18t("store.icons.demonsHint", { cost: n(ECO.ICON_COST.demon) }),
+        i18t("store.icons.title"),
+        i18t("store.icons.hint"),
       );
+      head(i18t("store.icons.demons"), i18t("store.icons.demonsHint", { cost: n(ECO.ICON_COST.demon) }));
       add(
         L.filter((x) => x.cat === "demon"),
         rail(),
@@ -16024,9 +15481,7 @@
           title: i18t("store.product.noads"),
           sub: i18t("store.noads.sub"),
           cta: cta(
-            done
-              ? i18t("store.purchased")
-              : Billing.priceOf("noads") || i18t("store.buy"),
+            done ? i18t("store.purchased") : Billing.priceOf("noads") || i18t("store.buy"),
             done,
             async () => {
               if (done) return;
@@ -16042,14 +15497,13 @@
   }
   $("#topRight").insertAdjacentHTML(
     "beforeend",
-    '<button class="mb ib i-store" id="mStore" type="button">' +
-      i18t("screen.store") +
-      "</button>",
+    '<button class="mb ib i-store" id="mStore" type="button">' + i18t("screen.store") + '</button>',
   );
   $("#mStore").onclick = () => {
     scr("store", renderStore);
     Promise.allSettled([Billing.loadPrices(), Billing.sync()]).then(() => {
-      if (!SCR.hidden && SCR.dataset.screen === "store") renderStore($("#sB"));
+      if (!SCR.hidden && SCR.dataset.screen === "store")
+        renderStore($("#sB"));
     });
   };
 
@@ -16080,7 +15534,10 @@
     } catch (e) {
       /* se a gravação falhar, o save antigo continua valendo: avisa em vez de recarregar em silêncio */
       window.__wiping = false;
-      notify(i18t("settings.account.data.deleteFail"), "warn");
+      notify(
+        i18t("settings.account.data.deleteFail"),
+        "warn",
+      );
       return;
     }
     location.reload();
@@ -16120,13 +15577,7 @@
   })();
   function renderRate(b) {
     b.innerHTML =
-      '<div class="rate-screen"><div class="rate-card"><img class="rate-art" src="assets/ui/rate_art.png" alt=""></div><div class="rate-main"><p class="rate-hint">' +
-      i18t("rate.hint") +
-      '</p><div class="rate-row" role="radiogroup" aria-label="' +
-      i18t("rate.ariaGroup") +
-      '"></div><button type="button" class="btn" id="rateGo">' +
-      i18t("rate.yes") +
-      "</button></div></div>";
+      '<div class="rate-screen"><div class="rate-card"><img class="rate-art" src="assets/ui/rate_art.png" alt=""></div><div class="rate-main"><p class="rate-hint">' + i18t("rate.hint") + '</p><div class="rate-row" role="radiogroup" aria-label="' + i18t("rate.ariaGroup") + '"></div><button type="button" class="btn" id="rateGo">' + i18t("rate.yes") + '</button></div></div>';
     const art = b.querySelector(".rate-art");
     art.onerror = () => {
       const f = document.createElement("span");
@@ -16197,9 +15648,7 @@
   }
   $("#topRight").insertAdjacentHTML(
     "beforeend",
-    '<button class="mb ib i-rate" id="mRate" type="button">' +
-      i18t("rate.yes") +
-      "</button>",
+    '<button class="mb ib i-rate" id="mRate" type="button">' + i18t("rate.yes") + '</button>',
   );
   $("#topRight").appendChild($("#mSet"));
   $("#mRate").onclick = () => scr("rate", renderRate);
@@ -16225,18 +15674,13 @@
   const PROF_BOSSES = FE_CONTENT.profileBossIds.map((x) => x.slice());
   /* Herodes (chefe do evento de Natal, fora do cronograma dos 5 chefes) também tem ícone de perfil */
   {
-    const hb =
-      FE_CONTENT.events &&
-      FE_CONTENT.events.christmas2026 &&
-      FE_CONTENT.events.christmas2026.boss;
-    if (hb && !PROF_BOSSES.some((x) => x[0] === hb.id))
-      PROF_BOSSES.push([hb.id, hb.name]);
+    const hb = FE_CONTENT.events && FE_CONTENT.events.christmas2026 && FE_CONTENT.events.christmas2026.boss;
+    if (hb && !PROF_BOSSES.some((x) => x[0] === hb.id)) PROF_BOSSES.push([hb.id, hb.name]);
   }
   /* Lúcifer (chefe final da Vigília Eterna, também fora do cronograma) tem ícone de perfil próprio */
   {
     const fb = FE_CONTENT.finalBoss;
-    if (fb && !PROF_BOSSES.some((x) => x[0] === fb.profileId))
-      PROF_BOSSES.push([fb.profileId, fb.profileName || fb.name]);
+    if (fb && !PROF_BOSSES.some((x) => x[0] === fb.profileId)) PROF_BOSSES.push([fb.profileId, fb.profileName || fb.name]);
   }
   const PROF_TITLES = [
     [i18t("profile.title.0"), 0],
@@ -16682,14 +16126,14 @@
       ch = Math.min(
         sp.h,
         pad.y +
-          Math.min(h0, Math.max(8, Math.round(Math.min(w0, h0 * 0.55) * 1.05))),
+        Math.min(h0, Math.max(8, Math.round(Math.min(w0, h0 * 0.55) * 1.05))),
       );
     if (w0 <= ch * 1.1) return { cw: sp.w, ch, x0: 0 };
     let cx = sp.w >> 1;
     try {
       const A = skDetect(skFromSprite(sp));
       if (A) cx = A.hx;
-    } catch (e) {}
+    } catch (e) { }
     const cw = Math.min(sp.w, Math.round(ch * 1.15));
     return {
       cw,
@@ -16754,18 +16198,7 @@
      em vermelho. Só repinta quando algo muda (poucas vezes por segundo): custo mínimo.
      Para voltar ao busto estático: HUD_AV_LIVE = false. */
   const HUD_AV_LIVE = true;
-  const HUD_AV = {
-    el: null,
-    cv: null,
-    g: null,
-    cw: 0,
-    ch: 0,
-    last: null,
-    dx: 0,
-    dy: 0,
-    hp: null,
-    hitAt: 0,
-  };
+  const HUD_AV = { el: null, cv: null, g: null, cw: 0, ch: 0, last: null, dx: 0, dy: 0, hp: null, hitAt: 0 };
   function hudAvInit(el) {
     HUD_AV.el = el;
     HUD_AV.cv = HUD_AV.g = HUD_AV.last = null;
@@ -16773,8 +16206,7 @@
     HUD_AV.hp = null;
     if (!HUD_AV_LIVE) return;
     const sp = S.hero && G && S.hero[G.hk] && S.hero[G.hk][0];
-    if (!sp || !sp.c || !sp.w || !sp.h)
-      return; /* sem sprite: mantém o avatar estático */
+    if (!sp || !sp.c || !sp.w || !sp.h) return; /* sem sprite: mantém o avatar estático */
     const F = profFace(sp),
       c = document.createElement("canvas");
     c.width = F.cw;
@@ -16801,17 +16233,7 @@
       w = Math.min(F.cw, A.cw),
       h = Math.min(F.ch, A.ch);
     A.g.clearRect(0, 0, A.cw, A.ch);
-    A.g.drawImage(
-      sp.c,
-      F.x0 + ((F.cw - w) >> 1),
-      0,
-      w,
-      h,
-      ((A.cw - w) >> 1) + A.dx,
-      A.dy,
-      w,
-      h,
-    );
+    A.g.drawImage(sp.c, F.x0 + ((F.cw - w) >> 1), 0, w, h, ((A.cw - w) >> 1) + A.dx, A.dy, w, h);
   }
   /* chamado todo quadro do desenho do herói (g = partida atual) */
   function hudAvLive(g) {
@@ -16823,11 +16245,7 @@
     /* só os quadros de repouso (nunca andar/atacar/ferido): mesmo ritmo do herói na partida */
     let sp = base;
     if (H && base === H.base0 && H.idle && H.idle.length)
-      sp =
-        H.idle[
-          Math.floor(t * (H.v2 && !(H.attack && H.attack.length) ? 5 : 2.2)) %
-            H.idle.length
-        ] || base;
+      sp = H.idle[Math.floor(t * (H.v2 && !(H.attack && H.attack.length) ? 5 : 2.2)) % H.idle.length] || base;
     /* respiração (desce 1 px por ~1,3 s a cada ~3,7 s) e leve balanço lateral raro */
     const sy = Math.sin(t * 1.7),
       sx = Math.sin(t * 0.9 + 1.3),
@@ -17144,10 +16562,7 @@
   }
   function homeWalletSync() {
     const v = $("#homeWalletVal");
-    if (v)
-      v.textContent = (save.coins || 0).toLocaleString(
-        window.FEI18N.intlLocale(),
-      );
+    if (v) v.textContent = (save.coins || 0).toLocaleString(window.FEI18N.intlLocale());
   }
   function profInit() {
     const btn = $("#profBtn");
@@ -17181,15 +16596,7 @@
     ov.setAttribute("aria-modal", "true");
     ov.setAttribute("aria-labelledby", "pfPickT");
     ov.innerHTML =
-      '<div class="ov-in pf-pick"><h2 id="pfPickT">' +
-      i18t("profile.pick.title") +
-      '</h2><p class="sub">' +
-      i18t("profile.pick.sub") +
-      '</p><div class="pf-pick-tabs" role="tablist"></div><div class="pf-pick-grid"></div><button type="button" class="mb pf-pick-shop" hidden>' +
-      i18t("profile.pick.buyInStore") +
-      '</button><button type="button" class="mb back-btn pf-pick-close" aria-label="' +
-      i18t("common.back") +
-      '"><span class="pxchev" aria-hidden="true"></span></button></div>';
+      '<div class="ov-in pf-pick"><h2 id="pfPickT">' + i18t("profile.pick.title") + '</h2><p class="sub">' + i18t("profile.pick.sub") + '</p><div class="pf-pick-tabs" role="tablist"></div><div class="pf-pick-grid"></div><button type="button" class="mb pf-pick-shop" hidden>' + i18t("profile.pick.buyInStore") + '</button><button type="button" class="mb back-btn pf-pick-close" aria-label="' + i18t("common.back") + '"><span class="pxchev" aria-hidden="true"></span></button></div>';
     gameEl.appendChild(ov);
     ov.addEventListener("pointerdown", (e) => {
       if (e.target === ov) profPickClose();
@@ -17223,10 +16630,10 @@
       grid = p.ov.querySelector(".pf-pick-grid"),
       L = profIconList();
     const CATS = [
-        ["hero", i18t("lib.tab.heroes")],
-        ["demon", i18t("store.icons.demons")],
-        ["boss", i18t("store.icons.bosses")],
-      ],
+      ["hero", i18t("lib.tab.heroes")],
+      ["demon", i18t("store.icons.demons")],
+      ["boss", i18t("store.icons.bosses")],
+    ],
       n = (v) => v.toLocaleString(window.FEI18N.intlLocale());
     tabs.innerHTML = "";
     grid.innerHTML = "";
@@ -17274,8 +16681,8 @@
         bt.insertAdjacentHTML(
           "beforeend",
           '<span class="pf-ico-price"><span class="uic i-coin"></span> ' +
-            n(cost) +
-            "</span>",
+          n(cost) +
+          "</span>",
         );
       bt.onclick = () => {
         if (lk)
@@ -17326,9 +16733,7 @@
     const f = document.createElement("div");
     f.className = "pf-form";
     f.innerHTML =
-      '<input class="pf-input" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="' +
-      i18t("profile.nameField") +
-      '"><div class="pf-count"></div><div class="pf-err" role="alert"></div><div class="pf-hint">' +
+      '<input class="pf-input" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="' + i18t("profile.nameField") + '"><div class="pf-count"></div><div class="pf-err" role="alert"></div><div class="pf-hint">' +
       i18t("profile.nameHint", { min: PROF.NAME_MIN, max: PROF.NAME_MAX }) +
       '</div><div class="pf-btns"></div>';
     host.appendChild(f);
@@ -17387,7 +16792,7 @@
       try {
         inp.focus();
         inp.select();
-      } catch (e) {}
+      } catch (e) { }
     }, 60);
     return inp;
   }
@@ -17416,13 +16821,7 @@
     ov.setAttribute("aria-modal", "true");
     ov.setAttribute("aria-labelledby", "pfWelT");
     ov.innerHTML =
-      '<div class="ov-in pf-wel"><div class="pf-wel-av"></div><h2 id="pfWelT">' +
-      i18t("profile.welcome.title") +
-      '</h2><p class="sub">' +
-      i18t("profile.welcome.sub") +
-      '</p><div class="pf-wel-form"></div><p class="pf-wel-note">' +
-      i18t("profile.welcome.note") +
-      "</p></div>";
+      '<div class="ov-in pf-wel"><div class="pf-wel-av"></div><h2 id="pfWelT">' + i18t("profile.welcome.title") + '</h2><p class="sub">' + i18t("profile.welcome.sub") + '</p><div class="pf-wel-form"></div><p class="pf-wel-note">' + i18t("profile.welcome.note") + '</p></div>';
     gameEl.appendChild(ov);
     profWel = ov;
     ov.querySelector(".pf-wel-av").appendChild(
@@ -17436,7 +16835,7 @@
       profBtnSync();
       try {
         starterMenu();
-      } catch (e) {}
+      } catch (e) { }
     };
     profNameForm(ov.querySelector(".pf-wel-form"), {
       value: "",
@@ -17470,10 +16869,7 @@
     avb.className = "pf-avatar";
     avb.setAttribute("aria-label", i18t("profile.changeIcon"));
     const fr = profFramed(P.icon, 3, profFrameTier(T));
-    fr.insertAdjacentHTML(
-      "beforeend",
-      "<em>" + i18t("profile.change") + "</em>",
-    );
+    fr.insertAdjacentHTML("beforeend", "<em>" + i18t("profile.change") + "</em>");
     avb.appendChild(fr);
     avb.onclick = profPickOpen;
     id.appendChild(avb);
@@ -17515,18 +16911,11 @@
       bar = T.next ? Math.round(((T.n - base) / span) * 100) : 100;
     id.insertAdjacentHTML(
       "beforeend",
-      '<div class="pf-title"></div><div class="pf-subt"></div><div class="pf-ach"><span></span><i><u></u></i></div><div class="pf-meta"><span>' +
-        i18t("profile.playerId") +
-        " <b></b></span><span>" +
-        i18t("profile.playingSince") +
-        " <b></b></span></div>",
+      '<div class="pf-title"></div><div class="pf-subt"></div><div class="pf-ach"><span></span><i><u></u></i></div><div class="pf-meta"><span>' + i18t("profile.playerId") + ' <b></b></span><span>' + i18t("profile.playingSince") + ' <b></b></span></div>',
     );
     id.querySelector(".pf-title").textContent = T.cur;
-    id.querySelector(".pf-subt").textContent = i18t("profile.titleOf", {
-      tier: T.tier,
-      total: PROF_TITLES.length,
-      frame: T.frame,
-    });
+    id.querySelector(".pf-subt").textContent =
+      i18t("profile.titleOf", { tier: T.tier, total: PROF_TITLES.length, frame: T.frame });
     id.querySelector(".pf-ach span").textContent =
       i18t("profile.achProgress", { n: T.n, total: T.total }) +
       " | " +
@@ -17552,7 +16941,7 @@
     right.appendChild(fc);
     fc.insertAdjacentHTML(
       "beforeend",
-      '<div class="pf-cap">' + i18t("profile.mostPlayed") + "</div>",
+      '<div class="pf-cap">' + i18t("profile.mostPlayed") + '</div>',
     );
     const fb = document.createElement("div");
     fb.className = "pf-favbody";
@@ -17580,13 +16969,7 @@
     const wr = top.n ? Math.round((top.w / top.n) * 100) : 0,
       H = HEROES[top.k] || {};
     fi.innerHTML =
-      '<b class="pf-favname"></b><span class="pf-favrole"></span><div class="pf-favstats"><span><b></b>' +
-      i18t("profile.stat.runs") +
-      "</span><span><b></b>" +
-      i18t("profile.stat.wins") +
-      "</span><span><b></b>" +
-      i18t("profile.stat.mastery") +
-      "</span></div>";
+      '<b class="pf-favname"></b><span class="pf-favrole"></span><div class="pf-favstats"><span><b></b>' + i18t("profile.stat.runs") + '</span><span><b></b>' + i18t("profile.stat.wins") + '</span><span><b></b>' + i18t("profile.stat.mastery") + '</span></div>';
     fi.querySelector(".pf-favname").textContent = (FX && FX.name) || top.k;
     fi.querySelector(".pf-favrole").textContent = top.n
       ? H.role || ""
@@ -17594,8 +16977,7 @@
     const fs = fi.querySelectorAll(".pf-favstats b");
     fs[0].textContent = profNum(top.n);
     fs[1].textContent = top.n ? profNum(top.w) + " (" + wr + "%)" : "—";
-    fs[2].textContent =
-      FX && !FX.ch ? i18t("hero.levelShort", { level: mlv(top.k) }) : "—";
+    fs[2].textContent = FX && !FX.ch ? i18t("hero.levelShort", { level: mlv(top.k) }) : "—";
     if (fav.length > 1) {
       const lst = document.createElement("div");
       lst.className = "pf-top3";
@@ -17616,11 +16998,7 @@
     const ts = document.createElement("div");
     ts.className = "pf-sec";
     ts.innerHTML =
-      '<div class="pf-cap">' +
-      i18t("profile.titlesFrames") +
-      '</div><p class="pf-capnote">' +
-      i18t("profile.framesHint") +
-      '</p><div class="pf-titles"></div>';
+      '<div class="pf-cap">' + i18t("profile.titlesFrames") + '</div><p class="pf-capnote">' + i18t("profile.framesHint") + '</p><div class="pf-titles"></div>';
     let used = profFrameTier(T);
     const cells = [],
       cellLabel = (j) =>
@@ -17649,10 +17027,7 @@
         "pf-trk" +
         (i + 1 === used ? " cur" : "") +
         (i + 1 > T.tier ? " lk" : "");
-      c.title = i18t("profile.frameTitle", {
-        title: PROF_TITLES[i][0],
-        frame: PROF_FRAME_NAMES[i],
-      });
+      c.title = i18t("profile.frameTitle", { title: PROF_TITLES[i][0], frame: PROF_FRAME_NAMES[i] });
       c.setAttribute("aria-pressed", i + 1 === used ? "true" : "false");
       c.appendChild(profFramed(P.icon, 1, i + 1));
       c.insertAdjacentHTML("beforeend", "<b></b><small></small>");
@@ -17660,7 +17035,10 @@
       c.querySelector("small").textContent = cellLabel(i);
       c.onclick = () => {
         if (i + 1 > T.tier)
-          return deny(c, i18t("profile.unlockFrame", { count: need }));
+          return deny(
+            c,
+            i18t("profile.unlockFrame", { count: need }),
+          );
         equip(i + 1);
       };
       cells.push(c);
@@ -17683,9 +17061,7 @@
           [
             i18t("profile.tile.runs"),
             profNum(save.runs || 0),
-            st.q
-              ? i18t("profile.tile.abandoned", { count: profNum(st.q) })
-              : "",
+            st.q ? i18t("profile.tile.abandoned", { count: profNum(st.q) }) : "",
           ],
           [i18t("profile.tile.wins"), profNum(st.w), i18t("modes.dawn.name")],
           [i18t("profile.tile.losses"), profNum(st.l), i18t("modes.dawn.name")],
@@ -17710,21 +17086,9 @@
       [
         i18t("profile.tile.combat"),
         [
-          [
-            i18t("profile.tile.demonsDefeated"),
-            profNum(st.kills),
-            i18t("profile.tile.sinceVersion"),
-          ],
-          [
-            i18t("profile.tile.killRecord"),
-            profNum(st.maxKills),
-            i18t("profile.tile.inOneRun"),
-          ],
-          [
-            i18t("profile.tile.bossesDefeated"),
-            profNum(st.bosses),
-            i18t("profile.tile.sinceVersion"),
-          ],
+          [i18t("profile.tile.demonsDefeated"), profNum(st.kills), i18t("profile.tile.sinceVersion")],
+          [i18t("profile.tile.killRecord"), profNum(st.maxKills), i18t("profile.tile.inOneRun")],
+          [i18t("profile.tile.bossesDefeated"), profNum(st.bosses), i18t("profile.tile.sinceVersion")],
           [
             i18t("profile.tile.highestLevel"),
             st.maxLvl ? String(st.maxLvl) : "—",
@@ -17735,11 +17099,7 @@
             st.time ? profDur(st.time) : "—",
             i18t("profile.tile.sinceVersion"),
           ],
-          [
-            i18t("profile.tile.coinsEarned"),
-            profNum(st.coins),
-            i18t("profile.tile.inRuns"),
-          ],
+          [i18t("profile.tile.coinsEarned"), profNum(st.coins), i18t("profile.tile.inRuns")],
         ],
       ],
       [
@@ -17748,31 +17108,13 @@
           [
             i18t("profile.tile.streakDays"),
             String(curStreak),
-            curStreak
-              ? i18t("profile.tile.playingDaily")
-              : i18t("profile.tile.playToStart"),
+            curStreak ? i18t("profile.tile.playingDaily") : i18t("profile.tile.playToStart"),
           ],
-          [
-            i18t("profile.tile.bestStreak"),
-            i18t("profile.tile.daysShort", { count: st.bestStreak || 0 }),
-            "",
-          ],
-          [
-            i18t("profile.tile.daysPlayed"),
-            String(st.days || 0),
-            i18t("profile.tile.inTotal"),
-          ],
-          [
-            i18t("screen.daily"),
-            i18t("profile.tile.daysShort", { count: dStr }),
-            i18t("profile.tile.currentStreak"),
-          ],
+          [i18t("profile.tile.bestStreak"), i18t("profile.tile.daysShort", { count: st.bestStreak || 0 }), ""],
+          [i18t("profile.tile.daysPlayed"), String(st.days || 0), i18t("profile.tile.inTotal")],
+          [i18t("screen.daily"), i18t("profile.tile.daysShort", { count: dStr }), i18t("profile.tile.currentStreak")],
           [i18t("profile.tile.achievements"), T.n + "/" + T.total, pct + "%"],
-          [
-            i18t("profile.tile.heroesUnlocked"),
-            heroOpen + "/" + heroIds.length,
-            "",
-          ],
+          [i18t("profile.tile.heroesUnlocked"), heroOpen + "/" + heroIds.length, ""],
         ],
       ],
     ];
@@ -17794,8 +17136,8 @@
           t.insertAdjacentHTML(
             "beforeend",
             '<i class="bar"><u style="width:' +
-              Math.max(0, Math.min(100, bar)) +
-              '%"></u></i>',
+            Math.max(0, Math.min(100, bar)) +
+            '%"></u></i>',
           );
         gr.appendChild(t);
       }
@@ -17838,11 +17180,7 @@
     rev.hidden = !(g && g.pre && !won && !ret && !g.revived);
     rev.disabled = false;
     rev.innerHTML =
-      '<span class="uic i-play"></span><span class="ab-tx"><b>' +
-      i18t("endScreen.revive") +
-      "</b><small>" +
-      i18t("endScreen.watchAd") +
-      "</small></span>";
+      '<span class="uic i-play"></span><span class="ab-tx"><b>' + i18t("endScreen.revive") + '</b><small>' + i18t("endScreen.watchAd") + '</small></span>';
   }
   rev.onclick = () =>
     ADS.rewarded((ok) => {
@@ -17961,11 +17299,7 @@
   const fmtDate = (k) => {
     const p = k.split("-");
     /* dd/mm/aaaa em pt-BR; no formato regional do idioma ativo nos demais */
-    return window.FEI18N.formatDate(new Date(+p[0], +p[1] - 1, +p[2]), {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    });
+    return window.FEI18N.formatDate(new Date(+p[0], +p[1] - 1, +p[2]), { year: "numeric", month: "2-digit", day: "2-digit" });
   };
   const secsToNext = () => {
     const sod = ((Date.now() - 10800000) / 1000) % 86400;
@@ -18005,17 +17339,17 @@
     unlock(id) {
       try {
         if (window.FePGS) FePGS.unlock(id);
-      } catch (e) {}
+      } catch (e) { }
     },
     submit(k, v) {
       try {
         if (window.FePGS) FePGS.submit(k, v);
-      } catch (e) {}
+      } catch (e) { }
     },
     sync() {
       try {
         for (const id in save.ach) PGS.unlock(id);
-      } catch (e) {}
+      } catch (e) { }
     },
   };
   addEventListener("fepgs", () => {
@@ -18048,48 +17382,37 @@
   function renderRank(b) {
     const top = save.top || [];
     b.innerHTML =
-      '<div class="rw"><span>' +
-      i18t("rank.yourBestTime") +
-      " <b>" +
+      '<div class="rw"><span>' + i18t("rank.yourBestTime") + ' <b>' + 
       (save.best ? fmt(save.best) : "—") +
-      "</b><small>" +
-      i18t("rank.runsPlayed", { count: save.runs || 0 }) +
-      '</small></span></div><div class="rw"><span>' +
-      i18t("rank.vigilBest") +
-      " <b>" +
+      "</b><small>" + i18t("rank.runsPlayed", { count: save.runs || 0 }) +
+      '</small></span></div><div class="rw"><span>' + i18t("rank.vigilBest") + ' <b>' +
       (save.bestInf ? fmt(save.bestInf) : "—") +
-      '</b></span></div><div class="hdg">' +
-      i18t("rank.yourBestRuns") +
-      "</div>" +
+      '</b></span></div><div class="hdg">' + i18t("rank.yourBestRuns") + '</div>' +
       (top.length
         ? top
-            .map(
-              (r, i) =>
-                '<div class="rw"><span><b>' +
-                (i + 1) +
-                ". " +
-                fmt(r.t) +
-                "</b>" +
-                (r.w ? " " + i18t("rank.victory") : "") +
-                "<small>" +
-                i18t("rank.runLine", { kills: r.k, level: r.l }) +
-                " | " +
-                ((HEROES[r.h] || {}).name || r.h) +
-                " | " +
-                fmtDate(r.d) +
-                "</small></span></div>",
-            )
-            .join("")
-        : '<div class="rw"><span><small>' +
-          i18t("rank.playToRecord") +
-          "</small></span></div>") +
+          .map(
+            (r, i) =>
+              '<div class="rw"><span><b>' +
+              (i + 1) +
+              ". " +
+              fmt(r.t) +
+              "</b>" +
+              (r.w ? " " + i18t("rank.victory") : "") +
+              "<small>" +
+              i18t("rank.runLine", { kills: r.k, level: r.l }) +
+              " | " +
+              ((HEROES[r.h] || {}).name || r.h) +
+              " | " +
+              fmtDate(r.d) +
+              "</small></span></div>",
+          )
+          .join("")
+        : '<div class="rw"><span><small>' + i18t("rank.playToRecord") + '</small></span></div>') +
       '<div class="hdg">GOOGLE PLAY GAMES</div><div id="rkGp"></div>';
     const box = b.querySelector("#rkGp");
     if (!window.FePGS) {
       box.innerHTML =
-        '<div class="rw"><span><small>' +
-        i18t("rank.androidOnly") +
-        "</small></span></div>";
+        '<div class="rw"><span><small>' + i18t("rank.androidOnly") + '</small></span></div>';
       return;
     }
     const add = (t, f) => {
@@ -18106,16 +17429,13 @@
     };
     if (!FePGS.signed) {
       add(
-        i18t("ui.play.signIn") +
-          "<small>" +
-          i18t("ui.play.signInSub") +
-          "</small>",
+        i18t("ui.play.signIn") + "<small>" + i18t("ui.play.signInSub") + "</small>",
         () =>
           FePGS.signIn().then((ok) => {
             if (!ok)
               notify(
                 i18t("rank.signInFail") +
-                  (FePGS.lastError ? " [" + FePGS.lastError + "]" : ""),
+                (FePGS.lastError ? " [" + FePGS.lastError + "]" : ""),
                 "warn",
               );
             else {
@@ -18131,13 +17451,19 @@
       if (!ok)
         notify(
           i18t("rank.openFail") +
-            (FePGS.lastError ? " [" + FePGS.lastError + "]" : ""),
+          (FePGS.lastError ? " [" + FePGS.lastError + "]" : ""),
           "warn",
         );
     };
-    add(i18t("rank.gp.vigilTime"), () => FePGS.show("timeInf").then(gpFail));
-    add(i18t("rank.gp.kills"), () => FePGS.show("kills").then(gpFail));
-    add(i18t("rank.gp.level"), () => FePGS.show("level").then(gpFail));
+    add(i18t("rank.gp.vigilTime"), () =>
+      FePGS.show("timeInf").then(gpFail),
+    );
+    add(i18t("rank.gp.kills"), () =>
+      FePGS.show("kills").then(gpFail),
+    );
+    add(i18t("rank.gp.level"), () =>
+      FePGS.show("level").then(gpFail),
+    );
     add(i18t("profile.tile.achievements"), () => FePGS.showAch().then(gpFail));
   }
   /* ---- avaliação do jogo (Google Play In-App Review) ----
@@ -18199,25 +17525,17 @@
     o.id = "rateBox";
     o.className = "ov rate-overlay";
     o.innerHTML =
-      '<div class="ov-in rate-panel"><h2>' +
-      i18t("rate.title") +
-      '</h2><p class="sub">' +
-      i18t("rate.sub") +
-      '</p><div class="rate-stars">' +
+      '<div class="ov-in rate-panel"><h2>' + i18t("rate.title") + '</h2><p class="sub">' + i18t("rate.sub") + '</p><div class="rate-stars">' +
       '<button type="button"><span class="uic big i-star"></span></button>'.repeat(
         5,
       ) +
-      '</div><div class="row"><button type="button" class="btn" id="rtYes">' +
-      i18t("rate.yes") +
-      '</button><button type="button" class="btn alt" id="rtNo">' +
-      i18t("common.notNow") +
-      "</button></div></div>";
+      '</div><div class="row"><button type="button" class="btn" id="rtYes">' + i18t("rate.yes") + '</button><button type="button" class="btn alt" id="rtNo">' + i18t("common.notNow") + '</button></div></div>';
     gameEl.appendChild(o);
     const close = (done) => {
-        save.rate.n = done ? RATE_AT.length : (save.rate.n || 0) + 1;
-        persist();
-        o.remove();
-      },
+      save.rate.n = done ? RATE_AT.length : (save.rate.n || 0) + 1;
+      persist();
+      o.remove();
+    },
       go = () => {
         close(true);
         if (window.FeReview) FeReview.store();
@@ -18377,24 +17695,24 @@
   };
   /* As chaves em português acima são identificadores internos; o texto exibido vem do idioma ativo. */
   const ST_LABEL = {
-    Dano: i18t("stats.damage"),
+    "Dano": i18t("stats.damage"),
     "Vel. de ataque": i18t("stats.attackSpeed"),
     "Vel. de movimento": i18t("stats.moveSpeed"),
     "Alcance de ataque": i18t("stats.attackRange"),
     "Alcance de coleta": i18t("stats.pickupRange"),
     "Salvação máx.": i18t("stats.maxSalvation"),
-    Bloqueio: i18t("stats.block"),
-    Crítico: i18t("stats.crit"),
+    "Bloqueio": i18t("stats.block"),
+    "Crítico": i18t("stats.crit"),
     "Fé ganha": i18t("stats.faithGained"),
     "Redução de dano": i18t("stats.damageReduction"),
     "Área dos ataques": i18t("stats.attackArea"),
     "Duração dos efeitos": i18t("stats.effectDuration"),
     "Unidades extras": i18t("stats.extraUnits"),
-    Sorte: i18t("stats.luck"),
+    "Sorte": i18t("stats.luck"),
     "Moedas ao fim": i18t("stats.coinsAtEnd"),
     "Vida/aparição demoníaca": i18t("stats.demonHealth"),
     "Velocidade demoníaca": i18t("stats.demonSpeed"),
-    Ressurreição: i18t("stats.resurrection"),
+    "Ressurreição": i18t("stats.resurrection"),
   };
   const ST_SHORT = {
     Dano: i18t("stats.short.damage"),
@@ -18434,17 +17752,12 @@
     if (m.curse > 0) stats["Vida/aparição demoníaca"] = m.curse * 100;
     if (m.curseSpd > 0) stats["Velocidade demoníaca"] = m.curseSpd * 100;
     if (G.P && G.P.manto > 0)
-      stats.Ressurreição = G.reviveUsed
-        ? i18t("stats.reviveUsed")
-        : i18t("stats.reviveAvailable");
+      stats.Ressurreição = G.reviveUsed ? i18t("stats.reviveUsed") : i18t("stats.reviveAvailable");
     return stats;
   }
   function statValue(k, value) {
     if (typeof value !== "number") return value;
-    return window.FEI18N.formatNumber(roundGameplayValue(value), {
-      maximumFractionDigits: 3,
-      useGrouping: false,
-    });
+    return window.FEI18N.formatNumber(roundGameplayValue(value), { maximumFractionDigits: 3, useGrouping: false });
   }
   function statRows(cur, base, keys) {
     const rows =
@@ -18470,11 +17783,11 @@
               : 0;
         const delta = dl
           ? '<i class="d' +
-            (dl < 0 ? " neg" : "") +
-            '">' +
-            (dl > 0 ? "+" : "−") +
-            statValue(k, Math.abs(dl)) +
-            "</i>"
+          (dl < 0 ? " neg" : "") +
+          '">' +
+          (dl > 0 ? "+" : "−") +
+          statValue(k, Math.abs(dl)) +
+          "</i>"
           : "";
         return (
           '<div class="st-r"><span class="st-lbl">' +
@@ -18495,9 +17808,7 @@
     const d = document.createElement("div");
     d.className = "rw st-box";
     d.innerHTML =
-      "<span><b>" +
-      i18t("stats.characterStatus") +
-      '</b><div class="st-grid">' +
+      '<span><b>' + i18t("stats.characterStatus") + '</b><div class="st-grid">' +
       statRows(statRaw(), null) +
       "</div></span>";
     return d;
@@ -18510,8 +17821,7 @@
       g.stBase = g.stCur || null;
       g.stCur = statRaw();
     }
-    $("#stPanel").innerHTML =
-      "<h4>" + i18t("stats.heading") + "</h4>" + statRows(g.stCur, g.stBase);
+    $("#stPanel").innerHTML = "<h4>" + i18t("stats.heading") + "</h4>" + statRows(g.stCur, g.stBase);
     $("#stLine").textContent = [
       "Dano",
       "Vel. de ataque",
@@ -18519,7 +17829,11 @@
       "Alcance de ataque",
     ]
       .map(
-        (k) => stShort(k) + " " + statValue(k, g.stCur[k]) + (ST_UNIT[k] || ""),
+        (k) =>
+          stShort(k) +
+          " " +
+          statValue(k, g.stCur[k]) +
+          (ST_UNIT[k] || ""),
       )
       .join(" | ");
   }
@@ -18655,7 +17969,7 @@
       AIM.sy = VH / 2; // sem arrastar: atira para a frente
       try {
         cv.setPointerCapture(e.pointerId);
-      } catch (x) {}
+      } catch (x) { }
       stick2.style.left = e.clientX - r.left + "px";
       stick2.style.top = e.clientY - r.top + "px";
       stick2.hidden = false;
@@ -18679,7 +17993,7 @@
     stick.dx = stick.dy = 0;
     try {
       cv.setPointerCapture(e.pointerId);
-    } catch (x) {}
+    } catch (x) { }
     const el = $("#stick");
     el.style.left = ox - r.left + "px";
     el.style.top = oy - r.top + "px";
@@ -18742,9 +18056,7 @@
   $("#endMenuBtn").addEventListener("click", toMenu);
   $("#muteBtn").addEventListener("click", () => {
     SFX.on = !SFX.on;
-    $("#muteBtn").textContent = i18t(
-      SFX.on ? "pause.soundOn" : "pause.soundOff",
-    );
+    $("#muteBtn").textContent = i18t(SFX.on ? "pause.soundOn" : "pause.soundOff");
   });
   addEventListener("resize", resize);
   /* v0.66: rotação e barras dinâmicas do navegador (visualViewport) também recalculam o canvas */
@@ -18779,7 +18091,7 @@
       for (const s of document.styleSheets) {
         try {
           strip(s);
-        } catch (e) {}
+        } catch (e) { }
       }
       /* sem hover, a dica do item aparece ao tocar nele */
       document.addEventListener("click", (e) => {
@@ -18795,9 +18107,9 @@
           IS_NATIVE && Capacitor.Plugins && Capacitor.Plugins.SystemBars;
         if (SB && SB.hide) {
           const p = SB.hide();
-          if (p && p.catch) p.catch(() => {});
+          if (p && p.catch) p.catch(() => { });
         }
-      } catch (e) {}
+      } catch (e) { }
     };
     immersive();
     document.addEventListener("visibilitychange", () => {
@@ -18858,8 +18170,7 @@
     box.append(h, main, cap, grid, go, other);
     root.appendChild(box);
     const cur = () => list.find((x) => x.code === sel) || list[0],
-      flagUrl = (L) =>
-        window.FEFlags && L.flag ? window.FEFlags.url(L.flag) : "";
+      flagUrl = (L) => (window.FEFlags && L.flag ? window.FEFlags.url(L.flag) : "");
     const paint = () => {
       const c = cur(),
         u = flagUrl(c);
@@ -18882,11 +18193,7 @@
     };
     const pick = (code) => {
       sel = code;
-      if (I.getLocale() !== code)
-        I.setLocale(
-          code,
-          true,
-        ); /* prévia: só os textos; nada é gravado ainda */
+      if (I.getLocale() !== code) I.setLocale(code, true); /* prévia: só os textos; nada é gravado ainda */
       open = false;
       paint();
     };
@@ -18933,7 +18240,7 @@
       if (sel !== initial) {
         try {
           sessionStorage.setItem("fe_boot_fast", "1");
-        } catch (e) {}
+        } catch (e) { }
         setTimeout(() => location.reload(), 150);
         return;
       }
@@ -18948,7 +18255,7 @@
       root.classList.add("show");
       try {
         go.focus({ preventScroll: true });
-      } catch (e) {}
+      } catch (e) { }
     });
   }
   /* ---- Abertura: Snow Studio → carregamento (assets, fontes e login no Google Play Games) ---- */
@@ -18967,7 +18274,7 @@
     try {
       fastBoot = sessionStorage.getItem("fe_boot_fast") === "1";
       sessionStorage.removeItem("fe_boot_fast");
-    } catch (e) {}
+    } catch (e) { }
     const langNeeded =
       !!I18 &&
       !fastBoot &&
@@ -18987,10 +18294,7 @@
       };
     $("#bootTxt").textContent = i18t("ui.boot.loading");
     setSub(i18t("ui.boot.preparing"));
-    try {
-      musSet("menu");
-      musApply();
-    } catch (e) {} /* v0.72: a música do menu já começa na splash (se o navegador bloquear, o 1º toque inicia) */
+    try { musSet("menu"); musApply(); } catch (e) { } /* v0.72: a música do menu já começa na splash (se o navegador bloquear, o 1º toque inicia) */
     /* ===== Cenas de carregamento: vídeo curto (mudo, em loop) + imagem de fallback =====
        Arquivos: assets/loading/loading_01.mp4 … loading_21.mp4 e assets/loading/loading_01.png … loading_21.png.
        A imagem aparece primeiro e fica como reserva: se o vídeo não existir, der erro, travar ou o aparelho
@@ -18999,19 +18303,19 @@
     const BOOT_SCENE_COUNT = 21;
     const bootScenes =
       ASSET_MANIFEST.loading &&
-      ASSET_MANIFEST.loading.scenes &&
-      ASSET_MANIFEST.loading.scenes.length
+        ASSET_MANIFEST.loading.scenes &&
+        ASSET_MANIFEST.loading.scenes.length
         ? ASSET_MANIFEST.loading.scenes.map((x) => ({
-            video: x.video ? ASSET_DIR + x.video : "",
-            image: x.image ? ASSET_DIR + x.image : "",
-          }))
+          video: x.video ? ASSET_DIR + x.video : "",
+          image: x.image ? ASSET_DIR + x.image : "",
+        }))
         : Array.from({ length: BOOT_SCENE_COUNT }, (_, i) => {
-            const id = "loading/loading_" + String(i + 1).padStart(2, "0");
-            return {
-              video: ASSET_DIR + id + ".mp4",
-              image: ASSET_DIR + id + ".png",
-            };
-          });
+          const id = "loading/loading_" + String(i + 1).padStart(2, "0");
+          return {
+            video: ASSET_DIR + id + ".mp4",
+            image: ASSET_DIR + id + ".png",
+          };
+        });
     let bootIdx = Math.floor(Math.random() * bootScenes.length);
     try {
       /* não repete a cena da abertura anterior */
@@ -19021,7 +18325,7 @@
           (bootIdx + 1 + Math.floor(Math.random() * (bootScenes.length - 1))) %
           bootScenes.length;
       localStorage.setItem("fe_bootScene", String(bootIdx));
-    } catch (e) {}
+    } catch (e) { }
     const scene = bootScenes[bootIdx],
       artEl = $("#bootArt");
     /* 1) imagem (fallback e fundo enquanto o vídeo carrega) */
@@ -19038,9 +18342,9 @@
       vidTimers = [],
       vidStarted = false;
     const vidClear = () => {
-        vidTimers.forEach(clearTimeout);
-        vidTimers = [];
-      },
+      vidTimers.forEach(clearTimeout);
+      vidTimers = [];
+    },
       killVideo = () => {
         vidClear();
         if (!bootVid) return;
@@ -19048,7 +18352,7 @@
           bootVid.pause();
           bootVid.removeAttribute("src");
           bootVid.load();
-        } catch (e) {}
+        } catch (e) { }
         bootVid.remove();
         bootVid = null;
       };
@@ -19143,11 +18447,11 @@
           if (G2.signed) return res(true);
           let done = 0;
           const fin = (ok) => {
-              if (!done) {
-                done = 1;
-                res(ok);
-              }
-            },
+            if (!done) {
+              done = 1;
+              res(ok);
+            }
+          },
             to = setTimeout(() => fin(!!G2.signed), 10000);
           addEventListener(
             "fepgs",
@@ -19181,7 +18485,11 @@
       if (ok === null) return;
       save.pgsSkip = 0;
       persist();
-      setSub(ok ? i18t("rank.gp.connected") : i18t("rank.gp.unavailable"));
+      setSub(
+        ok
+          ? i18t("rank.gp.connected")
+          : i18t("rank.gp.unavailable"),
+      );
     });
     let t0 = performance.now(),
       tL = 0,
@@ -19220,12 +18528,7 @@
     }
     /* v0.72: barra com 5,305 s no total e "travadas" (como se ainda carregasse algo). Nunca passa do progresso real. */
     const BAR_MS = 5305,
-      STALLS = [
-        [0.19, 420],
-        [0.43, 640],
-        [0.68, 380],
-        [0.9, 520],
-      ],
+      STALLS = [[0.19, 420], [0.43, 640], [0.68, 380], [0.9, 520]],
       runMs = BAR_MS - STALLS.reduce((a, q) => a + q[1], 0);
     let tlFrac = 0,
       stallUntil = 0,
@@ -19248,10 +18551,7 @@
         tap.classList.remove("show");
         B.removeEventListener("pointerdown", go);
         removeEventListener("keydown", go);
-        try {
-          musSet("menu");
-          musApply();
-        } catch (e) {}
+        try { musSet("menu"); musApply(); } catch (e) { }
         if (!save.tut) {
           if (save.runs > 0 || save.help) {
             save.tut = 1;
@@ -19266,7 +18566,7 @@
             syncNewsBadge();
             if (newsIsUnread() && !TUT.on) openNewsModal();
             else profWelcomeMaybe();
-          } catch (e) {}
+          } catch (e) { }
         }, 650);
       };
       B.addEventListener("pointerdown", go);
@@ -19388,12 +18688,7 @@
       /* Herodes (evento de Natal): preparo e golpe usam os quadros de windup/attack */
       return a.t < a.tel
         ? W[a.t < a.tel * 0.55 ? 0 : 1]
-        : T[
-            Math.min(
-              T.length - 1,
-              Math.floor(((a.t - a.tel) / a.dur) * T.length),
-            )
-          ];
+        : T[Math.min(T.length - 1, Math.floor(((a.t - a.tel) / a.dur) * T.length))];
     if (a) {
       if (a.k === "dash")
         return a.t < a.tel
@@ -19403,11 +18698,11 @@
         return a.t < a.tel
           ? W[a.t < a.tel * 0.55 ? 0 : 1]
           : T[
-              Math.min(
-                T.length - 1,
-                Math.floor(((a.t - a.tel) / a.dur) * T.length),
-              )
-            ];
+          Math.min(
+            T.length - 1,
+            Math.floor(((a.t - a.tel) / a.dur) * T.length),
+          )
+          ];
       if (a.k === "spiral") return T[Math.floor(t * 9) % T.length];
       if (a.k === "blink") return W[1];
     }
@@ -19484,8 +18779,8 @@
       if (!def || EA_CFG.handDrawn.includes(k) || !A.loop || A.std) continue;
       if (A2.boss && A2.boss[k]) continue;
       const arch =
-          EA_CFG.archetypes[k] ||
-          (def.fly ? "fly" : def.mv === "wave" ? "spirit" : "ground"),
+        EA_CFG.archetypes[k] ||
+        (def.fly ? "fly" : def.mv === "wave" ? "spirit" : "ground"),
         ST = EA_CFG.states[arch],
         L = A.loop,
         L0 = L[0],
@@ -19502,12 +18797,12 @@
         T
           ? mk(T[0], AT.followFromAttack)
           : mk(L0, {
-              sx: AT.follow.sx,
-              sy: AT.follow.sy,
-              lean: lg.lean + AT.follow.leanDelta,
-              dx: (lg.dx || 0) + AT.follow.dxDelta,
-              dy: lg.dy || 0,
-            }),
+            sx: AT.follow.sx,
+            sy: AT.follow.sy,
+            lean: lg.lean + AT.follow.leanDelta,
+            dx: (lg.dx || 0) + AT.follow.dxDelta,
+            dy: lg.dy || 0,
+          }),
         mk(L0, AT.recover),
       ];
       if (W && W.length === 1) attack[1] = mk(W[0], AT.anticipateSolo);
@@ -20759,27 +20054,27 @@
     const dash = e.ab === "dash",
       C = dash
         ? {
-            mn: 36,
-            mx: 150,
-            tel: 0.55,
-            dur: 0.4,
-            spd: 215,
-            rec: 0.75,
-            c0: 3.4,
-            c1: 4.8,
-            wk: 0.8,
-          }
+          mn: 36,
+          mx: 150,
+          tel: 0.55,
+          dur: 0.4,
+          spd: 215,
+          rec: 0.75,
+          c0: 3.4,
+          c1: 4.8,
+          wk: 0.8,
+        }
         : {
-            mn: 60,
-            mx: 170,
-            tel: 0.5,
-            dur: 0.5,
-            spd: 185,
-            rec: 0.55,
-            c0: 3,
-            c1: 4.2,
-            wk: 1,
-          };
+          mn: 60,
+          mx: 170,
+          tel: 0.5,
+          dur: 0.5,
+          spd: 185,
+          rec: 0.55,
+          c0: 3,
+          c1: 4.2,
+          wk: 1,
+        };
     const a = e.ai || (e.ai = { st: 0, t: rnd(1.2, 2.5), ang: 0, gh: 0 });
     a.t -= dt;
     if (a.st === 0) {
@@ -20835,7 +20130,7 @@
     e.pose = null;
     let a = e.ai;
     switch (e.ab) {
-      case "frost_trail" /* Espírito Gélido: persegue deixando um rastro de gelo (evento de Natal) */:
+      case "frost_trail": /* Espírito Gélido: persegue deixando um rastro de gelo (evento de Natal) */
         xmFrostTrail(e, g, dt);
         return [vx, vy];
       case "poison_flask": {
@@ -20901,9 +20196,9 @@
       }
       case "flank": {
         const k =
-            clamp((d - 26) / 110, 0, 1) *
-            0.7 *
-            (Math.sin(e.ph * 7) > 0 ? 1 : -1),
+          clamp((d - 26) / 110, 0, 1) *
+          0.7 *
+          (Math.sin(e.ph * 7) > 0 ? 1 : -1),
           c = Math.cos(k),
           s = Math.sin(k);
         return [(ux * c - uy * s) * sp, (ux * s + uy * c) * sp];
@@ -22483,8 +21778,26 @@
     glow(p.x, p.y, 20, "rgba(159,224,255,1)", 0.22 * al);
   }
   function drawShots(g) {
+    if (g.pages && g.pages.length) drawPages(g); /* folhas do Pergaminho de Isaías (por baixo dos tiros) */
     for (const s of g.shots) {
-      if (s.k === "covenant_arrow") {
+      if (s.k === "scroll") {
+        ctx.save();
+        ctx.translate(sx(s.x), sy(s.y));
+        ctx.rotate(s.spin || 0);
+        ctx.fillStyle = "#3a2a12";
+        ctx.fillRect(-5, -3, 10, 6);
+        ctx.fillStyle = "#f4ead0";
+        ctx.fillRect(-4, -2, 8, 4);
+        ctx.fillStyle = "#cdb98a";
+        ctx.fillRect(-4, 1, 8, 1);
+        ctx.fillStyle = "#8a7040";
+        ctx.fillRect(-2, -1, 4, 1);
+        ctx.fillStyle = s.gold ? "#ffd86b" : "#e6b84a";
+        ctx.fillRect(-5, -2, 1, 4);
+        ctx.fillRect(4, -2, 1, 4);
+        ctx.restore();
+        if (s.gold || s.pageDmg) glow(s.x, s.y, 8, s.gold ? "rgba(255,220,120,1)" : "rgba(255,246,200,1)", 0.4);
+      } else if (s.k === "covenant_arrow") {
         const x = sx(s.x),
           y = sy(s.y),
           a = Math.atan2(s.vy, s.vx);
@@ -22713,9 +22026,9 @@
     return (
       d[i + 3] > 0 &&
       Math.abs(d[i] - SK_OUT[0]) +
-        Math.abs(d[i + 1] - SK_OUT[1]) +
-        Math.abs(d[i + 2] - SK_OUT[2]) <=
-        18
+      Math.abs(d[i + 1] - SK_OUT[1]) +
+      Math.abs(d[i + 2] - SK_OUT[2]) <=
+      18
     );
   }
   /* acha cabeça (topo do cabelo e centro) e pés; "unit" = espessura do contorno = tamanho do pixel de arte */
@@ -22957,24 +22270,12 @@
   /*SKIN-ENGINE-END*/
   /* ---- dados e estado (conteúdo em heroes_skins.js → window.FE_HERO_SKINS) ---- */
   const SKD = (typeof window !== "undefined" && window.FE_HERO_SKINS) || {
-    classic: {
-      id: "classic",
-      name: i18t("content.skins.classic.name"),
-      tag: i18t("content.skins.classic.tag"),
-    },
+    classic: { id: "classic", name: i18t("content.skins.classic.name"), tag: i18t("content.skins.classic.tag") },
     heroes: {},
   };
   if (!SKD.classic)
-    SKD.classic = {
-      id: "classic",
-      name: i18t("content.skins.classic.name"),
-      tag: i18t("content.skins.classic.tag"),
-    };
-  const SK_RARITY = {
-    rare: i18t("store.rarity.rare"),
-    epic: i18t("store.rarity.epic"),
-    legendary: i18t("store.rarity.legendary"),
-  };
+    SKD.classic = { id: "classic", name: i18t("content.skins.classic.name"), tag: i18t("content.skins.classic.tag") };
+  const SK_RARITY = { rare: i18t("store.rarity.rare"), epic: i18t("store.rarity.epic"), legendary: i18t("store.rarity.legendary") };
   const SK_PRICE_DEFAULT = 200; /* preço de referência exibido na Loja; o valor real de cada skin vem de "price" em heroes_skins.js */
   const SKORIG =
     {}; /* herói → sprites clássicos { s: [parado, andando], hfr } */
@@ -23009,8 +22310,7 @@
       : "classic";
   }
   /* ---- sprite ⇄ grade ---- */
-  const SKGRID =
-    new WeakMap(); /* canvas do quadro → grade lida uma única vez (getImageData é caro: leitura síncrona da GPU) */
+  const SKGRID = new WeakMap(); /* canvas do quadro → grade lida uma única vez (getImageData é caro: leitura síncrona da GPU) */
   function skFromSprite(sp) {
     let g = SKGRID.get(sp.c);
     if (g) return g;
@@ -23104,8 +22404,7 @@
       skin = skDef(h, id);
     if (!O || !skin || id === "classic") return null;
     const list = [];
-    for (const sp of sprites)
-      if (sp && sp.c && list.indexOf(sp) < 0) list.push(sp);
+    for (const sp of sprites) if (sp && sp.c && list.indexOf(sp) < 0) list.push(sp);
     const grids = new Map(),
       min = { x: 0, y: 0 };
     for (const sp of list) {
@@ -23146,11 +22445,7 @@
     try {
       const H = O.hfr,
         idle = H && Array.isArray(H.idle) ? H.idle : null,
-        f = skRecolor(
-          h,
-          id,
-          [O.s[0], O.s[1]].concat(idle || [], H && H.base0 ? [H.base0] : []),
-        );
+        f = skRecolor(h, id, [O.s[0], O.s[1]].concat(idle || [], H && H.base0 ? [H.base0] : []));
       if (!f) return null;
       const out = { s: [f(O.s[0]), f(O.s[1])], hfr: null };
       if (idle) out.hfr = { idle: idle.map(f), base0: f(H.base0), v2: H.v2 };
@@ -23214,18 +22509,12 @@
     if (save.coins < cost)
       return deny(
         bt,
-        i18t("ui.skins.needCoins", {
-          missing: (cost - save.coins).toLocaleString(
-            window.FEI18N.intlLocale(),
-          ),
-          name: d.name,
-        }),
+        i18t("ui.skins.needCoins", { missing: (cost - save.coins).toLocaleString(window.FEI18N.intlLocale()), name: d.name }),
       );
     if (!bt.dataset.c) {
       bt.dataset.c = 1;
-      bt.textContent = i18t("store.confirmPurchase", {
-        cost: cost.toLocaleString(window.FEI18N.intlLocale()),
-      });
+      bt.textContent =
+        i18t("store.confirmPurchase", { cost: cost.toLocaleString(window.FEI18N.intlLocale()) });
       setTimeout(() => {
         if (bt.isConnected) {
           delete bt.dataset.c;
@@ -23355,9 +22644,7 @@
     addEventListener("keydown", onKey, true);
     const nm = document.createElement("small");
     nm.className = "story-hero";
-    nm.textContent = i18t("skins.storyOf", {
-      name: String(X.name).toUpperCase(),
-    });
+    nm.textContent = i18t("skins.storyOf", { name: String(X.name).toUpperCase() });
     const t = document.createElement("h2");
     t.className = "story-title";
     t.textContent = st ? st.title : X.name;
@@ -23393,10 +22680,7 @@
     pv.appendChild(skPreview(h, skEquipped(h), 72));
     const tx = document.createElement("div");
     tx.className = "skin-row-tx";
-    tx.innerHTML =
-      "<small>" +
-      i18t("skins.appearanceLabel") +
-      "</small><b></b><span></span>";
+    tx.innerHTML = "<small>" + i18t("skins.appearanceLabel") + "</small><b></b><span></span>";
     tx.querySelector("b").textContent = d.name;
     tx.querySelector("span").textContent = d.tag || "";
     const bt = document.createElement("button");
@@ -23435,17 +22719,13 @@
       pan.innerHTML = "";
       const t = document.createElement("h2");
       t.className = "skin-title";
-      t.textContent = i18t(lib ? "skins.titleLib" : "skins.title", {
-        name: X.name,
-      });
+      t.textContent = i18t(lib ? "skins.titleLib" : "skins.title", { name: X.name });
       pan.appendChild(t);
       if (!lib) {
         const wl = document.createElement("div");
         wl.className = "skin-coins";
         wl.innerHTML = '<span class="uic i-coin"></span> <b></b>';
-        wl.querySelector("b").textContent = save.coins.toLocaleString(
-          window.FEI18N.intlLocale(),
-        );
+        wl.querySelector("b").textContent = save.coins.toLocaleString(window.FEI18N.intlLocale());
         pan.appendChild(wl);
       }
       const grid = document.createElement("div");
@@ -23478,14 +22758,12 @@
           bt = document.createElement("button");
           bt.className = "btn dim skin-cta";
           bt.disabled = true;
-          bt.innerHTML =
-            '<span class="uic i-check"></span> ' + i18t("ui.skins.equipped");
+          bt.innerHTML = '<span class="uic i-check"></span> ' + i18t("ui.skins.equipped");
         } else if (lib && !(own && !X.locked)) {
           /* Biblioteca: skin ainda não disponível (não comprada ou herói bloqueado) → leva à Loja */
           bt = document.createElement("button");
           bt.className = "btn alt skin-cta";
-          bt.innerHTML =
-            '<span class="uic i-store"></span> ' + i18t("ui.skins.shop");
+          bt.innerHTML = '<span class="uic i-store"></span> ' + i18t("ui.skins.shop");
           bt.onclick = () => {
             removeEventListener("keydown", onKey, true);
             ov.remove();
@@ -23505,9 +22783,7 @@
         } else {
           const lbl =
             '<span class="uic i-lock"></span> ' +
-            i18t("store.coinsCount", {
-              count: skPrice(d).toLocaleString(window.FEI18N.intlLocale()),
-            });
+            i18t("store.coinsCount", { count: skPrice(d).toLocaleString(window.FEI18N.intlLocale()) });
           bt = document.createElement("button");
           bt.className =
             "btn skin-cta" + (save.coins < skPrice(d) ? " dim" : "");
@@ -23649,11 +22925,11 @@
       if (!happy)
         try {
           g.filter = "grayscale(.5) brightness(.85)";
-        } catch (e) {}
+        } catch (e) { }
       g.drawImage(s.c, hx, hy, dw, dh);
       try {
         g.filter = "none";
-      } catch (e) {}
+      } catch (e) { }
       if (!fx) return;
       const top = hy / u,
         mid = top + dh / (2 * u);
@@ -23981,9 +23257,9 @@
         H = HFR[k];
       if (!H || !S.hero[k] || S.hero[k][0] !== H.base0) return;
       const sp =
-          hMenuT % 6 === 5
-            ? H.act
-            : H.idle[H.v2 ? hMenuT % H.idle.length : hMenuT & 1],
+        hMenuT % 6 === 5
+          ? H.act
+          : H.idle[H.v2 ? hMenuT % H.idle.length : hMenuT & 1],
         x = c.getContext("2d");
       x.clearRect(0, 0, c.width, c.height);
       x.drawImage(
@@ -24055,7 +23331,7 @@
       if (SFX.last[key] && now - SFX.last[key] < 110) return;
       SFX.last[key] = now;
       NX_SND[n] && NX_SND[n]();
-    } catch (e) {}
+    } catch (e) { }
   }
   const nxTree = (id) => {
     const t = G && G.weaponTrees && G.weaponTrees[id];
@@ -24264,10 +23540,10 @@
       tide = tr.p === "tide";
     w.cd = s.cd * m.cd * (tide && tr.t ? 0.85 : 1);
     const wall =
-        s.wall *
-        (tide ? (tr.t ? 1.45 : 1.25) : 1) *
-        (ev ? 1.25 : 1) *
-        (m.area || 1),
+      s.wall *
+      (tide ? (tr.t ? 1.45 : 1.25) : 1) *
+      (ev ? 1.25 : 1) *
+      (m.area || 1),
       speed = s.speed * (m.pspd || 1) * (tide ? 1.15 : 1),
       dist = s.dist * (1 + (m.rng - 90) / 400);
     const dmg = s.dmg * m.dmg,
@@ -24429,11 +23705,11 @@
     }
     w.cd = s.cd * m.cd;
     const n = Math.min(
-        7,
-        (ev
-          ? Math.max(3, s.count + 1)
-          : s.count + (tr.p === "twin" ? (tr.t ? 2 : 1) : 0)) + amountBonus(m),
-      ),
+      7,
+      (ev
+        ? Math.max(3, s.count + 1)
+        : s.count + (tr.p === "twin" ? (tr.t ? 2 : 1) : 0)) + amountBonus(m),
+    ),
       a0 = Math.atan2(list[0].y - p.y, list[0].x - p.x);
     const reach = s.reach * (1 + (m.rng - 90) / 320) * (ev ? 1.15 : 1),
       heavy = tr.p === "heavy",
@@ -24817,10 +24093,10 @@
     w.cd = s.cd * m.cd;
     const n = Math.min(6, s.count + (ev ? 1 : 0) + amountBonus(m));
     const dur =
-        s.dur *
-        (heroWeaponMods.durationMultiplier || 1) *
-        (ev ? 1.2 : 1) *
-        (m.duration || 1),
+      s.dur *
+      (heroWeaponMods.durationMultiplier || 1) *
+      (ev ? 1.2 : 1) *
+      (m.duration || 1),
       r =
         s.r *
         (heroWeaponMods.radiusMultiplier || 1) *
@@ -24984,9 +24260,9 @@
     }
     w.cd = s.cd * m.cd * (ev ? 0.9 : 1);
     const nets = Math.min(
-        4,
-        1 + (tr.p === "cast" ? (tr.t ? 2 : 1) : 0) + amountBonus(m),
-      ),
+      4,
+      1 + (tr.p === "cast" ? (tr.t ? 2 : 1) : 0) + amountBonus(m),
+    ),
       used = [],
       rad =
         s.r *
@@ -25010,9 +24286,9 @@
       if (!best) break;
       used.push(best);
       const hold =
-          (s.hold + (tr.p === "tight" && tr.t ? 0.6 : 0)) *
-          (ev ? 1.4 : 1) *
-          (m.duration || 1),
+        (s.hold + (tr.p === "tight" && tr.t ? 0.6 : 0)) *
+        (ev ? 1.4 : 1) *
+        (m.duration || 1),
         haul = tr.p === "haul" || ev ? (tr.t || ev ? 2 : 1) : 0;
       g.fx.push({
         wid: damageSrc || null,
@@ -25167,15 +24443,10 @@
     w.cd -= dt;
     if (w.cd > 0) return;
     const reach =
-        (s.reach + (lg >= 0 ? HT.legion.reach[lg] : 0)) *
-        (1 + (m.rng - 90) / 320) *
-        (1 + ((m.area || 1) - 1) * HT.reachFromArea),
-      n = Math.min(
-        HT.maxChains,
-        s.count +
-          (lg >= 0 ? HT.legion.chains[lg] : 0) +
-          (ev ? HT.supremeExtra : 0),
-      ),
+      (s.reach + (lg >= 0 ? HT.legion.reach[lg] : 0)) *
+      (1 + (m.rng - 90) / 320) *
+      (1 + ((m.area || 1) - 1) * HT.reachFromArea),
+      n = Math.min(HT.maxChains, s.count + (lg >= 0 ? HT.legion.chains[lg] : 0) + (ev ? HT.supremeExtra : 0)),
       tg = nearestList(p.x, p.y, reach, n);
     if (!tg.length) {
       w.cd = HT.retryDelay;
@@ -25207,8 +24478,7 @@
         tk: HT.tick,
         wait: i * HT.delay,
         t: 0,
-        life:
-          HT.life * (m.duration || 1) * (fet >= 0 ? 1.0 + 0.45 * (fet + 1) : 1),
+        life: HT.life * (m.duration || 1) * (fet >= 0 ? 1.0 + 0.45 * (fet + 1) : 1),
       }),
     );
   }
@@ -25231,14 +24501,7 @@
         f.tk -= dt;
         if (f.tk <= 0) {
           f.tk = HT.tick;
-          hurtBy(
-            f.wid,
-            e,
-            f.dmg * HT.tickMult * (f.fet >= 0 ? HT.fetters.tickMult[f.fet] : 1),
-            0,
-            0,
-            0,
-          );
+          hurtBy(f.wid, e, f.dmg * HT.tickMult * (f.fet >= 0 ? HT.fetters.tickMult[f.fet] : 1), 0, 0, 0);
         }
       }
       if (f.t >= f.life - 0.03 || !e || e.dead) nxChainEnd(f);
@@ -25254,14 +24517,7 @@
       dy = oy - e.y,
       d = Math.hypot(dx, dy) || 1,
       pull = e.boss ? 0 : f.pull * (e.elite ? HT.pullElite : 1);
-    hurtBy(
-      f.wid,
-      e,
-      f.dmg * f.mult,
-      dx / d,
-      dy / d,
-      Math.min(pull, Math.max(0, (d - 14) * 4.3)),
-    );
+    hurtBy(f.wid, e, f.dmg * f.mult, dx / d, dy / d, Math.min(pull, Math.max(0, (d - 14) * 4.3)));
     if (e.dead) {
       f.fin = true;
       f.life = Math.min(f.life, f.t + 0.15);
@@ -25274,11 +24530,7 @@
     let st = SL;
     if (f.fet >= 0) {
       const S2 = HT.fetters.stun[f.fet];
-      st = e.boss
-        ? HT.fetters.stunBoss
-        : e.elite
-          ? [S2[0] * HT.fetters.stunElite, S2[1] * HT.fetters.stunElite]
-          : S2;
+      st = e.boss ? HT.fetters.stunBoss : e.elite ? [S2[0] * HT.fetters.stunElite, S2[1] * HT.fetters.stunElite] : S2;
     }
     e.slowT = Math.max(e.slowT || 0, st[0]);
     e.slowAmt = Math.max(e.slowAmt || 0, st[1]);
@@ -25339,33 +24591,13 @@
     if (!r) return;
     burst(f.lx, f.ly, 14, "#ff5a1a", 110);
     burst(f.lx, f.ly, 6, "#ffd05a", 80);
-    g.fx.push({
-      wid: f.wid,
-      k: "ring",
-      x: f.lx,
-      y: f.ly,
-      r: 3,
-      maxr: r,
-      dmg: 0,
-      knock: 0,
-      style: "horn",
-      hit: new Set(),
-      t: 0,
-      life: 0.3,
-    });
+    g.fx.push({ wid: f.wid, k: "ring", x: f.lx, y: f.ly, r: 3, maxr: r, dmg: 0, knock: 0, style: "horn", hit: new Set(), t: 0, life: 0.3 });
     forNear(f.lx, f.ly, r, (o) => {
       if (o.dead) return;
       const dx = o.x - f.lx,
         dy = o.y - f.ly,
         d = Math.hypot(dx, dy) || 1;
-      hurtBy(
-        f.wid,
-        o,
-        f.dmg * mu,
-        dx / d,
-        dy / d,
-        o.boss ? 0 : HT.inferno.knock,
-      );
+      hurtBy(f.wid, o, f.dmg * mu, dx / d, dy / d, o.boss ? 0 : HT.inferno.knock);
       if (!o.dead) {
         o.burnT = Math.max(o.burnT || 0, HT.burn.dur * 0.6);
         o.burnDmg = Math.max(o.burnDmg || 0, f.dmg * HT.burn.ratio * 0.8);
@@ -25406,12 +24638,7 @@
         ctx.fillStyle = "#ff7a22";
         ctx.fillRect(x - 1, y - 2 - fh + 1, 2, fh - 1);
         ctx.fillStyle = "#ffd05a";
-        ctx.fillRect(
-          x - 1,
-          y - 2 - Math.max(1, fh - 3),
-          1,
-          Math.max(1, fh - 3),
-        );
+        ctx.fillRect(x - 1, y - 2 - Math.max(1, fh - 3), 1, Math.max(1, fh - 3));
       }
     }
     if (ext >= 1) {
@@ -25456,8 +24683,8 @@
       n = Math.min(
         WT.maxLashes,
         s.count +
-          (cr >= 0 ? WT.cords.lashes[cr] : 0) +
-          (ev ? WT.supremeExtraLashes : 0),
+        (cr >= 0 ? WT.cords.lashes[cr] : 0) +
+        (ev ? WT.supremeExtraLashes : 0),
       );
     for (let i = 0; i < n; i++)
       g.fx.push({
@@ -25630,6 +24857,8 @@
   };
   /* ---------- Josué: Marcha de Jericó (balanceamento em registry.js → heroPowerTuning.jericho_march) ---------- */
   const JT = FE_CONTENT.heroPowerTuning.jericho_march;
+  /* ---------- Felipe: Arrebatado pelo Espírito (balanceamento em registry.js → heroPowerTuning.spirit_translocation) ---------- */
+  const ST = FE_CONTENT.heroPowerTuning.spirit_translocation;
   function nxJericho() {
     const g = G,
       p = g.p,
@@ -25670,6 +24899,174 @@
       follow: true,
     });
   }
+  /* ---------- Pergaminho de Isaías: folhas da Palavra ----------
+     g.pages: folhas soltas pelo pergaminho. Sem dano (pageDmg = 0) são só enfeite e somem em pageLife s; com dano
+     (caminho "Folhas ao Vento" ou Evolução Suprema) ficam no chão ferindo os demônios que as tocam. Limite: pageMax. */
+  function pageAdd(g, x, y, o) {
+    const T = FE_CONTENT.weaponTuning.isaiah_scroll,
+      pages = g.pages || (g.pages = []);
+    if (pages.length >= T.pageMax) return;
+    pages.push(
+      Object.assign(
+        {
+          x: x,
+          y: y,
+          vx: rndFx(-8, 8),
+          vy: rndFx(2, 10),
+          rot: rndFx(0, TAU),
+          vr: rndFx(-5, 5),
+          life: T.pageLife,
+          max: T.pageLife,
+          r: 0,
+          dmg: 0,
+          tick: 0.12,
+          gold: false,
+        },
+        o,
+      ),
+    );
+  }
+  function scrollTrail(s, g, dt) {
+    const T = FE_CONTENT.weaponTuning.isaiah_scroll,
+      d = Math.hypot(s.vx, s.vy) * dt;
+    s.spin = (s.spin || 0) + dt * T.spin;
+    s.acc += d;
+    s.accD += d;
+    if (FXQ())
+      while (s.acc >= T.pageEvery) {
+        s.acc -= T.pageEvery;
+        pageAdd(g, s.x + rndFx(-2, 2), s.y + rndFx(-2, 2), { gold: s.gold });
+      }
+    else s.acc = 0;
+    if (s.pageDmg > 0)
+      while (s.accD >= s.pageEvery) {
+        s.accD -= s.pageEvery;
+        pageAdd(g, s.x, s.y, {
+          dmg: s.pageDmg,
+          r: s.pageR,
+          life: s.pageLife,
+          max: s.pageLife,
+          vx: 0,
+          vy: 0,
+          vr: rndFx(-1, 1),
+          gold: s.gold,
+        });
+      }
+  }
+  function scrollHitFx(s) {
+    if (!FXQ()) return;
+    for (let i = 0; i < 4; i++)
+      pageAdd(G, s.x, s.y, { vx: rndFx(-36, 36), vy: rndFx(-36, 12), gold: s.gold, life: 0.45, max: 0.45 });
+  }
+  function updPages(g, dt) {
+    const T = FE_CONTENT.weaponTuning.isaiah_scroll;
+    for (const pg of g.pages) {
+      pg.life -= dt;
+      if (pg.life <= 0) {
+        pg.dead = true;
+        continue;
+      }
+      pg.x += pg.vx * dt;
+      pg.y += pg.vy * dt;
+      pg.rot += pg.vr * dt;
+      if (pg.dmg > 0) {
+        pg.tick -= dt;
+        if (pg.tick <= 0) {
+          pg.tick = T.wind.tick;
+          forNear(pg.x, pg.y, pg.r + 24, (e) => {
+            if (!e.dead && Math.hypot(e.x - pg.x, e.y - pg.y) < e.r + pg.r)
+              hurtBy("isaiah_scroll", e, pg.dmg, 0, 0, 0);
+          });
+        }
+      }
+    }
+    g.pages = keepIf(g.pages, IS_ALIVE);
+  }
+  function drawPages(g) {
+    const hurtPg = (pg) => pg.dmg > 0;
+    for (const pg of g.pages) {
+      const k = clamp(pg.life / pg.max, 0, 1),
+        a = Math.min(1, k * 2);
+      ctx.save();
+      ctx.globalAlpha = a * (hurtPg(pg) ? 0.9 : 0.8);
+      ctx.translate(sx(pg.x), sy(pg.y));
+      ctx.rotate(pg.rot);
+      const w = hurtPg(pg) ? Math.max(3, Math.round(pg.r * 0.6)) : 3,
+        h = hurtPg(pg) ? Math.max(4, Math.round(pg.r * 0.8)) : 4;
+      ctx.fillStyle = pg.gold ? "#ffe9a0" : "#f4ead0";
+      ctx.fillRect(-w / 2, -h / 2, w, h);
+      ctx.fillStyle = pg.gold ? "#e6b84a" : "#cdb98a";
+      ctx.fillRect(-w / 2, h / 2 - 1, w, 1);
+      ctx.fillStyle = "#8a7040";
+      ctx.fillRect(-w / 2 + 1, -h / 2 + 1, Math.max(1, w - 2), 1);
+      ctx.restore();
+    }
+  }
+  /* ---------- Felipe: Arrebatado pelo Espírito (Atos 8:39) ----------
+     A cada ST.period s o herói some numa coluna de luz e reaparece num ponto seguro: entre ST.minDist e ST.maxDist do lugar
+     atual, o mais longe possível dos demônios (ST.tries sorteios), fora de obstáculos e dentro da arena do chefe. Ao chegar:
+     anel de luz que fere e empurra, escudo curto e o Pergaminho de Isaías dispara na hora. */
+  function nxRapture() {
+    const g = G,
+      p = g.p,
+      ox = p.x,
+      oy = p.y;
+    let best = null,
+      bestScore = -1e9;
+    for (let i = 0; i < ST.tries; i++) {
+      const a = rng() * TAU,
+        d = ST.minDist + rng() * (ST.maxDist - ST.minDist),
+        c = { x: ox + Math.cos(a) * d, y: oy + Math.sin(a) * d };
+      if (g.arena) clampArena(c, 8);
+      collide(c);
+      let clear = 400;
+      for (const e of g.enemies) {
+        if (e.dead) continue;
+        const dd = Math.hypot(e.x - c.x, e.y - c.y) - e.r;
+        if (dd < clear) clear = dd;
+      }
+      /* quanto mais longe dos demônios, melhor; sobra um leve gosto pela distância média */
+      const score = Math.min(clear, ST.enemyClear * 2) - Math.abs(d - (ST.minDist + ST.maxDist) / 2) * 0.05;
+      if (score > bestScore) {
+        bestScore = score;
+        best = c;
+      }
+    }
+    if (!best) return;
+    nxS("jericho");
+    if (!g.hm.first.rapture) {
+      g.hm.first.rapture = 1;
+      toast(i18t("toasts.rapture"));
+    }
+    /* saída: coluna de luz e folhas douradas no lugar de onde saiu */
+    g.fx.push({ k: "pillar", x: ox, y: oy, t: 0, life: 0.55 });
+    burst(ox, oy, 18, "#fff3b0", 90);
+    p.x = best.x;
+    p.y = best.y;
+    if (g.arena) clampArena(p, 6);
+    g.flash = ST.flash;
+    g.shake = ST.shake;
+    /* chegada: coluna de luz, anel que fere e empurra, escudo e pergaminho na hora */
+    g.fx.push({ k: "pillar", x: p.x, y: p.y, t: 0, life: 0.6, follow: true });
+    burst(p.x, p.y, 22, "#ffe27a", 110);
+    p.sh = Math.max(p.sh || 0, ST.shield);
+    if (ST.resetWeapon && g.W[ST.resetWeapon]) g.W[ST.resetWeapon].cd = 0;
+    g.fx.push({
+      wid: "hero_felipe",
+      k: "ring",
+      x: p.x,
+      y: p.y,
+      r: 3,
+      maxr: ST.radius,
+      dmg: (ST.dmgBase + ST.dmgPerLevel * g.lvl) * g.mods.dmg,
+      knock: ST.knock,
+      style: "horn",
+      hit: new Set(),
+      t: 0,
+      life: ST.ringLife,
+      follow: true,
+    });
+  }
   /* ---------- Muro de Fogo: anel que expande e retorna ---------- */
   function nxFirewall(w, dt, id = "firewall") {
     const g = G,
@@ -25691,9 +25088,9 @@
     }
     w.cd = s.cd * m.cd;
     const waves = Math.min(
-        4,
-        s.waves + (tr.p === "wheel" ? (tr.t ? 2 : 1) : 0) + (ev ? 1 : 0),
-      ),
+      4,
+      s.waves + (tr.p === "wheel" ? (tr.t ? 2 : 1) : 0) + (ev ? 1 : 0),
+    ),
       half = 0.72 * (m.duration || 1),
       burn = tr.p === "burn" || ev;
     for (let i = 0; i < waves; i++)
@@ -25727,9 +25124,9 @@
       f.hit = new Set();
     }
     const k = Math.max(
-        0,
-        Math.min(1, f.back ? (f.life - f.t) / f.half : f.t / f.half),
-      ),
+      0,
+      Math.min(1, f.back ? (f.life - f.t) / f.half : f.t / f.half),
+    ),
       ease = 1 - (1 - k) * (1 - k);
     f.r = 4 + (f.maxr - 4) * ease;
     for (const e of g.enemies) {
@@ -25901,11 +25298,11 @@
       ev = nxHas(id),
       n = ev ? 7 : Math.min(7, s.beams + amountBonus(m));
     const len =
-        s.range *
-        (tr.p === "radiance" ? (tr.t ? 1.5 : 1.3) : 1) *
-        (ev ? 1.25 : 1) *
-        (1 + (m.rng - 90) / 500) *
-        (m.area || 1),
+      s.range *
+      (tr.p === "radiance" ? (tr.t ? 1.5 : 1.3) : 1) *
+      (ev ? 1.25 : 1) *
+      (1 + (m.rng - 90) / 500) *
+      (m.area || 1),
       wid =
         3.2 * (tr.p === "radiance" ? (tr.t ? 1.7 : 1.35) : 1) * (m.area || 1);
     return { n, len, wid, tr, ev, rev: tr.p === "revolve" };
@@ -26260,9 +25657,7 @@
           (i + 1) +
           '</kbd><div class="cb"><span class="cn">' +
           E.n +
-          '</span><span class="mastery-stamp">' +
-          i18t("levelUp.stamp.supreme") +
-          '</span></div><div class="ca"><img class="ci" alt="" src="' +
+          '</span><span class="mastery-stamp">'+ i18t("levelUp.stamp.supreme") + '</span></div><div class="ca"><img class="ci" alt="" src="' +
           evolutionIconURL(c.id, "supreme", true) +
           '"></div><div class="ct">' +
           W.name +
@@ -26278,11 +25673,10 @@
       if (g && g.hm) {
         const free =
           g.hm.rr > 0 && Number(HEROES[g.hk] && HEROES[g.hk].freeRerolls) > 0;
-        if (free)
-          rrb.innerHTML = i18t("choiceTools.freeRerolls", { n: g.hm.rr });
+        if (free) rrb.innerHTML = i18t("choiceTools.freeRerolls", { n: g.hm.rr });
         else if (rrb.dataset.nxd) rrb.innerHTML = rrb.dataset.nxd;
       }
-    } catch (e) {}
+    } catch (e) { }
     refreshChoiceToolUI();
   };
   rrb.dataset.nxd = rrb.innerHTML;
@@ -26732,7 +26126,9 @@
         if (!g.nx.ready[id]) {
           g.nx.ready[id] = 1;
           dirty = true;
-          toast(i18t("gameplay.toast.supremeReady", { name: NX_EVO[id].n }));
+          toast(
+            i18t("gameplay.toast.supremeReady", { name: NX_EVO[id].n }),
+          );
           SFX.play("level");
         }
       for (const id in g.nx.ready)
@@ -26779,9 +26175,7 @@
             evolutionIconURL(id, "supreme", true) +
             '"><span><b>' +
             NX_EVO[id].n +
-            "</b><small>" +
-            i18t("hud.supremeTag") +
-            "</small></span></div>";
+            "</b><small>" + i18t("hud.supremeTag") + "</small></span></div>";
     return h;
   };
   const _nxLibDetail = libDetail;
@@ -26791,14 +26185,7 @@
       const E = NX_EVO[e.id];
       D.evo.push([
         i18t("lib.supreme.label"),
-        i18t("lib.supreme.body", {
-          name: E.n,
-          desc: E.d,
-          gift: PASSIVES[E.dom].name,
-          giftLv: NXV.domLv,
-          weapon: WEAPONS[e.id].name,
-          weaponLv: MAXW,
-        }),
+        i18t("lib.supreme.body", { name: E.n, desc: E.d, gift: PASSIVES[E.dom].name, giftLv: NXV.domLv, weapon: WEAPONS[e.id].name, weaponLv: MAXW }),
       ]);
     }
     return D;
@@ -27018,6 +26405,27 @@
       lab = i18t("powerHud.gift", { name: i18t(GIFT_KEYS[(h.gift | 0) % 3]) });
       val = h.tA / MG.period;
       hot = h.tA >= MG.hotAt;
+    } else if (behavior === "spirit_translocation") {
+      h.tA += dt;
+      if (h.tA >= ST.period) {
+        h.tA = 0;
+        nxRapture();
+      }
+      lab = i18t("powerHud.rapture");
+      val = h.tA / ST.period;
+      hot = h.tA >= ST.hotAt;
+      /* aviso: luz subindo ao redor do herói nos últimos segundos antes do arrebatamento */
+      if (hot && FXQ() && rngFx() < dt * 22)
+        g.parts.push({
+          x: p.x + rndFx(-7, 7),
+          y: p.y + rndFx(-2, 8),
+          vx: rndFx(-4, 4),
+          vy: rndFx(-26, -12),
+          life: 0.6,
+          max: 0.7,
+          col: rngFx() < 0.5 ? "#fff3b0" : "#ffe27a",
+          sz: 1,
+        });
     }
     if (lab && state !== "menu") nxMeterSet(lab, val, hot);
     else nxMeterOff();
@@ -27153,9 +26561,7 @@
     const wrap = document.createElement("div");
     wrap.className = "hero-sig";
     wrap.innerHTML =
-      '<div class="hero-section-title">' +
-      i18t("hero.section.heroicPower") +
-      '</div><b class="hero-gold">' +
+      '<div class="hero-section-title">' + i18t("hero.section.heroicPower") + '</div><b class="hero-gold">' +
       SG.n +
       '</b><div class="hero-muted">' +
       SG.d +
@@ -27170,8 +26576,7 @@
       if (S)
         x.graceD =
           (x.graceD ? x.graceD + " " : "") +
-          i18t("hero.section.heroicPower") +
-          " | " +
+          i18t("hero.section.heroicPower") + " | " +
           S.n +
           ": " +
           S.d;
@@ -27204,43 +26609,43 @@
     IS_NATIVE || !/[?&]debug\b/.test(location.search)
       ? null
       : {
-          NX_EVO,
-          NX_SIG,
-          nxEligible,
-          nxApplyEvo,
-          nxCarmel,
-          nxWaters,
-          nxDecree,
-          nxState,
-          WEAPONS,
-          PASSIVES,
-          EVOLUTION_TREES,
-          HX,
-          HU,
-          statsFor,
-          addWeapon,
-          MAXW,
-          rollChoices,
-          get curChoices() {
-            return curChoices;
-          },
-          get SLOT_W() {
-            return SLOT_W;
-          },
-          get LV_LOCK() {
-            return LV_LOCK;
-          },
-          openLevelUp,
-          spawnEnemy,
-          draw: () => draw(),
-          buildHTML,
-          buildRack,
-          FXR,
-          libEntries,
-          libDetail,
-          iconURL,
-          evolutionIconURL,
-        };
+        NX_EVO,
+        NX_SIG,
+        nxEligible,
+        nxApplyEvo,
+        nxCarmel,
+        nxWaters,
+        nxDecree,
+        nxState,
+        WEAPONS,
+        PASSIVES,
+        EVOLUTION_TREES,
+        HX,
+        HU,
+        statsFor,
+        addWeapon,
+        MAXW,
+        rollChoices,
+        get curChoices() {
+          return curChoices;
+        },
+        get SLOT_W() {
+          return SLOT_W;
+        },
+        get LV_LOCK() {
+          return LV_LOCK;
+        },
+        openLevelUp,
+        spawnEnemy,
+        draw: () => draw(),
+        buildHTML,
+        buildRack,
+        FXR,
+        libEntries,
+        libDetail,
+        iconURL,
+        evolutionIconURL,
+      };
 
   /* ================= v0.50: Mundos com identidade própria =================
      Cada mundo agora tem terreno, decoração, luz/sombras, clima, inimigo exclusivo e um evento próprio:
@@ -28519,9 +27924,7 @@
     NXTILES[0] = { tiles: S.tiles, tilesDay: S.tilesDay };
     NXTILES[1] = nxMakeTiles(NX_TERRAIN[1]);
     NXTILES[2] = nxMakeTiles(NX_TERRAIN[2]);
-    NXTILES[3] = nxMakeTiles(
-      NX_TERRAIN[3],
-    ); /* Belém sob a Estrela (evento de Natal) */
+    NXTILES[3] = nxMakeTiles(NX_TERRAIN[3]); /* Belém sob a Estrela (evento de Natal) */
     nxBuildDecor();
     xmBuildDecor();
     nxBuildEnemies();
@@ -28824,10 +28227,10 @@
           gr.addColorStop(
             0,
             "rgba(" +
-              col +
-              "," +
-              (wi === 1 ? 0.1 : wi === 2 ? 0.13 : 0.24) +
-              ")",
+            col +
+            "," +
+            (wi === 1 ? 0.1 : wi === 2 ? 0.13 : 0.24) +
+            ")",
           );
           gr.addColorStop(1, "rgba(" + col + ",0)");
           c.fillStyle = gr;
@@ -28837,12 +28240,7 @@
   }
   const nxNightCol = () => {
     const ev = lxEnvKey();
-    if (ev)
-      return ev === "F"
-        ? "rgba(40,0,14,"
-        : ev === "S"
-          ? "rgba(255,255,255,"
-          : "rgba(255,236,170,";
+    if (ev) return ev === "F" ? "rgba(40,0,14," : ev === "S" ? "rgba(255,255,255," : "rgba(255,236,170,";
     const w = nxWi();
     return w === 1
       ? "rgba(96,40,10,"
@@ -28853,27 +28251,10 @@
           : "rgba(8,10,46,";
   };
   const nxNightMul = () =>
-    lxEnvKey()
-      ? lxEnvKey() === "F"
-        ? 0.55
-        : lxEnvKey() === "S"
-          ? 0
-          : 0.18
-      : nxWi() === 1
-        ? 0.5
-        : nxWi() === 2
-          ? 0.6
-          : nxWi() === 3
-            ? 0.55
-            : 1;
+    lxEnvKey() ? (lxEnvKey() === "F" ? 0.55 : lxEnvKey() === "S" ? 0 : 0.18) : nxWi() === 1 ? 0.5 : nxWi() === 2 ? 0.6 : nxWi() === 3 ? 0.55 : 1;
   const nxFogBase = () => {
     const ev = lxEnvKey();
-    if (ev)
-      return ev === "F"
-        ? "rgba(30,4,18,"
-        : ev === "S"
-          ? "rgba(255,255,255,"
-          : "rgba(255,240,200,";
+    if (ev) return ev === "F" ? "rgba(30,4,18," : ev === "S" ? "rgba(255,255,255," : "rgba(255,240,200,";
     const w = nxWi();
     return w === 1
       ? "rgba(60,32,8,"
@@ -29042,14 +28423,7 @@
         /* véu leve de nevasca: clareia as bordas sem cobrir o centro (telégrafos continuam legíveis) */
         ctx.fillStyle = "rgba(205,220,250," + 0.1 * k + ")";
         ctx.fillRect(0, 0, VW, VH);
-        const gr = ctx.createRadialGradient(
-          VW / 2,
-          VH / 2,
-          VH * 0.32,
-          VW / 2,
-          VH / 2,
-          VW * 0.62,
-        );
+        const gr = ctx.createRadialGradient(VW / 2, VH / 2, VH * 0.32, VW / 2, VH / 2, VW * 0.62);
         gr.addColorStop(0, "rgba(200,215,245,0)");
         gr.addColorStop(1, "rgba(200,215,245," + 0.18 * k + ")");
         ctx.fillStyle = gr;
@@ -29062,28 +28436,21 @@
         const sp = (7 + hz(i, 2) * 12) * (1 + k * 5) * dxs,
           fall = (18 + hz(i, 7) * 22) * (1 + k * 1.2);
         SX[i] = Math.round(
-          ((((hz(i, 1) * VW * 1.3 +
-            T * sp +
-            Math.sin(T * 0.8 + i) * 5 +
-            camx * (0.3 + hz(i, 5) * 0.5)) %
+          ((((hz(i, 1) * VW * 1.3 + T * sp + Math.sin(T * 0.8 + i) * 5 + camx * (0.3 + hz(i, 5) * 0.5)) %
             (VW + 30)) +
             VW +
             30) %
             (VW + 30)) -
             15,
         );
-        SY[i] = Math.round(
-          (((hz(i, 3) * VH + T * fall - camy * 0.25) % VH) + VH) % VH,
-        );
+        SY[i] = Math.round((((hz(i, 3) * VH + T * fall - camy * 0.25) % VH) + VH) % VH);
         SW[i] = k > 0.3 ? 3 + (hz(i, 4) > 0.5 ? 1 : 0) : hz(i, 4) > 0.6 ? 3 : 2;
       }
       ctx.fillStyle = "rgba(38,52,112,0.3)";
-      for (let i = 0; i < N; i++)
-        ctx.fillRect(SX[i] + 1, SY[i] + 1, SW[i], k > 0.3 ? 1 : 2);
+      for (let i = 0; i < N; i++) ctx.fillRect(SX[i] + 1, SY[i] + 1, SW[i], k > 0.3 ? 1 : 2);
       for (let b = 0; b < 3; b++) {
         ctx.fillStyle = "rgba(250,252,255," + (0.6 + b * 0.18 + k * 0.1) + ")";
-        for (let i = b; i < N; i += 3)
-          ctx.fillRect(SX[i], SY[i], SW[i], k > 0.3 ? 1 : 2);
+        for (let i = b; i < N; i += 3) ctx.fillRect(SX[i], SY[i], SW[i], k > 0.3 ? 1 : 2);
       }
       ctx.restore();
     } else if (wi === 2) {
@@ -29092,12 +28459,12 @@
       const N = fx ? 44 : 14;
       for (let i = 0; i < N; i++) {
         const x =
-            (((hz(i, 1) * VW +
-              Math.sin(T * 0.5 + i) * 10 -
-              camx * (0.3 + hz(i, 5) * 0.4)) %
-              VW) +
-              VW) %
-            VW,
+          (((hz(i, 1) * VW +
+            Math.sin(T * 0.5 + i) * 10 -
+            camx * (0.3 + hz(i, 5) * 0.4)) %
+            VW) +
+            VW) %
+          VW,
           y =
             (((hz(i, 3) * VH + T * (7 + hz(i, 2) * 12) - camy * 0.2) % VH) +
               VH) %
@@ -29525,7 +28892,7 @@
           NXA.report.ok.push(nm);
           return;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
     NXA.report.miss.push(def.f);
   }
@@ -29540,7 +28907,7 @@
           "| usando som sintetizado:",
           NXA.report.miss.join(", ") || "(nenhum)",
         );
-      } catch (e) {}
+      } catch (e) { }
     });
   }
   const _nxaInit = SFX.init;
@@ -29576,9 +28943,9 @@
     if (NXA.active >= NXA.maxVoices && def.pri < 4) return "skip";
     NXA.lastT[ev] = now;
     const rate = Math.max(
-        0.4,
-        Math.min(2.4, o.rate != null ? o.rate : nxaRate(def, ev)),
-      ),
+      0.4,
+      Math.min(2.4, o.rate != null ? o.rate : nxaRate(def, ev)),
+    ),
       t = c.currentTime + (o.delay || 0),
       dur = A.dur / rate;
     const src = c.createBufferSource();
@@ -29884,7 +29251,7 @@
         o.rate =
           (0.94 +
             0.12 *
-              Math.max(0, Math.min(1, g.p.hp / Math.max(1, g.mods.maxhp)))) *
+            Math.max(0, Math.min(1, g.p.hp / Math.max(1, g.mods.maxhp)))) *
           (1 + (Math.random() - 0.5) * 0.05);
     },
     footstep(o) {
@@ -29922,8 +29289,8 @@
         o.gain = 0.7;
       }
     },
-    victory() {},
-    defeat() {},
+    victory() { },
+    defeat() { },
   };
   const NXA_LAYER = {
     boss_alert() {
@@ -29982,7 +29349,7 @@
         nxaGo(ev, o);
         return;
       }
-    } catch (e) {}
+    } catch (e) { }
     return _nxaPlay.call(this, n);
   };
   NXA.cT = -9;
@@ -30014,10 +29381,10 @@
   const _nxaCI = chooseIdx;
   chooseIdx = function (i) {
     const banishing = !!(
-        G &&
-        G.choiceTools &&
-        G.choiceTools.action === "banish"
-      ),
+      G &&
+      G.choiceTools &&
+      G.choiceTools.action === "banish"
+    ),
       c =
         !banishing && state === "levelup" && performance.now() >= LV_LOCK
           ? curChoices[i]
@@ -30121,7 +29488,7 @@
     if (G && !G.over && G.p) {
       try {
         nxaWorld(dt);
-      } catch (e) {}
+      } catch (e) { }
     }
   };
 
@@ -30160,7 +29527,7 @@
       a._f = from + (to - from) * k;
       try {
         a.volume = clamp(save.set.mvol * nxMusMul(a), 0, 1);
-      } catch (e) {}
+      } catch (e) { }
       if (k >= 1) {
         clearInterval(a._fi);
         if (done) done();
@@ -30176,7 +29543,7 @@
       if (musTrk) {
         try {
           musTrk.volume = clamp(save.set.mvol * nxMusMul(musTrk), 0, 1);
-        } catch (e) {}
+        } catch (e) { }
       }
     };
     apply();
@@ -30262,151 +29629,151 @@
   }
   try {
     syncNewsBadge();
-  } catch (e) {}
+  } catch (e) { }
   bootScreen();
   window.__dbg =
     IS_NATIVE || !/[?&]debug\b/.test(location.search)
       ? {
-          get state() {
-            return state;
-          },
-        } /* sem ?debug: só o estado (botão Voltar do app) */
+        get state() {
+          return state;
+        },
+      } /* sem ?debug: só o estado (botão Voltar do app) */
       : {
-          /* ganchos de teste da economia (só com ?debug no navegador; nunca no app nativo) */
-          eco: {
-            ECO,
-            PRODUCTS,
-            STARTER,
-            grant: (k, t, f) => Billing.grant(k, t, f),
-            coinMul,
-            mapCoinMul,
-            runCoinMul,
-            vigFactor,
-            ecoGain,
-            harvestTick,
-            runCoins,
-            runCoinsRaw,
-            dailyBonus,
-            adGoldUsed,
-            wOpen,
-            worldHint,
-            ecoReport,
-            skipXpAmount,
-            offerShown,
-            newRun: (h) => newRun(h),
-            dayKey: () => dayKey(),
-            yday: (k) => yday(k),
-            endRun: (w, r, q) =>
-              _erD(
-                w,
-                r,
-                q,
-              ) /* encerra direto (sem as animações de morte/amanhecer) */,
-            checkAch: () => checkAch(),
-            snapPre: (g) => snapPre(g),
-            doRevive: () => doRevive(),
-            startDaily: () => startDaily(),
-            get G() {
-              return G;
-            },
-            get RUN() {
-              return RUN;
-            },
-            WORLDS,
-          },
-          solidAt,
-          seed: (n) => {
-            _rg = mul(n);
-            _rf = mul(n ^ 0x9e3779b9);
-          },
-          unseed: () => {
-            _rg = _rf = Math.random;
-          },
-          unlockInf: () => {
-            save.winH = save.winH || {};
-            save.winH.davi = 1;
-            persist();
-            return "Vigília liberada";
-          },
-          lockInf: () => {
-            save.winH = {};
-            persist();
-            return "Vigília bloqueada";
-          },
-          useAct: (i) => useAct(i),
-          get choices() {
-            return curChoices;
-          },
-          get slots() {
-            return [SLOT_W, SLOT_P, MAXA];
-          },
-          bossTime: (i) => bossTime(i),
-          get save() {
-            return save;
-          },
-          HEROES,
-          WORLDS,
-          RUN,
-          WIN_T,
-          BOSS_T,
-          MAXW,
-          SLOT_W,
-          SLOT_P,
-          ACT,
-          stick,
-          goRun: (p) => goRun(p),
-          setHero: (h) => {
-            selHero = h;
-          },
-          toMenu: () => {
-            state = "menu";
-            G = null;
-          },
-          recalc: () => recalc(),
-          get ACH() {
-            return ACH;
-          },
-          get S() {
-            return S;
-          },
-          ICONS,
-          UI_URL,
-          ASSET_LOG,
+        /* ganchos de teste da economia (só com ?debug no navegador; nunca no app nativo) */
+        eco: {
+          ECO,
+          PRODUCTS,
+          STARTER,
+          grant: (k, t, f) => Billing.grant(k, t, f),
+          coinMul,
+          mapCoinMul,
+          runCoinMul,
+          vigFactor,
+          ecoGain,
+          harvestTick,
+          runCoins,
+          runCoinsRaw,
+          dailyBonus,
+          adGoldUsed,
+          wOpen,
+          worldHint,
+          ecoReport,
+          skipXpAmount,
+          offerShown,
+          newRun: (h) => newRun(h),
+          dayKey: () => dayKey(),
+          yday: (k) => yday(k),
+          endRun: (w, r, q) =>
+            _erD(
+              w,
+              r,
+              q,
+            ) /* encerra direto (sem as animações de morte/amanhecer) */,
+          checkAch: () => checkAch(),
+          snapPre: (g) => snapPre(g),
+          doRevive: () => doRevive(),
+          startDaily: () => startDaily(),
           get G() {
             return G;
           },
-          get state() {
-            return state;
+          get RUN() {
+            return RUN;
           },
-          startRun,
-          chooseIdx,
-          setT: (t) => {
-            if (G) G.t = t;
-          },
-          update: (dt) => update(dt),
-          perfLvl: (n) => {
-            PERF.lvl = n | 0;
-            PERF.off = n != null;
-          },
-          perf: () => PERF,
-          updHud: () => updHud(),
-          dblSetup: (n) => dblSetup(n),
-          grantTest: (k, t, f) => Billing.grant(k, t, f),
-          tapXY: (x, y) => {
-            const r = cv.getBoundingClientRect();
-            return {
-              x: r.left + ((x - camx) / VW) * r.width,
-              y: r.top + ((y - camy) / VH) * r.height,
-            };
-          },
-          keys,
-          gainAct,
-          buildActs,
-          buildRack,
-          openLevelUp,
-          toast,
-          notify,
-        };
+          WORLDS,
+        },
+        solidAt,
+        seed: (n) => {
+          _rg = mul(n);
+          _rf = mul(n ^ 0x9e3779b9);
+        },
+        unseed: () => {
+          _rg = _rf = Math.random;
+        },
+        unlockInf: () => {
+          save.winH = save.winH || {};
+          save.winH.davi = 1;
+          persist();
+          return "Vigília liberada";
+        },
+        lockInf: () => {
+          save.winH = {};
+          persist();
+          return "Vigília bloqueada";
+        },
+        useAct: (i) => useAct(i),
+        get choices() {
+          return curChoices;
+        },
+        get slots() {
+          return [SLOT_W, SLOT_P, MAXA];
+        },
+        bossTime: (i) => bossTime(i),
+        get save() {
+          return save;
+        },
+        HEROES,
+        WORLDS,
+        RUN,
+        WIN_T,
+        BOSS_T,
+        MAXW,
+        SLOT_W,
+        SLOT_P,
+        ACT,
+        stick,
+        goRun: (p) => goRun(p),
+        setHero: (h) => {
+          selHero = h;
+        },
+        toMenu: () => {
+          state = "menu";
+          G = null;
+        },
+        recalc: () => recalc(),
+        get ACH() {
+          return ACH;
+        },
+        get S() {
+          return S;
+        },
+        ICONS,
+        UI_URL,
+        ASSET_LOG,
+        get G() {
+          return G;
+        },
+        get state() {
+          return state;
+        },
+        startRun,
+        chooseIdx,
+        setT: (t) => {
+          if (G) G.t = t;
+        },
+        update: (dt) => update(dt),
+        perfLvl: (n) => {
+          PERF.lvl = n | 0;
+          PERF.off = n != null;
+        },
+        perf: () => PERF,
+        updHud: () => updHud(),
+        dblSetup: (n) => dblSetup(n),
+        grantTest: (k, t, f) => Billing.grant(k, t, f),
+        tapXY: (x, y) => {
+          const r = cv.getBoundingClientRect();
+          return {
+            x: r.left + ((x - camx) / VW) * r.width,
+            y: r.top + ((y - camy) / VH) * r.height,
+          };
+        },
+        keys,
+        gainAct,
+        buildActs,
+        buildRack,
+        openLevelUp,
+        toast,
+        notify,
+      };
   musSet(musWant()); /* música do menu já na abertura */
   raf = requestAnimationFrame(loop);
 
@@ -30571,9 +29938,7 @@
     }
     function show(o) {
       const u = build();
-      u.step.textContent = o.step
-        ? i18t("tutorial.step", { step: o.step, total: TOTAL })
-        : "";
+      u.step.textContent = o.step ? i18t("tutorial.step", { step: o.step, total: TOTAL }) : "";
       u.t.textContent = o.title;
       u.p.textContent = o.text;
       u.ok.textContent = o.btn;
@@ -30663,7 +30028,9 @@
           TUT.my = G.p.y;
           TUT.t0 = TUT.clock;
           hint(
-            phoneUI() ? i18t("tutorial.moveTouch") : i18t("tutorial.moveKeys"),
+            phoneUI()
+              ? i18t("tutorial.moveTouch")
+              : i18t("tutorial.moveKeys"),
             0,
           );
         },
@@ -30838,7 +30205,11 @@
           keepAlive(2);
           if (!g.pk.includes(this.gem)) {
             gameEl.classList.add("t-xp");
-            hint(i18t("tutorial.hint.faithBar"), 5500, "#xp");
+            hint(
+              i18t("tutorial.hint.faithBar"),
+              5500,
+              "#xp",
+            );
             this.ph = "levelwait";
             this.t0 = this.clock;
           }
@@ -31015,8 +30386,7 @@
      jogo, a foto, o herói (nome e sprite), nível, estatísticas, armas, dons, ativas e o link da Play Store, e abre a
      folha de compartilhamento do Android (WhatsApp, Instagram, etc.).
      Envio, em ordem: plugins Share + Filesystem do Capacitor (app) > Web Share API com arquivo > pré-visualização. */
-  const SHARE_URL =
-    "https://play.google.com/store/apps/details?id=" + PLAY_APP_ID;
+  const SHARE_URL = "https://play.google.com/store/apps/details?id=" + PLAY_APP_ID;
   const SHARE = {
     g: null /* partida a que a foto pertence */,
     shot: null /* canvas com a foto */,
@@ -31126,7 +30496,7 @@
     _drawShare();
     try {
       shareSample();
-    } catch (e) {}
+    } catch (e) { }
   };
 
   /* ---- 2) dados da run ---- */
@@ -31140,18 +30510,18 @@
       let ev = null;
       try {
         ev = selectedEvolution(it.id, it.group);
-      } catch (e) {}
+      } catch (e) { }
       it.mast = !!(ev && ev.tier);
       it.sup = !!(it.group === "weapon" && g.evo && g.evo[it.id]);
       it.col = null;
       if (ev)
         try {
           it.col = evoAccent(it.id, ev.path, !!ev.tier);
-        } catch (e) {}
+        } catch (e) { }
       it.url = "";
       try {
         it.url = gameIconURL(it.id, it.group);
-      } catch (e) {}
+      } catch (e) { }
       return it;
     };
     const weapons = [],
@@ -31160,45 +30530,26 @@
     for (const id of Object.keys(g.W || {})) {
       const df = WEAPONS[id];
       weapons.push(
-        flag({
-          id,
-          group: "weapon",
-          lvl: g.W[id].lvl,
-          name: (df && df.name) || id,
-        }),
+        flag({ id, group: "weapon", lvl: g.W[id].lvl, name: (df && df.name) || id }),
       );
     }
     for (const id of Object.keys(g.P || {})) {
       const df = PASSIVES[id];
       gifts.push(
-        flag({
-          id,
-          group: "passive",
-          lvl: g.P[id],
-          name: (df && df.name) || id,
-        }),
+        flag({ id, group: "passive", lvl: g.P[id], name: (df && df.name) || id }),
       );
     }
     for (const id of g.A || []) {
       const df = ACT[id];
       actives.push(
-        flag({
-          id,
-          group: "active",
-          lvl: (g.al && g.al[id]) || 1,
-          name: (df && df.n) || id,
-        }),
+        flag({ id, group: "active", lvl: (g.al && g.al[id]) || 1, name: (df && df.n) || id }),
       );
     }
     let world = "";
     try {
-      world = (RUN.world || curW() || {}).n || "";
-    } catch (e) {}
-    const mode = g.inf
-      ? i18t("modes.vigil.name")
-      : RUN.daily
-        ? i18t("screen.daily")
-        : "";
+      world = ((RUN.world || curW()) || {}).n || "";
+    } catch (e) { }
+    const mode = g.inf ? i18t("modes.vigil.name") : RUN.daily ? i18t("screen.daily") : "";
     let kind, title, sub;
     if (ret) {
       kind = "ret";
@@ -31212,16 +30563,13 @@
       kind = "lose";
       title = i18t("share.title.vigilEnded");
       sub =
-        (g.hitBy
-          ? i18t("share.fellTo", { enemy: g.hitBy, time: fmt(g.t) }) + " "
-          : "") + i18t("share.heldOutVigil", { time: fmt(g.t) });
+        (g.hitBy ? i18t("share.fellTo", { enemy: g.hitBy, time: fmt(g.t) }) + " " : "") +
+        i18t("share.heldOutVigil", { time: fmt(g.t) });
     } else {
       kind = "lose";
       title = i18t("share.title.defeat");
       sub =
-        (g.hitBy
-          ? i18t("share.fellTo", { enemy: g.hitBy, time: fmt(g.t) }) + " "
-          : "") +
+        (g.hitBy ? i18t("share.fellTo", { enemy: g.hitBy, time: fmt(g.t) }) + " " : "") +
         i18t("share.shortOfDawn", { time: fmt(Math.max(0, WIN_T - g.t)) });
     }
     return {
@@ -31249,30 +30597,11 @@
       who = g.hitBy ? i18t("share.against", { enemy: g.hitBy }) : "";
     const L = [];
     if (d.kind === "win")
-      L.push(
-        i18t("share.text.win", {
-          hero: d.heroName,
-          kills: d.kills,
-          level: d.lvl,
-        }),
-      );
+      L.push(i18t("share.text.win", { hero: d.heroName, kills: d.kills, level: d.lvl }));
     else if (d.kind === "ret")
-      L.push(
-        i18t("share.text.interrupted", {
-          time: fmt(d.t),
-          hero: d.heroName,
-          level: d.lvl,
-        }),
-      );
+      L.push(i18t("share.text.interrupted", { time: fmt(d.t), hero: d.heroName, level: d.lvl }));
     else
-      L.push(
-        i18t("share.text.defeat", {
-          time: fmt(d.t),
-          who: who,
-          hero: d.heroName,
-          level: d.lvl,
-        }),
-      );
+      L.push(i18t("share.text.defeat", { time: fmt(d.t), who: who, hero: d.heroName, level: d.lvl }));
     L.push(i18t("share.text.cta"));
     L.push(SHARE_URL);
     return L.join("\n");
@@ -31305,7 +30634,7 @@
         document.fonts.load('24px "Press Start 2P"'),
         document.fonts.load('24px "Pixelify Sans"'),
       ]);
-    } catch (e) {}
+    } catch (e) { }
     const C = {
       bg0: "#0d0a1f",
       bg1: "#221640",
@@ -31318,8 +30647,7 @@
       dim: "#a99fcf",
       ink: "#14102a",
     };
-    const acc =
-      { win: "#ffd24a", lose: "#ff6b7f", ret: "#9fb4ff" }[d.kind] || C.gold;
+    const acc = { win: "#ffd24a", lose: "#ff6b7f", ret: "#9fb4ff" }[d.kind] || C.gold;
     const hs = (n) => {
       const v = Math.sin(n * 12.9898 + 4.1414) * 43758.5453;
       return v - Math.floor(v);
@@ -31357,12 +30685,7 @@
     for (let i = 0; i < 70; i++) {
       x.fillStyle = i % 3 ? "rgba(241,228,195,.35)" : "rgba(242,193,78,.55)";
       const z = i % 5 === 0 ? 4 : 2;
-      x.fillRect(
-        Math.round(hs(i * 3.1) * CW),
-        Math.round(hs(i * 5.7) * 760),
-        z,
-        z,
-      );
+      x.fillRect(Math.round(hs(i * 3.1) * CW), Math.round(hs(i * 5.7) * 760), z, z);
     }
     /* chamas na base */
     for (let px = 0; px < CW; px += 12) {
@@ -31439,8 +30762,7 @@
       "rgba(13,10,31,.82)",
       C.gold,
     );
-    if (d.newBest)
-      chip("NOVO RECORDE", fx + fw - 14, fy + 14, "right", C.gold, C.ink);
+    if (d.newBest) chip("NOVO RECORDE", fx + fw - 14, fy + 14, "right", C.gold, C.ink);
     chip(
       d.world + (d.mode ? " | " + d.mode : ""),
       fx + 14,
@@ -31461,7 +30783,7 @@
       let fr = null;
       try {
         fr = endHeroFrames(G.hk);
-      } catch (e) {}
+      } catch (e) { }
       const s = fr && (d.won ? fr.up : fr.idle);
       if (s && s.c) {
         const k = Math.max(1, Math.floor(104 / Math.max(s.w, s.h))),
@@ -31484,9 +30806,7 @@
     const tIco = {};
     if (!o.noImg)
       await Promise.all(
-        ["hourglass", "kills", "star", "coin"].map(
-          async (k) => (tIco[k] = await shareImg(UI_URL[k])),
-        ),
+        ["hourglass", "kills", "star", "coin"].map(async (k) => (tIco[k] = await shareImg(UI_URL[k]))),
       );
     tiles.forEach((t, i) => {
       const px = tx0 + i * (tw + 10),
@@ -31498,26 +30818,8 @@
         x.imageSmoothingEnabled = false;
         x.drawImage(im, px + 10, py + 20, 36, 36);
       }
-      fitT(
-        t[1],
-        px + ix + (tw - ix) / 2,
-        py + 40,
-        tw - ix - 14,
-        28,
-        C.cream,
-        "center",
-        FT,
-      );
-      fitT(
-        t[0],
-        px + ix + (tw - ix) / 2,
-        py + 64,
-        tw - ix - 14,
-        18,
-        C.dim,
-        "center",
-        FB,
-      );
+      fitT(t[1], px + ix + (tw - ix) / 2, py + 40, tw - ix - 14, 28, C.cream, "center", FT);
+      fitT(t[0], px + ix + (tw - ix) / 2, py + 64, tw - ix - 14, 18, C.dim, "center", FB);
     });
     /* armas, dons e ativas */
     const loaded = new Map();
@@ -31546,44 +30848,20 @@
       list.forEach((it, i) => {
         const sx0 = px + 16 + i * (s + gap),
           sy0 = py + 42;
-        box(
-          sx0,
-          sy0,
-          s,
-          s,
-          C.panel2,
-          it.sup ? C.gold : it.col || C.line,
-          it.mast || it.sup ? 4 : 3,
-        );
+        box(sx0, sy0, s, s, C.panel2, it.sup ? C.gold : it.col || C.line, it.mast || it.sup ? 4 : 3);
         const im = loaded.get(it);
         if (im) {
           x.imageSmoothingEnabled = false;
           x.drawImage(im, sx0 + 4, sy0 + 4, s - 8, s - 8);
         } else {
-          T(
-            it.name.charAt(0).toUpperCase(),
-            sx0 + s / 2,
-            sy0 + s * 0.66,
-            Math.floor(s * 0.5),
-            C.cream,
-            "center",
-            FT,
-          );
+          T(it.name.charAt(0).toUpperCase(), sx0 + s / 2, sy0 + s * 0.66, Math.floor(s * 0.5), C.cream, "center", FT);
         }
         const bs = Math.max(18, Math.floor(s * 0.3));
         x.font = bs + "px " + FB;
         const lw = Math.ceil(x.measureText(String(it.lvl)).width) + 10;
         x.fillStyle = "rgba(13,10,31,.92)";
         x.fillRect(sx0 + s - lw, sy0 + s - bs - 4, lw, bs + 4);
-        T(
-          String(it.lvl),
-          sx0 + s - lw / 2,
-          sy0 + s - 5,
-          bs,
-          it.mast || it.sup ? C.gold : C.cream,
-          "center",
-          FB,
-        );
+        T(String(it.lvl), sx0 + s - lw / 2, sy0 + s - 5, bs, it.mast || it.sup ? C.gold : C.cream, "center", FB);
       });
     };
     const BY = HY + HH + 18,
@@ -31614,9 +30892,7 @@
       }
       const lh = z + 8,
         y0 = py + 16 + z + (3 - Math.min(3, ln.length)) * lh * 0.5;
-      ln.slice(0, 3).forEach((t, i) =>
-        T(t, CW / 2, y0 + i * lh, z, C.cream, "center", FB),
-      );
+      ln.slice(0, 3).forEach((t, i) => T(t, CW / 2, y0 + i * lh, z, C.cream, "center", FB));
       py += 112;
     }
     /* chamada para a Play Store */
@@ -31624,36 +30900,9 @@
     box(M, py, IW, PH, C.panel, C.gold, 4);
     const cy0 = py + PH / 2,
       big = PH > 110;
-    fitT(
-      i18t("share.card.line1"),
-      CW / 2,
-      cy0 - (big ? 18 : 14),
-      IW - 40,
-      big ? 30 : 24,
-      C.cream,
-      "center",
-      FB,
-    );
-    fitT(
-      i18t("share.card.line2"),
-      CW / 2,
-      cy0 + (big ? 16 : 12),
-      IW - 40,
-      big ? 26 : 22,
-      C.dim,
-      "center",
-      FB,
-    );
-    fitT(
-      SHARE_URL,
-      CW / 2,
-      cy0 + (big ? 52 : 40),
-      IW - 40,
-      big ? 24 : 21,
-      C.gold,
-      "center",
-      FB,
-    );
+    fitT(i18t("share.card.line1"), CW / 2, cy0 - (big ? 18 : 14), IW - 40, big ? 30 : 24, C.cream, "center", FB);
+    fitT(i18t("share.card.line2"), CW / 2, cy0 + (big ? 16 : 12), IW - 40, big ? 26 : 22, C.dim, "center", FB);
+    fitT(SHARE_URL, CW / 2, cy0 + (big ? 52 : 40), IW - 40, big ? 24 : 21, C.gold, "center", FB);
     return c;
   }
   async function shareBuildCard() {
@@ -31683,28 +30932,18 @@
     try {
       const cap = window.Capacitor;
       if (!cap) return null;
-      return (
-        (cap.Plugins && cap.Plugins[name]) ||
-        (cap.registerPlugin && cap.registerPlugin(name)) ||
-        null
-      );
+      return (cap.Plugins && cap.Plugins[name]) || (cap.registerPlugin && cap.registerPlugin(name)) || null;
     } catch (e) {
       return null;
     }
   };
-  const shareCanceled = (e) =>
-    /cancel|abort/i.test(String((e && e.name + " " + e.message) || e || ""));
+  const shareCanceled = (e) => /cancel|abort/i.test(String((e && (e.name + " " + e.message)) || e || ""));
   /* devolve "native" | "web" | "cancel" | "none" */
   async function shareSend(card, text) {
     if (IS_NATIVE && window.FeShare && window.FeShare.image) {
       try {
-        const r = await window.FeShare.image(
-          card.dataUrl.split(",")[1],
-          text,
-          "Fé Survivor",
-        );
-        if (r && r.caption === false)
-          shareCopy(text, i18t("share.copiedCaption"));
+        const r = await window.FeShare.image(card.dataUrl.split(",")[1], text, "Fé Survivor");
+        if (r && r.caption === false) shareCopy(text, i18t("share.copiedCaption"));
         return "native";
       } catch (e) {
         if (shareCanceled(e)) return "cancel";
@@ -31735,9 +30974,7 @@
       }
     }
     try {
-      const file = new File([card.blob], "fe-survivor-run.png", {
-        type: "image/png",
-      });
+      const file = new File([card.blob], "fe-survivor-run.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: "Fé Survivor", text });
         return "web";
@@ -31761,13 +30998,10 @@
       t.select();
       try {
         ok = document.execCommand("copy");
-      } catch (e2) {}
+      } catch (e2) { }
       t.remove();
     }
-    notify(
-      ok ? msg || i18t("share.copied") : i18t("share.copyFail"),
-      ok ? "ok" : "warn",
-    );
+    notify(ok ? msg || i18t("share.copied") : i18t("share.copyFail"), ok ? "ok" : "warn");
     return ok;
   }
   function shareClosePreview() {
@@ -31780,27 +31014,15 @@
     ov.id = "sharePrev";
     ov.className = "share-prev";
     ov.innerHTML =
-      '<div class="share-prev-box"><img alt="' +
-      i18t("share.imageAlt") +
-      '" src="' +
+      '<div class="share-prev-box"><img alt="' + i18t("share.imageAlt") + '" src="' +
       card.dataUrl +
-      '"><div class="share-prev-act"><p>' +
-      i18t("share.ready") +
-      "</p>" +
-      '<button type="button" class="btn" data-a="send">' +
-      i18t("share.send") +
-      "</button>" +
+      '"><div class="share-prev-act"><p>' + i18t("share.ready") + '</p>' +
+      '<button type="button" class="btn" data-a="send">' + i18t("share.send") + '</button>' +
       '<a class="btn" data-a="save" download="fe-survivor-run.png" href="' +
       card.dataUrl +
-      '">' +
-      i18t("share.saveImage") +
-      "</a>" +
-      '<button type="button" class="btn" data-a="copy">' +
-      i18t("share.copyText") +
-      "</button>" +
-      '<button type="button" class="btn" data-a="close">' +
-      i18t("common.close") +
-      "</button></div></div>";
+      '">' + i18t("share.saveImage") + '</a>' +
+      '<button type="button" class="btn" data-a="copy">' + i18t("share.copyText") + '</button>' +
+      '<button type="button" class="btn" data-a="close">' + i18t("common.close") + '</button></div></div>';
     ov.addEventListener("click", async (ev) => {
       const a = ev.target.closest && ev.target.closest("[data-a]");
       if (!a) {
@@ -31854,8 +31076,8 @@
       b.type = "button";
       const m = $("#endMenuBtn");
       b.className =
-        (((m && m.className) || "btn ib").replace(/\bi-[\w-]+/g, "").trim() ||
-          "btn ib") + " i-share";
+        (((m && m.className) || "btn ib").replace(/\bi-[\w-]+/g, "").trim() || "btn ib") +
+        " i-share";
       b.addEventListener("click", shareRun);
       row.insertAdjacentElement("afterend", b);
     }
@@ -31911,8 +31133,7 @@
     can: () => !!window.FeCloud,
     pack() {
       const o = {};
-      for (const k of Object.keys(save))
-        if (!CLOUD_SKIP.includes(k)) o[k] = save[k];
+      for (const k of Object.keys(save)) if (!CLOUD_SKIP.includes(k)) o[k] = save[k];
       return JSON.stringify({
         v: 1,
         app: APP_VER,
@@ -31950,8 +31171,7 @@
       try {
         const rm = await Cloud.remote();
         if (rm.err) {
-          if (manual)
-            notify(i18t("cloud.accessFail", { reason: Cloud.why() }), "warn");
+          if (manual) notify(i18t("cloud.accessFail", { reason: Cloud.why() }), "warn");
           return false;
         }
         /* nunca troca um backup com mais progresso por um save menor sem perguntar (ex.: reinstalou o jogo) */
@@ -31959,17 +31179,16 @@
           if (!manual) {
             if (!Cloud.warned) {
               Cloud.warned = true;
-              notify(i18t("cloud.moreProgress"), "info");
+              notify(
+                i18t("cloud.moreProgress"),
+                "info",
+              );
             }
             return false;
           }
           const yes = await askBox(
             i18t("ui.backup.replaceTitle"),
-            i18t("ui.backup.replaceBody", {
-              date: "<b>" + cloudDate(rm.j.t) + "</b>",
-              runs: "<b>" + rm.j.runs + "</b>",
-              localRuns: "<b>" + (save.runs || 0) + "</b>",
-            }),
+            i18t("ui.backup.replaceBody", { date: "<b>" + cloudDate(rm.j.t) + "</b>", runs: "<b>" + rm.j.runs + "</b>", localRuns: "<b>" + (save.runs || 0) + "</b>" }),
             i18t("ui.backup.replaceBtn"),
             i18t("common.cancel"),
           );
@@ -31991,19 +31210,19 @@
       }
     },
     async restore() {
-      if (!Cloud.can()) return notify(i18t("settings.common.appOnly"), "warn");
+      if (!Cloud.can())
+        return notify(i18t("settings.common.appOnly"), "warn");
       if (Cloud.busy) return;
       Cloud.busy = true;
       let j = null;
       try {
         const rm = await Cloud.remote();
         if (rm.err)
-          return notify(
-            i18t("cloud.accessFail", { reason: Cloud.why() }),
-            "warn",
-          );
-        if (rm.none) return notify(i18t("cloud.none"), "info");
-        if (rm.bad) return notify(i18t("cloud.unreadable"), "warn");
+          return notify(i18t("cloud.accessFail", { reason: Cloud.why() }), "warn");
+        if (rm.none)
+          return notify(i18t("cloud.none"), "info");
+        if (rm.bad)
+          return notify(i18t("cloud.unreadable"), "warn");
         j = rm.j;
       } finally {
         Cloud.busy = false;
@@ -32031,9 +31250,7 @@
         m = Object.assign({}, c);
       m.set = loc.set;
       m.pid = loc.pid;
-      m.iapTok = Array.from(
-        new Set([].concat(loc.iapTok || [], c.iapTok || [])),
-      ).slice(-40);
+      m.iapTok = Array.from(new Set([].concat(loc.iapTok || [], c.iapTok || []))).slice(-40);
       m.iap = Object.assign({}, c.iap || {}, loc.iap || {});
       if (loc.noAds || c.noAds) m.noAds = 1;
       m.unl = Object.assign({}, c.unl || {});
@@ -32060,17 +31277,18 @@
       if (!(window.FePGS && FePGS.signed)) return;
       if (Date.now() - Cloud.last < 120000) return;
       Cloud.last = Date.now();
-      Cloud.save(false).catch(() => {});
+      Cloud.save(false).catch(() => { });
     },
     /* instalação nova com backup na nuvem: avisa onde restaurar (uma vez por abertura) */
     async hint() {
       if (!Cloud.can() || !(window.FePGS && FePGS.signed)) return;
       if ((save.runs || 0) > 0 || save.set.cloudAt || state !== "menu") return;
       const rm = await Cloud.remote();
-      if (rm.j && (rm.j.runs || 0) > 0) notify(i18t("cloud.found"), "info");
+      if (rm.j && (rm.j.runs || 0) > 0)
+        notify(i18t("cloud.found"), "info");
     },
   };
-  setTimeout(() => Cloud.hint().catch(() => {}), 8000);
+  setTimeout(() => Cloud.hint().catch(() => { }), 8000);
 
   /* ================= Morte dos inimigos: esfarelar (v0.70) =================
      Substitui o clarão + quadros de morte dos inimigos comuns. O sprite vira blocos (2x2, 3x3... pixels) que se soltam de
@@ -32083,8 +31301,7 @@
     CR_COLS = [],
     CR_IDX = new Map(),
     CRT = new WeakMap();
-  const crLimit = () =>
-    640 >> PERF.lvl; /* partículas ativas ao mesmo tempo: 640 / 320 / 160 */
+  const crLimit = () => 640 >> PERF.lvl; /* partículas ativas ao mesmo tempo: 640 / 320 / 160 */
   function crCol(r, g, b) {
     const q = (v) => Math.min(255, ((v >> 5) << 5) + 16),
       R = q(r),
@@ -32215,10 +31432,7 @@
       P.y[n] = e.y + dy * k;
       P.vx[n] = ox * rndFx(12, 36) + rndFx(-8, 8);
       P.vy[n] = oy * rndFx(6, 18) + rndFx(-46, -12);
-      P.d[n] =
-        0.015 +
-        (dy / t.ch + 0.5) * 0.09 +
-        rngFx() * 0.05; /* solta de cima para baixo */
+      P.d[n] = 0.015 + (dy / t.ch + 0.5) * 0.09 + rngFx() * 0.05; /* solta de cima para baixo */
       P.l0[n] = P.life[n] = rndFx(0.16, 0.3);
       P.sz[n] = sz;
       P.ci[n] = t.ci[i];
@@ -32274,8 +31488,7 @@
         last = ci;
       }
       let s = P.sz[i];
-      if (P.d[i] <= 0 && s > 1 && P.life[i] < P.l0[i] * 0.35)
-        s--; /* some encolhendo, sem alfa */
+      if (P.d[i] <= 0 && s > 1 && P.life[i] < P.l0[i] * 0.35) s--; /* some encolhendo, sem alfa */
       ctx.fillRect(Math.round(P.x[i] - camx), Math.round(P.y[i] - camy), s, s);
     }
   }
@@ -32419,18 +31632,7 @@
         continue;
       }
       if (q.red ? S.eshotr : S.eshot) {
-        spr(
-          q.red ? S.eshotr : S.eshot,
-          q.x,
-          q.y,
-          1,
-          false,
-          false,
-          1,
-          1,
-          1,
-          LEG_SHOT_RIM,
-        );
+        spr(q.red ? S.eshotr : S.eshot, q.x, q.y, 1, false, false, 1, 1, 1, LEG_SHOT_RIM);
         continue;
       }
       ctx.fillStyle = "#07050f";
@@ -32542,9 +31744,7 @@
      Tudo é determinístico, preguiçoso (criado em nxInit) e em cache. Nenhuma neve cai durante a partida. */
   const XM_SX = new Int16Array(128),
     XM_SY = new Int16Array(128),
-    XM_SW = new Uint8Array(
-      128,
-    ); /* posições dos flocos de Belém, reutilizadas a cada quadro */
+    XM_SW = new Uint8Array(128); /* posições dos flocos de Belém, reutilizadas a cada quadro */
   const XM_DK = "#0b0c26"; /* contorno escuro azul-noite */
   const XM_WI = 3;
 
@@ -33076,8 +32276,7 @@
   /* objeto isolado no save (nunca troca SAVE_KEY, nunca apaga nada): { v, seen, q:{ q1:{p,claimed}, … } } */
   function xmSave() {
     let c = save[XM_ID];
-    if (!c || typeof c !== "object")
-      c = save[XM_ID] = { v: XM_CFG.saveVersion };
+    if (!c || typeof c !== "object") c = save[XM_ID] = { v: XM_CFG.saveVersion };
     if (!c.q || typeof c.q !== "object") c.q = {};
     for (const q of XM_CFG.quests) {
       let s = c.q[q.id];
@@ -33099,12 +32298,7 @@
       save.coins += q.reward;
       persist();
       try {
-        toast(
-          i18t("gameplay.toast.questComplete", {
-            name: q.name,
-            reward: q.reward,
-          }),
-        );
+        toast(i18t("gameplay.toast.questComplete", { name: q.name, reward: q.reward }));
       } catch (e) {}
     } else persist();
   }
@@ -33132,9 +32326,7 @@
   /* ---------- botão e tela "Evento de Natal" ---------- */
   $("#mDaily").insertAdjacentHTML(
     "beforebegin",
-    '<button class="mb xm-btn" id="mXmas" type="button" hidden><span class="xm-ico"></span>' +
-      i18t("screen.xmas") +
-      "</button>",
+    '<button class="mb xm-btn" id="mXmas" type="button" hidden><span class="xm-ico"></span>' + i18t("screen.xmas") + '</button>',
   );
   const fmtD = (s) => fmtDate(s); /* aaaa-mm-dd -> data no formato do idioma */
   function xmLeft() {
@@ -33161,15 +32353,10 @@
       XM_CFG.subtitle +
       '</p></div></div><canvas class="xm-art"></canvas>' +
       '<p class="xm-when">' +
-      i18t("xmas.dateRange", {
-        start: fmtD(XM_CFG.start),
-        end: fmtD(XM_CFG.end),
-      }) +
+      i18t("xmas.dateRange", { start: fmtD(XM_CFG.start), end: fmtD(XM_CFG.end) }) +
       ' · <b class="xm-left"></b></p><p class="xm-desc">' +
       WORLDS[xmIdx()].d +
-      '</p><button type="button" class="mb xm-play" id="xmPlay">' +
-      i18t("xmas.play") +
-      '</button><div class="xm-q"></div>';
+      '</p><button type="button" class="mb xm-play" id="xmPlay">' + i18t("xmas.play") + '</button><div class="xm-q"></div>';
     b.appendChild(el);
     const cv = el.querySelector(".xm-art"),
       g = cv.getContext("2d");
@@ -33211,20 +32398,14 @@
           '</span><div class="xm-bar"><i style="width:' +
           Math.round((100 * s.p) / q.goal) +
           '%"></i></div></div><div class="xm-rw">' +
-          (s.claimed
-            ? i18t("xmas.questClaimed", { reward: q.reward, br: "<br>" })
-            : i18t("xmas.questProgress", {
-                p: s.p,
-                goal: q.goal,
-                reward: q.reward,
-                br: "<br>",
-              })) +
+          (s.claimed ? i18t("xmas.questClaimed", { reward: q.reward, br: "<br>" }) : i18t("xmas.questProgress", { p: s.p, goal: q.goal, reward: q.reward, br: "<br>" })) +
           "</div>";
         list.appendChild(row);
       }
       const n = document.createElement("p");
       n.className = "xm-note";
-      n.textContent = i18t("xmas.note", { total: tot });
+      n.textContent =
+        i18t("xmas.note", { total: tot });
       list.appendChild(n);
     };
     paint();
@@ -33274,13 +32455,12 @@
         "px";
       d.appendChild(f);
     }
-    parent.appendChild(
-      d,
-    ); /* sempre por último: o jogo usa SCR.firstElementChild como o painel da tela */
+    parent.appendChild(d); /* sempre por último: o jogo usa SCR.firstElementChild como o painel da tela */
   }
   let xmSnowOn = null;
   function xmSnowSync() {
-    const on = xmOn() && state === "menu" && !!save.set.fx && !document.hidden;
+    const on =
+      xmOn() && state === "menu" && !!save.set.fx && !document.hidden;
     if (on === xmSnowOn) return;
     xmSnowOn = on;
     if (on) {
@@ -33300,9 +32480,7 @@
   };
   function xmBgFor(key) {
     if (!XM_BGS || !XM_BGS[key]) return null;
-    return xmOn()
-      ? 'url("' + ASSET_DIR + "loading/" + XM_BGS[key] + '")'
-      : null;
+    return xmOn() ? 'url("' + ASSET_DIR + "loading/" + XM_BGS[key] + '")' : null;
   }
   function xmBgProbe() {
     for (const key in XM_BG) {
@@ -33338,12 +32516,7 @@
       let c = null;
       if (w === "menu") c = "christmasMenu";
       else if (xmInBelem() && state !== "menu")
-        c =
-          w === "boss"
-            ? "christmasBoss"
-            : w === "run" || w === "vigil"
-              ? "christmasRun"
-              : null;
+        c = w === "boss" ? "christmasBoss" : w === "run" || w === "vigil" ? "christmasRun" : null;
       if (c && MUSA[c] && MUSA[c].length) return c;
     } catch (e) {}
     return w;
@@ -33428,10 +32601,7 @@
       if (st.includes("ice")) {
         const n = boss ? 4 : 2;
         for (let k = 0; k < n; k++) {
-          const x = Math.min(
-            w - 1,
-            Math.floor(((k + 0.5) * w) / n) + (H(k, 3) % 3) - 1,
-          );
+          const x = Math.min(w - 1, Math.floor(((k + 0.5) * w) / n) + (H(k, 3) % 3) - 1);
           if (top[x] < 0) continue;
           P(x, top[x], "#e8faff");
           P(x, top[x] + 1, "#9fd4ff");
@@ -33487,8 +32657,7 @@
   if (xmOn()) {
     xmBgProbe();
     xmThumbArt();
-    for (const cat in XM_MUS)
-      nxMusLoad(cat, XM_MUS[cat], false); /* v0.72: sem variações _2/_3 */
+    for (const cat in XM_MUS) nxMusLoad(cat, XM_MUS[cat], false); /* v0.72: sem variações _2/_3 */
   }
   xmSanitizeWorld();
   xmSync();
@@ -33530,14 +32699,7 @@
     if (!g.xmBossDone && !g.boss && g.t >= XM_HBOSS.t && g.t <= XM_HBOSS.tMax)
       xmSpawnBoss(g);
     const B = g.boss;
-    if (
-      B &&
-      B.xmBoss &&
-      B.act &&
-      B.act.k === "xq" &&
-      B.act.t >= B.act.tel &&
-      g.arena
-    ) {
+    if (B && B.xmBoss && B.act && B.act.k === "xq" && B.act.t >= B.act.tel && g.arena) {
       if (xmQuad(g.arena, p.x, p.y) !== B.act.safe) {
         on = true;
         B.act.tk = (B.act.tk || 0) - dt;
@@ -33638,11 +32800,7 @@
   const _xmCT2 = chooseType;
   chooseType = function () {
     const g = G;
-    if (
-      nxWi() === XM_WI &&
-      g.t >= 20 &&
-      rng() < (g.nxw && g.nxw.k > 0.3 ? 0.2 : 0.11)
-    )
+    if (nxWi() === XM_WI && g.t >= 20 && rng() < (g.nxw && g.nxw.k > 0.3 ? 0.2 : 0.11))
       return "gelido";
     return _xmCT2();
   };
@@ -33718,9 +32876,7 @@
       e.atk -= dt;
       if (e.atk <= 0) {
         const T = g.tel || (g.tel = []),
-          seq = ph
-            ? ["decree", "quad", "cone", "summon", "decree"]
-            : ["decree", "cone", "quad", "summon"],
+          seq = ph ? ["decree", "quad", "cone", "summon", "decree"] : ["decree", "cone", "quad", "summon"],
           k = seq[e.pi++ % seq.length];
         if (k === "decree") {
           /* Decreto: círculos de gelo marcados no chão (um sobre você) */
@@ -33731,19 +32887,7 @@
               r = i ? rnd(25, 80) : 0,
               o = { x: g.p.x + Math.cos(aa) * r, y: g.p.y + Math.sin(aa) * r };
             if (g.arena) clampArena(o, 8);
-            T.push({
-              k: "circ",
-              x: o.x,
-              y: o.y,
-              r: 22,
-              t: 0,
-              delay: 1.15,
-              life: 1.5,
-              dmg: e.dmg,
-              done: false,
-              ice: true,
-              who: i18t("ui.enemy.herodDecree"),
-            });
+            T.push({ k: "circ", x: o.x, y: o.y, r: 22, t: 0, delay: 1.15, life: 1.5, dmg: e.dmg, done: false, ice: true, who: i18t("ui.enemy.herodDecree") });
           }
         } else if (k === "cone") {
           e.castT = g.t;
@@ -33787,8 +32931,7 @@
     LX_CUTS = { entrance: 1, trans: 1, defeat: 1, rescue: 1 };
   const lxOn = (g) => !!(LX && g && g.lx && g.lx.st && g.lx.st !== "idle"),
     lxCut = (g) => !!(g && g.lx && LX_CUTS[g.lx.st]),
-    lxEnvKey = () =>
-      LX && G && G.lx && G.lx.env && state !== "menu" ? G.lx.env : null;
+    lxEnvKey = () => (LX && G && G.lx && G.lx.env && state !== "menu" ? G.lx.env : null);
   /* nenhum chefe convencional nasce nos últimos 75 s antes dos 30:00 nem depois do início do encontro */
   function lxBlockBoss(g) {
     return !!(LX && g.inf && (g.t >= LX.trigger - 75 || lxOn(g)));
@@ -33805,61 +32948,19 @@
     if (LXT[env]) return LXT[env];
     const SP = {
       L /* Reino de Luz: nuvens e mármore dourado */: {
-        g1: {
-          b: "#e6d9a8",
-          f: ["#f3e8bd", "#d4c48c", "#fff3c8"],
-          x1: nxRipple("#fffbe0", "#c9b774"),
-          x3: nxPebbles("#fff6c8", "#b49c5a"),
-        },
-        g2: {
-          b: "#dccf9a",
-          f: ["#e8dcae", "#c7b880", "#f5ebc0"],
-          x1: nxPebbles("#fff6c8", "#a89250"),
-          x3: nxRipple("#f8efc8", "#bba868"),
-        },
-        dirt: {
-          b: "#cdb468",
-          f: ["#d9c27a", "#b89c52", "#e6d08c"],
-          x1: nxCrack("#a68a3c", "#fff0a8"),
-        },
+        g1: { b: "#e6d9a8", f: ["#f3e8bd", "#d4c48c", "#fff3c8"], x1: nxRipple("#fffbe0", "#c9b774"), x3: nxPebbles("#fff6c8", "#b49c5a") },
+        g2: { b: "#dccf9a", f: ["#e8dcae", "#c7b880", "#f5ebc0"], x1: nxPebbles("#fff6c8", "#a89250"), x3: nxRipple("#f8efc8", "#bba868") },
+        dirt: { b: "#cdb468", f: ["#d9c27a", "#b89c52", "#e6d08c"], x1: nxCrack("#a68a3c", "#fff0a8") },
       },
       F /* Abismo: rocha queimada e rachaduras de lava */: {
-        g1: {
-          b: "#2b1224",
-          f: ["#341830", "#1d0b1a", "#3f1e38"],
-          x1: nxPebbles("#4a2440", "#12060f"),
-          x3: nxCrack("#12060f", "#ff4a1a"),
-        },
-        g2: {
-          b: "#220e1c",
-          f: ["#2a1226", "#150813", "#34182e"],
-          x1: nxPebbles("#3a1c34", "#0e040b"),
-          x3: nxCrack("#0e040b", "#ff7a1a"),
-        },
-        dirt: {
-          b: "#4a1c1c",
-          f: ["#5a2424", "#38100f", "#6c2a26"],
-          x1: nxCrack("#ff5a1a", "#ffd05a"),
-        },
+        g1: { b: "#2b1224", f: ["#341830", "#1d0b1a", "#3f1e38"], x1: nxPebbles("#4a2440", "#12060f"), x3: nxCrack("#12060f", "#ff4a1a") },
+        g2: { b: "#220e1c", f: ["#2a1226", "#150813", "#34182e"], x1: nxPebbles("#3a1c34", "#0e040b"), x3: nxCrack("#0e040b", "#ff7a1a") },
+        dirt: { b: "#4a1c1c", f: ["#5a2424", "#38100f", "#6c2a26"], x1: nxCrack("#ff5a1a", "#ffd05a") },
       },
       S /* Céu: nuvens (ascensão final) */: {
-        g1: {
-          b: "#cfe6ff",
-          f: ["#e2f0ff", "#b9d6f6", "#f3f9ff"],
-          x1: nxRipple("#ffffff", "#a9c8ee"),
-          x3: nxPebbles("#ffffff", "#a9c8ee"),
-        },
-        g2: {
-          b: "#c4defa",
-          f: ["#d8eaff", "#b0cff2", "#eaf4ff"],
-          x1: nxRipple("#f4faff", "#9fc0e8"),
-          x3: nxPebbles("#ffffff", "#9fc0e8"),
-        },
-        dirt: {
-          b: "#bcd6f2",
-          f: ["#cde2f8", "#a6c4ea", "#dcecfb"],
-          x1: nxRipple("#ffffff", "#98b9e2"),
-        },
+        g1: { b: "#cfe6ff", f: ["#e2f0ff", "#b9d6f6", "#f3f9ff"], x1: nxRipple("#ffffff", "#a9c8ee"), x3: nxPebbles("#ffffff", "#a9c8ee") },
+        g2: { b: "#c4defa", f: ["#d8eaff", "#b0cff2", "#eaf4ff"], x1: nxRipple("#f4faff", "#9fc0e8"), x3: nxPebbles("#ffffff", "#9fc0e8") },
+        dirt: { b: "#bcd6f2", f: ["#cde2f8", "#a6c4ea", "#dcecfb"], x1: nxRipple("#ffffff", "#98b9e2") },
       },
     }[env];
     return (LXT[env] = nxMakeTiles({ night: SP, day: SP }));
@@ -33881,20 +32982,9 @@
     x.drawImage(im, 0, 0);
     const d = x.getImageData(0, 0, w, h),
       a = d.data,
-      RP =
-        env === "L"
-          ? [
-              [122, 102, 52],
-              [212, 196, 140],
-              [243, 232, 189],
-              [255, 248, 222],
-            ]
-          : [
-              [30, 12, 24],
-              [58, 22, 40],
-              [96, 40, 44],
-              [140, 60, 52],
-            ];
+      RP = env === "L"
+        ? [[122, 102, 52], [212, 196, 140], [243, 232, 189], [255, 248, 222]]
+        : [[30, 12, 24], [58, 22, 40], [96, 40, 44], [140, 60, 52]];
     for (let i = 0; i < a.length; i += 4) {
       if (a[i + 3] < 8) continue;
       const l = (0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2]) / 255;
@@ -33903,12 +32993,7 @@
       else {
         o = RP[Math.min(3, Math.floor(l * 4))];
         const px = i >> 2;
-        if (
-          env === "F" &&
-          l > 0.8 &&
-          (px * 7 + Math.floor(px / w) * 13) % 5 === 0
-        )
-          o = [255, 110, 40];
+        if (env === "F" && l > 0.8 && (px * 7 + Math.floor(px / w) * 13) % 5 === 0) o = [255, 110, 40];
       }
       a[i] = o[0];
       a[i + 1] = o[1];
@@ -33925,7 +33010,7 @@
     if (want) {
       try {
         nxInit();
-      } catch (e) {}
+      } catch (e) { }
       if (!LXD.cur) LXD.bak = Object.assign({}, S.decor);
       const set = LXD.sets[want] || (LXD.sets[want] = {});
       for (const k in LXD.bak) {
@@ -33944,24 +33029,10 @@
 
   /* ---------- estado ---------- */
   function lxState(g) {
-    return (
-      g.lx ||
-      (g.lx = {
-        st: "idle",
-        t: 0,
-        env: null,
-        rings: [],
-        tz: [],
-        fires: [],
-        motes: [],
-        lastSum: -99,
-        seed: 1 + Math.floor(rng() * 9999),
-      })
-    );
+    return g.lx || (g.lx = { st: "idle", t: 0, env: null, rings: [], tz: [], fires: [], motes: [], lastSum: -99, seed: 1 + Math.floor(rng() * 9999) });
   }
   function lxRing(L, x, y, col, dur, r1, w) {
-    if (L.rings.length < 8)
-      L.rings.push({ x, y, t: 0, dur, col, r1, w: w || 2 });
+    if (L.rings.length < 8) L.rings.push({ x, y, t: 0, dur, col, r1, w: w || 2 });
   }
   function lxMake(g, L) {
     let pw = 0;
@@ -33970,42 +33041,12 @@
     const world = RUN.world,
       worldHp = world && Number.isFinite(world.hp) ? world.hp : 1,
       worldSpd = world && Number.isFinite(world.spd) ? world.spd : 1,
-      mhp = Math.round(
-        LX.hp * (1 + Math.min(0.35, 0.02 * Math.max(0, pw - 3))) * worldHp,
-      );
+      mhp = Math.round(LX.hp * (1 + Math.min(0.35, 0.02 * Math.max(0, pw - 3))) * worldHp);
     const e = {
-      t: "boss",
-      x: L.ax,
-      y: L.ay - 2400,
-      hp: mhp,
-      mhp,
-      spd: LX.spd * worldSpd,
-      dmg: LX.dmg,
-      r: 6 * LX.sc,
-      spr: LX.sprites[0],
-      sc: LX.sc,
-      mv: "chase",
-      col: LX.col,
-      flash: 0,
-      kx: 0,
-      ky: 0,
-      slowT: 0,
-      shCd: 0,
-      ph: 0,
-      face: 1,
-      elite: false,
-      boss: true,
-      dead: false,
-      atk: 2.2,
-      idx: 4,
-      act: null,
-      mass: 10,
-      xmBoss: true,
-      lxBoss: true,
-      lxIntro: true,
-      xmName: i18t("lucifer.bossName", { form: i18t("hero.hud.angelOfLight") }),
-      pi: 0,
-      lastP: "",
+      t: "boss", x: L.ax, y: L.ay - 2400, hp: mhp, mhp, spd: LX.spd * worldSpd, dmg: LX.dmg, r: 6 * LX.sc,
+      spr: LX.sprites[0], sc: LX.sc, mv: "chase", col: LX.col, flash: 0, kx: 0, ky: 0, slowT: 0, shCd: 0, ph: 0, face: 1,
+      elite: false, boss: true, dead: false, atk: 2.2, idx: 4, act: null, mass: 10, xmBoss: true, lxBoss: true, lxIntro: true,
+      xmName: i18t("lucifer.bossName", { form: i18t("hero.hud.angelOfLight") }), pi: 0, lastP: "",
     };
     if (S[e.spr] && S[e.spr].hd) e.sc = 1;
     g.enemies.push(e);
@@ -34023,10 +33064,7 @@
     let n = 0;
     for (const e of g.enemies) {
       if (e.dead) continue;
-      if (e.boss)
-        bossDisintegrate(
-          e,
-        ); /* eventual chefe convencional: sai de cena sem recompensa */
+      if (e.boss) bossDisintegrate(e); /* eventual chefe convencional: sai de cena sem recompensa */
       else if (n++ < 36) burst(e.x, e.y, 4, e.col || "#c04dff", 60);
       e.dead = true; /* removidos sem kill(): sem XP, moedas ou conquistas */
     }
@@ -34063,12 +33101,7 @@
     }
     const cap = PERF.lvl >= 2 ? 8 : PERF.lvl ? 18 : 30;
     while (L.motes.length < cap)
-      L.motes.push({
-        x: rngFx() * VW,
-        y: rngFx() * VH,
-        v: rndFx(6, 18),
-        ph: rngFx() * 6.28,
-      });
+      L.motes.push({ x: rngFx() * VW, y: rngFx() * VH, v: rndFx(6, 18), ph: rngFx() * 6.28 });
     for (const m of L.motes) {
       m.y += (L.env === "L" ? 1 : -1) * m.v * dt;
       m.x += Math.sin(g.t * 0.8 + m.ph) * 4 * dt;
@@ -34082,8 +33115,7 @@
   const _lxUpd = update;
   update = function (dt) {
     const g = G;
-    if (!LX || !g || state !== "play" || !g.p || g.resumeT > 0)
-      return _lxUpd(dt);
+    if (!LX || !g || state !== "play" || !g.p || g.resumeT > 0) return _lxUpd(dt);
     if (!g.inf) {
       _lxUpd(dt);
       lxHeroTick(g, dt);
@@ -34097,10 +33129,7 @@
     }
     if (L.st === "warn" && g.t >= LX.trigger) lxBegin(g, L);
     if (L.st !== "idle" && L.st !== "warn") {
-      g.tRing = Math.max(
-        g.tRing,
-        g.t + 999,
-      ); /* sem anéis nem elites durante o encontro */
+      g.tRing = Math.max(g.tRing, g.t + 999); /* sem anéis nem elites durante o encontro */
       g.tElite = Math.max(g.tElite, g.t + 999);
     }
     if (LX_CUTS[L.st]) {
@@ -34194,15 +33223,13 @@
         z.boom = 1;
         burst(z.x, z.y, 12, "#ff7a1a", 90);
         g.shake = Math.max(g.shake, 0.18);
-        if (Math.hypot(p.x - z.x, p.y - z.y) < z.r + 4)
-          hurtPlayer(Math.round(z.dmg * 0.9), "Fogo Infernal");
+        if (Math.hypot(p.x - z.x, p.y - z.y) < z.r + 4) hurtPlayer(Math.round(z.dmg * 0.9), "Fogo Infernal");
       }
       if (z.boom) {
         z.tk -= dt;
         if (z.tk <= 0) {
           z.tk = 0.6;
-          if (Math.hypot(p.x - z.x, p.y - z.y) < z.r + 2)
-            hurtPlayer(Math.round(z.dmg * 0.28), "Brasas infernais");
+          if (Math.hypot(p.x - z.x, p.y - z.y) < z.r + 2) hurtPlayer(Math.round(z.dmg * 0.28), "Brasas infernais");
         }
       }
       if (z.t >= z.delay + z.burn) L.tz.splice(i, 1);
@@ -34248,22 +33275,10 @@
     return _lxBA(e, dt, dx, dy);
   };
   const lxShot = (e, a, v, red) => {
-    G.eshots.push({
-      x: e.x,
-      y: e.y,
-      vx: Math.cos(a) * v,
-      vy: Math.sin(a) * v,
-      r: 3,
-      dmg: e.dmg,
-      life: 6,
-      dead: false,
-      src: e,
-      red: !!red,
-    });
+    G.eshots.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3, dmg: e.dmg, life: 6, dead: false, src: e, red: !!red });
   };
   function lxFan(e, ang, n, gap, v, red) {
-    for (let i = 0; i < n; i++)
-      lxShot(e, ang + (i - (n - 1) / 2) * gap, v, red);
+    for (let i = 0; i < n; i++) lxShot(e, ang + (i - (n - 1) / 2) * gap, v, red);
   }
   function lxAI(e, dt, dx, dy) {
     const g = G,
@@ -34292,96 +33307,37 @@
     const sumK = ph ? "lx_summon2" : "lx_summon",
       sumT = ph ? "abyss_spectre" : "angel_light";
     /* invocação periódica (limite de vivos) e nunca em sequência */
-    if (
-      k === sumK &&
-      (g.t - L.lastSum < (ph ? 14 : 18) || lxAlive(sumT) >= (ph ? 5 : 6))
-    )
-      k = list.find((q) => q !== sumK) || k;
+    if (k === sumK && (g.t - L.lastSum < (ph ? 14 : 18) || lxAlive(sumT) >= (ph ? 5 : 6))) k = list.find((q) => q !== sumK) || k;
     else if (g.t - L.lastSum > (ph ? 22 : 26) && lxAlive(sumT) <= 1) k = sumK;
     e.lastP = k;
     const lock = ang;
     switch (k) {
       case "lx_halo":
-        e.act = {
-          k: "lxring",
-          fr: 1,
-          t: 0,
-          tel: 0.8,
-          dur: 1.9,
-          step: 0,
-          gap: ang,
-        };
+        e.act = { k: "lxring", fr: 1, t: 0, tel: 0.8, dur: 1.9, step: 0, gap: ang };
         break;
       case "lx_fan":
       case "lx_fan2":
-        e.act = {
-          k: "lxfan",
-          fr: 1,
-          t: 0,
-          tel: 0.65,
-          dur: k === "lx_fan2" ? 1.9 : 1.4,
-          waves: k === "lx_fan2" ? 3 : 2,
-          w: 0,
-          ang: lock,
-        };
+        e.act = { k: "lxfan", fr: 1, t: 0, tel: 0.65, dur: k === "lx_fan2" ? 1.9 : 1.4, waves: k === "lx_fan2" ? 3 : 2, w: 0, ang: lock };
         break;
       case "lx_blink": {
         const a = rng() * 6.2832,
           o = { x: g.p.x + Math.cos(a) * 100, y: g.p.y + Math.sin(a) * 100 };
         clampArena(o, e.r + 6);
         e.act = { k: "blink", t: 0, tel: 0.7, x: o.x, y: o.y };
-        T.push({
-          k: "circ",
-          x: o.x,
-          y: o.y,
-          r: 14,
-          t: 0,
-          delay: 0.7,
-          life: 0.75,
-          dmg: 0,
-          done: true,
-        });
+        T.push({ k: "circ", x: o.x, y: o.y, r: 14, t: 0, delay: 0.7, life: 0.75, dmg: 0, done: true });
         break;
       }
       case "lx_beam":
       case "lx_beam2": {
         const two = k === "lx_beam2";
-        e.act = {
-          k: "beam",
-          t: 0,
-          tel: two ? 1.2 : 1.0,
-          dur: 0.45,
-          ang,
-          ang2: two ? ang + 0.62 : null,
-        };
+        e.act = { k: "beam", t: 0, tel: two ? 1.2 : 1.0, dur: 0.45, ang, ang2: two ? ang + 0.62 : null };
         for (const A of two ? [ang, ang + 0.62] : [ang])
-          T.push({
-            k: "line",
-            x: e.x,
-            y: e.y,
-            x2: e.x + Math.cos(A) * 320,
-            y2: e.y + Math.sin(A) * 320,
-            w: 5,
-            t: 0,
-            delay: e.act.tel,
-            life: e.act.tel + 0.5,
-            live: true,
-          });
+          T.push({ k: "line", x: e.x, y: e.y, x2: e.x + Math.cos(A) * 320, y2: e.y + Math.sin(A) * 320, w: 5, t: 0, delay: e.act.tel, life: e.act.tel + 0.5, live: true });
         break;
       }
       case "lx_dash":
         e.act = { k: "dash", t: 0, tel: 0.8, dur: 0.55, ang };
-        T.push({
-          k: "line",
-          x: e.x,
-          y: e.y,
-          x2: e.x + Math.cos(ang) * 260,
-          y2: e.y + Math.sin(ang) * 260,
-          w: 7,
-          t: 0,
-          delay: 0.8,
-          life: 0.8,
-        });
+        T.push({ k: "line", x: e.x, y: e.y, x2: e.x + Math.cos(ang) * 260, y2: e.y + Math.sin(ang) * 260, w: 7, t: 0, delay: 0.8, life: 0.8 });
         break;
       case "lx_spiral":
         e.act = { k: "spiral", t: 0, dur: 2.6, acc: 0 };
@@ -34394,17 +33350,7 @@
             r = i ? rnd(28, 95) : 0,
             o = { x: g.p.x + Math.cos(a) * r, y: g.p.y + Math.sin(a) * r };
           if (g.arena) clampArena(o, 12);
-          L.tz.push({
-            x: o.x,
-            y: o.y,
-            r: 24,
-            t: 0,
-            delay: 1.25 + i * 0.07,
-            dmg: e.dmg,
-            boom: 0,
-            tk: 0,
-            burn: 3.6,
-          });
+          L.tz.push({ x: o.x, y: o.y, r: 24, t: 0, delay: 1.25 + i * 0.07, dmg: e.dmg, boom: 0, tk: 0, burn: 3.6 });
         }
         toast(i18t("ui.toast.hellFire"));
         break;
@@ -34435,9 +33381,7 @@
           e.castT = g.t;
           for (let i = 0; i < n; i++) {
             const A = off + (i / n) * 6.2832;
-            let d = Math.abs(
-              Math.atan2(Math.sin(A - gapA), Math.cos(A - gapA)),
-            );
+            let d = Math.abs(Math.atan2(Math.sin(A - gapA), Math.cos(A - gapA)));
             if (d < 0.36) continue; /* corredor de passagem */
             lxShot(e, A, 56, red);
           }
@@ -34454,19 +33398,11 @@
         break;
       }
       case "lxfan": {
-        if (a.t < a.tel - 0.15)
-          a.ang = ang; /* mira trava um pouco antes do disparo */
+        if (a.t < a.tel - 0.15) a.ang = ang; /* mira trava um pouco antes do disparo */
         const at = a.tel + a.w * 0.5;
         if (a.w < a.waves && a.t >= at) {
           e.castT = g.t;
-          lxFan(
-            e,
-            a.ang + (a.w % 2 ? 0.08 : 0),
-            ph ? 13 : 9,
-            ph ? 0.15 : 0.17,
-            ph ? 100 : 92,
-            red,
-          );
+          lxFan(e, a.ang + (a.w % 2 ? 0.08 : 0), ph ? 13 : 9, ph ? 0.15 : 0.17, ph ? 100 : 92, red);
           a.w++;
         }
         if (a.t >= a.dur) end();
@@ -34478,31 +33414,13 @@
           e.x = a.x;
           e.y = a.y;
           burst(e.x, e.y, 14, ph ? "#a3203c" : "#ffe27a", 90);
-          e.act = {
-            k: "lxfan",
-            fr: 1,
-            t: 0,
-            tel: 0.5,
-            dur: 1.0,
-            waves: 1,
-            w: 0,
-            ang: Math.atan2(g.p.y - e.y, g.p.x - e.x),
-          };
+          e.act = { k: "lxfan", fr: 1, t: 0, tel: 0.5, dur: 1.0, waves: 1, w: 0, ang: Math.atan2(g.p.y - e.y, g.p.x - e.x) };
         }
         break;
       case "beam": {
         const live = a.t >= a.tel && a.t < a.tel + a.dur,
-          hit = (A) =>
-            segD(
-              g.p.x,
-              g.p.y,
-              e.x,
-              e.y,
-              e.x + Math.cos(A) * 320,
-              e.y + Math.sin(A) * 320,
-            ) < 8;
-        if (live && (hit(a.ang) || (a.ang2 != null && hit(a.ang2))))
-          hurtPlayer(e.dmg + HPS, e);
+          hit = (A) => segD(g.p.x, g.p.y, e.x, e.y, e.x + Math.cos(A) * 320, e.y + Math.sin(A) * 320) < 8;
+        if (live && (hit(a.ang) || (a.ang2 != null && hit(a.ang2)))) hurtPlayer(e.dmg + HPS, e);
         if (a.t >= a.tel + a.dur) end();
         break;
       }
@@ -34513,8 +33431,7 @@
         a.acc += dt;
         while (a.acc > 0.1) {
           a.acc -= 0.1;
-          for (let i = 0; i < 3; i++)
-            lxShot(e, a.t * 4.2 + (i * 6.2832) / 3, 70, true);
+          for (let i = 0; i < 3; i++) lxShot(e, a.t * 4.2 + (i * 6.2832) / 3, 70, true);
         }
         if (a.t >= a.dur) end();
         break;
@@ -34537,11 +33454,7 @@
             const o = spawnEnemy(type, rng() * 6.2832, 100);
             if (o) o.lxSum = true;
           }
-          toast(
-            a.ph
-              ? i18t("gameplay.toast.summonWraiths")
-              : i18t("gameplay.toast.summonAngels"),
-          );
+          toast(a.ph ? i18t("gameplay.toast.summonWraiths") : i18t("gameplay.toast.summonAngels"));
         }
         if (a.t >= a.dur) end();
         break;
@@ -34556,10 +33469,7 @@
     L.st = "trans";
     L.t = 0;
     L.f2 = 0;
-    e.hp = Math.max(
-      1,
-      e.mhp * LX.split,
-    ); /* sem restaurar vida; dano excedente descartado */
+    e.hp = Math.max(1, e.mhp * LX.split); /* sem restaurar vida; dano excedente descartado */
     e.act = null;
     g.eshots.length = 0;
     g.tel = [];
@@ -34580,28 +33490,18 @@
     const e = L.boss,
       t = L.t;
     if (t < 2.6) {
-      e.x =
-        L.bx + (save.set.fx ? Math.round(rndFx(-1, 1) * Math.min(1, t)) : 0);
+      e.x = L.bx + (save.set.fx ? Math.round(rndFx(-1, 1) * Math.min(1, t)) : 0);
       e.y = L.by;
       e.flash = Math.sin(t * 24) > 0 ? 0.06 : 0;
       L.dark = lxEase(t / 2.6) * 0.45;
-      if (save.set.fx && rngFx() < 0.5)
-        burst(
-          e.x + rndFx(-22, 22),
-          e.y + rndFx(-22, 22),
-          1,
-          t > 1.3 ? "#7a1230" : "#ffe27a",
-          50,
-        );
+      if (save.set.fx && rngFx() < 0.5) burst(e.x + rndFx(-22, 22), e.y + rndFx(-22, 22), 1, t > 1.3 ? "#7a1230" : "#ffe27a", 50);
       g.shake = Math.max(g.shake, t > 1.3 ? 0.18 : 0.08);
     }
     if (t >= 2.6 && !L.f2) {
       L.f2 = 1;
       e.x = L.bx;
       e.spr = LX.sprites[1];
-      e.xmName = i18t("lucifer.bossName", {
-        form: i18t("hero.hud.fallenAngel"),
-      });
+      e.xmName = i18t("lucifer.bossName", { form: i18t("hero.hud.fallenAngel") });
       L.env = "F";
       L.dark = 0.4;
       g.flash = 1;
@@ -34654,14 +33554,7 @@
       e.x = L.bx + (save.set.fx ? Math.round(rndFx(-1, 1) * 2) : 0);
       e.flash = Math.sin(t * 20) > 0 ? 0.06 : 0;
       g.shake = Math.max(g.shake, 0.2);
-      if (save.set.fx && rngFx() < 0.7)
-        burst(
-          e.x + rndFx(-26, 26),
-          e.y + rndFx(-26, 26),
-          1,
-          rngFx() < 0.5 ? "#a04dff" : "#ff3a2a",
-          60,
-        );
+      if (save.set.fx && rngFx() < 0.7) burst(e.x + rndFx(-26, 26), e.y + rndFx(-26, 26), 1, rngFx() < 0.5 ? "#a04dff" : "#ff3a2a", 60);
     }
     if (t >= 2.4 && !L.f1) {
       L.f1 = 1;
@@ -34674,11 +33567,7 @@
       g.shake = 0.7;
       lxRing(L, e.x, e.y, "#ffffff", 1.0, 200, 3);
     }
-    if (t >= 2.4)
-      L.wh =
-        t < 4.4
-          ? lxEase((t - 2.4) / 2)
-          : Math.max(0.18, 1 - 0.82 * lxEase((t - 4.4) / 1.2));
+    if (t >= 2.4) L.wh = t < 4.4 ? lxEase((t - 2.4) / 2) : Math.max(0.18, 1 - 0.82 * lxEase((t - 4.4) / 1.2));
     if (t >= 4.2 && !L.f2) {
       L.f2 = 1;
       L.env = "L"; /* a atmosfera infernal se desfaz sob a luz */
@@ -34713,17 +33602,7 @@
       L.jy = p.y - 4;
       L.col = 1;
       if (t >= 5.0 && L.env !== "S") L.env = "S";
-      if (save.set.fx && rngFx() < 0.6)
-        G.parts.push({
-          x: p.x + rndFx(-14, 14),
-          y: p.y + rndFx(0, 14),
-          vx: rndFx(-4, 4),
-          vy: rndFx(8, 30),
-          life: 0.7,
-          max: 0.7,
-          col: "rgba(255,240,180,.9)",
-          sz: 1,
-        });
+      if (save.set.fx && rngFx() < 0.6) G.parts.push({ x: p.x + rndFx(-14, 14), y: p.y + rndFx(0, 14), vx: rndFx(-4, 4), vy: rndFx(8, 30), life: 0.7, max: 0.7, col: "rgba(255,240,180,.9)", sz: 1 });
     }
     if (t >= 7.5) L.wh = lxEase((t - 7.5) / 2.2);
     if (t >= 9.9) lxFinish(g, L);
@@ -34764,10 +33643,7 @@
   };
   function lxEndFx(g) {
     $("#endT").textContent = i18t("lucifer.end.title");
-    $("#endV").innerHTML = i18t("lucifer.end.body", {
-      br: "<br>",
-      ref: "<b>" + i18t("lucifer.end.ref") + "</b>",
-    });
+    $("#endV").innerHTML = i18t("lucifer.end.body", { br: "<br>", ref: "<b>" + i18t("lucifer.end.ref") + "</b>" });
     $("#end").classList.add("end-lucifer");
     if (g.lx && g.lx.first) setTimeout(lxUnlockModal, 650);
   }
@@ -34778,19 +33654,9 @@
     d.id = "lxUnlock";
     d.className = "lxu";
     d.innerHTML =
-      '<div class="lxu-box"><div class="lxu-t">' +
-      i18t("lucifer.end.title") +
-      '</div><canvas id="lxuC" width="64" height="64"></canvas>' +
-      '<div class="lxu-n">' +
-      i18t("lucifer.unlock.name") +
-      "</div><p>" +
-      i18t("lucifer.unlock.body") +
-      "</p>" +
-      "<small>" +
-      i18t("lucifer.unlock.hint") +
-      '</small><button id="lxuOk" class="btn">' +
-      i18t("common.continue") +
-      "</button></div>";
+      '<div class="lxu-box"><div class="lxu-t">' + i18t("lucifer.end.title") + '</div><canvas id="lxuC" width="64" height="64"></canvas>' +
+      '<div class="lxu-n">' + i18t("lucifer.unlock.name") + '</div><p>' + i18t("lucifer.unlock.body") + '</p>' +
+      '<small>' + i18t("lucifer.unlock.hint") + '</small><button id="lxuOk" class="btn">' + i18t("common.continue") + '</button></div>';
     document.body.appendChild(d);
     LXU = d;
     lxHeroArt();
@@ -34805,13 +33671,7 @@
       x.clearRect(0, 0, 64, 64);
       if (fr) {
         const k = Math.min(60 / fr.w, 60 / fr.h);
-        x.drawImage(
-          fr.c,
-          (64 - fr.w * k) / 2,
-          (64 - fr.h * k) / 2,
-          fr.w * k,
-          fr.h * k,
-        );
+        x.drawImage(fr.c, (64 - fr.w * k) / 2, (64 - fr.h * k) / 2, fr.w * k, fr.h * k);
       }
       i++;
     }, 130);
@@ -34839,14 +33699,7 @@
     /* correntes de ferro em diagonal, envoltas em chamas, com gancho incandescente */
     const link = (x, y, v) => {
       nxRect(g, "#2e2a3a", v ? x : x - 1, v ? y - 1 : y, v ? 3 : 4, v ? 4 : 3);
-      nxRect(
-        g,
-        v ? "#aaa8bc" : "#8a8794",
-        v ? x + 1 : x,
-        v ? y : y + 1,
-        v ? 1 : 2,
-        v ? 2 : 1,
-      );
+      nxRect(g, v ? "#aaa8bc" : "#8a8794", v ? x + 1 : x, v ? y : y + 1, v ? 1 : 2, v ? 2 : 1);
     };
     for (let i = 0; i < 6; i++) {
       const x = 4 + i * 3,
@@ -34879,16 +33732,7 @@
       L = (l) => l.map(b),
       idle = B.idle.map(b),
       act = L(B.act);
-    LXH.alt = {
-      idle,
-      walk: L(B.walk),
-      act: act[1],
-      actF: act,
-      hurt: b(B.hurt),
-      dash: L(B.dash),
-      base0: idle[0],
-      v2: true,
-    };
+    LXH.alt = { idle, walk: L(B.walk), act: act[1], actF: act, hurt: b(B.hurt), dash: L(B.dash), base0: idle[0], v2: true };
   }
   /* troca a tabela de quadros E os sprites-base (heroSpr() só usa HFR quando S.hero[id][0] === HFR.base0) */
   function lxHeroApply(f) {
@@ -34897,8 +33741,7 @@
     const A = f === "caido" ? LXH.alt : LXH.main;
     HFR.lucifer = A;
     S.hero.lucifer[0] = f === "caido" ? LXH.alt.idle[0] : LXH.mainS[0];
-    S.hero.lucifer[1] =
-      f === "caido" ? LXH.alt.idle[1] || LXH.alt.idle[0] : LXH.mainS[1];
+    S.hero.lucifer[1] = f === "caido" ? LXH.alt.idle[1] || LXH.alt.idle[0] : LXH.mainS[1];
   }
   function lxForm(g, f) {
     const H = g.lxh || (g.lxh = { f: "luz" }),
@@ -34910,15 +33753,7 @@
     recalc();
     const p = g.p;
     burst(p.x, p.y, 16, f === "caido" ? "#a3203c" : "#ffe27a", 90);
-    lxRing(
-      lxState(g),
-      p.x,
-      p.y,
-      f === "caido" ? "#ff3a2a" : "#ffe27a",
-      T.ringLife,
-      40,
-      2,
-    );
+    lxRing(lxState(g), p.x, p.y, f === "caido" ? "#ff3a2a" : "#ffe27a", T.ringLife, 40, 2);
     g.flash = Math.max(g.flash, T.flash);
     g.shake = Math.max(g.shake, T.shake);
     toast(i18t(f === "caido" ? "toasts.fallen" : "toasts.rise"));
@@ -34932,8 +33767,7 @@
       r = p.hp / m.maxhp;
     if (H.f === "luz" && r < T.fallBelow) lxForm(g, "caido");
     else if (H.f === "caido" && r > T.riseAbove) lxForm(g, "luz");
-    else if (H.f === "luz" && T.light.regen && p.hp < m.maxhp)
-      p.hp = Math.min(m.maxhp, p.hp + T.light.regen * dt);
+    else if (H.f === "luz" && T.light.regen && p.hp < m.maxhp) p.hp = Math.min(m.maxhp, p.hp + T.light.regen * dt);
   }
   const _lxSt = startRun;
   startRun = function () {
@@ -34947,27 +33781,15 @@
     LXV = {};
   const lxJesus = () => {
     if (!LXJ) {
-      const A =
-        window.ART_V2 && window.ART_V2.special && window.ART_V2.special.jesus;
-      LXJ = A
-        ? A.loop.map((f) => buildSprite(a2rows(f), A.pal, "#140b22"))
-        : [];
+      const A = window.ART_V2 && window.ART_V2.special && window.ART_V2.special.jesus;
+      LXJ = A ? A.loop.map((f) => buildSprite(a2rows(f), A.pal, "#140b22")) : [];
     }
     return LXJ;
   };
   function lxLine(x0, y0, x1, y1, col, w) {
     ctx.fillStyle = col;
-    const n = Math.max(
-      1,
-      Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))),
-    );
-    for (let i = 0; i <= n; i++)
-      ctx.fillRect(
-        Math.round(x0 + ((x1 - x0) * i) / n),
-        Math.round(y0 + ((y1 - y0) * i) / n),
-        w,
-        w,
-      );
+    const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
+    for (let i = 0; i <= n; i++) ctx.fillRect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), w, w);
   }
   function lxBolt(x, yTop, yBot, seed, col, w) {
     let px = x,
@@ -34988,19 +33810,9 @@
     c.width = VW;
     c.height = VH;
     const x = c.getContext("2d"),
-      gr = x.createRadialGradient(
-        VW / 2,
-        VH / 2,
-        VH * 0.25,
-        VW / 2,
-        VH / 2,
-        Math.hypot(VW, VH) * 0.6,
-      );
+      gr = x.createRadialGradient(VW / 2, VH / 2, VH * 0.25, VW / 2, VH / 2, Math.hypot(VW, VH) * 0.6);
     gr.addColorStop(0, "rgba(0,0,0,0)");
-    gr.addColorStop(
-      1,
-      env === "F" ? "rgba(120,10,24,.8)" : "rgba(255,226,140,.55)",
-    );
+    gr.addColorStop(1, env === "F" ? "rgba(120,10,24,.8)" : "rgba(255,226,140,.55)");
     x.fillStyle = gr;
     x.fillRect(0, 0, VW, VH);
     return (LXV[k] = c);
@@ -35008,8 +33820,7 @@
   const draw0 = draw;
   draw = function () {
     lxDecorSync();
-    if (state === "menu" && LXH.alt && HFR.lucifer === LXH.alt)
-      lxHeroApply("luz"); /* menus sempre mostram a forma de Luz */
+    if (state === "menu" && LXH.alt && HFR.lucifer === LXH.alt) lxHeroApply("luz"); /* menus sempre mostram a forma de Luz */
     draw0();
     const g = G;
     if (LX && g && g.lx && g.lx.st !== "idle" && state !== "menu") {
@@ -35038,9 +33849,7 @@
     /* atmosfera da forma atual */
     if (L.env && L.env !== "S" && fx) {
       ctx.save();
-      ctx.globalAlpha =
-        (L.env === "F" ? 0.35 + 0.15 * Math.sin(T * 2.2) : 0.5) *
-        (PERF.lvl >= 2 ? 0.6 : 1);
+      ctx.globalAlpha = (L.env === "F" ? 0.35 + 0.15 * Math.sin(T * 2.2) : 0.5) * (PERF.lvl >= 2 ? 0.6 : 1);
       ctx.drawImage(lxVignette(L.env), 0, 0);
       ctx.restore();
       if (L.env === "L" && PERF.lvl < 2) {
@@ -35060,29 +33869,12 @@
       }
       for (const m of L.motes) {
         const tw = 0.5 + 0.5 * Math.sin(T * 3 + m.ph);
-        ctx.fillStyle =
-          L.env === "L"
-            ? "rgba(255,240,170," + (0.35 + 0.5 * tw) + ")"
-            : tw > 0.5
-              ? "#ff6a2a"
-              : "#ffb040";
-        ctx.fillRect(
-          Math.round(m.x),
-          Math.round(m.y),
-          tw > 0.8 ? 2 : 1,
-          tw > 0.8 ? 2 : 1,
-        );
+        ctx.fillStyle = L.env === "L" ? "rgba(255,240,170," + (0.35 + 0.5 * tw) + ")" : tw > 0.5 ? "#ff6a2a" : "#ffb040";
+        ctx.fillRect(Math.round(m.x), Math.round(m.y), tw > 0.8 ? 2 : 1, tw > 0.8 ? 2 : 1);
       }
     }
     /* aura do chefe */
-    if (e && !e.dead && !e.lxIntro && e.y > L.ay - 400)
-      glow(
-        e.x,
-        e.y,
-        54 + 4 * Math.sin(T * 4),
-        L.env === "F" ? "rgba(255,50,40,1)" : "rgba(255,226,140,1)",
-        L.env === "F" ? 0.28 : 0.35,
-      );
+    if (e && !e.dead && !e.lxIntro && e.y > L.ay - 400) glow(e.x, e.y, 54 + 4 * Math.sin(T * 4), L.env === "F" ? "rgba(255,50,40,1)" : "rgba(255,226,140,1)", L.env === "F" ? 0.28 : 0.35);
     /* avisos dos ataques (sempre visíveis, mesmo sem "efeitos visuais") */
     if (e && e.act && (L.st === "p1" || L.st === "p2")) {
       const a = e.act,
@@ -35098,26 +33890,11 @@
           ctx.arc(x, y, 64 - 38 * q, 0, TAU);
           ctx.stroke();
           const A0 = a.gap; /* corredor seguro marcado */
-          lxLine(
-            x + Math.cos(A0) * 24,
-            y + Math.sin(A0) * 24,
-            x + Math.cos(A0) * 70,
-            y + Math.sin(A0) * 70,
-            "rgba(160,255,190," + (0.4 + 0.4 * q) + ")",
-            1,
-          );
+          lxLine(x + Math.cos(A0) * 24, y + Math.sin(A0) * 24, x + Math.cos(A0) * 70, y + Math.sin(A0) * 70, "rgba(160,255,190," + (0.4 + 0.4 * q) + ")", 1);
         } else if (a.k === "lxfan") {
           ctx.strokeStyle = "rgba(" + col + "," + (0.25 + 0.5 * q) + ")";
           ctx.lineWidth = 1;
-          for (const s of [-1, 1])
-            lxLine(
-              x,
-              y,
-              x + Math.cos(a.ang + s * 0.75) * 120,
-              y + Math.sin(a.ang + s * 0.75) * 120,
-              "rgba(" + col + "," + (0.2 + 0.4 * q) + ")",
-              1,
-            );
+          for (const s of [-1, 1]) lxLine(x, y, x + Math.cos(a.ang + s * 0.75) * 120, y + Math.sin(a.ang + s * 0.75) * 120, "rgba(" + col + "," + (0.2 + 0.4 * q) + ")", 1);
         } else if (a.k === "lxsum" || a.k === "lxhell") {
           ctx.strokeStyle = "rgba(" + col + "," + (0.3 + 0.5 * q) + ")";
           ctx.lineWidth = 1;
@@ -35162,12 +33939,7 @@
           ctx.fillStyle = "#ff5a1a";
           ctx.fillRect(Math.round(fx0), Math.round(fy0 - fl), 2, fl);
           ctx.fillStyle = "#ffd05a";
-          ctx.fillRect(
-            Math.round(fx0),
-            Math.round(fy0 - fl + 1),
-            1,
-            Math.max(1, fl - 2),
-          );
+          ctx.fillRect(Math.round(fx0), Math.round(fy0 - fl + 1), 1, Math.max(1, fl - 2));
           ctx.globalAlpha = 1;
         }
       }
@@ -35180,36 +33952,16 @@
         const k = lxEase((t - 1.6) / 1.3),
           yb = sy(L.ay) - 60;
         const seed = L.seed + Math.floor(t * 20);
-        lxBolt(
-          cx,
-          0,
-          6 + 60 * k,
-          seed,
-          "rgba(255,244,190,.9)",
-          2 + Math.round(3 * k),
-        );
-        ctx.fillStyle = "rgba(255,255,255," + 0.5 * k + ")";
+        lxBolt(cx, 0, 6 + 60 * k, seed, "rgba(255,244,190,.9)", 2 + Math.round(3 * k));
+        ctx.fillStyle = "rgba(255,255,255," + (0.5 * k) + ")";
         ctx.fillRect(cx - 1, 0, 2, Math.round(8 + 70 * k));
-        glow(
-          L.ax,
-          sy(0) + camy + 10,
-          30 + 40 * k,
-          "rgba(255,230,150,1)",
-          0.6 * k,
-        );
+        glow(L.ax, sy(0) + camy + 10, 30 + 40 * k, "rgba(255,230,150,1)", 0.6 * k);
         void yb;
       }
       if (t >= 3.0 && t < 3.55) {
         const b = sy(L.ay - 80);
         lxBolt(cx, 0, b + 4, L.seed + Math.floor(t * 40), "#ffffff", 4);
-        lxBolt(
-          cx,
-          0,
-          b + 4,
-          L.seed + 7 + Math.floor(t * 40),
-          "rgba(255,226,120,.8)",
-          2,
-        );
+        lxBolt(cx, 0, b + 4, L.seed + 7 + Math.floor(t * 40), "rgba(255,226,120,.8)", 2);
       }
     }
     /* anéis de choque */
@@ -35337,18 +34089,12 @@
       h = g.hm,
       i = (h.gift | 0) % 3;
     h.gift = (h.gift | 0) + 1;
-    toast(
-      h.first.gift
-        ? i18t("toasts.giftNamed", { name: i18t(GIFT_KEYS[i]) })
-        : i18t("toasts.starGift"),
-    );
+    toast(h.first.gift ? i18t("toasts.giftNamed", { name: i18t(GIFT_KEYS[i]) }) : i18t("toasts.starGift"));
     h.first.gift = 1;
     if (i === 0) {
       SFX.play("coin");
-      for (const k of g.pk)
-        if (k.type[0] === "f" || k.type === "coin") k.mag = true;
-      for (let n = 0; n < MG.coins; n++)
-        drop(p.x + rnd(-24, 24), p.y + rnd(-24, 24), "coin");
+      for (const k of g.pk) if (k.type[0] === "f" || k.type === "coin") k.mag = true;
+      for (let n = 0; n < MG.coins; n++) drop(p.x + rnd(-24, 24), p.y + rnd(-24, 24), "coin");
       g.flash = 0.12;
     } else if (i === 1) {
       SFX.play("level");

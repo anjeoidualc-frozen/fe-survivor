@@ -77,5 +77,10 @@
       text: "Segundo as Escrituras, Lúcifer, a estrela da manhã, foi criado por Deus belo, sábio e poderoso, mas o orgulho tomou o seu coração: ele quis subir acima das estrelas de Deus e ser semelhante ao Altíssimo. Foi lançado do céu, e Jesus disse que o viu cair como um relâmpago. Desde então ele se disfarça de anjo de luz, engana, acusa os santos e tenta os homens, mas o seu fim já foi decretado. No Fé Survivor, vencido na Vigília Eterna, ele luta como sinal de que as trevas não têm a última palavra: quem se exalta cai, e a vitória pertence ao Cordeiro.",
       ref: "Isaías 14:12-15; Ezequiel 28:12-17; Lucas 10:18; 2 Coríntios 11:14; Apocalipse 12:7-9; 20:10",
     },
+    felipe: {
+      title: "O evangelista do caminho do deserto",
+      text: "Felipe foi um dos sete servos escolhidos pela igreja de Jerusalém e pregou o evangelho em Samaria, com sinais e grande alegria. Um dia, um anjo do Senhor o enviou ao caminho deserto que desce de Jerusalém para Gaza. Ali ele encontrou um eunuco etíope, oficial da rainha Candace, lendo o profeta Isaías em seu carro. Felipe perguntou: “Entendes o que lês?” e, começando por aquela Escritura, anunciou-lhe a Jesus. O homem creu e foi batizado ali mesmo, junto à água. Então o Espírito do Senhor arrebatou Felipe, e o eunuco seguiu seu caminho cheio de alegria. Felipe reapareceu em Azoto e pregou em todas as cidades até chegar a Cesareia.",
+      ref: "Atos 6:5; 8:5-8, 26-40; 21:8",
+    },
   };
 })(typeof window !== "undefined" ? window : globalThis);

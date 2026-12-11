@@ -2366,6 +2366,28 @@ FEI18N.registerLocale("nl-NL", {
               "d": "+3 schade en +18 bereik"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Jesajarol",
+          "desc": "Werpt een rol naar de dichtstbijzijnde demon. Hij vliegt en laat bladeren van het Woord achter op zijn pad en doorboort de eerste vijand.",
+          "up": {
+            "0": {
+              "d": "+2 schade"
+            },
+            "1": {
+              "d": "+1 rol"
+            },
+            "2": {
+              "d": "Afkoeltijd 12% korter"
+            },
+            "3": {
+              "d": "Rollen doorboren +1 vijand"
+            },
+            "4": {
+              "d": "+1 rol en +2 schade"
+            }
+          },
+          "ref": "Handelingen 8:30-35"
         }
       },
       "achievements": {
@@ -3004,6 +3026,37 @@ FEI18N.registerLocale("nl-NL", {
             "n": "Val en verlossing",
             "d": "Onder 50% Levenspunten val je: je wordt de Gevallen Engel, met +30% schade en 15% kortere afkoeltijd, maar zonder herstel. Zodra je boven 70% komt, keer je terug als de Engel van het Licht, die geleidelijk Levenspunten herstelt."
           }
+        },
+        "felipe": {
+          "name": "Filippus",
+          "role": "Evangelist van de Weg",
+          "bonus": "Begint met de Jesajarol · +8% snelheid · Door de Geest weggevoerd elke 30 s",
+          "profile": {
+            "grace": {
+              "n": "Sta op en Ga",
+              "d": "+8% bewegingssnelheid."
+            },
+            "perks": {
+              "0": {
+                "name": "Begrijp je wat je leest?",
+                "desc": "+8% schade"
+              },
+              "1": {
+                "name": "Hier is Water",
+                "desc": "+10 maximale Levenspunten"
+              },
+              "2": {
+                "name": "Vreugde onderweg",
+                "desc": "+10% verkregen Geloof"
+              }
+            },
+            "role": "Evangelist van de Weg",
+            "gr": "+8% bewegingssnelheid."
+          },
+          "power": {
+            "n": "Door de Geest weggevoerd",
+            "d": "Elke 30 s voert de Geest van de Heer je weg, zoals Filippus, naar een veilige plek op de kaart, ver van de demonen. Een licht waarschuwt 1,5 s van tevoren. Bij aankomst verwondt een lichtstoot demonen in de buurt en duwt ze terug, je bent 1,5 s beschermd en de Jesajarol vliegt meteen weg."
+          }
         }
       },
       "library": {
@@ -3054,7 +3107,8 @@ FEI18N.registerLocale("nl-NL", {
           "sunstop": "Verdediging",
           "handsbattle": "Aanval",
           "whip": "Aanval",
-          "hellfire": "Beheersing"
+          "hellfire": "Beheersing",
+          "isaiah_scroll": "Aanval"
         },
         "tips": {
           "sling": "Effectief tegen kleine groepen op afstand. Kies op niveau 6 een evolutietak: inslaggebied, doorboring of automatisch richten. Ontgrendel daarna een Meesterschap.",
@@ -3115,7 +3169,8 @@ FEI18N.registerLocale("nl-NL", {
           "whip": "De zweep slaat in een lange lijn en daarna in de tegenovergestelde richting. Positioneer jezelf zo dat de slag door de horde gaat. Drie slagen op dezelfde demon jagen hem weg: hij wordt teruggeslagen, verdoofd en loopt dubbele schade op.",
           "hellfire": "Lucifers startwapen. De ketenen zoeken de dichtstbijzijnde demonen, trekken ze naar je toe en verbranden ze. Kies tussen langer vastketenen, de vastgeketenden laten ontploffen of van demon naar demon overspringen.",
           "angel_light": "Ze houden afstand en schieten waaiers van gouden bollen af. Schakel ze uit met afstandswapens of storm op ze af; ze verschijnen alleen in Lucifers eerste gedaante.",
-          "abyss_spectre": "Ze zijn snel en worden etherisch wanneer ze naderen. Laat ze zich niet ophopen: gebruik gebiedsaanvallen terwijl je de markeringen van het Helvuur ontwijkt."
+          "abyss_spectre": "Ze zijn snel en worden etherisch wanneer ze naderen. Laat ze zich niet ophopen: gebruik gebiedsaanvallen terwijl je de markeringen van het Helvuur ontwijkt.",
+          "isaiah_scroll": "Werpt rollen naar de dichtstbijzijnde demon en laat bladeren van het Woord achter op het pad. Kies op niveau 6 een boom: begrip (doorboort en wordt sterker), bladeren in de wind (een spoor dat verwondt) of weg naar Gaza (meer rollen); ontgrendel daarna een meesterschap."
         }
       },
       "versionNotes": {
@@ -3283,6 +3338,11 @@ FEI18N.registerLocale("nl-NL", {
           "title": "De morgenster die viel",
           "text": "Volgens de Schrift werd Lucifer, de morgenster, door God prachtig, wijs en machtig geschapen. Maar hoogmoed nam bezit van zijn hart: hij wilde boven de sterren van God uitstijgen en aan de Allerhoogste gelijk zijn. Hij werd uit de hemel geworpen, en Jezus zei dat Hij hem als een bliksemstraal zag vallen. Sindsdien vermomt hij zich als een engel van het licht, misleidt hij mensen, beschuldigt hij de heiligen en verleidt hij de mensheid. Maar zijn einde staat al vast. In Fé Survivor vecht hij, nadat hij in de Eeuwige Wacht is verslagen, als teken dat de duisternis niet het laatste woord heeft: wie zichzelf verhoogt, zal vallen, en de overwinning behoort toe aan het Lam.",
           "ref": "Jesaja 14:12–15; Ezechiël 28:12–17; Lukas 10:18; 2 Korintiërs 11:14; Openbaring 12:7–9; 20:10"
+        },
+        "felipe": {
+          "title": "De evangelist van de woestijnweg",
+          "text": "Filippus was een van de zeven dienaren die de gemeente van Jeruzalem had gekozen, en hij verkondigde het evangelie in Samaria, met tekenen en grote vreugde. Op een dag stuurde een engel van de Heer hem naar de woestijnweg die van Jeruzalem naar Gaza afdaalt. Daar ontmoette hij een Ethiopische eunuch, een hoveling van koningin Kandake, die in zijn wagen de profeet Jesaja las. Filippus vroeg: ‘Begrijp je wat je leest?’ en, uitgaande van die Schrift, verkondigde hij hem Jezus. De man geloofde en werd ter plekke gedoopt, bij het water. Toen voerde de Geest van de Heer Filippus weg, en de eunuch vervolgde zijn weg vol vreugde. Filippus dook weer op in Azotus en predikte in alle steden tot hij in Caesarea kwam.",
+          "ref": "Handelingen 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -3852,6 +3912,11 @@ FEI18N.registerLocale("nl-NL", {
             "n": "Gevangenis van de Afgrond",
             "ref": "Openbaring 20:1–3",
             "d": "Eén extra keten, meer schade en groter bereik. De ketenen trekken krachtiger, springen één keer extra over en ontploffen wanneer de demon wordt losgelaten."
+          },
+          "isaiah_scroll": {
+            "n": "Rol van het Goede Nieuws",
+            "d": "De Jesajarol richt meer schade aan en doorboort meer vijanden. Elke rol laat nu gouden bladeren achter die demonen onderweg verwonden, en de held vervolgt zijn weg vol vreugde.",
+            "ref": "Handelingen 8:35,39"
           }
         },
         "weapon": {
@@ -4498,6 +4563,40 @@ FEI18N.registerLocale("nl-NL", {
                   "ref": "Markus 5:9"
                 },
                 "ref": "Markus 5:3–4"
+              }
+            }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "De rol doorboort 2 extra demonen en krijgt +25% schade per doorboorde demon.",
+                "node": {
+                  "name": "Tenzij Iemand mij Leidt",
+                  "desc": "Doorboort 4 extra demonen en krijgt +40% schade per doorboorde demon.",
+                  "ref": "Handelingen 8:31"
+                },
+                "name": "Begrijp je wat je leest?",
+                "ref": "Handelingen 8:30"
+              },
+              "wind": {
+                "name": "Bladeren in de Wind",
+                "desc": "De bladeren die op het pad achterblijven verwonden de demonen die ze raken.",
+                "node": {
+                  "name": "Het Woord Keert niet Leeg Terug",
+                  "desc": "De bladeren blijven langer, worden groter en richten meer schade aan.",
+                  "ref": "Jesaja 55:11"
+                },
+                "ref": "Jesaja 55:10-11"
+              },
+              "road": {
+                "name": "Weg naar Gaza",
+                "desc": "Vuurt bij elke salvo één extra rol af, met een kleine straf op de herlaadtijd.",
+                "node": {
+                  "name": "Wagen in de Woestijn",
+                  "desc": "Vuurt twee extra rollen af en verkort de herlaadtijd van de salvo.",
+                  "ref": "Handelingen 8:28"
+                },
+                "ref": "Handelingen 8:26"
               }
             }
           }
@@ -5217,13 +5316,15 @@ FEI18N.registerLocale("nl-NL", {
       "starGift": "De ster brengt een geschenk!",
       "giftNamed": "{name}!",
       "fallen": "Het licht dooft: Gevallen engel!",
-      "rise": "Verlossing: Engel des lichts!"
+      "rise": "Verlossing: Engel des lichts!",
+      "rapture": "De Geest van de Heer voert je weg!"
     },
     "powerHud": {
       "canto": "Gezang",
       "decree": "Decreet",
       "march": "Mars",
-      "gift": "Geschenk: {name}"
+      "gift": "Geschenk: {name}",
+      "rapture": "Wegvoering"
     },
     "gifts": {
       "gold": "Goud",

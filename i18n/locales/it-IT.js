@@ -2364,6 +2364,28 @@ FEI18N.registerLocale("it-IT", {
               "d": "+3 danni e +18 portata"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Rotolo di Isaia",
+          "desc": "Scaglia un rotolo contro il demone più vicino. Vola lasciando foglie della Parola lungo il percorso e perfora il primo nemico.",
+          "up": {
+            "0": {
+              "d": "+2 danni"
+            },
+            "1": {
+              "d": "+1 rotolo"
+            },
+            "2": {
+              "d": "Tempo di ricarica ridotto del 12%"
+            },
+            "3": {
+              "d": "I rotoli perforano +1 nemico"
+            },
+            "4": {
+              "d": "+1 rotolo e +2 di danno"
+            }
+          },
+          "ref": "Atti 8:30-35"
         }
       },
       "achievements": {
@@ -3002,6 +3024,37 @@ FEI18N.registerLocale("it-IT", {
             "n": "Caduta e redenzione",
             "d": "Sotto il 50% di Salute cadi e diventi l’Angelo caduto, con +30% danni e tempo di ricarica ridotto del 15%, ma senza rigenerazione. Quando superi di nuovo il 70%, torni a essere l’Angelo di Luce, che rigenera gradualmente la Salute."
           }
+        },
+        "felipe": {
+          "name": "Filippo",
+          "role": "Evangelista del Cammino",
+          "bonus": "Inizia con il Rotolo di Isaia · +8% di velocità · Rapito dallo Spirito ogni 30 s",
+          "profile": {
+            "grace": {
+              "n": "Alzati e Va’",
+              "d": "+8% velocità di movimento."
+            },
+            "perks": {
+              "0": {
+                "name": "Capisci quello che leggi?",
+                "desc": "+8% danni"
+              },
+              "1": {
+                "name": "Ecco dell’Acqua",
+                "desc": "+10 Salute massima"
+              },
+              "2": {
+                "name": "Gioia sul Cammino",
+                "desc": "+10% Fede ottenuta"
+              }
+            },
+            "role": "Evangelista del Cammino",
+            "gr": "+8% velocità di movimento."
+          },
+          "power": {
+            "n": "Rapito dallo Spirito",
+            "d": "Ogni 30 s lo Spirito del Signore ti rapisce, come Filippo, verso un punto sicuro della mappa, lontano dai demoni. Una luce avvisa 1,5 s prima. All’arrivo, un’ondata di luce ferisce e respinge i demoni vicini, sei protetto per 1,5 s e il Rotolo di Isaia parte subito."
+          }
         }
       },
       "library": {
@@ -3052,7 +3105,8 @@ FEI18N.registerLocale("it-IT", {
           "sunstop": "Difesa",
           "handsbattle": "Attacco",
           "whip": "Attacco",
-          "hellfire": "Controllo"
+          "hellfire": "Controllo",
+          "isaiah_scroll": "Attacco"
         },
         "tips": {
           "sling": "Efficace contro piccoli gruppi a distanza. Al livello 6, scegli un albero: impatto ad area, perforazione o mira a inseguimento; poi sblocca una Maestria.",
@@ -3113,7 +3167,8 @@ FEI18N.registerLocale("it-IT", {
           "whip": "Sferra un colpo lungo e poi uno nella direzione opposta: posizionati in modo che la frustata attraversi l’orda. Tre colpi sullo stesso demone lo scacciano: viene respinto, stordito e subisce danni doppi.",
           "hellfire": "L’arma iniziale di Lucifero. Le catene cercano i demoni più vicini, li trascinano e li bruciano. Scegli tra immobilizzarli più a lungo, far esplodere quelli legati o saltare da un demone all’altro.",
           "angel_light": "Mantengono le distanze e sparano ventagli di sfere dorate. Eliminali con armi a distanza oppure assaliscili: compaiono solo nella prima forma di Lucifero.",
-          "abyss_spectre": "Sono veloci e diventano incorporei mentre si avvicinano. Non lasciare che si accumulino: usa attacchi ad area e schiva le zone segnate dal Fuoco infernale."
+          "abyss_spectre": "Sono veloci e diventano incorporei mentre si avvicinano. Non lasciare che si accumulino: usa attacchi ad area e schiva le zone segnate dal Fuoco infernale.",
+          "isaiah_scroll": "Scaglia rotoli contro il demone più vicino e lascia foglie della Parola lungo il cammino. Al livello 6 scegli un albero: comprensione (perfora e diventa più forte), foglie al vento (una scia che ferisce) o strada di Gaza (più rotoli); poi sblocca una maestria."
         }
       },
       "versionNotes": {
@@ -3281,6 +3336,11 @@ FEI18N.registerLocale("it-IT", {
           "title": "La stella del mattino caduta",
           "text": "Secondo le Scritture, Lucifero, la stella del mattino, fu creato da Dio bello, saggio e potente, ma l’orgoglio conquistò il suo cuore: voleva elevarsi al di sopra delle stelle di Dio ed essere come l’Altissimo. Fu cacciato dal cielo e Gesù disse di averlo visto cadere come una folgore. Da allora si traveste da angelo di luce, inganna, accusa i santi e tenta l’umanità, ma la sua fine è già stata decretata. In Fé Survivor, sconfiggerlo nella Veglia eterna è un segno che le tenebre non avranno l’ultima parola: chi si esalta sarà abbassato e la vittoria appartiene all’Agnello.",
           "ref": "Isaia 14:12-15; Ezechiele 28:12-17; Luca 10:18; 2 Corinzi 11:14; Apocalisse 12:7-9; 20:10"
+        },
+        "felipe": {
+          "title": "L’evangelista della strada del deserto",
+          "text": "Filippo fu uno dei sette servitori scelti dalla chiesa di Gerusalemme e annunciò il vangelo in Samaria, con segni e grande gioia. Un giorno un angelo del Signore lo mandò sulla strada deserta che scende da Gerusalemme a Gaza. Là incontrò un eunuco etiope, funzionario della regina Candace, che leggeva il profeta Isaia sul suo carro. Filippo chiese: «Capisci quello che stai leggendo?» e, partendo da quella Scrittura, gli annunciò Gesù. L’uomo credette e fu battezzato lì stesso, presso l’acqua. Allora lo Spirito del Signore rapì Filippo, e l’eunuco proseguì il suo cammino pieno di gioia. Filippo riapparve ad Azoto e predicò in tutte le città fino a Cesarea.",
+          "ref": "Atti 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -3850,6 +3910,11 @@ FEI18N.registerLocale("it-IT", {
             "n": "Prigione dell'abisso",
             "ref": "Apocalisse 20:1-3",
             "d": "Una catena aggiuntiva, più danni e maggiore gittata. Le catene trascinano con più forza, rimbalzano un'altra volta ed esplodono quando liberano il demone."
+          },
+          "isaiah_scroll": {
+            "n": "Rotolo della Buona Notizia",
+            "d": "Il Rotolo di Isaia causa più danno e perfora più nemici. Ogni rotolo ora lascia foglie dorate che feriscono i demoni lungo il percorso, e l’eroe prosegue il suo cammino pieno di gioia.",
+            "ref": "Atti 8:35,39"
           }
         },
         "weapon": {
@@ -4496,6 +4561,40 @@ FEI18N.registerLocale("it-IT", {
                   "ref": "Marco 5:9"
                 },
                 "ref": "Marco 5:3-4"
+              }
+            }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "Il rotolo perfora 2 demoni in più e ottiene +25% di danno per ogni demone perforato.",
+                "node": {
+                  "name": "Se Qualcuno non mi Guida",
+                  "desc": "Perfora 4 demoni in più e ottiene +40% di danno per ogni demone perforato.",
+                  "ref": "Atti 8:31"
+                },
+                "name": "Capisci quello che leggi?",
+                "ref": "Atti 8:30"
+              },
+              "wind": {
+                "name": "Foglie al Vento",
+                "desc": "Le foglie lasciate lungo il cammino feriscono i demoni che le toccano.",
+                "node": {
+                  "name": "La Parola non Torna a Vuoto",
+                  "desc": "Le foglie durano di più, diventano più grandi e causano più danno.",
+                  "ref": "Isaia 55:11"
+                },
+                "ref": "Isaia 55:10-11"
+              },
+              "road": {
+                "name": "Strada di Gaza",
+                "desc": "Lancia un rotolo aggiuntivo a ogni raffica, con una piccola penalità di ricarica.",
+                "node": {
+                  "name": "Carro nel Deserto",
+                  "desc": "Lancia due rotoli aggiuntivi e riduce la ricarica della raffica.",
+                  "ref": "Atti 8:28"
+                },
+                "ref": "Atti 8:26"
               }
             }
           }
@@ -5215,13 +5314,15 @@ FEI18N.registerLocale("it-IT", {
       "starGift": "La stella porta un dono!",
       "giftNamed": "{name}!",
       "fallen": "La luce si spegne: Angelo caduto!",
-      "rise": "Redenzione: Angelo di Luce!"
+      "rise": "Redenzione: Angelo di Luce!",
+      "rapture": "Lo Spirito del Signore ti rapisce!"
     },
     "powerHud": {
       "canto": "Canto",
       "decree": "Decreto",
       "march": "Marcia",
-      "gift": "Dono: {name}"
+      "gift": "Dono: {name}",
+      "rapture": "Rapimento"
     },
     "gifts": {
       "gold": "Oro",

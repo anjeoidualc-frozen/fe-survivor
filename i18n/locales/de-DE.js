@@ -2364,6 +2364,28 @@ FEI18N.registerLocale("de-DE", {
               "d": "+3 Schaden und +18 Reichweite"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Jesaja-Schriftrolle",
+          "desc": "Schleudert eine Schriftrolle auf den nächsten Dämon. Sie fliegt und hinterlässt Blätter des Wortes auf ihrem Weg und durchdringt den ersten Feind.",
+          "up": {
+            "0": {
+              "d": "+2 Schaden"
+            },
+            "1": {
+              "d": "+1 Schriftrolle"
+            },
+            "2": {
+              "d": "Abklingzeit um 12 % kürzer"
+            },
+            "3": {
+              "d": "Schriftrollen durchdringen +1 Feind"
+            },
+            "4": {
+              "d": "+1 Schriftrolle und +2 Schaden"
+            }
+          },
+          "ref": "Apostelgeschichte 8,30–35"
         }
       },
       "achievements": {
@@ -3002,6 +3024,37 @@ FEI18N.registerLocale("de-DE", {
             "n": "Fall und Erlösung",
             "d": "Unter 50 % deiner Lebenspunkte stürzt du: Du wirst zum gefallenen Engel, erhältst +30 % Schaden und eine um 15 % kürzere Abklingzeit, regenerierst dich aber nicht. Steigen deine Lebenspunkte wieder über 70 %, kehrst du als Lichtengel zurück und regenerierst nach und nach Lebenspunkte."
           }
+        },
+        "felipe": {
+          "name": "Philippus",
+          "role": "Evangelist des Weges",
+          "bonus": "Beginnt mit der Jesaja-Schriftrolle · +8 % Tempo · Vom Geist entrückt alle 30 s",
+          "profile": {
+            "grace": {
+              "n": "Steh auf und Geh",
+              "d": "+8 % Bewegungstempo."
+            },
+            "perks": {
+              "0": {
+                "name": "Verstehst du, was du liest?",
+                "desc": "+8 % Schaden"
+              },
+              "1": {
+                "name": "Hier ist Wasser",
+                "desc": "+10 maximale Lebenspunkte"
+              },
+              "2": {
+                "name": "Freude auf dem Weg",
+                "desc": "+10 % erhaltener Glaube"
+              }
+            },
+            "role": "Evangelist des Weges",
+            "gr": "+8 % Bewegungstempo."
+          },
+          "power": {
+            "n": "Vom Geist entrückt",
+            "d": "Alle 30 s entrückt dich der Geist des Herrn, wie Philippus, an einen sicheren Ort der Karte, weit weg von den Dämonen. Ein Licht warnt dich 1,5 s vorher. Bei der Ankunft verletzt und stößt ein Lichtstoß nahe Dämonen zurück, du bist 1,5 s lang geschützt und die Jesaja-Schriftrolle fliegt sofort los."
+          }
         }
       },
       "library": {
@@ -3052,7 +3105,8 @@ FEI18N.registerLocale("de-DE", {
           "sunstop": "Verteidigung",
           "handsbattle": "Angriff",
           "whip": "Angriff",
-          "hellfire": "Steuerung"
+          "hellfire": "Steuerung",
+          "isaiah_scroll": "Angriff"
         },
         "tips": {
           "sling": "Gut gegen kleine Gruppen auf Distanz. Wähle auf Stufe 6 einen Entwicklungszweig: Flächentreffer, Durchschlag oder Zielverfolgung; schalte danach eine Meisterschaft frei.",
@@ -3113,7 +3167,8 @@ FEI18N.registerLocale("de-DE", {
           "whip": "Schlägt in einer langen Linie und danach zur gegenüberliegenden Seite: Positioniere dich so, dass die Linie die Horde durchquert. Drei Hiebe gegen denselben Dämon vertreiben ihn: Er wird zurückgeschleudert, betäubt und erleidet doppelten Schaden.",
           "hellfire": "Luzifers Startwaffe. Die Ketten suchen die nächsten Dämonen, ziehen sie heran und setzen sie in Brand. Wähle zwischen längerem Fesseln, einer Explosion der Gefesselten oder dem Überspringen von Dämon zu Dämon.",
           "angel_light": "Sie halten Abstand und schießen Fächer aus goldenen Kugeln. Besiege sie mit Fernkampfwaffen oder stürme auf sie zu; sie erscheinen nur in Luzifers erster Gestalt.",
-          "abyss_spectre": "Sie sind schnell und werden beim Näherkommen ätherisch. Lass sie nicht zu viele werden: Nutze Flächenangriffe und weiche dabei den Markierungen des Höllenfeuers aus."
+          "abyss_spectre": "Sie sind schnell und werden beim Näherkommen ätherisch. Lass sie nicht zu viele werden: Nutze Flächenangriffe und weiche dabei den Markierungen des Höllenfeuers aus.",
+          "isaiah_scroll": "Schleudert Schriftrollen auf den nächsten Dämon und hinterlässt Blätter des Wortes auf dem Weg. Wähle auf Stufe 6 einen Baum: Verständnis (durchdringt und wird stärker), Blätter im Wind (eine Spur, die verletzt) oder Straße nach Gaza (mehr Schriftrollen); schalte danach eine Meisterschaft frei."
         }
       },
       "versionNotes": {
@@ -3281,6 +3336,11 @@ FEI18N.registerLocale("de-DE", {
           "title": "Der gefallene Morgenstern",
           "text": "Den Schriften zufolge wurde Luzifer, der Morgenstern, von Gott schön, weise und mächtig erschaffen. Doch Hochmut ergriff sein Herz: Er wollte sich über die Sterne Gottes erheben und dem Allerhöchsten gleich sein. Er wurde aus dem Himmel verstoßen, und Jesus sagte, er habe ihn wie einen Blitz fallen sehen. Seitdem gibt er sich als Engel des Lichts aus, verführt, verklagt die Heiligen und versucht die Menschheit; doch sein Ende ist bereits beschlossen. In Fé Survivor kämpft er nach seiner Niederlage in der Ewigen Wacht als Zeichen dafür, dass die Finsternis nicht das letzte Wort hat: Wer sich selbst erhöht, wird fallen, und der Sieg gehört dem Lamm.",
           "ref": "Jesaja 14,12–15; Hesekiel 28,12–17; Lukas 10,18; 2. Korinther 11,14; Offenbarung 12,7–9; 20,10"
+        },
+        "felipe": {
+          "title": "Der Evangelist der Wüstenstraße",
+          "text": "Philippus war einer der sieben Diener, die die Gemeinde in Jerusalem erwählt hatte, und er verkündete in Samaria das Evangelium, mit Zeichen und großer Freude. Eines Tages sandte ihn ein Engel des Herrn auf die Wüstenstraße, die von Jerusalem nach Gaza hinabführt. Dort traf er einen äthiopischen Eunuchen, einen Beamten der Königin Kandake, der in seinem Wagen den Propheten Jesaja las. Philippus fragte: „Verstehst du auch, was du liest?“ und verkündete ihm, ausgehend von dieser Schrift, Jesus. Der Mann glaubte und wurde gleich dort am Wasser getauft. Da entrückte der Geist des Herrn den Philippus, und der Eunuch zog voller Freude seines Weges. Philippus erschien wieder in Aschdod und verkündete in allen Städten, bis er nach Cäsarea kam.",
+          "ref": "Apostelgeschichte 6,5; 8,5–8.26–40; 21,8"
         }
       },
       "skins": {
@@ -3850,6 +3910,11 @@ FEI18N.registerLocale("de-DE", {
             "n": "Gefängnis des Abgrunds",
             "ref": "Offenbarung 20,1–3",
             "d": "Eine zusätzliche Kette sowie mehr Schaden und Reichweite. Die Ketten ziehen stärker, springen einmal öfter über und explodieren, wenn sie den Dämon loslassen."
+          },
+          "isaiah_scroll": {
+            "n": "Schriftrolle der Guten Nachricht",
+            "d": "Die Jesaja-Schriftrolle verursacht mehr Schaden und durchdringt mehr Feinde. Jede Schriftrolle hinterlässt nun goldene Blätter, die Dämonen auf dem Weg verletzen, und der Held zieht voller Freude seines Weges.",
+            "ref": "Apostelgeschichte 8,35.39"
           }
         },
         "weapon": {
@@ -4496,6 +4561,40 @@ FEI18N.registerLocale("de-DE", {
                   "ref": "Markus 5,9"
                 },
                 "ref": "Markus 5,3–4"
+              }
+            }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "Die Schriftrolle durchdringt 2 weitere Dämonen und erhält +25 % Schaden pro durchdrungenem Dämon.",
+                "node": {
+                  "name": "Wenn mich Nicht Jemand Anleitet",
+                  "desc": "Durchdringt 4 weitere Dämonen und erhält +40 % Schaden pro durchdrungenem Dämon.",
+                  "ref": "Apostelgeschichte 8,31"
+                },
+                "name": "Verstehst du, was du liest?",
+                "ref": "Apostelgeschichte 8,30"
+              },
+              "wind": {
+                "name": "Blätter im Wind",
+                "desc": "Die auf dem Weg zurückgelassenen Blätter verletzen Dämonen, die sie berühren.",
+                "node": {
+                  "name": "Das Wort Kehrt Nicht Leer Zurück",
+                  "desc": "Die Blätter halten länger, werden größer und verursachen mehr Schaden.",
+                  "ref": "Jesaja 55,11"
+                },
+                "ref": "Jesaja 55,10–11"
+              },
+              "road": {
+                "name": "Straße nach Gaza",
+                "desc": "Feuert in jeder Salve eine zusätzliche Schriftrolle ab, mit leichtem Nachteil bei der Abklingzeit.",
+                "node": {
+                  "name": "Wagen in der Wüste",
+                  "desc": "Feuert zwei zusätzliche Schriftrollen ab und verkürzt die Abklingzeit der Salve.",
+                  "ref": "Apostelgeschichte 8,28"
+                },
+                "ref": "Apostelgeschichte 8,26"
               }
             }
           }
@@ -5215,13 +5314,15 @@ FEI18N.registerLocale("de-DE", {
       "starGift": "Der Stern bringt eine Gabe!",
       "giftNamed": "{name}!",
       "fallen": "Das Licht erlischt: Gefallener Engel!",
-      "rise": "Erlösung: Lichtengel!"
+      "rise": "Erlösung: Lichtengel!",
+      "rapture": "Der Geist des Herrn entrückt dich!"
     },
     "powerHud": {
       "canto": "Gesang",
       "decree": "Erlass",
       "march": "Marsch",
-      "gift": "Gabe: {name}"
+      "gift": "Gabe: {name}",
+      "rapture": "Entrückung"
     },
     "gifts": {
       "gold": "Gold",

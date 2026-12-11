@@ -2366,6 +2366,28 @@ FEI18N.registerLocale("en-US", {
               "d": "+3 damage and +18 range"
             }
           }
+        },
+        "isaiah_scroll": {
+          "name": "Scroll of Isaiah",
+          "desc": "Hurls a scroll at the nearest demon. It flies leaving leaves of the Word along its path and pierces the first enemy.",
+          "up": {
+            "0": {
+              "d": "+2 damage"
+            },
+            "1": {
+              "d": "+1 scroll"
+            },
+            "2": {
+              "d": "Cooldown 12% shorter"
+            },
+            "3": {
+              "d": "Scrolls pierce +1 enemy"
+            },
+            "4": {
+              "d": "+1 scroll and +2 damage"
+            }
+          },
+          "ref": "Acts 8:30-35"
         }
       },
       "achievements": {
@@ -3004,6 +3026,37 @@ FEI18N.registerLocale("en-US", {
             "n": "Fall and Redemption",
             "d": "Below 50% Salvation you fall: you become the Fallen Angel, with +30% damage and 15% shorter cooldown, but no regeneration. When you recover above 70%, you return as the Angel of Light, who regenerates Salvation gradually."
           }
+        },
+        "felipe": {
+          "name": "Philip",
+          "role": "Evangelist of the Road",
+          "bonus": "Starts with the Scroll of Isaiah · +8% speed · Caught away by the Spirit every 30 s",
+          "profile": {
+            "grace": {
+              "n": "Arise and Go",
+              "d": "+8% movement speed."
+            },
+            "perks": {
+              "0": {
+                "name": "Do You Understand What You Read?",
+                "desc": "+8% damage"
+              },
+              "1": {
+                "name": "Here Is Water",
+                "desc": "+10 max Salvation"
+              },
+              "2": {
+                "name": "Joy on the Way",
+                "desc": "+10% Faith gained"
+              }
+            },
+            "role": "Evangelist of the Road",
+            "gr": "+8% movement speed."
+          },
+          "power": {
+            "n": "Caught Away by the Spirit",
+            "d": "Every 30 s the Spirit of the Lord carries you away, as it did Philip, to a safe spot on the map, far from the demons. A light warns you 1.5 s before. On arrival, a burst of light hurts and pushes back nearby demons, you are protected for 1.5 s, and the Scroll of Isaiah fires at once."
+          }
         }
       },
       "library": {
@@ -3054,7 +3107,8 @@ FEI18N.registerLocale("en-US", {
           "sunstop": "Defense",
           "handsbattle": "Attack",
           "whip": "Attack",
-          "hellfire": "Control"
+          "hellfire": "Control",
+          "isaiah_scroll": "Attack"
         },
         "tips": {
           "sling": "Good against small groups at a distance. At level 6, choose a tree: area impact, piercing or homing aim; then unlock a mastery.",
@@ -3115,7 +3169,8 @@ FEI18N.registerLocale("en-US", {
           "whip": "Cracks in a long line and then to the opposite side: position yourself so the line cuts through the horde. Three lashes on the same demon drive it out: it is thrown back, stunned and takes double damage.",
           "hellfire": "Lucifer's starting weapon. The chains seek the nearest demons, pull them close and burn them. Choose between binding for longer, exploding the bound or jumping from demon to demon.",
           "angel_light": "They keep their distance and shoot fans of golden orbs. Take them out with ranged weapons or rush them; they only appear in Lucifer's first form.",
-          "abyss_spectre": "They are fast and turn ethereal as they approach. Don't let them pile up: use area attacks while dodging the Hellfire marks."
+          "abyss_spectre": "They are fast and turn ethereal as they approach. Don't let them pile up: use area attacks while dodging the Hellfire marks.",
+          "isaiah_scroll": "Hurls scrolls at the nearest demon and leaves leaves of the Word along the way. At level 6, choose a tree: understanding (pierces and grows stronger), leaves on the wind (a trail that hurts) or road to Gaza (more scrolls); then unlock a mastery."
         }
       },
       "versionNotes": {
@@ -3283,6 +3338,11 @@ FEI18N.registerLocale("en-US", {
           "title": "The morning star who fell",
           "text": "According to the Scriptures, Lucifer, the morning star, was created by God beautiful, wise and powerful, but pride took his heart: he wanted to rise above the stars of God and be like the Most High. He was cast out of heaven, and Jesus said he saw him fall like lightning. Since then he disguises himself as an angel of light, deceives, accuses the saints and tempts mankind, but his end has already been decreed. In Fé Survivor, defeated in the Eternal Vigil, he fights as a sign that darkness does not have the last word: whoever exalts himself falls, and victory belongs to the Lamb.",
           "ref": "Isaiah 14:12-15; Ezekiel 28:12-17; Luke 10:18; 2 Corinthians 11:14; Revelation 12:7-9; 20:10"
+        },
+        "felipe": {
+          "title": "The evangelist of the desert road",
+          "text": "Philip was one of the seven servants chosen by the church in Jerusalem, and he preached the gospel in Samaria with signs and great joy. One day, an angel of the Lord sent him to the desert road that goes down from Jerusalem to Gaza. There he met an Ethiopian eunuch, an officer of Queen Candace, reading the prophet Isaiah in his chariot. Philip asked, “Do you understand what you are reading?” and, beginning with that Scripture, told him the good news about Jesus. The man believed and was baptized right there, beside the water. Then the Spirit of the Lord caught Philip away, and the eunuch went on his way rejoicing. Philip reappeared at Azotus and preached in all the towns until he reached Caesarea.",
+          "ref": "Acts 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -3852,6 +3912,11 @@ FEI18N.registerLocale("en-US", {
             "n": "Prison of the Abyss",
             "ref": "Revelation 20:1-3",
             "d": "One more chain, more damage and range. The chains pull harder, jump one more time and explode when releasing the demon."
+          },
+          "isaiah_scroll": {
+            "n": "Scroll of the Good News",
+            "d": "The Scroll of Isaiah deals more damage and pierces more enemies. Every scroll now leaves golden leaves that hurt the demons along the way, and the hero goes on his way rejoicing.",
+            "ref": "Acts 8:35,39"
           }
         },
         "weapon": {
@@ -4498,6 +4563,40 @@ FEI18N.registerLocale("en-US", {
                   "ref": "Mark 5:9"
                 },
                 "ref": "Mark 5:3-4"
+              }
+            }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "desc": "The scroll pierces 2 more demons and gains +25% damage for each demon it pierces.",
+                "node": {
+                  "name": "Unless Someone Guides Me",
+                  "desc": "Pierces 4 more demons and gains +40% damage for each demon pierced.",
+                  "ref": "Acts 8:31"
+                },
+                "name": "Do You Understand What You Read?",
+                "ref": "Acts 8:30"
+              },
+              "wind": {
+                "name": "Leaves on the Wind",
+                "desc": "The leaves left along the path hurt the demons that touch them.",
+                "node": {
+                  "name": "The Word Does Not Return Empty",
+                  "desc": "The leaves last longer, grow larger and deal more damage.",
+                  "ref": "Isaiah 55:11"
+                },
+                "ref": "Isaiah 55:10-11"
+              },
+              "road": {
+                "name": "Road to Gaza",
+                "desc": "Fires one extra scroll in each volley, with a small cooldown penalty.",
+                "node": {
+                  "name": "Chariot in the Desert",
+                  "desc": "Fires two extra scrolls and shortens the volley cooldown.",
+                  "ref": "Acts 8:28"
+                },
+                "ref": "Acts 8:26"
               }
             }
           }
@@ -5217,13 +5316,15 @@ FEI18N.registerLocale("en-US", {
       "starGift": "The star brings a gift!",
       "giftNamed": "{name}!",
       "fallen": "The light goes out: Fallen Angel!",
-      "rise": "Redemption: Angel of Light!"
+      "rise": "Redemption: Angel of Light!",
+      "rapture": "The Spirit of the Lord carries you away!"
     },
     "powerHud": {
       "canto": "Song",
       "decree": "Decree",
       "march": "March",
-      "gift": "Gift: {name}"
+      "gift": "Gift: {name}",
+      "rapture": "Caught Away"
     },
     "gifts": {
       "gold": "Gold",

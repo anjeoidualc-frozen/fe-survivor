@@ -629,6 +629,37 @@ FEI18N.registerLocale("pt-BR", {
             "n": "Queda e Redenção",
             "d": "Com menos de 50% da Salvação você cai: vira o Anjo Caído, com +30% de dano e recarga 15% menor, mas sem regeneração. Ao se recuperar acima de 70%, volta a ser o Anjo de Luz, que regenera Salvação aos poucos."
           }
+        },
+        "felipe": {
+          "name": "Felipe",
+          "role": "Evangelista do Caminho",
+          "bonus": "Pergaminho de Isaías no início · +8% de velocidade · Arrebatado pelo Espírito a cada 30 s",
+          "profile": {
+            "role": "Evangelista do Caminho",
+            "gr": "+8% de velocidade de movimento.",
+            "grace": {
+              "n": "Levanta-te e Vai",
+              "d": "+8% de velocidade de movimento."
+            },
+            "perks": {
+              "0": {
+                "name": "Entendes o que Lês?",
+                "desc": "+8% de dano"
+              },
+              "1": {
+                "name": "Aqui Há Água",
+                "desc": "+10 de Salvação máxima"
+              },
+              "2": {
+                "name": "Alegria no Caminho",
+                "desc": "+10% de Fé ganha"
+              }
+            }
+          },
+          "power": {
+            "n": "Arrebatado pelo Espírito",
+            "d": "A cada 30 s o Espírito do Senhor arrebata você, como a Filipe, para um ponto seguro do mapa, longe dos demônios. Uma luz avisa 1,5 s antes. Ao chegar, uma rajada de luz fere e empurra os demônios próximos, você fica protegido por 1,5 s e o Pergaminho de Isaías dispara na hora."
+          }
         }
       },
       "weapons": {
@@ -871,6 +902,28 @@ FEI18N.registerLocale("pt-BR", {
             },
             "4": {
               "d": "+1 corrente e puxão mais forte"
+            }
+          }
+        },
+        "isaiah_scroll": {
+          "name": "Pergaminho de Isaías",
+          "ref": "Atos 8:30-35",
+          "desc": "Arremessa um pergaminho no demônio mais próximo. Ele voa deixando folhas da Palavra pelo caminho e atravessa o primeiro inimigo.",
+          "up": {
+            "0": {
+              "d": "+2 de dano"
+            },
+            "1": {
+              "d": "+1 pergaminho"
+            },
+            "2": {
+              "d": "Recarga 12% menor"
+            },
+            "3": {
+              "d": "Pergaminhos atravessam +1 inimigo"
+            },
+            "4": {
+              "d": "+1 pergaminho e +2 de dano"
             }
           }
         },
@@ -1555,7 +1608,8 @@ FEI18N.registerLocale("pt-BR", {
           "sunstop": "Defesa",
           "handsbattle": "Ataque",
           "whip": "Ataque",
-          "hellfire": "Controle"
+          "hellfire": "Controle",
+          "isaiah_scroll": "Ataque"
         },
         "tips": {
           "sling": "Boa contra grupos pequenos à distância. No nível 6, escolha uma árvore: impacto em área, perfuração ou mira perseguidora; depois libere uma maestria.",
@@ -1616,7 +1670,8 @@ FEI18N.registerLocale("pt-BR", {
           "whip": "Estala em linha longa e depois para o lado oposto: posicione-se para a linha atravessar a horda. Três chibatadas no mesmo demônio o expulsam: ele é arremessado, fica atordoado e sofre dano dobrado.",
           "hellfire": "Arma inicial de Lúcifer. As correntes procuram os demônios mais próximos, puxam-nos para perto e os queimam. Escolha entre prender por mais tempo, explodir os presos ou saltar de demônio em demônio.",
           "angel_light": "Eles mantêm distância e atiram leques de orbes dourados. Elimine-os com armas de alcance ou avance sobre eles; só aparecem na primeira forma de Lúcifer.",
-          "abyss_spectre": "São rápidos e ficam etéreos ao se aproximar. Não deixe que se acumulem: use ataques em área enquanto desvia das marcas de Fogo Infernal."
+          "abyss_spectre": "São rápidos e ficam etéreos ao se aproximar. Não deixe que se acumulem: use ataques em área enquanto desvia das marcas de Fogo Infernal.",
+          "isaiah_scroll": "Lança pergaminhos no demônio mais próximo e deixa folhas da Palavra pelo caminho. No nível 6, escolha uma árvore: compreensão (atravessa e ganha força), folhas ao vento (rastro que fere) ou estrada de Gaza (mais pergaminhos); depois libere uma maestria."
         }
       },
       "evolutions": {
@@ -2298,6 +2353,40 @@ FEI18N.registerLocale("pt-BR", {
                 }
               }
             }
+          },
+          "isaiah_scroll": {
+            "paths": {
+              "understand": {
+                "name": "Entendes o que Lês?",
+                "ref": "Atos 8:30",
+                "desc": "O pergaminho atravessa mais 2 demônios e ganha +25% de dano a cada demônio atravessado.",
+                "node": {
+                  "name": "Alguém que me Ensine",
+                  "ref": "Atos 8:31",
+                  "desc": "Atravessa mais 4 demônios e ganha +40% de dano a cada demônio atravessado."
+                }
+              },
+              "wind": {
+                "name": "Folhas ao Vento",
+                "ref": "Isaías 55:10-11",
+                "desc": "As folhas deixadas no caminho ferem os demônios que as tocarem.",
+                "node": {
+                  "name": "A Palavra Não Volta Vazia",
+                  "ref": "Isaías 55:11",
+                  "desc": "As folhas duram mais, ficam maiores e causam mais dano."
+                }
+              },
+              "road": {
+                "name": "Estrada de Gaza",
+                "ref": "Atos 8:26",
+                "desc": "Dispara um pergaminho adicional em cada salva, com pequena penalidade na recarga.",
+                "node": {
+                  "name": "Carro no Deserto",
+                  "ref": "Atos 8:28",
+                  "desc": "Dispara dois pergaminhos adicionais e reduz a recarga da salva."
+                }
+              }
+            }
           }
         },
         "passive": {
@@ -2955,6 +3044,11 @@ FEI18N.registerLocale("pt-BR", {
             "n": "Prisão do Abismo",
             "ref": "Apocalipse 20:1-3",
             "d": "Mais uma corrente, mais dano e alcance. As correntes puxam com mais força, saltam uma vez a mais e explodem ao soltar o demônio."
+          },
+          "isaiah_scroll": {
+            "n": "Pergaminho da Boa Nova",
+            "ref": "Atos 8:35,39",
+            "d": "O Pergaminho de Isaías causa mais dano e atravessa mais inimigos. Todo pergaminho passa a deixar folhas douradas que ferem os demônios no caminho, e o herói segue seu caminho cheio de alegria."
           }
         }
       },
@@ -3666,6 +3760,11 @@ FEI18N.registerLocale("pt-BR", {
           "title": "A estrela da manhã que caiu",
           "text": "Segundo as Escrituras, Lúcifer, a estrela da manhã, foi criado por Deus belo, sábio e poderoso, mas o orgulho tomou o seu coração: ele quis subir acima das estrelas de Deus e ser semelhante ao Altíssimo. Foi lançado do céu, e Jesus disse que o viu cair como um relâmpago. Desde então ele se disfarça de anjo de luz, engana, acusa os santos e tenta os homens, mas o seu fim já foi decretado. No Fé Survivor, vencido na Vigília Eterna, ele luta como sinal de que as trevas não têm a última palavra: quem se exalta cai, e a vitória pertence ao Cordeiro.",
           "ref": "Isaías 14:12-15; Ezequiel 28:12-17; Lucas 10:18; 2 Coríntios 11:14; Apocalipse 12:7-9; 20:10"
+        },
+        "felipe": {
+          "title": "O evangelista do caminho do deserto",
+          "text": "Felipe foi um dos sete servos escolhidos pela igreja de Jerusalém e pregou o evangelho em Samaria, com sinais e grande alegria. Um dia, um anjo do Senhor o enviou ao caminho deserto que desce de Jerusalém para Gaza. Ali ele encontrou um eunuco etíope, oficial da rainha Candace, lendo o profeta Isaías em seu carro. Felipe perguntou: “Entendes o que lês?” e, começando por aquela Escritura, anunciou-lhe a Jesus. O homem creu e foi batizado ali mesmo, junto à água. Então o Espírito do Senhor arrebatou Felipe, e o eunuco seguiu seu caminho cheio de alegria. Felipe reapareceu em Azoto e pregou em todas as cidades até chegar a Cesareia.",
+          "ref": "Atos 6:5; 8:5-8, 26-40; 21:8"
         }
       },
       "skins": {
@@ -5217,13 +5316,15 @@ FEI18N.registerLocale("pt-BR", {
       "starGift": "A estrela traz um presente!",
       "giftNamed": "{name}!",
       "fallen": "A luz se apaga: Anjo Caído!",
-      "rise": "Redenção: Anjo de Luz!"
+      "rise": "Redenção: Anjo de Luz!",
+      "rapture": "O Espírito do Senhor arrebata você!"
     },
     "powerHud": {
       "canto": "Canto",
       "decree": "Decreto",
       "march": "Marcha",
-      "gift": "Presente: {name}"
+      "gift": "Presente: {name}",
+      "rapture": "Arrebatamento"
     },
     "gifts": {
       "gold": "Ouro",
